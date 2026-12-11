@@ -304,6 +304,13 @@ class WorkflowTest(unittest.TestCase):
             for name, file in zip(('r','t','c','x','f'), ('registry','catalog','columns','cells','frequencies')):
                 db.read_parquet(str(self.path/f'{file}.parquet')).create_view(name)
             data = snapshot_aggregates(db, self.snapshot.manifest)
+        from analysis.statistics.full_snapshot import partitioned_costs
+        with duckdb.connect() as bounded:
+            for name,file in zip(('r','t','c','x','f'),('registry','catalog','columns','cells','frequencies')):
+                bounded.read_parquet(str(self.path/f'{file}.parquet')).create_view(name)
+            partitioned_costs(bounded,self.root/'bounded-cost-check',partitions=4)
+            alternative=snapshot_aggregates(bounded,self.snapshot.manifest,costs_precomputed=True)
+        self.assertEqual(alternative,data)
         self.assertEqual(data['declared_positions'], 72)
         self.assertEqual({r['state']: r['n'] for r in data['physical_states']},
                          {'header': 24, 'present': 48, 'absent': 0})

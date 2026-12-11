@@ -132,14 +132,26 @@ def partitioned_costs(db, work, partitions=32):
     if (observed_memberships,observed_values)!=(expected_memberships,expected_values):
         raise ValueError('Cost partition copies lost rows')
     db.read_parquet(str(partial/'*.parquet')).create_view('partial_costs')
-    db.execute('''CREATE TEMP TABLE costs AS SELECT column_id,table_id,distinct_count,
-        sum(expected_postings)::BIGINT expected_postings FROM partial_costs GROUP BY ALL''')
+    db.execute(f'''COPY (SELECT *,hash(column_id)%{partitions} bucket FROM partial_costs)
+        TO ? (FORMAT PARQUET,PARTITION_BY(bucket),COMPRESSION ZSTD,ROW_GROUP_SIZE 8192)''',
+        [str(base/'column-parts')])
+    final=base/'complete';final.mkdir()
+    for bucket in range(partitions):
+        files=list((base/'column-parts'/f'bucket={bucket}').glob('*.parquet'))
+        if not files:
+            continue
+        db.read_parquet([str(p) for p in files]).create_view('column_cost_parts',replace=True)
+        db.execute('''COPY (SELECT column_id,table_id,distinct_count,
+            sum(expected_postings)::BIGINT expected_postings FROM column_cost_parts GROUP BY ALL)
+            TO ? (FORMAT PARQUET,COMPRESSION ZSTD)''',[str(final/f'{bucket}.parquet')])
+        progress(f'Column cost reconciliation {bucket+1}/{partitions}')
+    db.read_parquet(str(final/'*.parquet')).create_view('costs')
     count,total=db.execute('SELECT count(*),sum(expected_postings) FROM costs').fetchone()
     expected_count=db.execute('SELECT count(*) FROM c WHERE distinct_count>0').fetchone()[0]
     expected_total=db.execute('SELECT sum(df*df) FROM f').fetchone()[0]
     if count!=expected_count or total!=expected_total:
         raise ValueError('Partitioned column costs do not reconcile')
-    return {'method':'complete value hash partitions','partitions':partitions,
+    return {'method':'complete value partitions followed by complete column partitions','partitions':partitions,
             'memberships':observed_memberships,'vocabulary':observed_values,
             'nonempty_columns':count,'sum_expected_postings':total}
 

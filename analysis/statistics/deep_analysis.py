@@ -207,7 +207,27 @@ def snapshot_aggregates(db, manifest, *, seed=42, per_stratum=2, coordinates_ver
         row_number() OVER(PARTITION BY cardinality_band,cost_band ORDER BY
         sha256(? || ':' || column_id),column_id) selection_rank FROM bands)
         SELECT * FROM ranked WHERE selection_rank<=? ORDER BY cardinality_band,cost_band,selection_rank'''
-    probes = rows_parameters(db, query, [str(seed), per_stratum])
+    if costs_precomputed:
+        # Bounded top-N per stratum avoids a full-corpus window sort.
+        probes=[]
+        for cardinality,predicate in (('1-5','distinct_count BETWEEN 1 AND 5'),
+                                      ('6-20','distinct_count BETWEEN 6 AND 20'),
+                                      ('21+','distinct_count>20')):
+            for cost,cost_predicate in (('1-100','expected_postings BETWEEN 1 AND 100'),
+                                         ('101-10000','expected_postings BETWEEN 101 AND 10000'),
+                                         ('10001+','expected_postings>10000')):
+                where=f'{predicate} AND {cost_predicate}'
+                population=db.execute(f'SELECT count(*) FROM costs WHERE {where}').fetchone()[0]
+                selected=rows_parameters(db,f'''SELECT *, ? cardinality_band, ? cost_band,
+                    ? stratum_population FROM costs WHERE {where}
+                    ORDER BY sha256(? || ':' || column_id),column_id LIMIT ?''',
+                    [cardinality,cost,population,str(seed),per_stratum])
+                for rank,item in enumerate(selected,1):
+                    item['selection_rank']=rank
+                probes.extend(selected)
+        probes.sort(key=lambda item:(item['cardinality_band'],item['cost_band'],item['selection_rank']))
+    else:
+        probes = rows_parameters(db, query, [str(seed), per_stratum])
     return {'scope': manifest['input']['scope'], 'snapshot': manifest['generation'],
             'raw_sha256': manifest['raw_sha256'], 'totals': totals,
             'shape_log2_bins': shape, 'dimension_statistics': stats, 'dimension_comparison': dimensions,

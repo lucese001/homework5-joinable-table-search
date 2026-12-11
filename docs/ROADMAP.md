@@ -4,7 +4,7 @@ Aggiornamento: 11 dicembre 2026. Ordine operativo richiesto: documentare la
 roadmap, creare un branch del repository GitHub, generare e validare i sei Parquet.
 
 **Nuova priorità:** rigenerare da zero tutte le statistiche full e deepening,
-compresi G01–G07, in `results/analysis/analisi-full-02-20261211-r02/`.
+compresi G01–G07, in `results/analysis/analisi-full-02-20261211-r03/`.
 Unici input: sei Parquet di `analisi-full-02`, relativi manifest e i due indici
 Elasticsearch della stessa generazione. Nessun report storico, altro Parquet
 o vecchio aggregato entra nel calcolo. Le uscite precedenti restano archiviate.
