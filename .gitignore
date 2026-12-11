@@ -37,3 +37,7 @@ __pycache__/
 # Raw Pytest reports include local paths/tracebacks; keep compact validation manifests.
 /results/validation/*.xml
 /results/validation/local/
+
+# Scratch and large derived data from the unified current-snapshot analysis.
+/results/analysis/**/_work/
+/results/analysis/**/*.parquet

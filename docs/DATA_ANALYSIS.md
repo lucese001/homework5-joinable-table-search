@@ -1,5 +1,21 @@
 # Dentro il dataset · Atlante di Mentor Tables
 
+## Campagna corrente: rigenerazione completa
+
+Rigenerare full e deepening insieme, esclusivamente dai sei Parquet e dai due
+indici verificati di `analisi-full-02`. Destinazione unica:
+`results/analysis/analisi-full-02-20261211/`. Nessuna lettura di vecchi Parquet,
+statistiche o report. Anche G01–G07 vengono ricalcolati. Manifest finale con
+hash degli input e degli output, UUID degli indici, popolazioni e metodi.
+
+```powershell
+.\.venv\Scripts\python.exe -m analysis.statistics.full_snapshot data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --output results/analysis/analisi-full-02-20261211
+```
+
+Le descrittive sono full; le letture diagnostiche di singoli valori dagli
+indici sono complete ma non costituiscono la campagna di latenza delle query.
+Join verificati e valutazione AI restano subordinati alle relative evidenze.
+
 L'atlante spiega come forma, qualità e contenuto del corpus condizionano la ricerca di colonne e l'anteprima del join. Le descrittive riguardano il full. I probe sono query reali selezionate con un protocollo ripetibile. Gli esempi scelti per illustrare un caso hanno un'etichetta distinta. I [grafici esistenti](../results/figures/overview/index.html) costituiscono il punto di partenza.
 
 ## Domande a cui rispondono i grafici

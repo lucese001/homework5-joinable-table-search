@@ -4,6 +4,20 @@ Perimetro: analisi Tables, progetto della ricerca iniziale e valutazione
 lessicale. UI e motore lessicale restano invariati. [Progetto backend](INITIAL_SEARCH_DESIGN.md)
 · [Protocollo AI e formato dei giudizi](AI_EVALUATION.md).
 
+## Priorità corrente: tutte le statistiche da zero
+
+La nuova campagna ricalcola full e deepening insieme, compresi G01–G07, in
+`results/analysis/analisi-full-02-20261211/`. Usa esclusivamente i Parquet e i
+due indici di `analisi-full-02`: nessun aggregato precedente viene riutilizzato.
+
+```powershell
+.\.venv\Scripts\python.exe -m analysis.statistics.full_snapshot data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --output results/analysis/analisi-full-02-20261211
+```
+
+La cartella raccoglie aggregati JSON, PNG/SVG, galleria e manifest con hash e
+UUID. Le sezioni incrementali e le figure storiche sotto restano un archivio
+del lavoro precedente, non la procedura della campagna corrente.
+
 ## Stato e milestone
 
 [Roadmap corrente](ROADMAP.md): raw e hash sono verificati e il branch dedicato

@@ -85,7 +85,7 @@ def rows(db, sql):
     return [dict(zip(names, row)) for row in cursor.fetchall()]
 
 
-def snapshot_aggregates(db, manifest, *, seed=42, per_stratum=2):
+def snapshot_aggregates(db, manifest, *, seed=42, per_stratum=2, coordinates_verified=False):
     """Aggregate bounded outputs in DuckDB; caller supplies r/t/c/x/f views."""
     totals = rows(db, '''SELECT count(*) input_lines, count(*) FILTER(WHERE accepted) accepted_tables,
         count(*) FILTER(WHERE NOT accepted) rejected_tables FROM r''')[0]
@@ -107,8 +107,11 @@ def snapshot_aggregates(db, manifest, *, seed=42, per_stratum=2):
     if table_count != totals['accepted_tables']:
         raise ValueError('Accepted table count mismatch')
     # Distinct coordinates, never the number of repeated records, define density.
-    observed, unique_positions = db.execute('''SELECT count(*),
-        count(DISTINCT (table_id,column_index,row_index)) FROM x''').fetchone()
+    if coordinates_verified:
+        observed = unique_positions = db.execute('SELECT count(*) FROM x').fetchone()[0]
+    else:
+        observed, unique_positions = db.execute('''SELECT count(*),
+            count(DISTINCT (table_id,column_index,row_index)) FROM x''').fetchone()
     if observed != unique_positions or observed > slots:
         raise ValueError('Duplicate/out-of-grid cell coordinates')
     bad = db.execute('''SELECT count(*) FROM x LEFT JOIN t USING(table_id)
@@ -251,7 +254,8 @@ def render(data, output):
                             (i,n),ha='center',va='bottom')
             ax.set_ylim(0,max(counts,default=0)*1.3+1)
         save(fig,'D01_retention','Quanto corpus resta utilizzabile?',
-             'Unità separate: tabelle e colonne. Non vuote = candidabili per valori; indicizzazione ES non verificata.')
+             'Unità separate: tabelle e colonne. Non vuote = candidabili per valori; '+
+             ('indici ES verificati.' if data.get('index_statistics') else 'indicizzazione ES non verificata.'))
         fig, ax = plt.subplots(figsize=(11,5.5))
         points=data['concentration_top_only']
         ax.plot([p[0] for p in points],[p[1] for p in points],marker='o',color='#277b9e')
@@ -301,7 +305,8 @@ def render(data, output):
         axes[0].set_ylabel(f"Tabelle su {t['input_lines']:,}")
         axes[1].set_ylabel(f"Colonne su {t['columns']:,}")
         save(fig,'D09_snapshot_retention','Quanto corpus arriva alla ricerca per valori?',
-             'Conteggi completi nello snapshot. Colonne non vuote = indicizzabili; disponibilità indice da verificare separatamente.')
+             'Conteggi completi nello snapshot. Colonne non vuote = indicizzabili; '+
+             ('indici ES verificati.' if data.get('index_statistics') else 'disponibilità indice da verificare separatamente.'))
         fig,ax=plt.subplots(figsize=(11,5.5))
         points=data['concentration_by_df']
         ax.plot([r['values_seen'] for r in points],

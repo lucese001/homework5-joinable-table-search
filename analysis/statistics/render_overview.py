@@ -35,7 +35,8 @@ def histogram(ax, bins: list[dict], xlabel: str, population: str) -> None:
     ax.spines[['top', 'right']].set_visible(False)
 
 
-def render(aggregates: Path, summary: Path, output: Path, *, refresh: bool = False) -> dict:
+def render(aggregates: Path, summary: Path, output: Path, *, refresh: bool = False,
+           source_label: str = 'Aggregati M2 verificati') -> dict:
     """Write new SVG/PNG plus a gallery from verified small aggregate JSON only."""
     raw = json.loads(aggregates.read_text(encoding='utf-8'))
     meta = json.loads(summary.read_text(encoding='utf-8'))
@@ -63,7 +64,7 @@ def render(aggregates: Path, summary: Path, output: Path, *, refresh: bool = Fal
                       f"{meta['totals']['columns']:,} colonne").replace(',', '.')
         fig.text(.06, .015, scope_line + '\n' +
                  'Classi [a, b): include a, esclude b. Classi vuote omesse nei grafici a barre.\n'
-                 f'Aggregati M2 verificati: {digest[:12]} · dati originali invariati', fontsize=8, color='#455564')
+                 f'{source_label}: {digest[:12]}', fontsize=8, color='#455564')
         fig.tight_layout(rect=(.02, .13, .99, .90))
         for extension in ('png', 'svg'):
             fig.savefig(output / f'{name}.{extension}', dpi=160, bbox_inches='tight')
@@ -94,7 +95,7 @@ def render(aggregates: Path, summary: Path, output: Path, *, refresh: bool = Fal
     definitions = [
         ('columns_per_table', 'G02_columns', 'Quante colonne hanno le tabelle?', 'Colonne fisiche per tabella', 'Tabelle',
          'Distribuzione della larghezza: una tabella con molte colonne costa più lavoro di visualizzazione. '
-         'Il massimo di 28.999 colonne è un caso reale, non la dimensione tipica.'),
+         f"Il massimo osservato è {raw['distributions']['columns_per_table']['max']:,} colonne; non è la dimensione tipica."),
         ('distinct_per_column', 'G04_cardinality', 'Quanti valori diversi offre una colonna?', 'Valori distinti per colonna', 'Colonne',
          'La cardinalità conta i valori diversi dopo la normalizzazione V1, esclusi header e nulli. '
          'Include le colonne vuote. Una colonna con molte righe può comunque avere pochi distinti.'),
@@ -143,7 +144,7 @@ def render(aggregates: Path, summary: Path, output: Path, *, refresh: bool = Fal
         f'<a href="{c["id"]}.png">PNG</a> · <a href="{c["id"]}.svg">SVG</a></section>' for c in cards)
     page = '<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
     page += '<title>Dataset Mentor — guida ai grafici</title><style>body{font:17px/1.6 system-ui;background:#f1f5f8;color:#183346;margin:0}main{max-width:1100px;margin:auto;padding:28px}section{background:white;border-radius:12px;padding:24px;margin:24px 0}img{width:100%;height:auto}h1,h2{line-height:1.2}a{color:#176683}</style><main>'
-    page += '<h1>Conoscere il dataset Mentor</h1><p>Ogni grafico risponde a una domanda. Corpus completo; aggregati M2 esistenti, nessuna pulizia o nuova elaborazione dei dati.</p>' + sections + '</main></html>'
+    page += '<h1>Conoscere il dataset Mentor</h1><p>Ogni grafico risponde a una domanda. Corpus completo; '+html.escape(source_label)+'.</p>' + sections + '</main></html>'
     (output / 'index.html').write_text(page, encoding='utf-8')
     record = {'scope': 'full', 'aggregates_sha256': digest, 'summary_sha256': hashlib.sha256(summary.read_bytes()).hexdigest(),
               'charts': cards, 'note': 'Rendering only, no raw/Parquet/index processing; original figures preserved.'}

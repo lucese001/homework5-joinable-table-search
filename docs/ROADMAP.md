@@ -3,6 +3,13 @@
 Aggiornamento: 11 dicembre 2026. Ordine operativo richiesto: documentare la
 roadmap, creare un branch del repository GitHub, generare e validare i sei Parquet.
 
+**Nuova priorità:** rigenerare da zero tutte le statistiche full e deepening,
+compresi G01–G07, in `results/analysis/analisi-full-02-20261211/`.
+Unici input: sei Parquet di `analisi-full-02`, relativi manifest e i due indici
+Elasticsearch della stessa generazione. Nessun report storico, altro Parquet
+o vecchio aggregato entra nel calcolo. Le uscite precedenti restano archiviate.
+Questa richiesta sostituisce il precedente vincolo di produrre solo i grafici mancanti.
+
 ## 1. Input e isolamento Git
 
 - [x] Definire perimetro e roadmap.
