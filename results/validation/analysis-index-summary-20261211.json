@@ -1,0 +1,163 @@
+{
+  "created_at_utc": "2026-12-11T17:45:04.721936+00:00",
+  "status": "passed",
+  "generation": "data/processed/lexical/analisi-full-02",
+  "elasticsearch_url": "http://127.0.0.1:9220",
+  "elasticsearch_version": "8.19.0",
+  "cluster_uuid": "feP8srKdSGu_9XUCia--2Q",
+  "health": "green",
+  "parquet_manifest_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "index_manifest_sha256": "e9b5b8f5c7c9c915b12c9f977d48dad6a549e09dd321daaac4889c11586a4f14",
+  "indexes": {
+    "exact": {
+      "index": "mentor-lexical-analisi-full-02-exact",
+      "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+      "posting_probes": [
+        {
+          "value_excerpt": "! -attention-",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "! 0021 230",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "\"(Sittin' On) The Dock of the Bay\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"7/11\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"(Love Is Like A) Heat Wave\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "\"(Sweet Sweet Baby) Since You've Been Gone\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "Turnout",
+          "encoded_as_digest": false,
+          "df": 341216
+        },
+        {
+          "value_excerpt": "Majority",
+          "encoded_as_digest": false,
+          "df": 233152
+        }
+      ],
+      "bulk_calls": 2356,
+      "retries": 0,
+      "documents": 2355380,
+      "store_bytes": 734795204,
+      "seconds": 558.8862653999968
+    },
+    "catalog": {
+      "index": "mentor-lexical-analisi-full-02-catalog",
+      "uuid": "5G8ggZYgTGGljjFSld1KPQ",
+      "bulk_calls": 551,
+      "retries": 0,
+      "documents": 550271,
+      "store_bytes": 68936215,
+      "seconds": 96.58772659999886
+    }
+  },
+  "counts": {
+    "exact": {
+      "expected": 2355380,
+      "actual": 2355380,
+      "ignored": 0,
+      "error_file_bytes": 0
+    },
+    "catalog": {
+      "expected": 550271,
+      "actual": 550271,
+      "ignored": 0,
+      "error_file_bytes": 0
+    }
+  },
+  "checks": [
+    "all source Parquet hashes",
+    "every persisted document reconciled against Parquet projection",
+    "complete representative postings against local frequencies",
+    "physical UUID, strict mapping, provenance and write block",
+    "zero ignored fields and empty error logs"
+  ],
+  "fixture_integration": {
+    "passed": 1,
+    "junit": "results/validation/local/analysis-index-fixture-20261211.xml"
+  },
+  "sample": {
+    "generation": "data/processed/lexical/analisi-sample-20261211",
+    "index_manifest_sha256": "f13c09f522769a44a5e175d980f0fb3a0ca8c8f1c666b18ec4773de0d71f67e8",
+    "indexes": {
+      "exact": {
+        "index": "mentor-lexical-analisi-sample-20261211-exact",
+        "uuid": "3bR6MUOzTlOH0jalFLywQQ",
+        "posting_probes": [
+          {
+            "value_excerpt": "\"A Case of You\"",
+            "encoded_as_digest": false,
+            "df": 1
+          },
+          {
+            "value_excerpt": "\"Billy Bones\"",
+            "encoded_as_digest": false,
+            "df": 1
+          },
+          {
+            "value_excerpt": "2",
+            "encoded_as_digest": false,
+            "df": 10
+          },
+          {
+            "value_excerpt": "42",
+            "encoded_as_digest": false,
+            "df": 10
+          },
+          {
+            "value_excerpt": "Majority",
+            "encoded_as_digest": false,
+            "df": 96
+          },
+          {
+            "value_excerpt": "Swing",
+            "encoded_as_digest": false,
+            "df": 45
+          },
+          {
+            "value_excerpt": "Turnout",
+            "encoded_as_digest": false,
+            "df": 131
+          }
+        ],
+        "bulk_calls": 1,
+        "retries": 0,
+        "documents": 876,
+        "store_bytes": 227,
+        "seconds": 3.7978935000028287
+      },
+      "catalog": {
+        "index": "mentor-lexical-analisi-sample-20261211-catalog",
+        "uuid": "1r2p7erwRweJj42gYICHKg",
+        "bulk_calls": 1,
+        "retries": 0,
+        "documents": 200,
+        "store_bytes": 58944,
+        "seconds": 1.820856599999388
+      }
+    }
+  },
+  "active_before": null,
+  "active_after": null,
+  "activated": false,
+  "scope": "Index construction and reconciliation; no relevance evaluation or AI judgments"
+}

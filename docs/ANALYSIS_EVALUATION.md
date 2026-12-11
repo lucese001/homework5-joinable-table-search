@@ -8,16 +8,18 @@ lessicale. UI e motore lessicale restano invariati. [Progetto backend](INITIAL_S
 
 [Roadmap corrente](ROADMAP.md): raw e hash sono verificati e il branch dedicato
 è collegato alla storia remota. I sei Parquet di `analisi-full-02` sono validati,
-con manifest separato del derivato e nessuna attivazione o indicizzazione.
+con manifest separato del derivato. Anche gli indici `exact` e `catalog` sono
+verificati su Elasticsearch 8.19.0, porta `9220`, senza attivazione.
+[Report indici](../results/validation/analysis-index-summary-20261211.json).
 [Report full](../results/validation/analysis-full-summary-20261211.json).
 La tabella distingue gli strumenti disponibili dalle evidenze ancora da produrre.
 
 | Milestone | Disponibile | Evidenza ancora necessaria |
 |---|---|---|
-| 1 · Input | Raw e hash verificati; branch dedicato; sei Parquet validati su fixture, campione e full recuperato con audit esatto. | Completata; Elasticsearch non usato. |
+| 1 · Input | Raw e hash verificati; branch dedicato; sei Parquet validati su fixture, campione e full recuperato con audit esatto. | Completata; indici separati verificati, generazione non attivata. |
 | 2 · Analisi | Comando incrementale, tre nuove figure dai report storici e pipeline delle figure mancanti. | Descrittive della nuova generazione, probe misurati e chiavi confermate. |
 | 3 · Backend iniziale | Diagnosi dei due percorsi, contratto proposto e confronti di adozione. | Implementazione futura del proprietario del backend e campagna della home. |
-| 4 · Query e schede | Screening completo, 10 pilot/50 finali, pacchetti ciechi e importazione verificata. | Indice compatibile e ricerca sul corpus. |
+| 4 · Query e schede | Screening completo, 10 pilot/50 finali, pacchetti ciechi e importazione verificata. | Ricerca sul corpus e congelamento; indice full compatibile ora disponibile. |
 | 5 · Valutazione | Metriche, audit, misure e grafici; fixture offline. | Giudizi dell'altra chat, audit ed esecuzioni sul corpus. |
 
 ## Matrice requisito → evidenza

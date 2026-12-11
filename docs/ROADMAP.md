@@ -20,8 +20,8 @@ roadmap, creare un branch del repository GitHub, generare e validare i sei Parqu
 - [x] Validare conteggi, schemi, hash, appartenenze e manifest, compreso quello
   separato del sesto file. Conservare generazione e raw originali.
 
-Completamento: sei Parquet validati e report di riconciliazione. Nessuna
-attivazione o indicizzazione Elasticsearch in questa fase.
+Completamento: sei Parquet validati e report di riconciliazione. Indicizzazione
+successiva completata su richiesta; generazione non attivata.
 
 Budget usato per la build: DuckDB 512 MB, due thread, batch da 8 MiB,
 riserva disco 8 GiB. Generazione full validata: `analisi-full-02`. La fixture
@@ -41,6 +41,14 @@ Esito full: **550.271 tabelle**, **2.469.387 colonne**, **43.452.478 celle**,
 il derivato conserva 542.770 righe ready e 7.501 skipped,
 con motivi nel manifest separato. Audit 32/32 e riconciliazione con M2 riusciti.
 [Report full](../results/validation/analysis-full-summary-20261211.json).
+
+Indici Elasticsearch 8.19.0 generati e verificati su `http://127.0.0.1:9220`:
+`mentor-lexical-analisi-full-02-exact` (**2.355.380 documenti**) e
+`mentor-lexical-analisi-full-02-catalog` (**550.271 documenti**).
+Fixture di integrazione e campione superati; ogni documento full riconciliato,
+posting rappresentative complete, zero campi ignorati e indici bloccati in scrittura.
+Il manifest `indexes.json` resta accanto ai Parquet; nessuna attivazione.
+[Report indici](../results/validation/analysis-index-summary-20261211.json).
 
 ## 2. Analisi incrementale del dataset
 
@@ -67,7 +75,7 @@ da quella delle coppie di colonne.
 ## 4. Query e schede per l'altra chat
 
 - [x] Implementare selezione deterministica, schede cieche e importazione.
-- [ ] Su indice compatibile selezionare **10 query pilot e 50 finali**,
+- [ ] Sull’indice full ora verificato selezionare **10 query pilot e 50 finali**,
   seed 42, almeno **20 candidati esterni** e overlap positivo.
 - [ ] Separare pilot/finale per provenienza, massimo una query per tabella,
   stratificare per cardinalità e costo; non selezionare in base ai giudizi AI.

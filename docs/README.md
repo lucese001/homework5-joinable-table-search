@@ -16,10 +16,13 @@ L’11 dicembre 2026 il raw `data/raw/tables.json` è stato verificato integralm
 con SHA-256 e offset di ogni riga. I sei Parquet di
 `data/processed/lexical/analisi-full-02/` sono validati: 550.271 tabelle,
 2.469.387 colonne, 43.452.478 celle. Il sesto file è nel derivato
-`description-inputs/`, con manifest separato. Nessuna indicizzazione o attivazione.
+`description-inputs/`, con manifest separato. Anche gli indici `exact` e `catalog`
+sono generati e verificati su Elasticsearch 8.19.0, porta `9220`; la generazione
+non è attivata. [Report indici](../results/validation/analysis-index-summary-20261211.json).
 [Report full](../results/validation/analysis-full-summary-20261211.json).
 
-Verifica corrente: **288 test offline superati**, 6 integrazioni deselezionate;
+Verifica corrente: **288 test offline superati**, più **1 integrazione lessicale
+superata** su Elasticsearch (eseguita separatamente);
 Python 3.12.10 nell’ambiente temporaneo `mentor-analysis-20261211`.
 Restano da eseguire le analisi incrementali, gli esperimenti sul corpus e i
 giudizi AI indicati nella [roadmap](ROADMAP.md). La precedente verifica
