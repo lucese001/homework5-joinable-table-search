@@ -4,6 +4,11 @@ L'atlante spiega come forma, qualità e contenuto del corpus condizionano la ric
 
 ## Domande a cui rispondono i grafici
 
+Per la campagna corrente: [matrice dei grafici mancanti, comandi e stato](ANALYSIS_EVALUATION.md).
+Le descrittive full attendono i sei Parquet; le figure storiche aggiuntive sono
+etichettate separatamente. I probe usano 10 query pilot e 50 finali con almeno
+20 candidati esterni alla tabella sorgente. [Selezione e giudizi in chat](AI_EVALUATION.md)
+
 | Domanda | Misura e denominatore | Grafico e lettura |
 |---|---|---|
 | **Che forma hanno le tabelle?** | Conteggi, media, mediana, p90, p95, p99 e massimo di righe e colonne per tabella accettata. Confrontare dimensioni dichiarate, coordinate osservate e celle dati presenti. La densità fisica usa coordinate osservate distinte divise per posizioni dichiarate, con denominatore positivo. | Istogrammi con intervalli espliciti e mappa di densità righe × colonne. Mostrare sia la forma tipica sia la coda. La densità aiuta a capire il costo di materializzare una griglia. |

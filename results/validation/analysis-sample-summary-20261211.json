@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "status": "passed",
+  "scope": "sample",
+  "seed": 42,
+  "generation": "data\\processed\\lexical\\analisi-sample-20261211",
+  "manifest_sha256": "2da49d73bc7cc8ffc7149307bf794e72c063325c2a022cb98db2cc9cfa9c7e6c",
+  "description_manifest_sha256": "716950f17da2418a9ba1686a3b4b1caea35e09504cdeda0797c916d2835288b2",
+  "totals": {
+    "columns": 934,
+    "unique_column_ids": 934,
+    "nonempty_columns": 876,
+    "distinct_memberships": 7074,
+    "overlong_memberships": 0,
+    "max_value_utf8_bytes": 418,
+    "invariant_failures": 0,
+    "input_lines": 200,
+    "accepted_tables": 200,
+    "rejected_tables": 0,
+    "cells": 13312,
+    "vocabulary": 5466
+  },
+  "description_totals": {
+    "ready": 199,
+    "skipped": 1
+  },
+  "checks": [
+    "source and artifact hashes",
+    "per-column partitions and distinct membership audit",
+    "sixth Parquet source manifest/IDs/hash",
+    "sample counts match historical independent M2"
+  ],
+  "elasticsearch": "not used",
+  "activated": false
+}

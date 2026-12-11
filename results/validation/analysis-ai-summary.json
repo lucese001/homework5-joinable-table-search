@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-11",
+  "scope": "offline fixtures and historical report rendering only",
+  "environment": {
+    "python": "3.12.10",
+    "packages": {
+      "duckdb": "1.5.6",
+      "pyarrow": "23.0.1",
+      "matplotlib": "3.11.2",
+      "elasticsearch": "8.19.3",
+      "pytest": "9.2.0",
+      "streamlit": "1.68.0"
+    }
+  },
+  "checks": {
+    "targeted_unittest": {
+      "command": "python -m unittest discover -s tests -p test_ai_workflow.py -v",
+      "passed": 29,
+      "failed": 0
+    },
+    "ordinary_offline_pytest": {
+      "command": "python -m pytest -m \"not integration\" --tb=short -x -q",
+      "status": "blocked_at_provenance_setup",
+      "reason": "No .git in this ZIP checkout; git rev-parse HEAD exits 128"
+    },
+    "pip_check": "passed",
+    "syntax": "passed",
+    "full_fixture_campaign": {
+      "pilot": 10,
+      "final": 50,
+      "pairs": 1200
+    },
+    "six_parquet_cli": "passed on fixture",
+    "protected_files": {
+      "checked": 58,
+      "changed": [],
+      "inventory_sha256": "3ecf812388441b26558443a3323a9ccb1828b75f5b98e6dc6c88996cc6ea453e"
+    }
+  },
+  "historical_figures": {
+    "directory": "results/figures/deepening-reports",
+    "charts": 3,
+    "manifest_sha256": "0afafd038344ec9f72f1148be3f1d4e9412cb3a12d1f3fed15b722a8df93d986"
+  },
+  "code_sha256": {
+    "experiments/ai_campaign.py": "8676bee8c59d8bde1fb6809730bdf627dc05463981c004c13d8575f8c02b6e21",
+    "experiments/ai_common.py": "c4e273edd8a4afa6b66fc3ac0a1874b77e7618428017df6281f2bb2b61f3c320",
+    "experiments/ai_join.py": "412de1aeaeb4d895d37516c3827ab7026e9552666bcc6e83fdaadbaa237c80aa",
+    "experiments/ai_metrics.py": "57ded8bdea97f105f73e6b1609cabde3ba47146037ef3e82f057c12bb5f9557f",
+    "analysis/statistics/deep_analysis.py": "7c196cdcdc76591a85a9265a10796b2b2cfb6ad9dc0fed4a1d5c9334c7167fd9",
+    "analysis/statistics/plot_ai_campaign.py": "afc3c3ced5a7900a2738ae662cfbb731f5746efe4322e65328313f234b0d4822",
+    "tests/test_ai_workflow.py": "050ef1efc16582c3dd0ce8d8d8b74531818be421a68ba0c33d003342f6227fd6"
+  },
+  "pending": [
+    "tables.json and validated six-Parquet generation",
+    "Elasticsearch integration and full-corpus runs",
+    "Judgments from another chat and blind audit",
+    "Explicit confirmed keys for corpus join measurements"
+  ],
+  "production_changes": false,
+  "original_overview_regenerated": false,
+  "ai_judgments_generated": false
+}

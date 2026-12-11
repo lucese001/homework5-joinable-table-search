@@ -44,6 +44,11 @@ Registrare tempi, memoria, scarti e copertura dei profili. Controllare le corris
 
 ## Campagna di efficacia sul corpus Mentor
 
+**Campagna corrente concordata:** [10 query pilot, 50 finali e giudizi AI in
+un'altra chat](AI_EVALUATION.md), solo query con almeno 20 candidati esterni.
+La procedura seguente documenta la campagna storica: non cambiarne rubriche,
+manifest o risultati e non confrontare direttamente metriche con metodi diversi.
+
 1. **Preparare le query.** Per MergeList includere valori rari, frequenti, assenti e colonne di diversa cardinalità. Per le estensioni aggiungere parafrasi, codici contro nomi estesi, identificativi con overlap accidentale e tabelle collegate ma irrilevanti. Separare le query del pilot da quelle finali. Prima della campagna finale congelare snapshot, query, k, varianti e regole di giudizio.
 2. **Giudicare ogni coppia una volta.** Unire il top-k dei sistemi confrontati e deduplicare per query, unità di valutazione e ID del candidato. Valutare la tabella per la navigazione da testo e la coppia di colonne per il join. Presentare schede con intestazioni, esempi e contesto, mescolate e senza sistema o punteggio. Usare le euristiche per scegliere casi informativi. Riutilizzare giudizi soltanto quando snapshot, evidenza e rubriche sono compatibili.
 3. **Separare i giudizi.** Valutare l'affinità del contenuto e la compatibilità delle colonne per un join su scale distinte: 0 assente, 1 parziale o condizionata, 2 chiara. Registrare «incerto» a parte. Per il join annotare se serve una conversione e riportare separatamente i match misurati. Far rileggere a un secondo valutatore i casi dubbi e un sottoinsieme estratto con seed registrato. Risolvere i disaccordi conservando giudizi originali e motivazione.

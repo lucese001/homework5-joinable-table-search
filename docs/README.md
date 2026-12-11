@@ -7,6 +7,8 @@ L'Explorer apre il catalogo Mentor, costruisce query da celle o colonne e mostra
 - [Architettura](ARCHITECTURE.md)
 - [Protocollo di validazione](VALIDATION.md)
 - [Dentro il dataset · analisi e pagina interattiva](DATA_ANALYSIS.md)
+- [Approfondimenti mancanti e campagna AI: stato e comandi](ANALYSIS_EVALUATION.md)
+- [Roadmap e milestone](ROADMAP.md)
 
 ## Stato verificato
 

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11",
+  "scope": "offline suite in restored Git checkout; pre-full gates",
+  "python": "3.12.10",
+  "pytest": {
+    "tests": 285,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "integration_deselected": 6,
+    "command": "python -m pytest -m \"not integration\" --tb=short -q --junitxml=results/validation/local/analysis-20261211.xml"
+  },
+  "sample_selection": {
+    "seed": 42,
+    "records": 200,
+    "parent_raw_sha256": "7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800",
+    "matches_historical_M1_positions": true
+  },
+  "production_source_changes": false
+}

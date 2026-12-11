@@ -1,0 +1,41 @@
+{
+  "created_at_utc": "2026-12-11T14:30:37.266180+00:00",
+  "scope": "historical-full-report",
+  "raw_sha256": "7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800",
+  "git_revision": null,
+  "git_available": false,
+  "python": "3.12.10",
+  "matplotlib": "3.11.2",
+  "duckdb": "1.5.6",
+  "code_sha256": "c0e8673630aec286c980859ae6e96c5bf82457f3fba91eddce3dc9136674345c",
+  "inputs": {
+    "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\results\\statistics\\m2-full.json": "3a96bc7d17176958964c2f5e80c6b218b509472424f68841c214b2b99d0e150e"
+  },
+  "charts": [
+    {
+      "id": "D01_retention",
+      "title": "Quanto corpus resta utilizzabile?",
+      "explanation": "Unità separate: tabelle e colonne. Non vuote = candidabili per valori; indicizzazione ES non verificata."
+    },
+    {
+      "id": "D02_top_concentration",
+      "title": "Quanto pesano i primi 20 valori?",
+      "explanation": "Somma df / 25,174,440 appartenenze. Solo top-20; coda non disponibile."
+    },
+    {
+      "id": "D03_structure",
+      "title": "Quante tabelle richiedono attenzione agli header?",
+      "explanation": "Denominatore: 550,271 tabelle. Fenomeni sovrapposti, non scarti."
+    }
+  ],
+  "outputs": {
+    "aggregates.json": "8c803bb28e2133372dc8c4a1b38f9853aa21c3b072b3a548e01fb20235ceb4df",
+    "D01_retention.png": "844dde80a14969a74517f31b18a82b9cf5b15c2d6f52c267fbeb9b38249115ad",
+    "D01_retention.svg": "d161b2de493150c95e4a74c71dc31b70db2375cb8f396f3c4c57dd1cc1ae2e36",
+    "D02_top_concentration.png": "815a754c7a113308de0fc1d89a0b6a08ff02d1cce134f9513130e124bebe9de2",
+    "D02_top_concentration.svg": "de82b6b7aaf0c8e8a2bbde5c0f63b583f35f982e628e42e8bcc1cee161e276b4",
+    "D03_structure.png": "5dfa562ff845c3df81b2317bb624f3310b749fe8deb4b977fd1cf6cf4e216c50",
+    "D03_structure.svg": "ab70f6902b1775e4d33793e8eea8f1f59148dda44276e39ed7fe961f5f789482",
+    "index.html": "7b50925c57fb40c0717a40c452bee6f0e569e7c2014a8a25ce39f60fb2597424"
+  }
+}

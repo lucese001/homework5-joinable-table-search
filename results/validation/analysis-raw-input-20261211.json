@@ -1,0 +1,11 @@
+{
+  "date_utc": "2026-12-11T15:17:37.199758+00:00",
+  "source": "data/raw/tables.json",
+  "bytes": 15278412180,
+  "physical_lines": 550271,
+  "sha256": "7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800",
+  "expected_sha256": "7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800",
+  "status": "verified",
+  "seconds": 51.314046999999846,
+  "note": "Complete byte/hash scan; not JSON/schema validation or a benchmark"
+}

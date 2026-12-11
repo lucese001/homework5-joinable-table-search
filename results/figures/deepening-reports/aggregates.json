@@ -1,0 +1,114 @@
+{
+  "scope": "historical-full-report",
+  "raw_sha256": "7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800",
+  "totals": {
+    "columns": 2469387,
+    "unique_column_ids": 2469387,
+    "nonempty_columns": 2355380,
+    "distinct_memberships": 25174440,
+    "overlong_memberships": 0,
+    "max_value_utf8_bytes": 12705,
+    "invariant_failures": 0,
+    "input_lines": 550271,
+    "accepted_tables": 550271,
+    "rejected_tables": 0,
+    "vocabulary_size": 9357185,
+    "max_document_frequency": 341216,
+    "empty_columns": 114007,
+    "undefined_null_fraction_tables": 0,
+    "undefined_uniqueness_columns": 114007
+  },
+  "issues_nonexclusive": {
+    "headers_after_first_row": 78061,
+    "multiple_header_rows": 77014,
+    "no_headers": 38430,
+    "unoccupied_coordinates": 27721
+  },
+  "concentration_top_only": [
+    [
+      1,
+      0.013554065154974648
+    ],
+    [
+      2,
+      0.022815522410826218
+    ],
+    [
+      3,
+      0.027234369463630573
+    ],
+    [
+      4,
+      0.03046081660604963
+    ],
+    [
+      5,
+      0.03341341455857608
+    ],
+    [
+      6,
+      0.03611349448091
+    ],
+    [
+      7,
+      0.03881333606626403
+    ],
+    [
+      8,
+      0.041503882509402394
+    ],
+    [
+      9,
+      0.04414954215466163
+    ],
+    [
+      10,
+      0.04656373686961855
+    ],
+    [
+      11,
+      0.04896760364878027
+    ],
+    [
+      12,
+      0.051230414658677614
+    ],
+    [
+      13,
+      0.05331713436326687
+    ],
+    [
+      14,
+      0.05527884632190428
+    ],
+    [
+      15,
+      0.05711030712103229
+    ],
+    [
+      16,
+      0.05882454584888482
+    ],
+    [
+      17,
+      0.06049218969716903
+    ],
+    [
+      18,
+      0.06213405342879524
+    ],
+    [
+      19,
+      0.06374413889643622
+    ],
+    [
+      20,
+      0.06531696434955454
+    ]
+  ],
+  "concentration_denominator": 25174440,
+  "limits": [
+    "Historical report only; underlying Parquet and index not revalidated.",
+    "Concentration covers only reported top values, not the vocabulary tail."
+  ]
+}

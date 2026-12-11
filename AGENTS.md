@@ -9,6 +9,8 @@
 
 ## Dove fare le modifiche
 
+Per questi task: solo analisi dataset, progetto del backend iniziale e valutazione AI; non modificare UI, motore lessicale o altro fuori scope, per consentire il merge dei due fork.
+
 Controlla `git status` prima di intervenire e preserva il lavoro locale. Tieni la presentazione in `demo/`, la logica riutilizzabile in `src/`, i comandi operativi in `scripts/`, le analisi in `analysis/` e le prove in `tests/` o `experiments/`. La UI chiama i casi d'uso attraverso interfacce esplicite. Tieni l'accesso a Parquet, Elasticsearch e modelli negli adattatori che implementano quei contratti.
 
 ## Contratti da preservare

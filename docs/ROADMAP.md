@@ -1,0 +1,91 @@
+# Roadmap · analisi Tables e valutazione AI
+
+Aggiornamento: 11 dicembre 2026. Ordine operativo richiesto: documentare la
+roadmap, creare un branch del repository GitHub, generare e validare i sei Parquet.
+
+## 1. Input e isolamento Git
+
+- [x] Definire perimetro e roadmap.
+- [x] Verificare `data/raw/tables.json`: 15.278.412.180 byte, 550.271 righe fisiche,
+  SHA-256 `7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800`.
+- [x] Collegare il lavoro a `lucese001/homework5-joinable-table-search` e creare
+  un branch dedicato, preservando i file locali e la storia del repository.
+  Branch: [`analysis/tables-ai-20261211`](https://github.com/lucese001/homework5-joinable-table-search/tree/analysis/tables-ai-20261211), base `9b6e061`.
+- [x] Verificare risorse e fixture, inclusi i sei Parquet con audit.
+- [x] Validare il campione uniforme di 200 tabelle, seed 42, prima del full:
+  selezione identica a M1, conteggi riconciliati con M2 e sei Parquet verificati.
+- [ ] Produrre in una generazione separata `registry.parquet`, `catalog.parquet`,
+  `columns.parquet`, `cells.parquet`, `frequencies.parquet` e il derivato
+  `description-inputs/description_inputs.parquet`.
+- [ ] Validare conteggi, schemi, hash, appartenenze e manifest, compreso quello
+  separato del sesto file. Conservare generazione e raw originali.
+
+Completamento: sei Parquet validati e report di riconciliazione. Nessuna
+attivazione o indicizzazione Elasticsearch in questa fase.
+
+Risorse concordate per la build: DuckDB 512 MB, due thread, batch da 8 MiB,
+riserva disco 8 GiB. Generazione full prevista: `analisi-full-01`. La fixture
+`analisi-fixture-20261211` ha 3 tabelle accettate e uno scarto verificabile;
+il raw full è stato controllato con una scansione completa di byte e hash.
+[Verifica del raw](../results/validation/analysis-raw-input-20261211.json).
+
+## 2. Analisi incrementale del dataset
+
+- [x] Preservare i sette grafici originali; creare tre figure aggiuntive dai
+  soli report storici, etichettate come tali.
+- [x] Preparare aggregazioni e grafici mancanti con fixture indipendenti.
+- [ ] Eseguire le analisi sui nuovi Parquet validati: forma congiunta, densità,
+  stati delle celle, copertura × unicità, concentrazione e provenienza.
+- [ ] Dopo gli esperimenti, aggiungere costo osservato e utilità del join.
+
+Completamento: aggregati e figure riconciliati, con popolazione, unità,
+denominatore, snapshot e limiti. [Matrice e comandi](ANALYSIS_EVALUATION.md).
+
+## 3. Progetto del backend iniziale
+
+- [x] Distinguere ricerca nel catalogo V2 e home HTTP BM25.
+- [x] Documentare criticità, contratto proposto e confronti di adozione.
+- [ ] Validare le ipotesi su richieste annotate della home quando disponibili.
+
+Il prodotto di questa milestone è il [progetto](INITIAL_SEARCH_DESIGN.md),
+senza modifiche a UI o motore lessicale. La valutazione della home è distinta
+da quella delle coppie di colonne.
+
+## 4. Query e schede per l'altra chat
+
+- [x] Implementare selezione deterministica, schede cieche e importazione.
+- [ ] Su indice compatibile selezionare **10 query pilot e 50 finali**,
+  seed 42, almeno **20 candidati esterni** e overlap positivo.
+- [ ] Separare pilot/finale per provenienza, massimo una query per tabella,
+  stratificare per cardinalità e costo; non selezionare in base ai giudizi AI.
+- [ ] Congelare top-20, configurazione, evidenze, ID e hash; esportare schede.
+
+Completamento: 60 query reali congelate e fino a 1.200 coppie da giudicare.
+Le 60 query finora verificate appartengono soltanto a fixture sintetiche.
+
+## 5. Valutazione e pubblicazione
+
+- [x] Implementare metriche, audit, misure e grafici sperimentali.
+- [ ] Importare i giudizi dall'altra chat e rileggere almeno il 20% delle coppie
+  per query, oltre agli incerti, conservando originali e disaccordi.
+- [ ] Verificare ranking con Brute Force; misurare P@1/5/10, Success, MRR,
+  nDCG e recall nel pool, copertura e limiti degli incerti.
+- [ ] Misurare latenze, posting, richieste, candidati, errori e risorse;
+  calcolare l'effetto del join solo su chiavi esplicitamente confermate.
+
+Completamento: report riproducibili, con conclusioni limitate alle query con
+almeno 20 candidati e con distinzione fra prove offline, Elasticsearch e full.
+[Protocollo AI](AI_EVALUATION.md).
+
+## Vincoli e verifiche già eseguite
+
+Modificare solo analisi, progetto del backend iniziale e valutazione; preservare
+UI, motore lessicale e componenti estranei per il merge dei due fork. Dati e
+artefatti pesanti restano fuori da Git. Nessun lavoro su BiColumns.
+
+29 test mirati superati su fixture; strumenti verificati anche sul caso 10+50.
+Suite offline nel checkout Git: **285 superati, 6 integrazioni deselezionate**.
+[Verifica pre-build](../results/validation/analysis-prebuild-summary-20261211.json)
+· [Verifica campione](../results/validation/analysis-sample-summary-20261211.json).
+Gli esperimenti sul corpus
+e i giudizi AI non sono ancora stati eseguiti. [Verbale precedente](../results/validation/analysis-ai-summary.json).
