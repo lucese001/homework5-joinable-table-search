@@ -68,16 +68,40 @@ ha hash diverso, registrare la nuova provenienza senza aggirare il controllo.
 Gli indici si preparano con il comando esistente `src.lexical index` sulla
 generazione separata; non usare `activate` per queste analisi.
 
-Quando sono conclusi i controlli sugli input e serve il benchmark su Elasticsearch:
+### Recupero dopo il limite di memoria
+
+Il comando full con audit globale a 512 MB ha terminato con OutOfMemory durante
+il confronto celle–distinti, dopo aver scritto la proiezione e compattato i dati.
+`analisi-full-01` è conservata, senza manifest pubblicato e senza attivazione.
+Non indicizzarla. Per questo run si recupera in `analisi-full-02`:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.lexical --root data/processed/lexical --url http://127.0.0.1:9220 index analisi-full-01
+.\.venv\Scripts\python.exe -m analysis.diagnostics.partitioned_generation data/raw/tables.json data/processed/lexical/analisi-full-01 --root data/processed/lexical --generation analisi-full-02 --sha256 $mentorRawHash --partitions 32
+$mentorSnapshot = 'data/processed/lexical/analisi-full-02'
+.\.venv\Scripts\python.exe -m src.semantic.description_inputs $mentorSnapshot "$mentorSnapshot/description-inputs"
+```
+
+Il recupero verifica SHA-256 e offset di **ogni riga** del raw contro il registro
+temporaneo, usa il compattatore esistente e pubblica il nuovo manifest solo dopo
+l'audit esatto di tutte le colonne. Un hash della tabella assegna ogni tabella
+intera a una partizione; le collisioni combinano tabelle, senza frammentarne i
+valori. Si verificano anche i conteggi delle copie partizionate. Budget invariato:
+512 MB, due thread; cache di audit separata in `lexical/_analysis-audit/`.
+Il manifest registra driver, partizioni e provenienza del recupero; il tempo
+di recupero esclude la proiezione originale, la cui durata non viene inventata.
+Non confrontare questi tempi come benchmark con la build globale precedente.
+
+Solo dopo la validazione della generazione recuperata, quando servirà il
+benchmark su Elasticsearch, il comando di indicizzazione sarà:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.lexical --root data/processed/lexical --url http://127.0.0.1:9220 index analisi-full-02
 ```
 
 ## 2. Produrre le figure aggiuntive
 
 ```powershell
-.\.venv\Scripts\python.exe -m analysis.statistics.deep_analysis snapshot $mentorSnapshot --descriptions "$mentorSnapshot/description-inputs" --output results/figures/deepening-analisi-full-01
+.\.venv\Scripts\python.exe -m analysis.statistics.deep_analysis snapshot $mentorSnapshot --descriptions "$mentorSnapshot/description-inputs" --output results/figures/deepening-analisi-full-02
 ```
 
 DuckDB usa 512 MB e due thread. Gli output comprendono JSON, manifest, PNG,

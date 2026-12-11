@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-11",
+  "generation": "data/processed/lexical/analisi-full-01",
+  "status": "failed_inactive_preserved",
+  "completed": [
+    "full raw projection with per-table audit",
+    "registry/catalog/columns/cells compaction",
+    "global frequencies"
+  ],
+  "failure": {
+    "phase": "persisted cell-to-column global audit",
+    "type": "duckdb.OutOfMemoryException",
+    "memory_limit": "512MB",
+    "message": "could not allocate block of size 4.0 KiB (498.6 MiB/488.2 MiB used)"
+  },
+  "activated": false,
+  "manifest_published": false,
+  "recovery_plan": {
+    "generation": "analisi-full-02",
+    "method": "complete-table-hash-partitions-v1",
+    "partitions": 32,
+    "memory_limit": "512MB",
+    "threads": 2,
+    "production_code_changed": false
+  }
+}

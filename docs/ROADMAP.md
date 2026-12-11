@@ -24,10 +24,17 @@ Completamento: sei Parquet validati e report di riconciliazione. Nessuna
 attivazione o indicizzazione Elasticsearch in questa fase.
 
 Risorse concordate per la build: DuckDB 512 MB, due thread, batch da 8 MiB,
-riserva disco 8 GiB. Generazione full prevista: `analisi-full-01`. La fixture
+riserva disco 8 GiB. Generazione full prevista: `analisi-full-02`. La fixture
 `analisi-fixture-20261211` ha 3 tabelle accettate e uno scarto verificabile;
 il raw full è stato controllato con una scansione completa di byte e hash.
 [Verifica del raw](../results/validation/analysis-raw-input-20261211.json).
+
+Il tentativo `analisi-full-01` ha completato la proiezione e la compattazione,
+ma l'audit globale delle celle ha esaurito il limite di 512 MB. Rimane conservato
+e inattivo. Il recupero usa gli adattatori esistenti in una generazione nuova,
+verifica ogni digest e offset delle righe raw e applica la stessa uguaglianza
+celle–distinti su **32 partizioni complete per tabella**. Nessun campionamento
+e nessuna modifica al motore lessicale. [Procedura](ANALYSIS_EVALUATION.md#recupero-dopo-il-limite-di-memoria).
 
 ## 2. Analisi incrementale del dataset
 

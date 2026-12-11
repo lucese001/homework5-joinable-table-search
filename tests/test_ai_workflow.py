@@ -16,6 +16,7 @@ from experiments.ai_campaign import measure, observed_search
 from experiments.ai_join import join_counts, key_frequencies, measure_joins
 from experiments.ai_metrics import aggregate, export_audit, query_metrics, score
 from analysis.statistics.plot_ai_campaign import render as render_probes
+from analysis.diagnostics.partitioned_generation import partitioned_audit, recover, verify_raw_registry
 from src.lexical.generation import FILES, Options, VERSION, compact, project_raw
 from src.data.preprocessing import NORMALIZATION_VERSION
 from src.semantic.description_inputs import build as build_descriptions
@@ -358,6 +359,9 @@ class WorkflowTest(unittest.TestCase):
                 self.assertEqual(data['key_map_tenths'],[{'coverage_bin':5,'uniqueness_bin':9,'n':1}])
                 self.assertEqual(data['provenance']['observed_links'],1)
                 self.assertEqual(data['provenance']['resolved_links'],1)
+            checked=partitioned_audit(path,Path(directory)/'edge-audit',partitions=4,memory_limit='64MB',threads=1)
+            self.assertEqual(checked['physical_columns'],4)
+            self.assertEqual(checked['failures'],0)
 
 
 class MetricTest(unittest.TestCase):
@@ -425,6 +429,50 @@ class MetricTest(unittest.TestCase):
         self.assertEqual(first, aggregate(queries, {'p0':'direct','p1':'no_match'}, bootstrap=100))
         self.assertEqual(first['bootstrap']['clusters'], 2)
         self.assertIn('bootstrap_95', first['macro']['1']['precision_lower'])
+
+
+class PartitionedAuditTest(unittest.TestCase):
+    def test_exact_audit_and_recovery_publish_standard_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            fixture=fixture_snapshot(root,count=3)
+            raw=root/'fixture.jsonl'
+            failed=root/'failed';failed.mkdir();(failed/'_staging').mkdir()
+            options=Options(memory_limit='64MB',threads=1)
+            project_raw(raw,failed/'_staging',options,None,True)
+            recovered=recover(raw,failed,root,'recovered',sha(raw),options=options,
+                              partitions=4,reserve_bytes=0,scope='fixture')
+            self.assertEqual(recovered['recovery']['audit']['failures'],0)
+            self.assertEqual(recovered['recovery']['audit']['physical_columns'],3)
+            self.assertEqual(recovered['recovery']['audit']['observed_data_cells'],6)
+            with Snapshot(root/'recovered') as snapshot:
+                self.assertEqual(snapshot.manifest['totals']['accepted_tables'],3)
+                self.assertEqual(snapshot.store.distinct(snapshot.store.column('mentor:t00:0')),['A','B'])
+            self.assertTrue((failed/'_staging/cells.parquet').exists())
+            self.assertFalse((failed/'manifest.json').exists())
+
+    def test_partitioned_audit_rejects_mismatched_values(self):
+        import shutil
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);fixture=fixture_snapshot(root,count=3)
+            corrupt=root/'corrupt';shutil.copytree(fixture,corrupt)
+            table=pq.read_table(corrupt/'columns.parquet');data=table.to_pylist()
+            data[0]['values']=['bad']
+            pq.write_table(pa.Table.from_pylist(data,schema=table.schema),corrupt/'columns.parquet')
+            with self.assertRaisesRegex(ValueError,'audit failed'):
+                partitioned_audit(corrupt,root/'audit',partitions=4,memory_limit='64MB',threads=1)
+
+    def test_raw_registry_digest_detects_changed_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);fixture_snapshot(root,count=2)
+            raw=root/'fixture.jsonl'
+            found=verify_raw_registry(raw,root/'staging/registry.parquet',sha(raw))
+            self.assertEqual(found['lines'],2)
+            changed=root/'changed.jsonl';changed.write_bytes(raw.read_bytes().replace(b'City',b'Town',1))
+            with self.assertRaisesRegex(ValueError,'differs from raw'):
+                verify_raw_registry(changed,root/'staging/registry.parquet',sha(changed))
 
 
 if __name__ == '__main__':
