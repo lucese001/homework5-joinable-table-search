@@ -7,12 +7,14 @@ lessicale. UI e motore lessicale restano invariati. [Progetto backend](INITIAL_S
 ## Stato e milestone
 
 [Roadmap corrente](ROADMAP.md): raw e hash sono verificati e il branch dedicato
-è collegato alla storia remota; la nuova generazione viene prodotta nel lavoro corrente. La tabella seguente
-descrive la disponibilità degli strumenti e gli input ancora da validare.
+è collegato alla storia remota. I sei Parquet di `analisi-full-02` sono validati,
+con manifest separato del derivato e nessuna attivazione o indicizzazione.
+[Report full](../results/validation/analysis-full-summary-20261211.json).
+La tabella distingue gli strumenti disponibili dalle evidenze ancora da produrre.
 
 | Milestone | Disponibile | Evidenza ancora necessaria |
 |---|---|---|
-| 1 · Input | Raw e hash verificati; branch dedicato; fixture con sei Parquet validata. | Campione e nuova generazione full con derivato validato. |
+| 1 · Input | Raw e hash verificati; branch dedicato; sei Parquet validati su fixture, campione e full recuperato con audit esatto. | Completata; Elasticsearch non usato. |
 | 2 · Analisi | Comando incrementale, tre nuove figure dai report storici e pipeline delle figure mancanti. | Descrittive della nuova generazione, probe misurati e chiavi confermate. |
 | 3 · Backend iniziale | Diagnosi dei due percorsi, contratto proposto e confronti di adozione. | Implementazione futura del proprietario del backend e campagna della home. |
 | 4 · Query e schede | Screening completo, 10 pilot/50 finali, pacchetti ciechi e importazione verificata. | Indice compatibile e ricerca sul corpus. |
@@ -45,7 +47,7 @@ header su più righe il **14,00%** e l'assenza di header il **6,98%**. Sono
 fenomeni sovrapposti, non scarti. Questi dati motivano controlli per cella e
 stratificazione dei probe; non misurano pertinenza o latenza del motore.
 
-## 1. Preparare i sei Parquet quando arriva il raw
+## 1. Generare e validare i sei Parquet
 
 Usare l'ambiente Python 3.12. Prima della build serve un checkout Git valido:
 il builder esistente registra la revisione. Il checkout corrente è stato

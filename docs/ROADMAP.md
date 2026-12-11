@@ -14,17 +14,17 @@ roadmap, creare un branch del repository GitHub, generare e validare i sei Parqu
 - [x] Verificare risorse e fixture, inclusi i sei Parquet con audit.
 - [x] Validare il campione uniforme di 200 tabelle, seed 42, prima del full:
   selezione identica a M1, conteggi riconciliati con M2 e sei Parquet verificati.
-- [ ] Produrre in una generazione separata `registry.parquet`, `catalog.parquet`,
+- [x] Produrre in una generazione separata `registry.parquet`, `catalog.parquet`,
   `columns.parquet`, `cells.parquet`, `frequencies.parquet` e il derivato
   `description-inputs/description_inputs.parquet`.
-- [ ] Validare conteggi, schemi, hash, appartenenze e manifest, compreso quello
+- [x] Validare conteggi, schemi, hash, appartenenze e manifest, compreso quello
   separato del sesto file. Conservare generazione e raw originali.
 
 Completamento: sei Parquet validati e report di riconciliazione. Nessuna
 attivazione o indicizzazione Elasticsearch in questa fase.
 
-Risorse concordate per la build: DuckDB 512 MB, due thread, batch da 8 MiB,
-riserva disco 8 GiB. Generazione full prevista: `analisi-full-02`. La fixture
+Budget usato per la build: DuckDB 512 MB, due thread, batch da 8 MiB,
+riserva disco 8 GiB. Generazione full validata: `analisi-full-02`. La fixture
 `analisi-fixture-20261211` ha 3 tabelle accettate e uno scarto verificabile;
 il raw full è stato controllato con una scansione completa di byte e hash.
 [Verifica del raw](../results/validation/analysis-raw-input-20261211.json).
@@ -35,6 +35,12 @@ e inattivo. Il recupero usa gli adattatori esistenti in una generazione nuova,
 verifica ogni digest e offset delle righe raw e applica la stessa uguaglianza
 celle–distinti su **32 partizioni complete per tabella**. Nessun campionamento
 e nessuna modifica al motore lessicale. [Procedura](ANALYSIS_EVALUATION.md#recupero-dopo-il-limite-di-memoria).
+
+Esito full: **550.271 tabelle**, **2.469.387 colonne**, **43.452.478 celle**,
+25.174.440 appartenenze e 9.357.185 valori distinti. Sei schemi e hash verificati;
+il derivato conserva 542.770 righe ready e 7.501 skipped,
+con motivi nel manifest separato. Audit 32/32 e riconciliazione con M2 riusciti.
+[Report full](../results/validation/analysis-full-summary-20261211.json).
 
 ## 2. Analisi incrementale del dataset
 
@@ -91,7 +97,8 @@ UI, motore lessicale e componenti estranei per il merge dei due fork. Dati e
 artefatti pesanti restano fuori da Git. Nessun lavoro su BiColumns.
 
 29 test mirati superati su fixture; strumenti verificati anche sul caso 10+50.
-Suite offline nel checkout Git: **285 superati, 6 integrazioni deselezionate**.
+Suite offline finale nel checkout Git: **288 superati, 6 integrazioni deselezionate**
+(inclusi tre test del recupero). La verifica pre-build precedente ne contava 285.
 [Verifica pre-build](../results/validation/analysis-prebuild-summary-20261211.json)
 · [Verifica campione](../results/validation/analysis-sample-summary-20261211.json).
 Gli esperimenti sul corpus

@@ -12,9 +12,18 @@ L'Explorer apre il catalogo Mentor, costruisce query da celle o colonne e mostra
 
 ## Stato verificato
 
-Nel checkout Windows del 9 dicembre 2026, .venv usa Python 3.12.2, requirements.txt è installato e pip check è riuscito. Il raw è in data/raw/tables.json (15.278.412.180 byte). Dimensione verificata dopo lo spostamento. Hash non ricalcolato.
+L’11 dicembre 2026 il raw `data/raw/tables.json` è stato verificato integralmente
+con SHA-256 e offset di ogni riga. I sei Parquet di
+`data/processed/lexical/analisi-full-02/` sono validati: 550.271 tabelle,
+2.469.387 colonne, 43.452.478 celle. Il sesto file è nel derivato
+`description-inputs/`, con manifest separato. Nessuna indicizzazione o attivazione.
+[Report full](../results/validation/analysis-full-summary-20261211.json).
 
-L'ultima verifica registrata ha superato 248 test offline con 5 integrazioni deselezionate. Restano aperti i giudizi della campagna sul corpus e le prove manuali del flusso. Il prossimo lavoro sulla consegna è completare la valutazione e preparare presentazione e demo. [Esito test](../results/validation/v2-only-summary.json)
+Verifica corrente: **288 test offline superati**, 6 integrazioni deselezionate;
+Python 3.12.10 nell’ambiente temporaneo `mentor-analysis-20261211`.
+Restano da eseguire le analisi incrementali, gli esperimenti sul corpus e i
+giudizi AI indicati nella [roadmap](ROADMAP.md). La precedente verifica
+del 9 dicembre (248 test) resta nel [verbale storico](../results/validation/v2-only-summary.json).
 
 ## 1. Ambiente
 

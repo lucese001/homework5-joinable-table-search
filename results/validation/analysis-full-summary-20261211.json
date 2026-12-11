@@ -1,0 +1,250 @@
+{
+  "created_at_utc": "2026-12-11T17:04:25.848349+00:00",
+  "status": "passed",
+  "scope": "full",
+  "generation": "data/processed/lexical/analisi-full-02",
+  "manifest_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "raw_sha256": "7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800",
+  "raw_bytes": 15278412180,
+  "totals": {
+    "columns": 2469387,
+    "unique_column_ids": 2469387,
+    "nonempty_columns": 2355380,
+    "distinct_memberships": 25174440,
+    "overlong_memberships": 0,
+    "max_value_utf8_bytes": 12705,
+    "invariant_failures": 0,
+    "input_lines": 550271,
+    "accepted_tables": 550271,
+    "rejected_tables": 0,
+    "cells": 43452478,
+    "vocabulary": 9357185
+  },
+  "description_totals": {
+    "ready": 542770,
+    "skipped": 7501
+  },
+  "description_skip_reasons": {
+    "missing_majority": 7400,
+    "no_data": 101
+  },
+  "description_manifest_sha256": "63204418decc85127b59b52e7dfb1b34fa74fe50ea31a8b4055f8283a23b00b6",
+  "artifacts": {
+    "registry.parquet": {
+      "bytes": 33163455,
+      "sha256": "7c3d8b980d19f3544f3d0cdc78f9a72c0cfb6212ead16ad676ea6d551d1e88bd",
+      "rows": 550271,
+      "schema_verified": true
+    },
+    "catalog.parquet": {
+      "bytes": 42539700,
+      "sha256": "93842d548b9407c5b4a6132c778cf205a21c24c92341f472e0cb00a89e698e29",
+      "rows": 550271,
+      "schema_verified": true
+    },
+    "columns.parquet": {
+      "bytes": 284741648,
+      "sha256": "a84ea2244c351f3a1e5f460c38a3b1b359aa6a6d89ed0f0dd1fa2bc58f27cd5b",
+      "rows": 2469387,
+      "schema_verified": true
+    },
+    "cells.parquet": {
+      "bytes": 648186143,
+      "sha256": "23c4dbdd6b70b136dd8bc03e7de53e38109bc77d4ba53fe94e4aa823eee3d341",
+      "rows": 43452478,
+      "schema_verified": true
+    },
+    "frequencies.parquet": {
+      "bytes": 143237879,
+      "sha256": "6287a2c57fa3f134f05a7ef614bf66211bed5975ea6d728d565e221a9c00ab53",
+      "rows": 9357185,
+      "schema_verified": true
+    },
+    "description-inputs/description_inputs.parquet": {
+      "bytes": 221792969,
+      "sha256": "0359977d84d2007a703213eed7d4928d27b2420e2b3c4eea8e1ae823c7813fc7",
+      "rows": 550271,
+      "schema_verified": true
+    }
+  },
+  "historical_reconciliation": {
+    "source": "results/statistics/m2-full.json",
+    "sha256": "3a96bc7d17176958964c2f5e80c6b218b509472424f68841c214b2b99d0e150e",
+    "totals_match": true,
+    "max_document_frequency": 341216
+  },
+  "audit": {
+    "method": "complete-table-hash-partitions-v1",
+    "partitions": 32,
+    "duckdb": "1.5.6",
+    "memory_limit": "512MB",
+    "threads": 2,
+    "observed_data_cells": 40408049,
+    "physical_columns": 2469387,
+    "failures": 0,
+    "buckets": [
+      {
+        "bucket": 0,
+        "failures": 0
+      },
+      {
+        "bucket": 1,
+        "failures": 0
+      },
+      {
+        "bucket": 2,
+        "failures": 0
+      },
+      {
+        "bucket": 3,
+        "failures": 0
+      },
+      {
+        "bucket": 4,
+        "failures": 0
+      },
+      {
+        "bucket": 5,
+        "failures": 0
+      },
+      {
+        "bucket": 6,
+        "failures": 0
+      },
+      {
+        "bucket": 7,
+        "failures": 0
+      },
+      {
+        "bucket": 8,
+        "failures": 0
+      },
+      {
+        "bucket": 9,
+        "failures": 0
+      },
+      {
+        "bucket": 10,
+        "failures": 0
+      },
+      {
+        "bucket": 11,
+        "failures": 0
+      },
+      {
+        "bucket": 12,
+        "failures": 0
+      },
+      {
+        "bucket": 13,
+        "failures": 0
+      },
+      {
+        "bucket": 14,
+        "failures": 0
+      },
+      {
+        "bucket": 15,
+        "failures": 0
+      },
+      {
+        "bucket": 16,
+        "failures": 0
+      },
+      {
+        "bucket": 17,
+        "failures": 0
+      },
+      {
+        "bucket": 18,
+        "failures": 0
+      },
+      {
+        "bucket": 19,
+        "failures": 0
+      },
+      {
+        "bucket": 20,
+        "failures": 0
+      },
+      {
+        "bucket": 21,
+        "failures": 0
+      },
+      {
+        "bucket": 22,
+        "failures": 0
+      },
+      {
+        "bucket": 23,
+        "failures": 0
+      },
+      {
+        "bucket": 24,
+        "failures": 0
+      },
+      {
+        "bucket": 25,
+        "failures": 0
+      },
+      {
+        "bucket": 26,
+        "failures": 0
+      },
+      {
+        "bucket": 27,
+        "failures": 0
+      },
+      {
+        "bucket": 28,
+        "failures": 0
+      },
+      {
+        "bucket": 29,
+        "failures": 0
+      },
+      {
+        "bucket": 30,
+        "failures": 0
+      },
+      {
+        "bucket": 31,
+        "failures": 0
+      }
+    ],
+    "seconds": 209.84997660000045,
+    "note": "Exact original equality on every column; no sampling or posting truncation"
+  },
+  "raw_provenance": {
+    "lines": 550271,
+    "bytes": 15278412180,
+    "sha256": "7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800",
+    "all_line_digests_checked": true
+  },
+  "timing": {
+    "elapsed_seconds": 833.6205991000006,
+    "scope": "recovery, compaction and exact audit; original raw projection time unavailable",
+    "description_seconds": 1083.9806118000015
+  },
+  "failed_attempt_preserved": "data/processed/lexical/analisi-full-01",
+  "checks": [
+    "all six schemas and file hashes",
+    "manifest and separate derived manifest",
+    "complete raw line digests and offsets",
+    "complete cell/column equality in 32 table partitions",
+    "complete derived table ID/count reconciliation",
+    "independent historical totals"
+  ],
+  "offline_tests": {
+    "passed": 288,
+    "integration_deselected": 6,
+    "junit": "results/validation/local/analysis-recovery-20261211.xml"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "duckdb": "1.5.6",
+    "pyarrow": "23.0.1"
+  },
+  "elasticsearch": "not used",
+  "activated": false
+}
