@@ -37,6 +37,15 @@ def progress(message):
     print(message, flush=True)
 
 
+def transport_metrics(metrics, measurements):
+    """Keep measured transport counters, not unused MergeList zero defaults."""
+    names=('http_requests','posting_requests','posting_pages','pit_requests','retries','retrieval_time_ms')
+    raw=vars(metrics) if not isinstance(metrics,dict) else metrics
+    return {name:raw[name] for name in names} | {
+        'observed_postings':sum(item['observed'] for item in measurements),
+        'values_tested':len(measurements)}
+
+
 def coordinate_audit(source, work, partitions=32):
     """Independent exact coordinate uniqueness using whole-table partitions."""
     work.mkdir(parents=True,exist_ok=True)
@@ -190,17 +199,22 @@ def render_diagnostics(deep, output):
     plt.close(fig)
     cards.append({'id':'I01_indexes','title':'Quanto contengono i nuovi indici?','explanation':note})
     probes=deep['expected_probe_contributions']
-    fig,ax=plt.subplots(figsize=(12,8))
+    fig,axes=plt.subplots(1,2,figsize=(14,8),sharey=True)
     left=[0]*len(probes)
     for label,counts,color in (
         ('Valore principale',[p['top_values'][0]['df'] if p['top_values'] else 0 for p in probes],'#277b9e'),
         ('Altri fra i primi 10',[sum(v['df'] for v in p['top_values'][1:]) for p in probes],'#75a9bb'),
         ('Resto dei distinti',[p['expected_postings']-sum(v['df'] for v in p['top_values']) for p in probes],'#bc7140')):
-        ax.barh(range(len(probes)),counts,left=left,label=label,color=color)
+        axes[0].barh(range(len(probes)),counts,left=left,label=label,color=color)
+        shares=[count/p['expected_postings'] if p['expected_postings'] else 0 for count,p in zip(counts,probes)]
+        offsets=[count/p['expected_postings'] if p['expected_postings'] else 0 for count,p in zip(left,probes)]
+        axes[1].barh(range(len(probes)),shares,left=offsets,label=label,color=color)
         left=[a+b for a,b in zip(left,counts)]
-    ax.set_yticks(range(len(probes)),[f'S{i+1:02}' for i in range(len(probes))])
-    ax.set_xlabel('Somma df sui distinti della colonna: posting logiche attese')
-    ax.legend()
+    axes[0].set_yticks(range(len(probes)),[f'S{i+1:02}' for i in range(len(probes))])
+    axes[0].set_xlabel('Posting logiche attese (somma df)')
+    axes[1].set_xlabel('Quota del costo della singola colonna')
+    axes[1].xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
+    axes[1].legend(loc='lower right')
     fig.suptitle('D12 · Quali valori dominano il costo atteso?')
     note='Suggerimenti deterministici per strato, seed 42. Non sono le query pilot/finali: candidati non ancora verificati. ID e contributi negli aggregati.'
     fig.text(.03,.02,note,fontsize=8)
@@ -280,7 +294,7 @@ def build(source, output, url, *, allow_fixture=False):
                         raise ValueError('Live posting frequency differs from current Parquet')
                     top_probes.append({'value':item['value'],'expected':item['document_frequency'],
                                        'observed':actual,'seconds':time.perf_counter()-tick})
-            deep['index_value_probes']={'measurements':top_probes,'metrics':vars(metrics),
+            deep['index_value_probes']={'measurements':top_probes,'metrics':transport_metrics(metrics,top_probes),
                 'population':f'{len(top_probes)} deterministic value-level diagnostics, full posting reads',
                 'cache':'uncontrolled, one pass; diagnostic timings, not a latency benchmark'}
             # Logical contributions for suggestions, no candidate eligibility claims.
@@ -351,13 +365,53 @@ def build(source, output, url, *, allow_fixture=False):
         return record
 
 
+def refresh_publication(source, output, url):
+    """Refresh presentation of this run's verified new aggregates only."""
+    source,output=source.resolve(),output.resolve()
+    record_path=output/'manifest.json'
+    record=json.loads(record_path.read_text(encoding='utf-8'))
+    previous=digest(record_path)
+    if source!=Path(record['inputs_root']).resolve() or record['status']!='passed':
+        raise ValueError('Publication must belong to this exact verified generation')
+    for name,expected in record['outputs'].items():
+        if digest(output/name)!=expected:
+            raise ValueError(f'Analysis output changed: {name}')
+    with Snapshot(source) as checked,client_for(url) as client:
+        if checked.identity!=record['inputs']['manifest.json']:
+            raise ValueError('Source snapshot changed')
+        current=index_statistics(client,source,checked.manifest)
+        if any(current[role]['uuid']!=record['indexes'][role]['uuid'] for role in current):
+            raise ValueError('Source physical index changed')
+        deep=json.loads((output/'deepening_aggregates.json').read_text(encoding='utf-8'))
+        probes=deep['index_value_probes']
+        probes['metrics']=transport_metrics(probes['metrics'],probes['measurements'])
+        replacements=render_diagnostics(deep,output)
+        record['charts']=[next((new for new in replacements if new['id']==card['id']),card)
+                          for card in record['charts']]
+        write(output/'deepening_aggregates.json',deep)
+        write(output/'index_statistics.json',{'indexes':record['indexes'],'value_probes':probes})
+        record.setdefault('publication_history',[]).append({'previous_manifest_sha256':previous,
+            'created_at_utc':datetime.now(timezone.utc).isoformat(),
+            'git_revision':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+            'code_sha256':digest(Path(__file__)),
+            'reason':'Display absolute and relative cost contributions; expose measured transport counters only. All full aggregates and original measurements unchanged.'})
+        record['outputs']={p.name:digest(p) for p in sorted(output.iterdir())
+                           if p.is_file() and p.name!='manifest.json'}
+        write(record_path,record)
+    return record
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--url',default='http://127.0.0.1:9220')
+    parser.add_argument('--refresh-publication',action='store_true')
     args=parser.parse_args()
-    build(args.source,args.output,args.url)
+    if args.refresh_publication:
+        refresh_publication(args.source,args.output,args.url)
+    else:
+        build(args.source,args.output,args.url)
 
 
 if __name__=='__main__':

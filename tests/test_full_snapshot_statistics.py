@@ -5,7 +5,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from analysis.statistics.full_snapshot import coordinate_audit, overview_aggregates, partitioned_costs
+from analysis.statistics.full_snapshot import coordinate_audit, overview_aggregates, partitioned_costs, transport_metrics
 
 
 def test_current_snapshot_distributions_have_independent_expected_counts():
@@ -49,3 +49,10 @@ def test_partitioned_costs_match_manual_full_membership_sums(tmp_path):
         assert db.execute('SELECT column_id,expected_postings FROM costs ORDER BY column_id').fetchall()==[('a:0',3),('a:1',2)]
     assert result['memberships']==3 and result['vocabulary']==2
     assert result['sum_expected_postings']==5
+
+
+def test_value_diagnostics_report_actual_reads_without_unpopulated_query_fields():
+    from src.search.contracts import Metrics
+    result=transport_metrics(Metrics(),[{'observed':10},{'observed':3}])
+    assert result['observed_postings']==13 and result['values_tested']==2
+    assert 'postings_read' not in result and 'candidate_count' not in result
