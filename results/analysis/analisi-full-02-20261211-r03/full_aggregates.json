@@ -1,0 +1,707 @@
+{
+  "distributions": {
+    "rows_per_table": {
+      "n": 550271,
+      "min": 4,
+      "mean": 18.20436839302816,
+      "median": 10.0,
+      "p95": 57.0,
+      "max": 6102,
+      "p90": 35.0,
+      "p99": 131.0
+    },
+    "columns_per_table": {
+      "n": 550271,
+      "min": 2,
+      "mean": 4.487583390729295,
+      "median": 4.0,
+      "p95": 7.0,
+      "max": 28999,
+      "p90": 6.0,
+      "p99": 17.0
+    },
+    "nulls_per_table": {
+      "n": 550271,
+      "min": 0,
+      "mean": 12.265903527534615,
+      "median": 0.0,
+      "p95": 26.0,
+      "max": 608842,
+      "p90": 12.0,
+      "p99": 123.0
+    },
+    "distinct_per_column": {
+      "n": 2469387,
+      "min": 0,
+      "mean": 10.194611051244701,
+      "median": 6.0,
+      "p95": 32.0,
+      "max": 5992,
+      "p90": 19.0,
+      "p99": 99.0
+    },
+    "posting_length": {
+      "n": 9357185,
+      "min": 1,
+      "mean": 2.690386050933053,
+      "median": 1.0,
+      "p95": 5.0,
+      "max": 341216,
+      "p90": 3.0,
+      "p99": 18.0
+    },
+    "null_fraction": {
+      "n": 550271,
+      "min": 0.0,
+      "mean": 0.08904503751575292,
+      "median": 0.0,
+      "p95": 0.3120567375886525,
+      "max": 1.0,
+      "p90": 0.25,
+      "p99": 0.5625
+    },
+    "uniqueness": {
+      "n": 2355380,
+      "min": 0.0009643201542912247,
+      "mean": 0.8088351922382229,
+      "median": 1.0,
+      "p95": 1.0,
+      "max": 1.0,
+      "p90": 1.0,
+      "p99": 1.0
+    }
+  },
+  "histograms": {
+    "rows_per_table": [
+      {
+        "lower": 0.0,
+        "upper": 1.0,
+        "count": 0
+      },
+      {
+        "lower": 1.0,
+        "upper": 2.0,
+        "count": 0
+      },
+      {
+        "lower": 2.0,
+        "upper": 4.0,
+        "count": 0
+      },
+      {
+        "lower": 4.0,
+        "upper": 8.0,
+        "count": 197290
+      },
+      {
+        "lower": 8.0,
+        "upper": 16.0,
+        "count": 195982
+      },
+      {
+        "lower": 16.0,
+        "upper": 32.0,
+        "count": 93215
+      },
+      {
+        "lower": 32.0,
+        "upper": 64.0,
+        "count": 39837
+      },
+      {
+        "lower": 64.0,
+        "upper": 128.0,
+        "count": 18082
+      },
+      {
+        "lower": 128.0,
+        "upper": 256.0,
+        "count": 4343
+      },
+      {
+        "lower": 256.0,
+        "upper": 512.0,
+        "count": 1213
+      },
+      {
+        "lower": 512.0,
+        "upper": 1024.0,
+        "count": 240
+      },
+      {
+        "lower": 1024.0,
+        "upper": 2048.0,
+        "count": 49
+      },
+      {
+        "lower": 2048.0,
+        "upper": 4096.0,
+        "count": 18
+      },
+      {
+        "lower": 4096.0,
+        "upper": 8192.0,
+        "count": 2
+      }
+    ],
+    "columns_per_table": [
+      {
+        "lower": 0.0,
+        "upper": 1.0,
+        "count": 0
+      },
+      {
+        "lower": 1.0,
+        "upper": 2.0,
+        "count": 0
+      },
+      {
+        "lower": 2.0,
+        "upper": 4.0,
+        "count": 248976
+      },
+      {
+        "lower": 4.0,
+        "upper": 8.0,
+        "count": 274761
+      },
+      {
+        "lower": 8.0,
+        "upper": 16.0,
+        "count": 19805
+      },
+      {
+        "lower": 16.0,
+        "upper": 32.0,
+        "count": 5379
+      },
+      {
+        "lower": 32.0,
+        "upper": 64.0,
+        "count": 614
+      },
+      {
+        "lower": 64.0,
+        "upper": 128.0,
+        "count": 612
+      },
+      {
+        "lower": 128.0,
+        "upper": 256.0,
+        "count": 23
+      },
+      {
+        "lower": 256.0,
+        "upper": 512.0,
+        "count": 58
+      },
+      {
+        "lower": 512.0,
+        "upper": 1024.0,
+        "count": 42
+      },
+      {
+        "lower": 1024.0,
+        "upper": 2048.0,
+        "count": 0
+      },
+      {
+        "lower": 2048.0,
+        "upper": 4096.0,
+        "count": 0
+      },
+      {
+        "lower": 4096.0,
+        "upper": 8192.0,
+        "count": 0
+      },
+      {
+        "lower": 8192.0,
+        "upper": 16384.0,
+        "count": 0
+      },
+      {
+        "lower": 16384.0,
+        "upper": 32768.0,
+        "count": 1
+      }
+    ],
+    "nulls_per_table": [
+      {
+        "lower": 0.0,
+        "upper": 1.0,
+        "count": 292699
+      },
+      {
+        "lower": 1.0,
+        "upper": 2.0,
+        "count": 20830
+      },
+      {
+        "lower": 2.0,
+        "upper": 4.0,
+        "count": 49036
+      },
+      {
+        "lower": 4.0,
+        "upper": 8.0,
+        "count": 94850
+      },
+      {
+        "lower": 8.0,
+        "upper": 16.0,
+        "count": 47814
+      },
+      {
+        "lower": 16.0,
+        "upper": 32.0,
+        "count": 22291
+      },
+      {
+        "lower": 32.0,
+        "upper": 64.0,
+        "count": 11561
+      },
+      {
+        "lower": 64.0,
+        "upper": 128.0,
+        "count": 5906
+      },
+      {
+        "lower": 128.0,
+        "upper": 256.0,
+        "count": 2922
+      },
+      {
+        "lower": 256.0,
+        "upper": 512.0,
+        "count": 1173
+      },
+      {
+        "lower": 512.0,
+        "upper": 1024.0,
+        "count": 674
+      },
+      {
+        "lower": 1024.0,
+        "upper": 2048.0,
+        "count": 259
+      },
+      {
+        "lower": 2048.0,
+        "upper": 4096.0,
+        "count": 156
+      },
+      {
+        "lower": 4096.0,
+        "upper": 8192.0,
+        "count": 50
+      },
+      {
+        "lower": 8192.0,
+        "upper": 16384.0,
+        "count": 16
+      },
+      {
+        "lower": 16384.0,
+        "upper": 32768.0,
+        "count": 31
+      },
+      {
+        "lower": 32768.0,
+        "upper": 65536.0,
+        "count": 2
+      },
+      {
+        "lower": 65536.0,
+        "upper": 131072.0,
+        "count": 0
+      },
+      {
+        "lower": 131072.0,
+        "upper": 262144.0,
+        "count": 0
+      },
+      {
+        "lower": 262144.0,
+        "upper": 524288.0,
+        "count": 0
+      },
+      {
+        "lower": 524288.0,
+        "upper": 1048576.0,
+        "count": 1
+      }
+    ],
+    "distinct_per_column": [
+      {
+        "lower": 0.0,
+        "upper": 1.0,
+        "count": 114007
+      },
+      {
+        "lower": 1.0,
+        "upper": 2.0,
+        "count": 127927
+      },
+      {
+        "lower": 2.0,
+        "upper": 4.0,
+        "count": 479862
+      },
+      {
+        "lower": 4.0,
+        "upper": 8.0,
+        "count": 837365
+      },
+      {
+        "lower": 8.0,
+        "upper": 16.0,
+        "count": 571105
+      },
+      {
+        "lower": 16.0,
+        "upper": 32.0,
+        "count": 213769
+      },
+      {
+        "lower": 32.0,
+        "upper": 64.0,
+        "count": 81330
+      },
+      {
+        "lower": 64.0,
+        "upper": 128.0,
+        "count": 34862
+      },
+      {
+        "lower": 128.0,
+        "upper": 256.0,
+        "count": 6860
+      },
+      {
+        "lower": 256.0,
+        "upper": 512.0,
+        "count": 1889
+      },
+      {
+        "lower": 512.0,
+        "upper": 1024.0,
+        "count": 325
+      },
+      {
+        "lower": 1024.0,
+        "upper": 2048.0,
+        "count": 67
+      },
+      {
+        "lower": 2048.0,
+        "upper": 4096.0,
+        "count": 16
+      },
+      {
+        "lower": 4096.0,
+        "upper": 8192.0,
+        "count": 3
+      }
+    ],
+    "posting_length": [
+      {
+        "lower": 0.0,
+        "upper": 1.0,
+        "count": 0
+      },
+      {
+        "lower": 1.0,
+        "upper": 2.0,
+        "count": 7390943
+      },
+      {
+        "lower": 2.0,
+        "upper": 4.0,
+        "count": 1293589
+      },
+      {
+        "lower": 4.0,
+        "upper": 8.0,
+        "count": 401911
+      },
+      {
+        "lower": 8.0,
+        "upper": 16.0,
+        "count": 156913
+      },
+      {
+        "lower": 16.0,
+        "upper": 32.0,
+        "count": 65774
+      },
+      {
+        "lower": 32.0,
+        "upper": 64.0,
+        "count": 26189
+      },
+      {
+        "lower": 64.0,
+        "upper": 128.0,
+        "count": 12679
+      },
+      {
+        "lower": 128.0,
+        "upper": 256.0,
+        "count": 5145
+      },
+      {
+        "lower": 256.0,
+        "upper": 512.0,
+        "count": 2197
+      },
+      {
+        "lower": 512.0,
+        "upper": 1024.0,
+        "count": 930
+      },
+      {
+        "lower": 1024.0,
+        "upper": 2048.0,
+        "count": 453
+      },
+      {
+        "lower": 2048.0,
+        "upper": 4096.0,
+        "count": 231
+      },
+      {
+        "lower": 4096.0,
+        "upper": 8192.0,
+        "count": 119
+      },
+      {
+        "lower": 8192.0,
+        "upper": 16384.0,
+        "count": 54
+      },
+      {
+        "lower": 16384.0,
+        "upper": 32768.0,
+        "count": 30
+      },
+      {
+        "lower": 32768.0,
+        "upper": 65536.0,
+        "count": 19
+      },
+      {
+        "lower": 65536.0,
+        "upper": 131072.0,
+        "count": 7
+      },
+      {
+        "lower": 131072.0,
+        "upper": 262144.0,
+        "count": 1
+      },
+      {
+        "lower": 262144.0,
+        "upper": 524288.0,
+        "count": 1
+      }
+    ],
+    "null_fraction": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 345977
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "count": 103681
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "count": 68660
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "count": 15654
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "count": 7996
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "count": 4211
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "count": 2008
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "count": 760
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 523
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "count": 700
+      },
+      {
+        "lower": 1.0,
+        "upper": 1.0000000000000002,
+        "count": 101
+      }
+    ],
+    "uniqueness": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 34971
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "count": 71708
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "count": 94167
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "count": 91420
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "count": 78757
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "count": 140948
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "count": 137786
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "count": 124154
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 169130
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "count": 94671
+      },
+      {
+        "lower": 1.0,
+        "upper": 1.0000000000000002,
+        "count": 1317668
+      }
+    ]
+  },
+  "top_values": [
+    {
+      "value": "Turnout",
+      "document_frequency": 341216
+    },
+    {
+      "value": "Majority",
+      "document_frequency": 233152
+    },
+    {
+      "value": "Swing",
+      "document_frequency": 111242
+    },
+    {
+      "value": "1",
+      "document_frequency": 81224
+    },
+    {
+      "value": "Conservative",
+      "document_frequency": 74330
+    },
+    {
+      "value": "Informal votes",
+      "document_frequency": 67973
+    },
+    {
+      "value": "Labour",
+      "document_frequency": 67967
+    },
+    {
+      "value": "2",
+      "document_frequency": 67733
+    },
+    {
+      "value": "Total formal votes",
+      "document_frequency": 66603
+    },
+    {
+      "value": "0",
+      "document_frequency": 60776
+    },
+    {
+      "value": "—",
+      "document_frequency": 60516
+    },
+    {
+      "value": "3",
+      "document_frequency": 56965
+    },
+    {
+      "value": "4",
+      "document_frequency": 52532
+    },
+    {
+      "value": "Liberal",
+      "document_frequency": 49385
+    },
+    {
+      "value": "5",
+      "document_frequency": 46106
+    },
+    {
+      "value": "6",
+      "document_frequency": 43155
+    },
+    {
+      "value": "Conservative hold",
+      "document_frequency": 41982
+    },
+    {
+      "value": "1–1",
+      "document_frequency": 41333
+    },
+    {
+      "value": "1–0",
+      "document_frequency": 40533
+    },
+    {
+      "value": "2–1",
+      "document_frequency": 39595
+    }
+  ]
+}

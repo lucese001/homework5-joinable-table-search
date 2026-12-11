@@ -1,0 +1,24 @@
+{
+  "scope": "full",
+  "totals": {
+    "input_lines": 550271,
+    "accepted_tables": 550271,
+    "rejected_tables": 0,
+    "columns": 2469387,
+    "unique_column_ids": 2469387,
+    "nonempty_columns": 2355380,
+    "empty_columns": 114007,
+    "distinct_memberships": 25174440,
+    "vocabulary": 9357185,
+    "undefined_null_fraction_tables": 0
+  },
+  "issues": {
+    "multiple_header_rows": 77014,
+    "unoccupied_coordinates": 27721,
+    "no_headers": 38430,
+    "headers_after_first_row": 78061
+  },
+  "artifact_sha256": {
+    "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\results\\analysis\\analisi-full-02-20261211-r03\\full_aggregates.json": "36833a5c8d53cc00bd8646a2f43a4751fa953ec965f49ba6d2793e72d014cd0c"
+  }
+}

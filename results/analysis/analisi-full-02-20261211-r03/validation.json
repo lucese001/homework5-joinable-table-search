@@ -1,0 +1,31 @@
+{
+  "created_at_utc": "2026-12-11T18:56:07.459613+00:00",
+  "status": "passed",
+  "generation": "analisi-full-02",
+  "source_manifest_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "input_policy": "Only current generation Parquet and companion files, and its verified physical Elasticsearch indexes",
+  "raw_read": false,
+  "prior_parquet_or_report_inputs": [],
+  "checks": [
+    "all source and published artifact SHA256 hashes",
+    "20 PNG signatures, 20 valid SVG XML documents and gallery image links",
+    "distribution and physical-state population reconciliation",
+    "complete coordinate and posting-cost partition reconciliation",
+    "current physical index UUIDs, provenance, immutable mappings and document counts",
+    "complete diagnostic posting reads equal current frequencies"
+  ],
+  "chart_count": 20,
+  "offline_tests": {
+    "passed": 292,
+    "integration_deselected": 6,
+    "junit_sha256": "030c07bbedb59a9685d006cab31e80559258f57b83e37a9a17f25cee44ae1c26"
+  },
+  "visual_review": [
+    "D06_cells",
+    "D12_probe_costs"
+  ],
+  "limitations": [
+    "Query-level latency campaign and verified joins still require their own experiments.",
+    "Diagnostic value timings use uncontrolled cache and one pass."
+  ]
+}

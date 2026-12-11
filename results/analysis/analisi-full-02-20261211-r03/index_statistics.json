@@ -1,0 +1,112 @@
+{
+  "indexes": {
+    "exact": {
+      "index": "mentor-lexical-analisi-full-02-exact",
+      "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+      "documents": 2355380,
+      "expected_documents": 2355380,
+      "ignored": 0,
+      "primaries": {
+        "docs": {
+          "count": 2355380,
+          "deleted": 0,
+          "total_size_in_bytes": 734793525
+        },
+        "store": {
+          "size_in_bytes": 734795204,
+          "total_data_set_size_in_bytes": 734795204,
+          "reserved_in_bytes": 0
+        },
+        "segments": {
+          "count": 17,
+          "memory_in_bytes": 0,
+          "terms_memory_in_bytes": 0,
+          "stored_fields_memory_in_bytes": 0,
+          "term_vectors_memory_in_bytes": 0,
+          "norms_memory_in_bytes": 0,
+          "points_memory_in_bytes": 0,
+          "doc_values_memory_in_bytes": 0,
+          "index_writer_memory_in_bytes": 0,
+          "version_map_memory_in_bytes": 0,
+          "fixed_bit_set_memory_in_bytes": 0,
+          "max_unsafe_auto_id_timestamp": -1,
+          "file_sizes": {}
+        }
+      }
+    },
+    "catalog": {
+      "index": "mentor-lexical-analisi-full-02-catalog",
+      "uuid": "5G8ggZYgTGGljjFSld1KPQ",
+      "documents": 550271,
+      "expected_documents": 550271,
+      "ignored": 0,
+      "primaries": {
+        "docs": {
+          "count": 550271,
+          "deleted": 0,
+          "total_size_in_bytes": 68935618
+        },
+        "store": {
+          "size_in_bytes": 68936215,
+          "total_data_set_size_in_bytes": 68936215,
+          "reserved_in_bytes": 0
+        },
+        "segments": {
+          "count": 4,
+          "memory_in_bytes": 0,
+          "terms_memory_in_bytes": 0,
+          "stored_fields_memory_in_bytes": 0,
+          "term_vectors_memory_in_bytes": 0,
+          "norms_memory_in_bytes": 0,
+          "points_memory_in_bytes": 0,
+          "doc_values_memory_in_bytes": 0,
+          "index_writer_memory_in_bytes": 0,
+          "version_map_memory_in_bytes": 0,
+          "fixed_bit_set_memory_in_bytes": 0,
+          "max_unsafe_auto_id_timestamp": -1,
+          "file_sizes": {}
+        }
+      }
+    }
+  },
+  "value_probes": {
+    "measurements": [
+      {
+        "value": "Turnout",
+        "expected": 341216,
+        "observed": 341216,
+        "seconds": 21.7241122000014
+      },
+      {
+        "value": "! -attention-",
+        "expected": 1,
+        "observed": 1,
+        "seconds": 0.020037999998749
+      },
+      {
+        "value": "\"(Sittin' On) The Dock of the Bay\"",
+        "expected": 10,
+        "observed": 10,
+        "seconds": 0.027740199999243487
+      },
+      {
+        "value": "\"(Love Is Like A) Heat Wave\"",
+        "expected": 100,
+        "observed": 100,
+        "seconds": 0.02097689999936847
+      }
+    ],
+    "metrics": {
+      "http_requests": 95,
+      "posting_requests": 93,
+      "posting_pages": 89,
+      "pit_requests": 2,
+      "retries": 0,
+      "retrieval_time_ms": 21637.349600008747,
+      "observed_postings": 341327,
+      "values_tested": 4
+    },
+    "population": "4 deterministic value-level diagnostics, full posting reads",
+    "cache": "uncontrolled, one pass; diagnostic timings, not a latency benchmark"
+  }
+}

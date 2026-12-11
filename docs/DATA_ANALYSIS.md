@@ -2,11 +2,16 @@
 
 ## Campagna corrente: rigenerazione completa
 
-Rigenerare full e deepening insieme, esclusivamente dai sei Parquet e dai due
+Full e deepening sono stati rigenerati insieme, esclusivamente dai sei Parquet e dai due
 indici verificati di `analisi-full-02`. Destinazione unica:
 `results/analysis/analisi-full-02-20261211-r03/`. Nessuna lettura di vecchi Parquet,
 statistiche o report. Anche G01–G07 vengono ricalcolati. Manifest finale con
 hash degli input e degli output, UUID degli indici, popolazioni e metodi.
+
+[Apri i 20 grafici e gli aggregati della campagna](../results/analysis/analisi-full-02-20261211-r03/index.html).
+[Manifest](../results/analysis/analisi-full-02-20261211-r03/manifest.json)
+e [validazione](../results/analysis/analisi-full-02-20261211-r03/validation.json).
+Il comando seguente descrive l'esecuzione; per ripeterla scegliere un output nuovo.
 
 ```powershell
 .\.venv\Scripts\python.exe -m analysis.statistics.full_snapshot data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --output results/analysis/analisi-full-02-20261211-r03
@@ -16,13 +21,13 @@ Le descrittive sono full; le letture diagnostiche di singoli valori dagli
 indici sono complete ma non costituiscono la campagna di latenza delle query.
 Join verificati e valutazione AI restano subordinati alle relative evidenze.
 
-L'atlante spiega come forma, qualità e contenuto del corpus condizionano la ricerca di colonne e l'anteprima del join. Le descrittive riguardano il full. I probe sono query reali selezionate con un protocollo ripetibile. Gli esempi scelti per illustrare un caso hanno un'etichetta distinta. I [grafici esistenti](../results/figures/overview/index.html) costituiscono il punto di partenza.
+L'atlante spiega come forma, qualità e contenuto del corpus condizionano la ricerca di colonne e l'anteprima del join. Le descrittive riguardano il full. I futuri probe di query saranno selezionati con un protocollo ripetibile. Gli esempi diagnostici hanno un'etichetta distinta.
 
 ## Domande a cui rispondono i grafici
 
-Per la campagna corrente: [matrice dei grafici mancanti, comandi e stato](ANALYSIS_EVALUATION.md).
-Le descrittive full attendono i sei Parquet; le figure storiche aggiuntive sono
-etichettate separatamente. I probe usano 10 query pilot e 50 finali con almeno
+Per la campagna corrente: [matrice dei grafici, comandi e stato](ANALYSIS_EVALUATION.md).
+Le descrittive full sono pubblicate nella cartella unica della nuova generazione.
+La futura campagna di query userà 10 query pilot e 50 finali con almeno
 20 candidati esterni alla tabella sorgente. [Selezione e giudizi in chat](AI_EVALUATION.md)
 
 | Domanda | Misura e denominatore | Grafico e lettura |

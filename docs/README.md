@@ -7,7 +7,7 @@ L'Explorer apre il catalogo Mentor, costruisce query da celle o colonne e mostra
 - [Architettura](ARCHITECTURE.md)
 - [Protocollo di validazione](VALIDATION.md)
 - [Dentro il dataset · analisi e pagina interattiva](DATA_ANALYSIS.md)
-- [Approfondimenti mancanti e campagna AI: stato e comandi](ANALYSIS_EVALUATION.md)
+- [Analisi full, deepening e campagna AI: stato e comandi](ANALYSIS_EVALUATION.md)
 - [Roadmap e milestone](ROADMAP.md)
 
 ## Stato verificato
@@ -21,10 +21,14 @@ sono generati e verificati su Elasticsearch 8.19.0, porta `9220`; la generazione
 non è attivata. [Report indici](../results/validation/analysis-index-summary-20261211.json).
 [Report full](../results/validation/analysis-full-summary-20261211.json).
 
-Verifica corrente: **288 test offline superati**, più **1 integrazione lessicale
+Full e deepening sono stati rigenerati da zero dai nuovi Parquet e indici:
+[20 grafici, aggregati e manifest nella cartella unica](../results/analysis/analisi-full-02-20261211-r03/index.html).
+Le descrittive coprono tutto il corpus; i quattro probe di valori sono diagnostici.
+
+Verifica corrente: **292 test offline superati**, più **1 integrazione lessicale
 superata** su Elasticsearch (eseguita separatamente);
 Python 3.12.10 nell’ambiente temporaneo `mentor-analysis-20261211`.
-Restano da eseguire le analisi incrementali, gli esperimenti sul corpus e i
+Restano da eseguire la campagna di query sul corpus e i
 giudizi AI indicati nella [roadmap](ROADMAP.md). La precedente verifica
 del 9 dicembre (248 test) resta nel [verbale storico](../results/validation/v2-only-summary.json).
 

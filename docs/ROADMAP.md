@@ -57,17 +57,21 @@ posting rappresentative complete, zero campi ignorati e indici bloccati in scrit
 Il manifest `indexes.json` resta accanto ai Parquet; nessuna attivazione.
 [Report indici](../results/validation/analysis-index-summary-20261211.json).
 
-## 2. Analisi incrementale del dataset
+## 2. Rigenerazione completa del dataset
 
-- [x] Preservare i sette grafici originali; creare tre figure aggiuntive dai
-  soli report storici, etichettate come tali.
-- [x] Preparare aggregazioni e grafici mancanti con fixture indipendenti.
-- [ ] Eseguire le analisi sui nuovi Parquet validati: forma congiunta, densità,
-  stati delle celle, copertura × unicità, concentrazione e provenienza.
+- [x] Ricalcolare G01–G07 dai nuovi Parquet, senza riutilizzare aggregati.
+- [x] Rigenerare D01–D12 e I01: forma, densità, stati delle celle, copertura ×
+  unicità, concentrazione, provenienza, contributi al costo e statistiche degli indici.
+- [x] Verificare hash e UUID, coordinate complete e costi su partizioni esatte
+  per valore e per colonna, mantenendo DuckDB a 512 MB.
+- [x] Pubblicare **20 grafici PNG/SVG**, aggregati JSON e manifest nella
+  [cartella unica](../results/analysis/analisi-full-02-20261211-r03/index.html).
 - [ ] Dopo gli esperimenti, aggiungere costo osservato e utilità del join.
 
 Completamento: aggregati e figure riconciliati, con popolazione, unità,
 denominatore, snapshot e limiti. [Matrice e comandi](ANALYSIS_EVALUATION.md).
+Le descrittive full sono completate. I quattro probe di singoli valori sono
+diagnostici con letture complete; non sostituiscono le 10 query pilot e 50 finali.
 
 ## 3. Progetto del backend iniziale
 
@@ -112,9 +116,11 @@ UI, motore lessicale e componenti estranei per il merge dei due fork. Dati e
 artefatti pesanti restano fuori da Git. Nessun lavoro su BiColumns.
 
 29 test mirati superati su fixture; strumenti verificati anche sul caso 10+50.
-Suite offline finale nel checkout Git: **288 superati, 6 integrazioni deselezionate**
-(inclusi tre test del recupero). La verifica pre-build precedente ne contava 285.
+Suite offline finale nel checkout Git: **292 superati, 6 integrazioni deselezionate**,
+inclusi audit e costi partizionati, attesi indipendenti ed equivalenza degli aggregati.
+Una prova di integrazione lessicale separata è passata su Elasticsearch.
+La verifica pre-build precedente ne contava 285.
 [Verifica pre-build](../results/validation/analysis-prebuild-summary-20261211.json)
 · [Verifica campione](../results/validation/analysis-sample-summary-20261211.json).
-Gli esperimenti sul corpus
-e i giudizi AI non sono ancora stati eseguiti. [Verbale precedente](../results/validation/analysis-ai-summary.json).
+La campagna di query pilot/finale e i giudizi AI non sono ancora stati eseguiti.
+[Validazione della nuova analisi](../results/analysis/analisi-full-02-20261211-r03/validation.json).

@@ -2,3 +2,6 @@
 docs/archive/AGENTS_BEFORE_CONTEXT_REDUCTION.md -text
 docs/archive/AGENTS_V2.md -text
 docs/archive/CODEX_V2.md -text
+
+# Keep generated analysis artifacts byte-identical to their SHA-256 manifests.
+results/analysis/** -text

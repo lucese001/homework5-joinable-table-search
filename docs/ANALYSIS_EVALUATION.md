@@ -6,7 +6,7 @@ lessicale. UI e motore lessicale restano invariati. [Progetto backend](INITIAL_S
 
 ## Priorità corrente: tutte le statistiche da zero
 
-La nuova campagna ricalcola full e deepening insieme, compresi G01–G07, in
+La nuova campagna ha ricalcolato full e deepening insieme, compresi G01–G07, in
 `results/analysis/analisi-full-02-20261211-r03/`. Usa esclusivamente i Parquet e i
 due indici di `analisi-full-02`: nessun aggregato precedente viene riutilizzato.
 
@@ -14,9 +14,9 @@ due indici di `analisi-full-02`: nessun aggregato precedente viene riutilizzato.
 .\.venv\Scripts\python.exe -m analysis.statistics.full_snapshot data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --output results/analysis/analisi-full-02-20261211-r03
 ```
 
-La cartella raccoglie aggregati JSON, PNG/SVG, galleria e manifest con hash e
-UUID. Le sezioni incrementali e le figure storiche sotto restano un archivio
-del lavoro precedente, non la procedura della campagna corrente.
+La cartella raccoglie 20 grafici PNG/SVG, aggregati JSON, galleria e manifest
+con hash e UUID. [Apri i risultati](../results/analysis/analisi-full-02-20261211-r03/index.html).
+Per ripetere il comando scegliere una cartella nuova.
 
 ## Stato e milestone
 
@@ -31,109 +31,42 @@ La tabella distingue gli strumenti disponibili dalle evidenze ancora da produrre
 | Milestone | Disponibile | Evidenza ancora necessaria |
 |---|---|---|
 | 1 · Input | Raw e hash verificati; branch dedicato; sei Parquet validati su fixture, campione e full recuperato con audit esatto. | Completata; indici separati verificati, generazione non attivata. |
-| 2 · Analisi | Comando incrementale, tre nuove figure dai report storici e pipeline delle figure mancanti. | Descrittive della nuova generazione, probe misurati e chiavi confermate. |
+| 2 · Analisi | Full e deepening rigenerati: 20 grafici, aggregati e indici verificati. | Campagna di latenza delle query e chiavi confermate per il join. |
 | 3 · Backend iniziale | Diagnosi dei due percorsi, contratto proposto e confronti di adozione. | Implementazione futura del proprietario del backend e campagna della home. |
 | 4 · Query e schede | Screening completo, 10 pilot/50 finali, pacchetti ciechi e importazione verificata. | Ricerca sul corpus e congelamento; indice full compatibile ora disponibile. |
 | 5 · Valutazione | Metriche, audit, misure e grafici; fixture offline. | Giudizi dell'altra chat, audit ed esecuzioni sul corpus. |
 
-## Matrice requisito → evidenza
+## Matrice requisito → evidenza corrente
 
-| Richiesta di DATA_ANALYSIS | Già coperta in overview | Aggiunta senza rigenerare overview |
+| Richiesta | Grafici nella cartella unica | Popolazione e limiti |
 |---|---|---|
-| Righe e colonne | G01, G02 | D04: mappa congiunta; statistiche esatte con p90/p99; D11: densità e dimensioni osservate. |
-| Dati mancanti e riconciliazioni | G03 aggrega nulli | D01 storico / D09 snapshot: passaggi separati per unità; D06: stati esclusivi; motivi di scarto negli aggregati. |
-| Distinti e unicità | G04, G05 | D05: copertura × unicità; categorie vuote/costanti/ripetitive/quasi uniche. |
-| Frequenze e costo logico | G06, G07 | D02: concentrazione dei top-20 storici; D07: curva completa dello snapshot; P02: contributi per probe. |
-| Costo osservato | Non coperto | P01: posting lette × latenza, da run misurati. |
-| Effetto del join | Non coperto | P03: copertura × moltiplicazione; P04: singola/composta, solo se confermate sulle stesse tabelle. |
-| Provenienza | Non coperta | D08: contesto e gruppi articolo; D10: link risolti offline nel corpus. Utilità del grafo rinviata alla valutazione futura. |
+| Forma e dimensioni | G01, G02, D04, D11 | Tutte le tabelle accettate; coordinate complete. |
+| Mancanti, header e riconciliazioni | G03, D01, D03, D06, D09 | Registro corrente, colonne e celle; nessuna rilettura raw. |
+| Cardinalità e chiavi | G04, G05, D05 | Colonne full; vuote e rapporti indefiniti espliciti. |
+| Frequenze e costo logico | G06, G07, D02, D07, D12 | Tutti i valori e tutte le appartenenze; suggerimenti non ancora eleggibili come query. |
+| Indici | I01 e index_statistics.json | UUID, documenti, campi ignorati e store dei due indici correnti. |
+| Provenienza | D08, D10 | Copertura, articoli e link del corpus corrente; risoluzione offline. |
+| Posting osservate | index_statistics.json | Quattro valori diagnostici; letture complete, una passata, cache non controllata. |
+| Latenza delle query e utilità del join | Da produrre dopo gli esperimenti | Servono query congelate e coppie confermate; nessuna stima sostitutiva. |
 
-Le [tre nuove figure storiche](../results/figures/deepening-reports/index.html)
-usano esclusivamente `m2-full.json`: nessun raw, Parquet o indice viene
-rivalidato. D02 non ricostruisce la coda assente. Hash e input sono nel manifest.
-Non combinare misure storiche e nuova generazione senza verificarne provenienza,
-normalizzazione e popolazione.
+## Metodi e riconciliazioni
 
-Lettura dei report storici: 114.007 colonne vuote su 2.469.387 (**4,62%**);
-i primi 20 valori sommano 1.644.318 appartenenze su 25.174.440 (**6,53%**).
-Il solo `Turnout` compare in 341.216 colonne, il **14,49%** delle non vuote:
-il costo di una query dipende dai valori interrogati oltre che dalla lunghezza.
-Gli header dopo la prima riga riguardano il **14,19%** delle tabelle, gli
-header su più righe il **14,00%** e l'assenza di header il **6,98%**. Sono
-fenomeni sovrapposti, non scarti. Questi dati motivano controlli per cella e
-stratificazione dei probe; non misurano pertinenza o latenza del motore.
+DuckDB usa 512 MB e due thread. Gli istogrammi conservano conteggi esatti:
+classi log2 `[2^b,2^(b+1))`, rapporti in decimi e categoria separata per 1.
+Percentili esatti `quantile_cont`, inclusi p90, p95 e p99.
+Unicità = distinti / valori validi; copertura = valori validi / posizioni non header.
+I denominatori nulli rimangono separati.
 
-## 1. Generare e validare i sei Parquet
+L'unicità delle coordinate è controllata su 32 partizioni complete per tabella.
+I costi sono calcolati con partizioni complete prima per valore e poi per colonna;
+numero delle appartenenze, vocabolario, colonne e somma dei costi `Σ df²` si
+riconciliano. Nessun campionamento delle descrittive. I due tentativi incompleti
+per memoria sono conservati come scratch; non sono input della pubblicazione.
 
-Usare l'ambiente Python 3.12. Prima della build serve un checkout Git valido:
-il builder esistente registra la revisione. Il checkout corrente è stato
-collegato alla storia remota preservando i file locali. Applicare la progressione fixture
-→ campione → full di [VALIDATION](VALIDATION.md). Dopo quei controlli:
-
-```powershell
-git rev-parse --is-inside-work-tree
-if ($LASTEXITCODE -ne 0) { throw 'Serve un checkout Git valido prima della build.' }
-$mentorRawHash = (Get-Content results/statistics/discovery-full.json -Raw | ConvertFrom-Json).scan.source_sha256
-.\.venv\Scripts\python.exe -m src.lexical --root data/processed/lexical build analisi-full-01 data/raw/tables.json --scope full --sha256 $mentorRawHash --audit --memory-limit 512MB --threads 2 --reserve-bytes 8589934592
-$mentorSnapshot = 'data/processed/lexical/analisi-full-01'
-.\.venv\Scripts\python.exe -m src.semantic.description_inputs $mentorSnapshot "$mentorSnapshot/description-inputs"
-```
-
-Il comando non indicizza né attiva. I primi cinque file sono registry, catalog,
-columns, cells e frequencies; il sesto è nel derivato `description-inputs`,
-con manifest proprio. Usare nomi nuovi per una nuova generazione. Se il raw
-ha hash diverso, registrare la nuova provenienza senza aggirare il controllo.
-Gli indici si preparano con il comando esistente `src.lexical index` sulla
-generazione separata; non usare `activate` per queste analisi.
-
-### Recupero dopo il limite di memoria
-
-Il comando full con audit globale a 512 MB ha terminato con OutOfMemory durante
-il confronto celle–distinti, dopo aver scritto la proiezione e compattato i dati.
-`analisi-full-01` è conservata, senza manifest pubblicato e senza attivazione.
-Non indicizzarla. Per questo run si recupera in `analisi-full-02`:
-
-```powershell
-.\.venv\Scripts\python.exe -m analysis.diagnostics.partitioned_generation data/raw/tables.json data/processed/lexical/analisi-full-01 --root data/processed/lexical --generation analisi-full-02 --sha256 $mentorRawHash --partitions 32
-$mentorSnapshot = 'data/processed/lexical/analisi-full-02'
-.\.venv\Scripts\python.exe -m src.semantic.description_inputs $mentorSnapshot "$mentorSnapshot/description-inputs"
-```
-
-Il recupero verifica SHA-256 e offset di **ogni riga** del raw contro il registro
-temporaneo, usa il compattatore esistente e pubblica il nuovo manifest solo dopo
-l'audit esatto di tutte le colonne. Un hash della tabella assegna ogni tabella
-intera a una partizione; le collisioni combinano tabelle, senza frammentarne i
-valori. Si verificano anche i conteggi delle copie partizionate. Budget invariato:
-512 MB, due thread; cache di audit separata in `lexical/_analysis-audit/`.
-Il manifest registra driver, partizioni e provenienza del recupero; il tempo
-di recupero esclude la proiezione originale, la cui durata non viene inventata.
-Non confrontare questi tempi come benchmark con la build globale precedente.
-
-Solo dopo la validazione della generazione recuperata, quando servirà il
-benchmark su Elasticsearch, il comando di indicizzazione sarà:
-
-```powershell
-.\.venv\Scripts\python.exe -m src.lexical --root data/processed/lexical --url http://127.0.0.1:9220 index analisi-full-02
-```
-
-## 2. Produrre le figure aggiuntive
-
-```powershell
-.\.venv\Scripts\python.exe -m analysis.statistics.deep_analysis snapshot $mentorSnapshot --descriptions "$mentorSnapshot/description-inputs" --output results/figures/deepening-analisi-full-02
-```
-
-DuckDB usa 512 MB e due thread. Gli output comprendono JSON, manifest, PNG,
-SVG e galleria statica. Classi log2 `[2^b,2^(b+1))`; rapporti in classi di
-ampiezza 0,1, ultima inclusiva di 1. Percentili con `quantile_cont` esatto.
-Unicità = distinti / valori validi; copertura = valori validi / (righe fisiche
-− posizioni header della colonna). Categorie esclusive, in ordine: vuote,
-costanti, unicità ≥0,95, unicità ≤0,20, altre. Denominatori zero separati.
-
-Negli stati fisici l'header ha precedenza sul testo e ogni coordinata conta
-una volta. I link si risolvono su titoli DBpedia/Wikipedia normalizzati contro
-gli articoli rappresentati nel catalogo; non si contatta Wikipedia. Occorrenze
-di link e tabelle hanno denominatori distinti. Le proposte di screening negli
-aggregati non sono ancora query ammissibili: serve il conteggio dei candidati.
+La galleria legge soltanto gli aggregati della nuova analisi. I tempi delle
+letture diagnostiche non sono benchmark della ricerca e non misurano ranking,
+recall o pertinenza. I contatori esposti riguardano il trasporto effettivamente
+misurato e le posting osservate.
 
 ## 3. Congelare la campagna lessicale
 
@@ -143,6 +76,7 @@ complete e può essere costoso; il limite iniziale esplicito è 600 fonti.
 
 ```powershell
 $mentorCampaign = 'results/benchmarks/raw/ai-chat/campaign-01'
+$mentorSnapshot = 'data/processed/lexical/analisi-full-02'
 .\.venv\Scripts\python.exe -m experiments.ai_campaign prepare $mentorSnapshot --url http://127.0.0.1:9220 --screening-limit 600 --output $mentorCampaign
 ```
 

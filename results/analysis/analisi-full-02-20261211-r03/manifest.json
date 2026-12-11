@@ -1,0 +1,295 @@
+{
+  "created_at_utc": "2026-12-11T18:48:39.147056+00:00",
+  "status": "passed",
+  "generation": "analisi-full-02",
+  "scope": "full",
+  "raw_sha256_recorded_only": "7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800",
+  "raw_read": false,
+  "inputs_root": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\data\\processed\\lexical\\analisi-full-02",
+  "inputs": {
+    "manifest.json": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+    "indexes.json": "e9b5b8f5c7c9c915b12c9f977d48dad6a549e09dd321daaac4889c11586a4f14",
+    "registry.parquet": "7c3d8b980d19f3544f3d0cdc78f9a72c0cfb6212ead16ad676ea6d551d1e88bd",
+    "catalog.parquet": "93842d548b9407c5b4a6132c778cf205a21c24c92341f472e0cb00a89e698e29",
+    "columns.parquet": "a84ea2244c351f3a1e5f460c38a3b1b359aa6a6d89ed0f0dd1fa2bc58f27cd5b",
+    "cells.parquet": "23c4dbdd6b70b136dd8bc03e7de53e38109bc77d4ba53fe94e4aa823eee3d341",
+    "frequencies.parquet": "6287a2c57fa3f134f05a7ef614bf66211bed5975ea6d728d565e221a9c00ab53",
+    "rejections.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lookup.sqlite": "5ee128765029cf7695fce1d6ca6362d830439e942f583f1003a0f12e8ac4d532",
+    "description-inputs/manifest.json": "63204418decc85127b59b52e7dfb1b34fa74fe50ea31a8b4055f8283a23b00b6",
+    "description-inputs/description_inputs.parquet": "0359977d84d2007a703213eed7d4928d27b2420e2b3c4eea8e1ae823c7813fc7"
+  },
+  "indexes": {
+    "exact": {
+      "index": "mentor-lexical-analisi-full-02-exact",
+      "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+      "documents": 2355380,
+      "expected_documents": 2355380,
+      "ignored": 0,
+      "primaries": {
+        "docs": {
+          "count": 2355380,
+          "deleted": 0,
+          "total_size_in_bytes": 734793525
+        },
+        "store": {
+          "size_in_bytes": 734795204,
+          "total_data_set_size_in_bytes": 734795204,
+          "reserved_in_bytes": 0
+        },
+        "segments": {
+          "count": 17,
+          "memory_in_bytes": 0,
+          "terms_memory_in_bytes": 0,
+          "stored_fields_memory_in_bytes": 0,
+          "term_vectors_memory_in_bytes": 0,
+          "norms_memory_in_bytes": 0,
+          "points_memory_in_bytes": 0,
+          "doc_values_memory_in_bytes": 0,
+          "index_writer_memory_in_bytes": 0,
+          "version_map_memory_in_bytes": 0,
+          "fixed_bit_set_memory_in_bytes": 0,
+          "max_unsafe_auto_id_timestamp": -1,
+          "file_sizes": {}
+        }
+      }
+    },
+    "catalog": {
+      "index": "mentor-lexical-analisi-full-02-catalog",
+      "uuid": "5G8ggZYgTGGljjFSld1KPQ",
+      "documents": 550271,
+      "expected_documents": 550271,
+      "ignored": 0,
+      "primaries": {
+        "docs": {
+          "count": 550271,
+          "deleted": 0,
+          "total_size_in_bytes": 68935618
+        },
+        "store": {
+          "size_in_bytes": 68936215,
+          "total_data_set_size_in_bytes": 68936215,
+          "reserved_in_bytes": 0
+        },
+        "segments": {
+          "count": 4,
+          "memory_in_bytes": 0,
+          "terms_memory_in_bytes": 0,
+          "stored_fields_memory_in_bytes": 0,
+          "term_vectors_memory_in_bytes": 0,
+          "norms_memory_in_bytes": 0,
+          "points_memory_in_bytes": 0,
+          "doc_values_memory_in_bytes": 0,
+          "index_writer_memory_in_bytes": 0,
+          "version_map_memory_in_bytes": 0,
+          "fixed_bit_set_memory_in_bytes": 0,
+          "max_unsafe_auto_id_timestamp": -1,
+          "file_sizes": {}
+        }
+      }
+    }
+  },
+  "coordinate_audit": {
+    "method": "complete table hash partitions",
+    "partitions": 32,
+    "cells": 43452478,
+    "duplicate_coordinates": 0
+  },
+  "charts": [
+    {
+      "id": "G01_rows",
+      "title": "Quanto sono lunghe le tabelle?",
+      "explanation": "Le barre contano le tabelle per intervallo di righe fisiche, inclusi gli header. A destra, ogni punto dice quale quota ha meno righe della soglia. La scala log evita che poche tabelle molto lunghe comprimano tutto a sinistra. I punti sono calcolati sui limiti delle classi, non sono una ECDF esatta tra i limiti."
+    },
+    {
+      "id": "G02_columns",
+      "title": "Quante colonne hanno le tabelle?",
+      "explanation": "Distribuzione della larghezza: una tabella con molte colonne costa più lavoro di visualizzazione. Il massimo osservato è 28,999 colonne; non è la dimensione tipica."
+    },
+    {
+      "id": "G03_nulls",
+      "title": "Quanti dati mancano nelle tabelle?",
+      "explanation": "A sinistra il numero assoluto di posizioni non header senza dati; a destra la loro quota. Una tabella grande può avere molti nulli ma una quota bassa. Il contratto V1 include celle assenti, testo mancante/null e vuoto dopo trim; i denominatori nulli sono esclusi dalla quota."
+    },
+    {
+      "id": "G04_cardinality",
+      "title": "Quanti valori diversi offre una colonna?",
+      "explanation": "La cardinalità conta i valori diversi dopo la normalizzazione V1, esclusi header e nulli. Include le colonne vuote. Una colonna con molte righe può comunque avere pochi distinti."
+    },
+    {
+      "id": "G05_uniqueness",
+      "title": "I valori della colonna si ripetono?",
+      "explanation": "Un rapporto pari a 1 indica che i valori non nulli non si ripetono; 0,5 significa metà distinti. Le colonne vuote sono escluse dal rapporto. Unicità non significa chiave semanticamente valida."
+    },
+    {
+      "id": "G06_postings",
+      "title": "Quanto lavoro richiede cercare un valore?",
+      "explanation": "Per ogni valore, la posting list elenca le colonne che lo contengono. Un valore comune richiede di leggere più ID. Questo grafico misura la frequenza logica nel corpus, non la latenza."
+    },
+    {
+      "id": "G07_frequent_values",
+      "title": "Quali valori producono le posting più lunghe?",
+      "explanation": "I 20 valori presenti nel maggior numero di colonne: ripeterli nella stessa colonna non aumenta il conteggio. Etichette abbreviate a 55 caratteri e newline mostrati come ↵. La frequenza spiega il costo della ricerca, non autorizza a rimuovere quei valori dai dati."
+    },
+    {
+      "id": "D01_retention",
+      "title": "Quanto corpus resta utilizzabile?",
+      "explanation": "Unità separate: tabelle e colonne. Non vuote = candidabili per valori; indici ES verificati."
+    },
+    {
+      "id": "D02_top_concentration",
+      "title": "Quanto pesano i primi 20 valori?",
+      "explanation": "Somma df / 25,174,440 appartenenze. Solo top-20; coda non disponibile."
+    },
+    {
+      "id": "D03_structure",
+      "title": "Quante tabelle richiedono attenzione agli header?",
+      "explanation": "Denominatore: 550,271 tabelle. Fenomeni sovrapposti, non scarti."
+    },
+    {
+      "id": "D04_shape",
+      "title": "Righe e colonne crescono insieme?",
+      "explanation": "Unità: tabelle. Classi log2; celle vuote della mappa = zero."
+    },
+    {
+      "id": "D05_keys",
+      "title": "Quali colonne sembrano chiavi utili?",
+      "explanation": "Unità: colonne con entrambi i rapporti definiti. Classi [a,b), ultima include 1. N/A: {'coverage': 335, 'uniqueness': 114007}."
+    },
+    {
+      "id": "D06_cells",
+      "title": "Dove mancano i dati nella griglia?",
+      "explanation": "Categorie esclusive; header ha precedenza sul testo. Denominatore: 46,267,921 posizioni."
+    },
+    {
+      "id": "D09_snapshot_retention",
+      "title": "Quanto corpus arriva alla ricerca per valori?",
+      "explanation": "Conteggi completi nello snapshot. Colonne non vuote = indicizzabili; indici ES verificati."
+    },
+    {
+      "id": "D07_concentration",
+      "title": "Quanto si concentra il lavoro nelle posting?",
+      "explanation": "Curva esatta agli estremi dei gruppi a pari df; segmenti intermedi interpolati. Denominatore: tutte le appartenenze."
+    },
+    {
+      "id": "D08_provenance",
+      "title": "Quale contesto accompagna le tabelle?",
+      "explanation": "Fonte e contesto non vuoti dopo trim; gruppi da URI DBpedia. Non misura utilità del grafo."
+    },
+    {
+      "id": "D10_links",
+      "title": "Quanti link portano ad articoli presenti nel corpus?",
+      "explanation": "Denominatore: 25,726,322 link; 550,185 tabelle con link. Risoluzione offline per articolo, non verifica HTTP."
+    },
+    {
+      "id": "D11_density",
+      "title": "Quanta griglia è fisicamente osservata?",
+      "explanation": "Coordinate distinte / posizioni dichiarate; denominatore positivo. N/A: 0. Estensione osservata=max coordinata+1."
+    },
+    {
+      "id": "I01_indexes",
+      "title": "Quanto contengono i nuovi indici?",
+      "explanation": "Exact: colonne non vuote; catalog: tabelle. UUID e snapshot verificati; zero campi ignorati. Store soggetto a merge interni."
+    },
+    {
+      "id": "D12_probe_costs",
+      "title": "Quali valori dominano il costo atteso?",
+      "explanation": "Suggerimenti deterministici per strato, seed 42. Non sono le query pilot/finali: candidati non ancora verificati. ID e contributi negli aggregati."
+    }
+  ],
+  "chart_count": 20,
+  "configuration": {
+    "memory_limit": "512MB",
+    "threads": 2,
+    "percentiles": "exact quantile_cont",
+    "source_policy": "only the supplied generation and its verified physical indexes"
+  },
+  "python": "3.12.10",
+  "duckdb": "1.5.6",
+  "matplotlib": "3.11.2",
+  "git_revision": "9a63c5664222746488650bead175884aa87bb949",
+  "code_sha256": {
+    "full_snapshot.py": "00b949a216d6d4373706fb19e6a89b3459723557d928cc44da615e70d789c23b",
+    "deep_analysis.py": "112b3bcfdfd20970a25549ea2582ae998c49725e213c012e46ec7564eee29111",
+    "render_overview.py": "6a8bc081fbe4b03fb7bb242b0bd14a137418c145d669742fc2bb1553cb338a46",
+    "generate_statistics.py": "68865292e658d39afc8753b8f8f96000d8e4ae0e35bc81518dfd8f12da77c893"
+  },
+  "elapsed_seconds": 354.406689200001,
+  "limitations": [
+    "No prior report or prior Parquet input.",
+    "No relevance judgments, query latency campaign or confirmed join measured.",
+    "Raw ingestion statistics are reconstructed from the current registry, not a raw rescan."
+  ],
+  "outputs": {
+    "D01_retention.png": "08293a8360372c66fc162afb908a8b144074ab474eb66b91844e137ffda745f5",
+    "D01_retention.svg": "bf84c59b675bbe1fea710e7132e2162343b509e1b82321772b148386d65eefea",
+    "D02_top_concentration.png": "270deb6422cccab0dc4bdf26ea00f7c572d62dd961c5d7f2e993de768dab9487",
+    "D02_top_concentration.svg": "871d8e2a1644e4c1a3a6be4ccab66d2604215c0a6da51af7b196d02aa1809abc",
+    "D03_structure.png": "86b5e27e75f8dd161261d2abc501cfde2ced43fb8e868ffffc9cb682ba7f84af",
+    "D03_structure.svg": "0e80fde68491b67057b617006b2278a836885868cd0539d489da489156ab25a1",
+    "D04_shape.png": "5b629235201d324ec95f54ee8b57c1fe4fcb34219a55b735c459b9510a8c9ca3",
+    "D04_shape.svg": "9d2217985f471b666ff3c35f4767de77240ae10f29f5f15dde870d85455e45ec",
+    "D05_keys.png": "59e0d48cd9b300f78a3a615d818bef78966bb0011f90001c81970179b5ffa46d",
+    "D05_keys.svg": "d182c1f6a3cd9396bb71cd8ae243c5fa39d2bc81088d64a8e5f888b1dda18425",
+    "D06_cells.png": "1eb66daecd3aa16fca4e98547389530442f5974e6aa0026e3c3323e954036dd1",
+    "D06_cells.svg": "540cba54466765db9bfa3cc4d62d292a057963097e533f94aa141b9c023477ca",
+    "D07_concentration.png": "4e3336ae200b5b5edb6620792c7ad3a225a9acabf34f4095ee7d5739e57890bc",
+    "D07_concentration.svg": "a66ae6073cfc184dbb58995f4e274dd9db78cc00b0b5364b6ee12a0724e1a106",
+    "D08_provenance.png": "66bc02555bd515ebb3c21e23c18bc56a131034b6ead61b26eb0aea0989a0fe23",
+    "D08_provenance.svg": "df9e6d62648a3859b671aaa96ae0227570d2b94752fadacddfde57a79f748547",
+    "D09_snapshot_retention.png": "8a1dae4c5f17de3f7f25b5db3c492e5a4a4b45f3a976ed1016f1d87127996c5b",
+    "D09_snapshot_retention.svg": "6bcbc231a8550e177e6538a5d02f424b57466a88fd68e0e5e628a5d9d8909595",
+    "D10_links.png": "013e1852682c44030384736a8f90d15a20a69f344bb903569695b1dd74003319",
+    "D10_links.svg": "d25bfca53ff41613e7fa3994bd01750ca8d9e31b92cc6c9f95c0193b057a48d8",
+    "D11_density.png": "2dbb38cf52ff317c9c6f678b196f77eeac5f114d53e80c571decba6c6bb5df8c",
+    "D11_density.svg": "9e7028db5dd9c8a5a980d209640fdab9f7734711f9df05b28d3ce827ba2f9baa",
+    "D12_probe_costs.png": "d1563ec018b1dd80b5a47af3c956c9134c3e80b94f9879875d6a31883e84f2fb",
+    "D12_probe_costs.svg": "a048899b0a0064336b27439bd6f6a22ab31aecc7105258b4aedc1b329ee1bcb5",
+    "deepening_aggregates.json": "c9a46adb211932e13c7eae68ddfb23f4ab367a41dbbf1500060f4d8014314090",
+    "full_aggregates.json": "36833a5c8d53cc00bd8646a2f43a4751fa953ec965f49ba6d2793e72d014cd0c",
+    "full_summary.json": "d5f14632ab248393d643239d2fc3b6811f47cec76052e53067e8c19732f7d169",
+    "G01_rows.png": "81ff6d8a356e6209b3372e5cb688969324924996bf999a1a3e53981bb05e120e",
+    "G01_rows.svg": "eca127cb20c5135ec3f828091e52b8ee2ae26cc7b5366df382d6f5a19e4abd0d",
+    "G02_columns.png": "af4a03658c8ad169fcd5c890fcbae9cd4ee559d8569ad0d2e542e430eaf53a23",
+    "G02_columns.svg": "a71d46da75b964695c68cdd58b58e50bafe1bd8785522113e643ec4aaf7d77d0",
+    "G03_nulls.png": "e7979d3889100f16f60581fa1fbdf1c82b83309818bd2deeaa21e0a652a59594",
+    "G03_nulls.svg": "8bb7d9ae6670d0cb4c659944623a01ba71e4beacd2d583ec5847c07ad6e4c5d6",
+    "G04_cardinality.png": "ac84d917a2c38c17c03e51e80fbb9d4c94c85bbf37d4b0d83daa277df5ab2290",
+    "G04_cardinality.svg": "52459add6555949d7d26a2354aea1adb0119cf6942c91346d6c1a2840d07604d",
+    "G05_uniqueness.png": "f58c5e0dcfac3350480df228858e952496b99ee75bb3855a7682392abb266866",
+    "G05_uniqueness.svg": "02bd5090802e95429038075b5dfadc0f5d17f31373c6dc10453998d59fa521cf",
+    "G06_postings.png": "fb4d23fa221403ecda351a7756d02566ad82ad282e5407f209656e35ec3d79cc",
+    "G06_postings.svg": "eb9669d310de4247ca0da6e5cb2df9e01d0c715938ed5621ec2b89e07334d503",
+    "G07_frequent_values.png": "19c99b6cd427de908e08d1cf7a9ce5dc7f5af86dd11eca55466ce12aebcc16e7",
+    "G07_frequent_values.svg": "12d4c0d48d01169f5fb70757865706343e3af98e4f1a7227d7205b86b72a12b3",
+    "I01_indexes.png": "5587b8e210cb0481d94fac6a88edd6531e5ed3a81e392ee1a6f308a984360b73",
+    "I01_indexes.svg": "c9816af85cbc5c873526593ed39e6c535561ad28d253a8756a9d7f9185e5f783",
+    "index.html": "acfe35c5ce3927d93aa0c473516a1c0f9f83b1540ddc820ef25d530efa879a08",
+    "index_statistics.json": "d35978fee01bc4505fb91c2116995fe7a71a48a33120b61bfc129c4585fdee02",
+    "validation.json": "5001b6432e5bb2307778811bff1bde8e48ec384c832dcc1cd9c020e58120df68"
+  },
+  "publication_history": [
+    {
+      "previous_manifest_sha256": "c4983c313b06436bdf4f61fb594dd9fdbb646e29d285bcdb9ded16f780c1c5fa",
+      "created_at_utc": "2026-12-11T18:51:05.411862+00:00",
+      "git_revision": "5d9c2896a9d988c8432f1692e5341ac78328d048",
+      "code_sha256": "c1f55c493e350a3bdcc13ecba00c71990862a386a34e47abe129dfbf71c9b483",
+      "reason": "Display absolute and relative cost contributions; expose measured transport counters only. All full aggregates and original measurements unchanged."
+    },
+    {
+      "previous_manifest_sha256": "62d3cde5eab853fe5aeb9828896c4044d688be35938a81c0c6fb163051498de2",
+      "created_at_utc": "2026-12-11T18:52:39.470383+00:00",
+      "git_revision": "891d0694cd9e614533f5b89b1187cd2f6c456bfd",
+      "code_sha256": {
+        "full_snapshot.py": "4cef069af36dfd79bec54b53a2764660dd1ce3d8ade72ddd7bc812b22c77cadd",
+        "deep_analysis.py": "6e55f7b806d02b83b6e12f068cd9948695359d76da40b00539212183497fb1a4"
+      },
+      "reason": "Improve figure legends and cost contributions; expose measured transport counters only. All full aggregates and original measurements unchanged."
+    }
+  ],
+  "validation": {
+    "file": "validation.json",
+    "status": "passed",
+    "offline_tests_passed": 292
+  }
+}
