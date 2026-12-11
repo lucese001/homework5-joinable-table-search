@@ -214,11 +214,12 @@ def render_diagnostics(deep, output):
     axes[0].set_xlabel('Posting logiche attese (somma df)')
     axes[1].set_xlabel('Quota del costo della singola colonna')
     axes[1].xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
-    axes[1].legend(loc='lower right')
+    fig.legend(*axes[1].get_legend_handles_labels(),loc='upper center',
+               bbox_to_anchor=(.5,.93),ncol=3,fontsize=9)
     fig.suptitle('D12 · Quali valori dominano il costo atteso?')
     note='Suggerimenti deterministici per strato, seed 42. Non sono le query pilot/finali: candidati non ancora verificati. ID e contributi negli aggregati.'
     fig.text(.03,.02,note,fontsize=8)
-    fig.tight_layout(rect=(0,.08,1,.95))
+    fig.tight_layout(rect=(0,.08,1,.86))
     for extension in ('png','svg'):
         fig.savefig(output/f'D12_probe_costs.{extension}',dpi=150)
     plt.close(fig)
@@ -385,7 +386,7 @@ def refresh_publication(source, output, url):
         deep=json.loads((output/'deepening_aggregates.json').read_text(encoding='utf-8'))
         probes=deep['index_value_probes']
         probes['metrics']=transport_metrics(probes['metrics'],probes['measurements'])
-        replacements=render_diagnostics(deep,output)
+        replacements=render_deep(deep,output)+render_diagnostics(deep,output)
         record['charts']=[next((new for new in replacements if new['id']==card['id']),card)
                           for card in record['charts']]
         write(output/'deepening_aggregates.json',deep)
@@ -393,8 +394,8 @@ def refresh_publication(source, output, url):
         record.setdefault('publication_history',[]).append({'previous_manifest_sha256':previous,
             'created_at_utc':datetime.now(timezone.utc).isoformat(),
             'git_revision':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
-            'code_sha256':digest(Path(__file__)),
-            'reason':'Display absolute and relative cost contributions; expose measured transport counters only. All full aggregates and original measurements unchanged.'})
+            'code_sha256':{p.name:digest(p) for p in (Path(__file__),Path(__file__).with_name('deep_analysis.py'))},
+            'reason':'Improve figure legends and cost contributions; expose measured transport counters only. All full aggregates and original measurements unchanged.'})
         record['outputs']={p.name:digest(p) for p in sorted(output.iterdir())
                            if p.is_file() and p.name!='manifest.json'}
         write(record_path,record)

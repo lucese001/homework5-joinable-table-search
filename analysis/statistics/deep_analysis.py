@@ -314,11 +314,12 @@ def render(data, output):
         states=data['physical_states']
         cumulative=0
         for state in states:
-            ax.barh(['Griglia dichiarata'],[state['n']],left=cumulative,
+            ax.barh(['Griglia dichiarata'],[state['n']],left=cumulative,height=.3,
                     label=f"{state['state']}: {state['n']:,}")
             cumulative+=state['n']
         ax.set_xlabel('Posizioni della griglia dichiarata')
-        ax.legend(loc='upper center',bbox_to_anchor=(.5,-.12),ncol=3,fontsize=8)
+        ax.set_ylim(-.6,.6)
+        ax.legend(loc='lower center',bbox_to_anchor=(.5,.02),ncol=3,fontsize=8)
         save(fig,'D06_cells','Dove mancano i dati nella griglia?',
              f"Categorie esclusive; header ha precedenza sul testo. Denominatore: {data['declared_positions']:,} posizioni.")
         fig,axes=plt.subplots(1,2,figsize=(12,5.5))
