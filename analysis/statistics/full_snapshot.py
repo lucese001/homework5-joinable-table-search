@@ -94,6 +94,56 @@ def overview_aggregates(db, manifest):
     return {'distributions':distributions,'histograms':histograms,'top_values':top},issues
 
 
+def partitioned_costs(db, work, partitions=32):
+    """Complete membership/frequency join bounded by value hash partitions."""
+    base=work/'costs'
+    base.mkdir(parents=True,exist_ok=False)
+    progress('Partition all distinct memberships and value frequencies')
+    db.execute(f'''COPY (SELECT column_id,table_id,distinct_count,q.value,
+        hash(q.value)%{partitions} bucket FROM c,unnest(c.values) q(value))
+        TO ? (FORMAT PARQUET,PARTITION_BY(bucket),COMPRESSION ZSTD,ROW_GROUP_SIZE 8192)''',
+        [str(base/'memberships')])
+    db.execute(f'''COPY (SELECT value,df,hash(value)%{partitions} bucket FROM f)
+        TO ? (FORMAT PARQUET,PARTITION_BY(bucket),COMPRESSION ZSTD,ROW_GROUP_SIZE 8192)''',
+        [str(base/'frequencies')])
+    partial=base/'partial';partial.mkdir()
+    observed_memberships=observed_values=0
+    for bucket in range(partitions):
+        members=list((base/'memberships'/f'bucket={bucket}').glob('*.parquet'))
+        frequencies=list((base/'frequencies'/f'bucket={bucket}').glob('*.parquet'))
+        if not members:
+            if frequencies:
+                raise ValueError('Frequency without column membership')
+            continue
+        db.read_parquet([str(p) for p in members]).create_view('cost_members',replace=True)
+        db.read_parquet([str(p) for p in frequencies]).create_view('cost_frequencies',replace=True)
+        matched,missing=db.execute('''SELECT count(*),count(*) FILTER(WHERE df IS NULL)
+            FROM cost_members LEFT JOIN cost_frequencies USING(value)''').fetchone()
+        if missing:
+            raise ValueError('Column value absent from frequency snapshot')
+        observed_memberships+=matched
+        observed_values+=db.execute('SELECT count(*) FROM cost_frequencies').fetchone()[0]
+        db.execute('''COPY (SELECT column_id,table_id,distinct_count,sum(df)::BIGINT expected_postings
+            FROM cost_members JOIN cost_frequencies USING(value) GROUP BY ALL)
+            TO ? (FORMAT PARQUET,COMPRESSION ZSTD)''',[str(partial/f'{bucket}.parquet')])
+        progress(f'Posting cost partition {bucket+1}/{partitions}')
+    expected_memberships=db.execute('SELECT sum(distinct_count) FROM c').fetchone()[0]
+    expected_values=db.execute('SELECT count(*) FROM f').fetchone()[0]
+    if (observed_memberships,observed_values)!=(expected_memberships,expected_values):
+        raise ValueError('Cost partition copies lost rows')
+    db.read_parquet(str(partial/'*.parquet')).create_view('partial_costs')
+    db.execute('''CREATE TEMP TABLE costs AS SELECT column_id,table_id,distinct_count,
+        sum(expected_postings)::BIGINT expected_postings FROM partial_costs GROUP BY ALL''')
+    count,total=db.execute('SELECT count(*),sum(expected_postings) FROM costs').fetchone()
+    expected_count=db.execute('SELECT count(*) FROM c WHERE distinct_count>0').fetchone()[0]
+    expected_total=db.execute('SELECT sum(df*df) FROM f').fetchone()[0]
+    if count!=expected_count or total!=expected_total:
+        raise ValueError('Partitioned column costs do not reconcile')
+    return {'method':'complete value hash partitions','partitions':partitions,
+            'memberships':observed_memberships,'vocabulary':observed_values,
+            'nonempty_columns':count,'sum_expected_postings':total}
+
+
 def index_statistics(client, source, manifest):
     identities=load_indexes(source,manifest)
     output={}
@@ -176,8 +226,10 @@ def build(source, output, url, *, allow_fixture=False):
                 db.read_parquet(str(source/f'{name}.parquet')).create_view(view)
             progress('Recompute full distributions and issue counts')
             overview,issues=overview_aggregates(db,manifest)
+            cost_audit=partitioned_costs(db,work)
             progress('Recompute complete deepening aggregates')
-            deep=snapshot_aggregates(db,manifest,coordinates_verified=True)
+            deep=snapshot_aggregates(db,manifest,coordinates_verified=True,costs_precomputed=True)
+            deep['cost_audit']=cost_audit
             expected_populations={'rows_per_table':deep['totals']['accepted_tables'],
                 'columns_per_table':deep['totals']['accepted_tables'],
                 'nulls_per_table':deep['totals']['accepted_tables'],
@@ -207,7 +259,8 @@ def build(source, output, url, *, allow_fixture=False):
                 verified=VerifiedSession(session,checked.store,float('inf'))
                 # Value-level diagnostics; not selected column queries or a benchmark.
                 candidates=[overview['top_values'][0]]
-                candidates+=rows(db,'SELECT value,df document_frequency FROM f WHERE df IN (1,10,100) QUALIFY row_number() OVER(PARTITION BY df ORDER BY value)=1 ORDER BY df')
+                for frequency in (1,10,100):
+                    candidates+=rows(db,f'SELECT value,df document_frequency FROM f WHERE df={frequency} ORDER BY value LIMIT 1')
                 for item in candidates:
                     tick=time.perf_counter()
                     actual=sum(len(page) for page in verified.posting_pages(item['value']))
@@ -216,14 +269,21 @@ def build(source, output, url, *, allow_fixture=False):
                     top_probes.append({'value':item['value'],'expected':item['document_frequency'],
                                        'observed':actual,'seconds':time.perf_counter()-tick})
             deep['index_value_probes']={'measurements':top_probes,'metrics':vars(metrics),
-                'population':'4 deterministic value-level diagnostics, full posting reads',
+                'population':f'{len(top_probes)} deterministic value-level diagnostics, full posting reads',
                 'cache':'uncontrolled, one pass; diagnostic timings, not a latency benchmark'}
             # Logical contributions for suggestions, no candidate eligibility claims.
             contributions=[]
-            for probe in deep['screening_suggestions']:
-                values=rows(db,'''SELECT q.value,f.df FROM c,unnest(c.values) q(value)
-                    JOIN f USING(value) WHERE c.column_id=? ORDER BY f.df DESC,q.value LIMIT 10'''.replace('c.column_id=?',"c.column_id='"+probe['column_id'].replace("'","''")+"'"))
-                contributions.append({'column_id':probe['column_id'],'expected_postings':probe['expected_postings'],'top_values':values})
+            selected=[probe['column_id'] for probe in deep['screening_suggestions']]
+            if selected:
+                marks=','.join('?' for _ in selected)
+                db.execute(f'''CREATE TEMP TABLE suggestion_values AS SELECT column_id,
+                    unnest(values) AS value FROM c WHERE column_id IN ({marks})''',selected)
+                value_rows=rows(db,'''SELECT s.column_id,s.value,f.df FROM suggestion_values s
+                    JOIN f USING(value) QUALIFY row_number() OVER(PARTITION BY s.column_id
+                    ORDER BY f.df DESC,s.value)<=10 ORDER BY s.column_id,f.df DESC,s.value''')
+                for probe in deep['screening_suggestions']:
+                    values=[{'value':item['value'],'df':item['df']} for item in value_rows if item['column_id']==probe['column_id']]
+                    contributions.append({'column_id':probe['column_id'],'expected_postings':probe['expected_postings'],'top_values':values})
             deep['expected_probe_contributions']=contributions
         after=index_statistics(client,source,manifest)
         if any(before[role]['uuid']!=after[role]['uuid'] for role in before):

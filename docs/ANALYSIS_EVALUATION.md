@@ -7,11 +7,11 @@ lessicale. UI e motore lessicale restano invariati. [Progetto backend](INITIAL_S
 ## Priorità corrente: tutte le statistiche da zero
 
 La nuova campagna ricalcola full e deepening insieme, compresi G01–G07, in
-`results/analysis/analisi-full-02-20261211/`. Usa esclusivamente i Parquet e i
+`results/analysis/analisi-full-02-20261211-r02/`. Usa esclusivamente i Parquet e i
 due indici di `analisi-full-02`: nessun aggregato precedente viene riutilizzato.
 
 ```powershell
-.\.venv\Scripts\python.exe -m analysis.statistics.full_snapshot data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --output results/analysis/analisi-full-02-20261211
+.\.venv\Scripts\python.exe -m analysis.statistics.full_snapshot data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --output results/analysis/analisi-full-02-20261211-r02
 ```
 
 La cartella raccoglie aggregati JSON, PNG/SVG, galleria e manifest con hash e

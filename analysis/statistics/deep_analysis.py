@@ -85,7 +85,8 @@ def rows(db, sql):
     return [dict(zip(names, row)) for row in cursor.fetchall()]
 
 
-def snapshot_aggregates(db, manifest, *, seed=42, per_stratum=2, coordinates_verified=False):
+def snapshot_aggregates(db, manifest, *, seed=42, per_stratum=2, coordinates_verified=False,
+                        costs_precomputed=False):
     """Aggregate bounded outputs in DuckDB; caller supplies r/t/c/x/f views."""
     totals = rows(db, '''SELECT count(*) input_lines, count(*) FILTER(WHERE accepted) accepted_tables,
         count(*) FILTER(WHERE NOT accepted) rejected_tables FROM r''')[0]
@@ -191,9 +192,10 @@ def snapshot_aggregates(db, manifest, *, seed=42, per_stratum=2, coordinates_ver
         count(*) FILTER(WHERE link.link_blue=false) red_links
     FROM links LEFT JOIN targets ON link_article(link.href)=targets.article''')[0])
     # Suggestions are NOT eligible campaign queries: candidate counts require complete search reads.
-    db.execute('''CREATE TEMP TABLE costs AS SELECT c.column_id,c.table_id,c.distinct_count,
-        coalesce(sum(f.df),0)::BIGINT expected_postings FROM c,
-        unnest(c.values) AS q(value) LEFT JOIN f USING(value) GROUP BY ALL''')
+    if not costs_precomputed:
+        db.execute('''CREATE TEMP TABLE costs AS SELECT c.column_id,c.table_id,c.distinct_count,
+            coalesce(sum(f.df),0)::BIGINT expected_postings FROM c,
+            unnest(c.values) AS q(value) LEFT JOIN f USING(value) GROUP BY ALL''')
     if db.execute('SELECT coalesce(sum(expected_postings),0) FROM costs').fetchone()[0] != db.execute(
             'SELECT coalesce(sum(df*df),0) FROM f').fetchone()[0]:
         raise ValueError('Expected posting costs do not reconcile')

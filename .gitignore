@@ -41,3 +41,4 @@ __pycache__/
 # Scratch and large derived data from the unified current-snapshot analysis.
 /results/analysis/**/_work/
 /results/analysis/**/*.parquet
+/results/analysis/**/INCOMPLETE.txt

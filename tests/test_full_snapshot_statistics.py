@@ -5,7 +5,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from analysis.statistics.full_snapshot import coordinate_audit, overview_aggregates
+from analysis.statistics.full_snapshot import coordinate_audit, overview_aggregates, partitioned_costs
 
 
 def test_current_snapshot_distributions_have_independent_expected_counts():
@@ -37,3 +37,15 @@ def test_partitioned_coordinate_audit_rejects_duplicate_rows(tmp_path):
         {'table_id':'a','column_index':0,'row_index':0}]),source/'cells.parquet')
     with pytest.raises(ValueError,match='Duplicate cell coordinates'):
         coordinate_audit(source,tmp_path/'scratch',partitions=2)
+
+
+def test_partitioned_costs_match_manual_full_membership_sums(tmp_path):
+    with duckdb.connect() as db:
+        db.execute('CREATE TABLE c(column_id VARCHAR,table_id VARCHAR,distinct_count BIGINT,values VARCHAR[])')
+        db.execute("INSERT INTO c VALUES ('a:0','a',2,['x','y']),('a:1','a',1,['x']),('b:0','b',0,[])")
+        db.execute('CREATE TABLE f(value VARCHAR,df BIGINT)')
+        db.execute("INSERT INTO f VALUES ('x',2),('y',1)")
+        result=partitioned_costs(db,tmp_path/'scratch',partitions=4)
+        assert db.execute('SELECT column_id,expected_postings FROM costs ORDER BY column_id').fetchall()==[('a:0',3),('a:1',2)]
+    assert result['memberships']==3 and result['vocabulary']==2
+    assert result['sum_expected_postings']==5

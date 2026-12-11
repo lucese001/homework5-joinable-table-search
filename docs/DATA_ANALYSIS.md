@@ -4,12 +4,12 @@
 
 Rigenerare full e deepening insieme, esclusivamente dai sei Parquet e dai due
 indici verificati di `analisi-full-02`. Destinazione unica:
-`results/analysis/analisi-full-02-20261211/`. Nessuna lettura di vecchi Parquet,
+`results/analysis/analisi-full-02-20261211-r02/`. Nessuna lettura di vecchi Parquet,
 statistiche o report. Anche G01–G07 vengono ricalcolati. Manifest finale con
 hash degli input e degli output, UUID degli indici, popolazioni e metodi.
 
 ```powershell
-.\.venv\Scripts\python.exe -m analysis.statistics.full_snapshot data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --output results/analysis/analisi-full-02-20261211
+.\.venv\Scripts\python.exe -m analysis.statistics.full_snapshot data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --output results/analysis/analisi-full-02-20261211-r02
 ```
 
 Le descrittive sono full; le letture diagnostiche di singoli valori dagli
