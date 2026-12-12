@@ -168,27 +168,8 @@ class Snapshot:
         """Bound the screening workload; one source/table, balanced across 9 strata."""
         if type(limit) is not int or limit < 1:
             raise ValueError('Screening limit must be positive')
-        with duckdb.connect(config={'memory_limit': '512MB', 'threads': '2'}) as db:
-            for name in ('columns', 'catalog', 'frequencies'):
-                db.read_parquet(str(self.path / f'{name}.parquet')).create_view(name)
-            result = db.execute('''WITH costs AS (
-                SELECT c.column_id,c.table_id,c.distinct_count,sum(f.df)::BIGINT expected_postings
-                FROM columns c,unnest(c.values) q(value) JOIN frequencies f USING(value) GROUP BY ALL
-            ), one_per_table AS (
-                SELECT * FROM costs QUALIFY row_number() OVER(PARTITION BY table_id
-                ORDER BY sha256(? || ':' || column_id),column_id)=1
-            ), bands AS (
-                SELECT *, CASE WHEN distinct_count<=5 THEN '1-5' WHEN distinct_count<=20
-                THEN '6-20' ELSE '21+' END cardinality_band,
-                CASE WHEN expected_postings<=100 THEN '1-100' WHEN expected_postings<=10000
-                THEN '101-10000' ELSE '10001+' END cost_band FROM one_per_table
-            ), ranked AS (
-                SELECT *,row_number() OVER(PARTITION BY cardinality_band,cost_band
-                ORDER BY sha256(? || ':' || column_id),column_id) turn FROM bands
-            ) SELECT r.*,t.source,t.reference_context FROM ranked r JOIN catalog t USING(table_id)
-              ORDER BY turn,cardinality_band,cost_band,column_id LIMIT ?''', [str(seed), str(seed), limit])
-            names = [c[0] for c in result.description]
-            return [dict(zip(names, row)) for row in result.fetchall()]
+        from experiments.ai_source_pool import source_pool
+        return source_pool(self.path,limit,seed)
 
 
 def verify_descriptions(snapshot, directory):

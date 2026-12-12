@@ -145,3 +145,24 @@ coerente con l'anteprima esistente. Nessuna chiave viene confermata dal plotter.
 In futuro estendere il pool con candidati semantici e metadati, conservare
 query e rubriche, giudicare i nuovi candidati e ricalcolare tutti i sistemi
 sulle stesse qrels estese. Conservare separatamente i report originali.
+
+## Esecuzione milestone 4 · 12 dicembre 2026
+
+Snapshot full: `analisi-full-02`, indice fisico `exact` verificato sulla porta
+9220. Frame iniziale di 600 colonne, massimo una per tabella; regole di
+selezione e stratificazione invariate. Il calcolo dei costi e della scelta
+per tabella usa partizioni complete per rispettare il limite di 512 MB.
+
+Parametri di trasporto espliciti: pagina da 4.000 documenti, batch di 16
+termini tramite l'adattatore già esistente, timeout di 900 secondi per query.
+Le letture restano complete; un timeout interrompe la preparazione, senza
+trattare la query come negativa. Questi parametri vengono congelati nella
+configurazione e riusati dalla misura futura. Non cambia il motore lessicale.
+
+Lo screening salva un checkpoint atomico per ogni query completata, vincolato
+a hash dello snapshot, UUID dell'indice, configurazione, codice e frame.
+Le schede definitive vengono pubblicate soltanto al termine dello screening.
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.ai_campaign prepare data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --screening-limit 600 --page-size 4000 --batch-size 16 --query-timeout 900 --screening-checkpoint results/benchmarks/raw/ai-chat/checkpoints/screening-full-20261212 --output results/benchmarks/raw/ai-chat/campaign-full-20261212
+```

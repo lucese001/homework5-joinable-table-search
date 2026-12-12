@@ -151,6 +151,18 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(load(self.campaign/'queries.json'), load(other/'queries.json'))
         self.assertEqual(checked_bundle(self.campaign)['campaign_id'], checked_bundle(other)['campaign_id'])
 
+    def test_screening_checkpoint_resumes_without_repeating_posting_reads(self):
+        first=self.root/'checkpoint-first';second=self.root/'checkpoint-second'
+        checkpoint=self.root/'screening-checkpoint'
+        cfg={'pilot_queries':1,'final_queries':2,'screening_limit':24}
+        prepare(self.snapshot,self.backend,first,cfg,checkpoint=checkpoint)
+        class NoReads:
+            def snapshot(self,metrics):
+                raise AssertionError('Complete checkpoint should not re-read postings')
+        prepare(self.snapshot,NoReads(),second,cfg,checkpoint=checkpoint)
+        self.assertEqual(load(first/'queries.json'),load(second/'queries.json'))
+        self.assertEqual(checked_bundle(first)['campaign_id'],checked_bundle(second)['campaign_id'])
+
     def test_shortage_is_explicit(self):
         with self.assertRaisesRegex(ValueError, 'Insufficient'):
             prepare(self.snapshot, self.backend, self.root/'shortage',

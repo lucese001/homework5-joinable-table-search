@@ -1,6 +1,6 @@
 # Roadmap · analisi Tables e valutazione AI
 
-Aggiornamento: 11 dicembre 2026. Ordine operativo richiesto: documentare la
+Aggiornamento: 12 dicembre 2026. Ordine operativo richiesto: documentare la
 roadmap, creare un branch del repository GitHub, generare e validare i sei Parquet.
 
 **Nuova priorità:** rigenerare da zero tutte le statistiche full e deepening,
@@ -66,7 +66,6 @@ Il manifest `indexes.json` resta accanto ai Parquet; nessuna attivazione.
   per valore e per colonna, mantenendo DuckDB a 512 MB.
 - [x] Pubblicare **20 grafici PNG/SVG**, aggregati JSON e manifest nella
   [cartella unica](../results/analysis/analisi-full-02-20261211-r03/index.html).
-- [ ] Dopo gli esperimenti, aggiungere costo osservato e utilità del join.
 
 Completamento: aggregati e figure riconciliati, con popolazione, unità,
 denominatore, snapshot e limiti. [Matrice e comandi](ANALYSIS_EVALUATION.md).
@@ -77,7 +76,6 @@ diagnostici con letture complete; non sostituiscono le 10 query pilot e 50 final
 
 - [x] Distinguere ricerca nel catalogo V2 e home HTTP BM25.
 - [x] Documentare criticità, contratto proposto e confronti di adozione.
-- [ ] Validare le ipotesi su richieste annotate della home quando disponibili.
 
 Il prodotto di questa milestone è il [progetto](INITIAL_SEARCH_DESIGN.md),
 senza modifiche a UI o motore lessicale. La valutazione della home è distinta

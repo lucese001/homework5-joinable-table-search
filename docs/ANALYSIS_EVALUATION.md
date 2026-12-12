@@ -85,6 +85,9 @@ di risposta in una directory distinta, un file per risposta; non duplicare
 giudizi in file diversi. Dopo il pilot usare i pacchetti finali con la procedura
 congelata. Le risposte finali non servono a scegliere la rubrica.
 
+Per il full corrente usare i parametri e il checkpoint registrati in
+[esecuzione milestone 4](AI_EVALUATION.md#esecuzione-milestone-4--12-dicembre-2026).
+
 ## 4. Importare e rileggere i giudizi
 
 ```powershell

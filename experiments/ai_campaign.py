@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 import statistics
 import time
+from uuid import uuid4
 
 from experiments.ai_common import (Snapshot, article_key, bundle, canonical, checked_bundle,
                                    fingerprint, load, safe_output, sha, write)
@@ -101,7 +102,38 @@ def packets(stage, campaign_id, pairs, selected, prefix):
                         + '\n```\n', encoding='utf-8')
 
 
-def prepare(snapshot, backend, output, config=None, index_identity=None, validate_index=None):
+class ScreeningCheckpoint:
+    def __init__(self,path,identity):
+        self.path=Path(path)
+        if self.path.exists():
+            if load(self.path/'manifest.json')!=identity:
+                raise ValueError('Screening checkpoint belongs to another snapshot/config/frame/code')
+        else:
+            self.path.mkdir(parents=True)
+            write(self.path/'manifest.json',identity)
+        self.records=[]
+        files=sorted(self.path.glob('[0-9]*.json'))
+        for number,path in enumerate(files,1):
+            if path.name!=f'{number:06}.json':
+                raise ValueError('Missing or unordered screening checkpoint record')
+            item=load(path)
+            if fingerprint(item['record'])!=item['sha256']:
+                raise ValueError('Changed screening checkpoint record')
+            self.records.append(item['record'])
+
+    def append(self,record):
+        number=len(self.records)+1
+        target=self.path/f'{number:06}.json'
+        if target.exists():
+            raise FileExistsError('Never overwrite a screening record')
+        pending=self.path/f'.{number:06}.{uuid4().hex}.tmp'
+        write(pending,{'record':record,'sha256':fingerprint(record)})
+        pending.rename(target)
+        self.records.append(record)
+
+
+def prepare(snapshot, backend, output, config=None, index_identity=None, validate_index=None,
+            checkpoint=None):
     safe_output(output, [snapshot.path])
     cfg = DEFAULTS | (config or {})
     for name in ('pilot_queries', 'final_queries', 'screening_limit', 'minimum_candidates', 'pool_depth'):
@@ -112,10 +144,32 @@ def prepare(snapshot, backend, output, config=None, index_identity=None, validat
     if cfg['pilot_queries'] + cfg['final_queries'] > cfg['screening_limit']:
         raise ValueError('Screening limit is smaller than requested query count')
     candidates = snapshot.source_pool(cfg['screening_limit'], cfg['seed'])
+    cache=None
+    if checkpoint:
+        path=Path(checkpoint).resolve()
+        protected=(snapshot.path.resolve(),Path(output).resolve())
+        if any(path==p or p in path.parents or path in p.parents for p in protected):
+            raise ValueError('Checkpoint must be separate from inputs and final output')
+        cache=ScreeningCheckpoint(path,{'kind':'complete-screening-checkpoint-v1',
+            'snapshot_sha256':snapshot.identity,'config':cfg,'index_identity':index_identity,
+            'frame_sha256':fingerprint(candidates),'code_sha256':{
+                p.name:sha(p) for p in (Path(__file__),Path(__file__).with_name('ai_common.py'),
+                                      Path(__file__).with_name('ai_source_pool.py'))}})
+        if len(cache.records)>len(candidates):
+            raise ValueError('Checkpoint exceeds screening frame')
+        print(f'Screening frame ready: {len(candidates)} sources; resume {len(cache.records)}',flush=True)
     screened, eligible = [], []
     # Complete reads are required even for candidates that fail eligibility.
     for number, row in enumerate(candidates, 1):
         snapshot.guard()
+        if cache and number<=len(cache.records):
+            saved=cache.records[number-1]
+            if saved['screening']['column_id']!=row['column_id']:
+                raise ValueError('Checkpoint source order changed')
+            screened.append(saved['screening'])
+            if saved['eligible'] is not None:
+                eligible.append(saved['eligible'])
+            continue
         column = snapshot.store.column(row['column_id'])
         values = snapshot.store.distinct(column)
         excluded = snapshot.excluded(row['table_id'])
@@ -136,8 +190,10 @@ def prepare(snapshot, backend, output, config=None, index_identity=None, validat
                                        'hits': [asdict(h) for h in result.hits],
                                        'metrics': result.metrics.to_dict() | trace,
                                        'article_group': article_key(row['source'], row['reference_context'], row['table_id'])})
-        if number % 10 == 0:
-            print(f'Screened {number}/{len(candidates)}; eligible {len(eligible)}', flush=True)
+        if cache:
+            cache.append({'screening':record,'eligible':eligible[-1] if record['eligible'] else None})
+        print(f'Screened {number}/{len(candidates)}; eligible {len(eligible)}; '
+              f'candidates {record["candidate_count"]}; postings {volume}',flush=True)
     # Select once from eligibility only, never from AI labels or outcome quality.
     pilot = list(round_robin(eligible, cfg['seed']))[:cfg['pilot_queries']]
     groups = {r['article_group'] for r in pilot}
@@ -310,8 +366,12 @@ def main():
         cmd.add_argument('snapshot', type=Path)
         cmd.add_argument('--url', required=True)
         cmd.add_argument('--output', type=Path, required=True)
+        cmd.add_argument('--page-size',type=int)
+        cmd.add_argument('--batch-size',type=int)
+        cmd.add_argument('--query-timeout',type=float)
         if action == 'prepare':
             cmd.add_argument('--screening-limit', type=int, default=600)
+            cmd.add_argument('--screening-checkpoint',type=Path)
         else:
             cmd.add_argument('--campaign', type=Path, required=True)
             cmd.add_argument('--split', choices=('pilot', 'final'), default='pilot')
@@ -322,12 +382,25 @@ def main():
     with Snapshot(args.snapshot) as snapshot, client_for(args.url) as client:
         identity = load_indexes(snapshot.path, snapshot.manifest)['exact']
         verify_role(client, snapshot.manifest, 'exact', identity)
-        backend = VerifiedBackend(client, identity, snapshot.store, page_size=1000, batch_size=1)
+        options={'page_size':1000,'batch_size':1,'query_timeout_seconds':30}
+        saved=None
+        if args.action=='measure':
+            saved=checked_bundle(args.campaign)
+            options.update(saved['config'].get('backend_options',{}))
+        requested={'page_size':args.page_size,'batch_size':args.batch_size,
+                   'query_timeout_seconds':args.query_timeout}
+        options.update({key:value for key,value in requested.items() if value is not None})
+        if not math.isfinite(options['query_timeout_seconds']) or options['query_timeout_seconds']<=0:
+            raise ValueError('Query timeout must be a positive finite duration')
+        if saved and saved['config'].get('backend_options',options)!=options:
+            raise ValueError('Measurement backend options differ from frozen campaign')
+        backend = VerifiedBackend(client, identity, snapshot.store, page_size=options['page_size'],
+                                  batch_size=options['batch_size'],timeout=options['query_timeout_seconds'])
         check = lambda: verify_role(client, snapshot.manifest, 'exact', identity)
         if args.action == 'prepare':
-            prepare(snapshot, backend, args.output, {'screening_limit': args.screening_limit}, identity, check)
+            prepare(snapshot, backend, args.output, {'screening_limit': args.screening_limit,
+                    'backend_options':options}, identity, check, checkpoint=args.screening_checkpoint)
         else:
-            saved = checked_bundle(args.campaign)
             if saved['index_identity'] != identity:
                 raise ValueError('Index identity differs from frozen campaign')
             measure(args.campaign, snapshot, backend, args.output, split=args.split,
