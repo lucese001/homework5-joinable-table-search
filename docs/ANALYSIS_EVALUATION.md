@@ -31,9 +31,9 @@ La tabella distingue gli strumenti disponibili dalle evidenze ancora da produrre
 | Milestone | Disponibile | Evidenza ancora necessaria |
 |---|---|---|
 | 1 · Input | Raw e hash verificati; branch dedicato; sei Parquet validati su fixture, campione e full recuperato con audit esatto. | Completata; indici separati verificati, generazione non attivata. |
-| 2 · Analisi | Full e deepening rigenerati: 20 grafici, aggregati e indici verificati. | Campagna di latenza delle query e chiavi confermate per il join. |
-| 3 · Backend iniziale | Diagnosi dei due percorsi, contratto proposto e confronti di adozione. | Implementazione futura del proprietario del backend e campagna della home. |
-| 4 · Query e schede | Screening completo, 10 pilot/50 finali, pacchetti ciechi e importazione verificata. | Ricerca sul corpus e congelamento; indice full compatibile ora disponibile. |
+| 2 · Analisi | Full e deepening rigenerati: 20 grafici, aggregati e indici verificati. | Completata per il perimetro richiesto. |
+| 3 · Backend iniziale | Diagnosi dei due percorsi, contratto proposto e confronti di adozione. | Completata come progetto; nessuna campagna home prevista. |
+| 4 · Query e schede | Screening full di 600 colonne, 10 pilot/50 finali, 1.200 coppie e schede cieche congelate. | Completata; giudizi e misure successive appartengono alla milestone 5. |
 | 5 · Valutazione | Metriche, audit, misure e grafici; fixture offline. | Giudizi dell'altra chat, audit ed esecuzioni sul corpus. |
 
 ## Matrice requisito → evidenza corrente
@@ -68,25 +68,24 @@ letture diagnostiche non sono benchmark della ricerca e non misurano ranking,
 recall o pertinenza. I contatori esposti riguardano il trasporto effettivamente
 misurato e le posting osservate.
 
-## 3. Congelare la campagna lessicale
+## 3. Query congelate e consegna
 
-Usare l'Elasticsearch contenente l'indice della stessa generazione. Il comando
-verifica UUID, mapping, provenienza e immutabilità. Lo screening legge posting
-complete e può essere costoso; il limite iniziale esplicito è 600 fonti.
+La campagna full è già congelata; non rigenerarla sulla stessa destinazione.
+I parametri di trasporto e i checkpoint della preparazione sono descritti nel
+[protocollo](AI_EVALUATION.md). Per proseguire:
 
 ```powershell
-$mentorCampaign = 'results/benchmarks/raw/ai-chat/campaign-01'
 $mentorSnapshot = 'data/processed/lexical/analisi-full-02'
-.\.venv\Scripts\python.exe -m experiments.ai_campaign prepare $mentorSnapshot --url http://127.0.0.1:9220 --screening-limit 600 --output $mentorCampaign
+$mentorCampaign = 'results/benchmarks/raw/ai-chat/campaign-full-20261212'
+$mentorHandoff = 'results/benchmarks/raw/ai-chat/handoff-full-20261212'
 ```
 
-Inviare all'altra chat soltanto `packets/pilot-*.md` all'inizio. Salvare i JSON
-di risposta in una directory distinta, un file per risposta; non duplicare
-giudizi in file diversi. Dopo il pilot usare i pacchetti finali con la procedura
-congelata. Le risposte finali non servono a scegliere la rubrica.
+Inviare le schede di `pilot-packets.zip` per prime, una per volta. Conservare
+ogni JSON originale in una directory di risposte separata. Dopo il pilot
+usare `final-packets.zip` con la procedura congelata; non usare il finale
+per cambiare la rubrica. Nessun giudizio è già presente nei pacchetti.
 
-Per il full corrente usare i parametri e il checkpoint registrati in
-[esecuzione milestone 4](AI_EVALUATION.md#esecuzione-milestone-4--12-dicembre-2026).
+[Esito della milestone 4](../results/validation/ai-milestone4-summary-20261212.json).
 
 ## 4. Importare e rileggere i giudizi
 

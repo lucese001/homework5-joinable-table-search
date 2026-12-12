@@ -1,9 +1,9 @@
 # Roadmap · analisi Tables e valutazione AI
 
-Aggiornamento: 12 dicembre 2026. Ordine operativo richiesto: documentare la
-roadmap, creare un branch del repository GitHub, generare e validare i sei Parquet.
+Aggiornamento: 12 dicembre 2026. Milestone 1–4 completate nel perimetro corrente;
+restano i giudizi esterni e la valutazione della milestone 5.
 
-**Nuova priorità:** rigenerare da zero tutte le statistiche full e deepening,
+**Analisi statistica completata:** rigenerate da zero tutte le statistiche full e deepening,
 compresi G01–G07, in `results/analysis/analisi-full-02-20261211-r03/`.
 Unici input: sei Parquet di `analisi-full-02`, relativi manifest e i due indici
 Elasticsearch della stessa generazione. Nessun report storico, altro Parquet
@@ -78,20 +78,23 @@ diagnostici con letture complete; non sostituiscono le 10 query pilot e 50 final
 - [x] Documentare criticità, contratto proposto e confronti di adozione.
 
 Il prodotto di questa milestone è il [progetto](INITIAL_SEARCH_DESIGN.md),
-senza modifiche a UI o motore lessicale. La valutazione della home è distinta
-da quella delle coppie di colonne.
+senza modifiche a UI o motore lessicale.
 
 ## 4. Query e schede per l'altra chat
 
 - [x] Implementare selezione deterministica, schede cieche e importazione.
-- [ ] Sull’indice full ora verificato selezionare **10 query pilot e 50 finali**,
+- [x] Sull’indice full ora verificato selezionare **10 query pilot e 50 finali**,
   seed 42, almeno **20 candidati esterni** e overlap positivo.
-- [ ] Separare pilot/finale per provenienza, massimo una query per tabella,
+- [x] Separare pilot/finale per provenienza, massimo una query per tabella,
   stratificare per cardinalità e costo; non selezionare in base ai giudizi AI.
-- [ ] Congelare top-20, configurazione, evidenze, ID e hash; esportare schede.
+- [x] Congelare top-20, configurazione, evidenze, ID e hash; esportare schede.
 
-Completamento: 60 query reali congelate e fino a 1.200 coppie da giudicare.
-Le 60 query finora verificate appartengono soltanto a fixture sintetiche.
+Completata: **60 query reali congelate**, **1.200 coppie** (200 pilot e 1.000 finali).
+Screening completo di 600 colonne: 445 ammissibili.
+Minimo fra le selezionate: 20 candidati esterni; nessun gruppo
+di provenienza condiviso fra pilot e finale. Schede cieche e ZIP separati pronti.
+[Esito e hash](../results/validation/ai-milestone4-summary-20261212.json) ·
+[Consegna all’altra chat](AI_EVALUATION.md#campagna-full-congelata--12-dicembre-2026).
 
 ## 5. Valutazione e pubblicazione
 
@@ -114,11 +117,12 @@ UI, motore lessicale e componenti estranei per il merge dei due fork. Dati e
 artefatti pesanti restano fuori da Git. Nessun lavoro su BiColumns.
 
 29 test mirati superati su fixture; strumenti verificati anche sul caso 10+50.
-Suite offline finale nel checkout Git: **292 superati, 6 integrazioni deselezionate**,
+Suite offline finale nel checkout Git: **295 superati, 6 integrazioni deselezionate**,
 inclusi audit e costi partizionati, attesi indipendenti ed equivalenza degli aggregati.
 Una prova di integrazione lessicale separata è passata su Elasticsearch.
 La verifica pre-build precedente ne contava 285.
 [Verifica pre-build](../results/validation/analysis-prebuild-summary-20261211.json)
 · [Verifica campione](../results/validation/analysis-sample-summary-20261211.json).
-La campagna di query pilot/finale e i giudizi AI non sono ancora stati eseguiti.
+Le query e le schede pilot/finali sono congelate. Restano i giudizi dell’altra
+chat e le misure della milestone 5; nessuna etichetta è stata inventata.
 [Validazione della nuova analisi](../results/analysis/analisi-full-02-20261211-r03/validation.json).

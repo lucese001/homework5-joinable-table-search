@@ -1,0 +1,175 @@
+{
+  "created_at_utc": "2026-12-12T01:10:46.819626+00:00",
+  "status": "passed",
+  "milestone": 4,
+  "generation": "analisi-full-02",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "campaign_id": "87dfeb7a4e7e5ab56ca1d5f762357b5aff36926ab766f091e1d3afc85cc429eb",
+  "campaign_path": "results/benchmarks/raw/ai-chat/campaign-full-20261212",
+  "campaign_manifest_sha256": "4e3740e3d7cb73206679816452f6fc5115e449b390f7dd261d651f790792daca",
+  "handoff_path": "results/benchmarks/raw/ai-chat/handoff-full-20261212",
+  "handoff_manifest_sha256": "3ed6f9d4999a97fef3e0c6697574f5fe2d3c14f8e699f66c5089d921ac0bb343",
+  "index": {
+    "name": "mentor-lexical-analisi-full-02-exact",
+    "uuid": "4wScrFdIQSKXVMJv9zSBhw"
+  },
+  "configuration": {
+    "version": "mentor-ai-chat-v1",
+    "seed": 42,
+    "pilot_queries": 10,
+    "final_queries": 50,
+    "minimum_candidates": 20,
+    "pool_depth": 20,
+    "screening_limit": 600,
+    "grouping": "article-key-v1",
+    "exclusion": "entire-source-table",
+    "cardinality_bands": [
+      "1-5",
+      "6-20",
+      "21+"
+    ],
+    "cost_bands": [
+      "1-100",
+      "101-10000",
+      "10001+"
+    ],
+    "packet_pairs": 20,
+    "backend_options": {
+      "page_size": 4000,
+      "batch_size": 16,
+      "query_timeout_seconds": 900.0
+    }
+  },
+  "screening": {
+    "complete_queries": 600,
+    "eligible_queries": 445
+  },
+  "selected": {
+    "pilot": 10,
+    "final": 50,
+    "unique_source_tables": 60,
+    "pairs": 1200,
+    "minimum_external_candidates": 20,
+    "maximum_external_candidates": 358846,
+    "pilot_article_groups": 10,
+    "final_article_groups": 50,
+    "shared_article_groups": 0
+  },
+  "strata": [
+    {
+      "cardinality_band": "1-5",
+      "cost_band": "1-100",
+      "screened": 67,
+      "eligible": 15,
+      "pilot": 2,
+      "final": 6
+    },
+    {
+      "cardinality_band": "1-5",
+      "cost_band": "101-10000",
+      "screened": 67,
+      "eligible": 67,
+      "pilot": 1,
+      "final": 6
+    },
+    {
+      "cardinality_band": "1-5",
+      "cost_band": "10001+",
+      "screened": 67,
+      "eligible": 67,
+      "pilot": 1,
+      "final": 6
+    },
+    {
+      "cardinality_band": "6-20",
+      "cost_band": "1-100",
+      "screened": 66,
+      "eligible": 18,
+      "pilot": 1,
+      "final": 5
+    },
+    {
+      "cardinality_band": "6-20",
+      "cost_band": "101-10000",
+      "screened": 66,
+      "eligible": 66,
+      "pilot": 1,
+      "final": 5
+    },
+    {
+      "cardinality_band": "6-20",
+      "cost_band": "10001+",
+      "screened": 66,
+      "eligible": 66,
+      "pilot": 1,
+      "final": 5
+    },
+    {
+      "cardinality_band": "21+",
+      "cost_band": "1-100",
+      "screened": 67,
+      "eligible": 16,
+      "pilot": 1,
+      "final": 6
+    },
+    {
+      "cardinality_band": "21+",
+      "cost_band": "101-10000",
+      "screened": 67,
+      "eligible": 63,
+      "pilot": 1,
+      "final": 5
+    },
+    {
+      "cardinality_band": "21+",
+      "cost_band": "10001+",
+      "screened": 67,
+      "eligible": 67,
+      "pilot": 1,
+      "final": 6
+    }
+  ],
+  "archives": {
+    "pilot": {
+      "path": "results/benchmarks/raw/ai-chat/handoff-full-20261212/pilot-packets.zip",
+      "bytes": 86397,
+      "sha256": "ff1732c84728cafd645273499fb87fade036c1803dc9f9929a6f60a433abe0a0"
+    },
+    "final": {
+      "path": "results/benchmarks/raw/ai-chat/handoff-full-20261212/final-packets.zip",
+      "bytes": 549503,
+      "sha256": "eff9344d938923d353b8de5a32be352b26533c160c1d22219f8c26bf189c8735"
+    }
+  },
+  "packet_counts": {
+    "pilot": 10,
+    "final": 50
+  },
+  "checks": [
+    "frozen bundle hashes",
+    "600 complete positive-overlap candidate enumerations",
+    "frame hash and independent deterministic round-robin selection replay",
+    "60 unique source tables and disjoint split provenance groups",
+    "all 1200 pair overlaps recomputed from current Parquet distinct values",
+    "all original evidence recomputed from current snapshot",
+    "deterministic ordered top-20 and complete expected posting volumes",
+    "all 60 blind packet payloads and ZIP hashes verified"
+  ],
+  "offline_tests": {
+    "passed": 295,
+    "integration_deselected": 6,
+    "junit_sha256": "5afd94c52b78e68bc176fac3c3ca9239df336747888a186a0756835aee910273"
+  },
+  "real_sample_preflight": {
+    "screened": 60,
+    "eligible": 25,
+    "checked_queries": 3,
+    "oracle": "independent full enumeration of sample candidates and ordered top-20"
+  },
+  "judgments_created": 0,
+  "next": "AI judgments in the other chat; milestone 5",
+  "limitations": [
+    "Correctness over the entire full corpus with independent Brute Force remains milestone 5.",
+    "Selection-run timings are not controlled repeated latency measurements."
+  ]
+}

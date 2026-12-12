@@ -166,3 +166,29 @@ Le schede definitive vengono pubblicate soltanto al termine dello screening.
 ```powershell
 .\.venv\Scripts\python.exe -m experiments.ai_campaign prepare data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --screening-limit 600 --page-size 4000 --batch-size 16 --query-timeout 900 --screening-checkpoint results/benchmarks/raw/ai-chat/checkpoints/screening-full-20261212 --output results/benchmarks/raw/ai-chat/campaign-full-20261212
 ```
+
+## Campagna full congelata · 12 dicembre 2026
+
+La milestone 4 è completata sul corpus full: **10 query pilot e 50 finali**,
+con top-20 congelati e **1.200 coppie**. Lo screening ha letto integralmente
+le posting delle 600 colonne del frame; la soglia è rimasta 20 candidati
+esterni. Massimo una query per tabella e nessun articolo/gruppo condiviso
+fra pilot e finale. Nessun giudizio AI è stato prodotto in questa fase.
+
+- Campagna originale immutabile: `results/benchmarks/raw/ai-chat/campaign-full-20261212/`.
+- Consegna: `results/benchmarks/raw/ai-chat/handoff-full-20261212/`.
+- `pilot-packets.zip`: 10 schede Markdown, 200 coppie; iniziare da queste.
+- `final-packets.zip`: 50 schede, 1.000 coppie; usarle dopo il pilot.
+- `ISTRUZIONI.md` e `response-template.json`: istruzioni operative e intestazione JSON.
+
+Inviare una scheda per volta all’altra chat e conservare un JSON originale
+per risposta. Al giudice non vanno inviati ranking, screening o misure.
+Le schede nascondono algoritmo, rango e score; tutti gli esempi provengono
+dallo snapshot corrente e sono stati riconciliati con gli originali.
+
+I pacchetti sono artefatti locali ignorati da Git. Trasferire gli ZIP insieme
+al loro manifest; gli hash sono registrati nel
+[report di completamento](../results/validation/ai-milestone4-summary-20261212.json).
+Le etichette attese restano direct, conditional, no_match e uncertain.
+La correttezza con Brute Force sul corpus intero e le misure ripetute di
+latenza appartengono alla milestone 5.
