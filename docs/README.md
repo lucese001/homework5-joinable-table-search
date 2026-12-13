@@ -7,6 +7,8 @@ Nuovi esperimenti del 13 dicembre: [sintetico bilanciato](../results/benchmarks/
 e [due ablation lessicali](../results/benchmarks/lexical-ablation-20261213/scores-paired/report.md).
 La [diagnostica operativa](../results/benchmarks/lexical-ablation-20261213/operational/summary.json)
 separa copertura e moltiplicazione delle righe dalla rilevanza semantica.
+[PowerPoint dei risultati, 12 slide](../results/presentations/dataset-evaluation-20261213/dataset-evaluation.pptx)
+con [note e fonti](../results/presentations/dataset-evaluation-20261213/speaker-notes.md).
 
 - [Analisi del dataset: 20 grafici e aggregati](../results/analysis/analisi-full-02-20261211-r03/index.html).
 - [Metriche e colonne delle 35 query](../results/benchmarks/raw/ai-chat/query5-regraded-35-20261213/presentation/index.html#metriche).

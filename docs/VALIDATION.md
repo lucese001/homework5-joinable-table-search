@@ -28,3 +28,28 @@ L'analisi pubblicata ha manifest e riconciliazioni propri. I risultati di ricerc
 e le metriche più recenti sono immutati dalla pulizia; i controlli verificano
 anche i loro hash. Il riepilogo della pulizia è in
 `results/validation/cleanup-current-20261213.json`.
+
+## Verifica sequenziale di analisi e presentazione
+
+Riepilogo: `results/validation/analysis-sequential-20261213.json`.
+87 test offline superati, un'integrazione esclusa; `pip check` coerente.
+Le integrazioni distruttive non sono state eseguite. Le verifiche reali sono
+in sola lettura: hash dello snapshot, UUID e write block dei due indici,
+scansione streaming di tutte le colonne con riconciliazione degli 839 df delle
+query e parità esatta dei 35 ranking base congelati. I JSON originali delle
+metriche e tutti i giudizi ereditati sono preservati.
+
+Il sintetico controlla gold esaustiva, namespace incompatibili, alias espliciti,
+top-10 completi e confronto tecnico con Brute Force. Il confronto IDF registra
+separatamente uno scambio di ID dovuto ad arrotondamento floating point.
+Le ablation verificano l'esclusione dell'intera tabella sorgente e l'IDCG comune.
+Le 70 nuove letture AI sono primarie nella stessa conversazione; nessun audit
+indipendente è dichiarato completato.
+
+Il PowerPoint nativo ha 12 slide e 12 note. Un lettore indipendente ha letto e
+renderizzato tutte le slide per QA; immagini trial rimaste fuori dai risultati.
+Il file consegnato è il PPTX nativo prodotto dal generatore, senza watermark.
+Verificati integrità ZIP, confini delle forme e hash. L'automazione COM locale
+restituisce 0x80048240 anche su una fixture minima; non viene dichiarata
+un'esportazione PDF. Nessuna modifica a UI o sorgenti di produzione successiva
+al checkpoint iniziale `8b15dad`.

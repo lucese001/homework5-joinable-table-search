@@ -1,0 +1,2 @@
+# Optional authoring dependency, separate from the application environment.
+python-pptx==1.0.2

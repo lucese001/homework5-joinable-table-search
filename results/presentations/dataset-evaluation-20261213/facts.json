@@ -1,0 +1,246 @@
+{
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "corpus_totals": {
+    "input_lines": 550271,
+    "accepted_tables": 550271,
+    "rejected_tables": 0,
+    "columns": 2469387,
+    "unique_column_ids": 2469387,
+    "nonempty_columns": 2355380,
+    "empty_columns": 114007,
+    "distinct_memberships": 25174440,
+    "vocabulary": 9357185,
+    "undefined_null_fraction_tables": 0
+  },
+  "synthetic_macro": {
+    "operational": {
+      "1": {
+        "precision": 0.9166666666666666,
+        "success": 0.9166666666666666,
+        "mrr": 0.9166666666666666,
+        "ndcg": 0.9166666666666666,
+        "recall_synthetic_only": 0.057291666666666664
+      },
+      "5": {
+        "precision": 0.8166666666666668,
+        "success": 1.0,
+        "mrr": 0.9513888888888888,
+        "ndcg": 0.8447696940812977,
+        "recall_synthetic_only": 0.2552083333333333
+      },
+      "10": {
+        "precision": 0.75,
+        "success": 1.0,
+        "mrr": 0.9513888888888888,
+        "ndcg": 0.7882940298531446,
+        "recall_synthetic_only": 0.46875
+      }
+    },
+    "semantic": {
+      "1": {
+        "precision": 0.9166666666666666,
+        "success": 0.9166666666666666,
+        "mrr": 0.9166666666666666,
+        "ndcg": 0.9166666666666666,
+        "recall_synthetic_only": 0.03819444444444444
+      },
+      "5": {
+        "precision": 0.8166666666666668,
+        "success": 1.0,
+        "mrr": 0.9513888888888888,
+        "ndcg": 0.8447696940812977,
+        "recall_synthetic_only": 0.17013888888888887
+      },
+      "10": {
+        "precision": 0.75,
+        "success": 1.0,
+        "mrr": 0.9513888888888888,
+        "ndcg": 0.7882940298531446,
+        "recall_synthetic_only": 0.3125
+      }
+    }
+  },
+  "ablation_macro": {
+    "overlap_information": {
+      "1": {
+        "precision": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "5": {
+        "precision": {
+          "mean": 0.9657142857142856,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9857142857142858,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9796524158310959,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "10": {
+        "precision": {
+          "mean": 0.94,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9857142857142858,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.978416638798123,
+          "n": 35,
+          "na": 0
+        }
+      }
+    },
+    "overlap_only": {
+      "1": {
+        "precision": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9857142857142858,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "5": {
+        "precision": {
+          "mean": 0.9428571428571428,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9681655644635772,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "10": {
+        "precision": {
+          "mean": 0.9171428571428571,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.967338746644523,
+          "n": 35,
+          "na": 0
+        }
+      }
+    },
+    "information_only": {
+      "1": {
+        "precision": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "5": {
+        "precision": {
+          "mean": 0.9657142857142856,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9857142857142858,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9796524158310959,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "10": {
+        "precision": {
+          "mean": 0.94,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9857142857142858,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.978416638798123,
+          "n": 35,
+          "na": 0
+        }
+      }
+    }
+  },
+  "operational": {
+    "pairs": 350,
+    "same_table_pairs": 0,
+    "same_page_distinct_table_pairs": 19,
+    "pairs_with_row_multiplication": 156,
+    "semantic_relevant_with_row_multiplication": 151,
+    "pairs_with_nonunique_target_key": 203,
+    "left_join_expansion": {
+      "median": 1.0,
+      "p95": 3.957894736842105,
+      "max": 174.56842105263158
+    },
+    "source_row_coverage": {
+      "mean": 0.5384157395647508,
+      "median": 0.5857771260997068
+    },
+    "measurement": "complete original column cells; header rows excluded; trim case-sensitive equality",
+    "limits": "Mechanical execution properties, not semantic ground truth; 350 selected baseline pairs only."
+  },
+  "top2_cost_share": 0.6048622974130734,
+  "top2_membership_share": 0.022815522410826218,
+  "total_logical_cost": 282358835210
+}

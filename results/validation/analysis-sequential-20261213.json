@@ -1,0 +1,43 @@
+{
+  "checkpoint_pushed": "8b15dad",
+  "branch": "analysis/tables-ai-20261211",
+  "execution_order": [
+    "checkpoint commit and push",
+    "rich synthetic benchmark",
+    "same-table-excluded real ablations and operational diagnostics",
+    "native PowerPoint presentation"
+  ],
+  "synthetic": {
+    "queries": 24,
+    "columns": 1176,
+    "exhaustive_gold_pairs": 28200,
+    "minimum_external_positive_overlap_candidates": 32,
+    "p10_macro": 0.75
+  },
+  "real": {
+    "queries": 35,
+    "same_table_pairs": 0,
+    "pooled_pairs": 420,
+    "inherited_judgments": 350,
+    "new_primary_judgments": 70,
+    "baseline_p10": 0.94,
+    "overlap_only_p10": 0.9171428571428571,
+    "independent_audit": "pending; no independent new judge claimed"
+  },
+  "checks": {
+    "offline_tests_passed": 87,
+    "integration_tests_deselected": 1,
+    "pip_check": "passed",
+    "live_elasticsearch": "read-only index identity verified; full-snapshot streaming df and frozen baseline reconciliation",
+    "original_metrics_sha256_preserved": "ec745d158511c14c86c65be8007ee840adbc503eb36ef0a2d7cabd01b4faa356",
+    "frozen_bundle_hashes": "passed",
+    "production_source_and_ui": "no changes after initial checkpoint"
+  },
+  "presentation": {
+    "path": "results/presentations/dataset-evaluation-20261213/dataset-evaluation.pptx",
+    "slides": 12,
+    "native_pptx_sha256": "29304b1bf274cc1f8b0d6556afd3cc04ebdb377d01dfcb392ad51a0812a7210b",
+    "notes": 12,
+    "independent_render": "12/12 passed; trial renders are local QA only, not in the delivered PPTX"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "slides": 12,
+  "notes_slides": 12,
+  "off_slide_shapes": [],
+  "zip_integrity": "passed",
+  "independent_read_and_render": "12/12 passed, Aspose.Slides 26.12.0 evaluation renderer used only for local QA; exported trial images are not deliverables",
+  "native_pptx_sha256": "29304b1bf274cc1f8b0d6556afd3cc04ebdb377d01dfcb392ad51a0812a7210b",
+  "qa_images": {
+    ".venv\\presentation-qa-final\\slide-01.png": "fce78736dd07d6399381566b36fcd7b78de5fdae615b0d619877d915ebbb61a3",
+    ".venv\\presentation-qa-final\\slide-02.png": "5309971b9f02652a94553b349f8dbe8d4e2b9dc8622322f541fe717eaa3426b3",
+    ".venv\\presentation-qa-final\\slide-03.png": "9f57b68adb48f1ba67e96d60c77691131bd8f98e370f6cc82e2611d8fa2d127f",
+    ".venv\\presentation-qa-final\\slide-04.png": "06fc67365f95923073a09b7d9d510bf1c248d40e94f447e67072af6ebaeda621",
+    ".venv\\presentation-qa-final\\slide-05.png": "528ae7d1e2587aa708ec6ef62687a5b82ced2fada126f9cd12ffb04dc4755c00",
+    ".venv\\presentation-qa-final\\slide-06.png": "fd30071803f8bb41dba560f47a5cff04550f89bda951d2e1da490a0fa2f5a728",
+    ".venv\\presentation-qa-final\\slide-07.png": "44be97e50347cd325f7d6dacb489faa460a06c3deb1f490dd6f6c5a43314d6c7",
+    ".venv\\presentation-qa-final\\slide-08.png": "bed4c02fe0aa0eed10384229c51c818538c22ccf8bdf2b9a399c974dbcd2ff7c",
+    ".venv\\presentation-qa-final\\slide-09.png": "1831924c2cc48672734897774f517fca0bea9a5ccfe8a2738a6fe4bc061119c8",
+    ".venv\\presentation-qa-final\\slide-10.png": "0f567aad75458be3db6dc24d4fc72eeb7299cd2825d20a2e9554a7d2c2a1bc1c",
+    ".venv\\presentation-qa-final\\slide-11.png": "a5cf65ae3a325ec4839542fe2eb6861b7e4fdfdccad4446e8398ec0f479f8d7d",
+    ".venv\\presentation-qa-final\\slide-12.png": "81c7f5d2fd9da86168e69665c0042ea7eac8f59c9177d32cf7ef687f5c3ef57e"
+  },
+  "powerpoint_com": "Unavailable: HRESULT 0x80048240 also on independent minimal fixture. No PDF export claimed.",
+  "visual_review": "all 12 inspected; overlaps and tick spacing corrected; final artifacts generated directly by the UTF-8 repository builder"
+}

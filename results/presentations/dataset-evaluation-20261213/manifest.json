@@ -1,0 +1,29 @@
+{
+  "kind": "dataset-evaluation-presentation",
+  "slides": 12,
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "native_editable_text": true,
+  "sources": {
+    "results/analysis/analisi-full-02-20261211-r03/manifest.json": "30613a65b76035928ccaf3f93af22dc0787aa44d7ec3cf6e2e79c91ca0eb8cae",
+    "results/benchmarks/synthetic-rich-20261213-r02/gold/manifest.json": "c5e0f7a69bdbeda27e081d731af7879b575ebabde40c79f8f0dfb5897e01eb7d",
+    "results/benchmarks/synthetic-rich-20261213-r02/scores/manifest.json": "6f898c5fdf1c3d78541376ff1d3cb34fcac234afff4e4c28248d6f96c486d9e1",
+    "results/benchmarks/lexical-ablation-20261213/pool/manifest.json": "c92a74989a5a52fc99d4802f0fbf52f8b20d8e9c39c935e6b2a89ebaf7343562",
+    "results/benchmarks/lexical-ablation-20261213/scores-paired/manifest.json": "3b47b55e98d71b7af1eb4a6c31f78e8f1fc72ae495685329246fb41ced84a186",
+    "results/benchmarks/lexical-ablation-20261213/operational/manifest.json": "1de2d181d58e452f5752d3a411eed969739a29ec6eb16c55cde5211cba570d92"
+  },
+  "source_verification": "all six Parquets, analysis outputs and experiment bundles verified",
+  "files": {
+    "dataset-evaluation.pptx": "29304b1bf274cc1f8b0d6556afd3cc04ebdb377d01dfcb392ad51a0812a7210b",
+    "facts.json": "9264993940c2b6ca0f811546e60dd2d7147dab900169c8f6d91b9d52380bd077",
+    "outline.json": "d505e4fe2fd9a3f9a91a0652b75c607276403641c2c206a659dba5f08744d6ab",
+    "speaker-notes.md": "1bf64022e48fdda95e215ffd6ce992e6db19bb1b103448637cbb178367cd1090",
+    "charts/concentration.png": "7a829c2788a18e0522c1bf63a5ec04260d10d904e48383121aafe358ad6e212f",
+    "charts/concentration.svg": "6ae378078a13fea09af93ef1043874d3d1ac94db850a5af4921522b124ed3b9e",
+    "charts/quality.png": "3a19acba8f98db705392c42467932e3650608b3a12867a8e3413cd035c21a903",
+    "charts/quality.svg": "e85e77ec3c41d1403f652ef101a90aa04ec051234d4307f148f554281d70b3a6",
+    "charts/shape.png": "484af53db181e6f0297aca4b703e5e1e819cc781d78c563aad9c2f56c57d8485",
+    "charts/shape.svg": "03f2897eb7e3fe150040981aadd83e4d15aae92861a7b232730e5d87e0b6f291",
+    "charts/synthetic.png": "3cfb6a2aa12e6edefe103691e26e344b7f05712c1df81698aa4c9bdd7a48be5d",
+    "charts/synthetic.svg": "b5e34a9d1114a323f7b1173fd75e8470cb83abb25d163b9079cc6b6461a2b8e5"
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "slide": 1,
+    "title": "Quando due colonne sono davvero collegabili?",
+    "scope": "Dataset e valutazione",
+    "source": "Snapshot analisi-full-02 · esperimenti del 13 dicembre 2026"
+  },
+  {
+    "slide": 2,
+    "title": "Un corpus ampio, con tabelle soprattutto piccole",
+    "scope": "Corpus completo",
+    "source": "Analisi full r03 · full_summary.json e full_aggregates.json"
+  },
+  {
+    "slide": 3,
+    "title": "La mediana racconta più della sola media",
+    "scope": "Corpus completo",
+    "source": "full_aggregates.json · classi aggregate senza campionamento"
+  },
+  {
+    "slide": 4,
+    "title": "Conservare una cella e avere una chiave utile sono cose diverse",
+    "scope": "Corpus completo",
+    "source": "deepening_aggregates.json · stati fisici e key_categories"
+  },
+  {
+    "slide": 5,
+    "title": "Il motore cerca valori condivisi e ne pesa la rarità",
+    "scope": "Contratto lessicale",
+    "source": "src/search/mergelist.py · produzione invariata"
+  },
+  {
+    "slide": 6,
+    "title": "Un sintetico che mette alla prova anche i casi ordinari",
+    "scope": "Sintetico controllato",
+    "source": "synthetic-rich-20261213-r02 · gold congelata prima della ricerca"
+  },
+  {
+    "slide": 7,
+    "title": "Il lessicale funziona; le collisioni ne mostrano il confine",
+    "scope": "Sintetico controllato",
+    "source": "synthetic-rich-20261213-r02/scores/metrics.json"
+  },
+  {
+    "slide": 8,
+    "title": "Sul reale misuriamo un campione esplorativo selezionato",
+    "scope": "35 query esplorative",
+    "source": "lexical-ablation-20261213/pool · manifest e schede"
+  },
+  {
+    "slide": 9,
+    "title": "Lo spareggio IDF aiuta qui; il campione non basta a generalizzare",
+    "scope": "35 query esplorative",
+    "source": "lexical-ablation-20261213/scores-paired/metrics.json"
+  },
+  {
+    "slide": 10,
+    "title": "Due valori spiegano il 60,5% del costo teorico",
+    "scope": "Corpus completo",
+    "source": "deepening_aggregates.json · audit full delle frequenze"
+  },
+  {
+    "slide": 11,
+    "title": "Una coppia rilevante può moltiplicare le righe",
+    "scope": "350 coppie selezionate",
+    "source": "lexical-ablation-20261213/operational · conteggi completi delle celle"
+  },
+  {
+    "slide": 12,
+    "title": "Tre conclusioni supportate dai dati",
+    "scope": "Evidenze e limiti",
+    "source": "Manifest e note riproducibili allegati alla presentazione"
+  }
+]

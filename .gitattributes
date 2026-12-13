@@ -13,3 +13,4 @@ results/evaluations/**/*.svg -whitespace
 results/benchmarks/synthetic-rich-*/** -text
 results/benchmarks/lexical-ablation-*/** -text
 experiments/queries/ablation-primary-*.json -text
+results/presentations/** -text
