@@ -69,3 +69,39 @@ python -m experiments.ai_v2_columns "$currentRun/evaluation" "$newScores/scores"
 
 `mini` è il nome tecnico dello split corrente di 35 query, non un nuovo campione.
 UI e motore non vanno modificati per il lavoro sulle metriche.
+
+## Benchmark sintetico più ricco (13 dicembre 2026)
+
+Risultati correnti: `results/benchmarks/synthetic-rich-20261213-r02/`.
+Il generatore è `experiments.synthetic_rich`: 24 query, 1.176 colonne,
+28.200 coppie esterne con gold esaustiva congelata prima della ricerca.
+Sei scenari, quattro repliche: chiavi pulite, copertura parziale, rumore e
+duplicati, valori comuni, collisioni numeriche, rappresentazioni alternative.
+Per query ci sono 16 candidati direttamente compatibili e 8 alias con
+biezione esplicita, oltre a collisioni incompatibili e colonne estranee.
+Il ranking opera sull'intero universo sintetico, non su pool separati per query.
+Il minimo osservato è 32 candidati esterni con overlap positivo; ogni top-10
+è completo. ID opachi mescolati con seed 42, senza ordine legato ai giudizi.
+
+Due obiettivi separati: compatibilità operativa dell'uguaglianza corrente e
+compatibilità semantica anche dopo la trasformazione dichiarata. La gold deriva
+dai namespace e dalle biezioni del mondo artificiale, non dal ranking o da un
+giudice AI. Le metriche usano lo stesso ranking per entrambi gli obiettivi.
+IDCG usa tutti i positivi esterni noti; la recall è pubblicata soltanto qui,
+dove la gold è esaustiva. Nessuna inferenza sulla prevalenza nel corpus reale.
+
+La prima generazione `synthetic-rich-20261213/` è conservata come pilot:
+gli intervalli di overlap separavano eccessivamente positivi e negativi.
+La revisione r02 introduce intervalli sovrapposti, congelati prima di ulteriori
+confronti. Entrambe sono esplorative: r02 non è un holdout indipendente.
+I quattro casi avversi storici restano separati in `experiments.ai_v2_synthetic`.
+
+Brute Force verifica overlap esatto e punteggi con tolleranza 1e-12; la parità
+degli ID è riportata separatamente. Una query presenta uno scambio tra somme
+IDF matematicamente pari: `sum` compensata e accumulo incrementale differiscono
+negli ultimi bit. Il ranking del motore è conservato senza correzioni nell'analisi.
+
+```powershell
+python -m experiments.synthetic_rich freeze --output <nuova-gold>
+python -m experiments.synthetic_rich run --gold <nuova-gold> --output <nuovi-risultati>
+```

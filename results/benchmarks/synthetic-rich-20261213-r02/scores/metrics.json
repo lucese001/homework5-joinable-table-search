@@ -1,0 +1,356 @@
+{
+  "queries": 24,
+  "columns": 1176,
+  "k": [
+    1,
+    5,
+    10
+  ],
+  "ranking": "overlap-information-v2",
+  "candidate_count_min": 32,
+  "oracle_float_tie_order_disagreements": 1,
+  "oracle_score_tolerance": {
+    "relative": 1e-12,
+    "absolute": 1e-12
+  },
+  "macro": {
+    "operational": {
+      "1": {
+        "precision": 0.9166666666666666,
+        "success": 0.9166666666666666,
+        "mrr": 0.9166666666666666,
+        "ndcg": 0.9166666666666666,
+        "recall_synthetic_only": 0.057291666666666664
+      },
+      "5": {
+        "precision": 0.8166666666666668,
+        "success": 1.0,
+        "mrr": 0.9513888888888888,
+        "ndcg": 0.8447696940812977,
+        "recall_synthetic_only": 0.2552083333333333
+      },
+      "10": {
+        "precision": 0.75,
+        "success": 1.0,
+        "mrr": 0.9513888888888888,
+        "ndcg": 0.7882940298531446,
+        "recall_synthetic_only": 0.46875
+      }
+    },
+    "semantic": {
+      "1": {
+        "precision": 0.9166666666666666,
+        "success": 0.9166666666666666,
+        "mrr": 0.9166666666666666,
+        "ndcg": 0.9166666666666666,
+        "recall_synthetic_only": 0.03819444444444444
+      },
+      "5": {
+        "precision": 0.8166666666666668,
+        "success": 1.0,
+        "mrr": 0.9513888888888888,
+        "ndcg": 0.8447696940812977,
+        "recall_synthetic_only": 0.17013888888888887
+      },
+      "10": {
+        "precision": 0.75,
+        "success": 1.0,
+        "mrr": 0.9513888888888888,
+        "ndcg": 0.7882940298531446,
+        "recall_synthetic_only": 0.3125
+      }
+    }
+  },
+  "by_case": {
+    "clean_keys": {
+      "operational": {
+        "1": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.0625
+        },
+        "5": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.3125
+        },
+        "10": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.625
+        }
+      },
+      "semantic": {
+        "1": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.041666666666666664
+        },
+        "5": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.20833333333333334
+        },
+        "10": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.4166666666666667
+        }
+      }
+    },
+    "partial_coverage": {
+      "operational": {
+        "1": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.0625
+        },
+        "5": {
+          "precision": 0.65,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.7363862431841477,
+          "recall_synthetic_only": 0.203125
+        },
+        "10": {
+          "precision": 0.625,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6844197379497236,
+          "recall_synthetic_only": 0.390625
+        }
+      },
+      "semantic": {
+        "1": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.041666666666666664
+        },
+        "5": {
+          "precision": 0.65,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.7363862431841477,
+          "recall_synthetic_only": 0.13541666666666666
+        },
+        "10": {
+          "precision": 0.625,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6844197379497236,
+          "recall_synthetic_only": 0.2604166666666667
+        }
+      }
+    },
+    "noise_and_duplicates": {
+      "operational": {
+        "1": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.0625
+        },
+        "5": {
+          "precision": 0.75,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8152524425806827,
+          "recall_synthetic_only": 0.234375
+        },
+        "10": {
+          "precision": 0.675,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.7423288865405551,
+          "recall_synthetic_only": 0.421875
+        }
+      },
+      "semantic": {
+        "1": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.041666666666666664
+        },
+        "5": {
+          "precision": 0.75,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8152524425806827,
+          "recall_synthetic_only": 0.15625
+        },
+        "10": {
+          "precision": 0.675,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.7423288865405551,
+          "recall_synthetic_only": 0.28125
+        }
+      }
+    },
+    "common_tokens": {
+      "operational": {
+        "1": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.0625
+        },
+        "5": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.3125
+        },
+        "10": {
+          "precision": 0.7,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.7942387965130625,
+          "recall_synthetic_only": 0.4375
+        }
+      },
+      "semantic": {
+        "1": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.041666666666666664
+        },
+        "5": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.20833333333333334
+        },
+        "10": {
+          "precision": 0.7,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.7942387965130625,
+          "recall_synthetic_only": 0.2916666666666667
+        }
+      }
+    },
+    "numeric_collisions": {
+      "operational": {
+        "1": {
+          "precision": 0.5,
+          "success": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.5,
+          "recall_synthetic_only": 0.03125
+        },
+        "5": {
+          "precision": 0.5,
+          "success": 1.0,
+          "mrr": 0.7083333333333334,
+          "ndcg": 0.5169794787229552,
+          "recall_synthetic_only": 0.15625
+        },
+        "10": {
+          "precision": 0.5,
+          "success": 1.0,
+          "mrr": 0.7083333333333334,
+          "ndcg": 0.5087767581155264,
+          "recall_synthetic_only": 0.3125
+        }
+      },
+      "semantic": {
+        "1": {
+          "precision": 0.5,
+          "success": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.5,
+          "recall_synthetic_only": 0.020833333333333332
+        },
+        "5": {
+          "precision": 0.5,
+          "success": 1.0,
+          "mrr": 0.7083333333333334,
+          "ndcg": 0.5169794787229552,
+          "recall_synthetic_only": 0.10416666666666666
+        },
+        "10": {
+          "precision": 0.5,
+          "success": 1.0,
+          "mrr": 0.7083333333333334,
+          "ndcg": 0.5087767581155264,
+          "recall_synthetic_only": 0.20833333333333334
+        }
+      }
+    },
+    "format_variants": {
+      "operational": {
+        "1": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.0625
+        },
+        "5": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.3125
+        },
+        "10": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.625
+        }
+      },
+      "semantic": {
+        "1": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.041666666666666664
+        },
+        "5": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.20833333333333334
+        },
+        "10": {
+          "precision": 1.0,
+          "success": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "recall_synthetic_only": 0.4166666666666667
+        }
+      }
+    }
+  },
+  "ndcg_ideal": "all exhaustively authored external pairs, fixed across methods",
+  "limits": "Authored scenario mix; no inference about real-corpus accuracy. Recall exists only in this finite synthetic universe."
+}

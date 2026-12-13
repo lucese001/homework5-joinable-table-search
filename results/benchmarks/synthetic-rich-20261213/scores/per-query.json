@@ -1,0 +1,4538 @@
+[
+  {
+    "query_id": "query-clean_keys-0",
+    "case": "clean_keys",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-90ca72ad8761945396ad",
+        "table_id": "table-candidate-90ca72ad8761945396ad",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 101.6889478736497
+      },
+      {
+        "column_id": "candidate-d4b09134f30298a7feda",
+        "table_id": "table-candidate-d4b09134f30298a7feda",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 97.45228708924735
+      },
+      {
+        "column_id": "candidate-912a2839e1bf79dc2ff9",
+        "table_id": "table-candidate-912a2839e1bf79dc2ff9",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 97.45228708924733
+      },
+      {
+        "column_id": "candidate-2ab133cef84252e4a556",
+        "table_id": "table-candidate-2ab133cef84252e4a556",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 97.3916624674309
+      },
+      {
+        "column_id": "candidate-8f569cb5ec24d050f9bf",
+        "table_id": "table-candidate-8f569cb5ec24d050f9bf",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 97.3916624674309
+      },
+      {
+        "column_id": "candidate-cd5e39ee23d56fa668fd",
+        "table_id": "table-candidate-cd5e39ee23d56fa668fd",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 93.1839892199018
+      },
+      {
+        "column_id": "candidate-bdfdd698da12d4f096c8",
+        "table_id": "table-candidate-bdfdd698da12d4f096c8",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 92.96530001893697
+      },
+      {
+        "column_id": "candidate-1775bb3085cdf5dc7506",
+        "table_id": "table-candidate-1775bb3085cdf5dc7506",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 21,
+        "coverage": 0.875,
+        "information": 88.71680477688761
+      },
+      {
+        "column_id": "candidate-a9c78164587865d6e645",
+        "table_id": "table-candidate-a9c78164587865d6e645",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 84.88560910059341
+      },
+      {
+        "column_id": "candidate-b728c86b65feebfc47d7",
+        "table_id": "table-candidate-b728c86b65feebfc47d7",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 84.78552564203643
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": false,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-clean_keys-1",
+    "case": "clean_keys",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-58eddecfaf16f1e3d585",
+        "table_id": "table-candidate-58eddecfaf16f1e3d585",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 101.77211802725601
+      },
+      {
+        "column_id": "candidate-d503ea4db81dc27a2e1e",
+        "table_id": "table-candidate-d503ea4db81dc27a2e1e",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 97.47483262103722
+      },
+      {
+        "column_id": "candidate-51fb4188fb7d25879556",
+        "table_id": "table-candidate-51fb4188fb7d25879556",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 93.29879645845129
+      },
+      {
+        "column_id": "candidate-edb630d2e217e804a95a",
+        "table_id": "table-candidate-edb630d2e217e804a95a",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 93.04401582219391
+      },
+      {
+        "column_id": "candidate-966fa384f21e52bed2d2",
+        "table_id": "table-candidate-966fa384f21e52bed2d2",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 21,
+        "coverage": 0.875,
+        "information": 89.11929408788889
+      },
+      {
+        "column_id": "candidate-7a0ce6fb64ca6af106bc",
+        "table_id": "table-candidate-7a0ce6fb64ca6af106bc",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 21,
+        "coverage": 0.875,
+        "information": 88.867979659608
+      },
+      {
+        "column_id": "candidate-33d2ee59c0d2294cfc3d",
+        "table_id": "table-candidate-33d2ee59c0d2294cfc3d",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 21,
+        "coverage": 0.875,
+        "information": 88.80735503779155
+      },
+      {
+        "column_id": "candidate-7ba2f4a3092101b06210",
+        "table_id": "table-candidate-7ba2f4a3092101b06210",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 21,
+        "coverage": 0.875,
+        "information": 88.67382364516703
+      },
+      {
+        "column_id": "candidate-a3f723bd9dfb44cf5395",
+        "table_id": "table-candidate-a3f723bd9dfb44cf5395",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 84.50615573225163
+      },
+      {
+        "column_id": "candidate-33bdf5e35ec5f0c39f7d",
+        "table_id": "table-candidate-33bdf5e35ec5f0c39f7d",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 80.2660287398728
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-clean_keys-2",
+    "case": "clean_keys",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-5cbc301f34f6ec67b60f",
+        "table_id": "table-candidate-5cbc301f34f6ec67b60f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 101.71916772332801
+      },
+      {
+        "column_id": "candidate-f367259fe89513cbed4b",
+        "table_id": "table-candidate-f367259fe89513cbed4b",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 101.71916772332801
+      },
+      {
+        "column_id": "candidate-ab0c8cdc2379a655017e",
+        "table_id": "table-candidate-ab0c8cdc2379a655017e",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 97.59373257403588
+      },
+      {
+        "column_id": "candidate-cf9eeb2f099ed1919ca4",
+        "table_id": "table-candidate-cf9eeb2f099ed1919ca4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 97.59373257403588
+      },
+      {
+        "column_id": "candidate-59afe44f52e9b6341cee",
+        "table_id": "table-candidate-59afe44f52e9b6341cee",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 93.30300456836324
+      },
+      {
+        "column_id": "candidate-4e4b9f6f56171be4cf8c",
+        "table_id": "table-candidate-4e4b9f6f56171be4cf8c",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 93.06005838975285
+      },
+      {
+        "column_id": "candidate-f69fb4f5808b5bfb02c7",
+        "table_id": "table-candidate-f69fb4f5808b5bfb02c7",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 93.03474058176857
+      },
+      {
+        "column_id": "candidate-195f20dec63505e2215f",
+        "table_id": "table-candidate-195f20dec63505e2215f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 92.9910655182659
+      },
+      {
+        "column_id": "candidate-b3451c695e4d344570db",
+        "table_id": "table-candidate-b3451c695e4d344570db",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 21,
+        "coverage": 0.875,
+        "information": 88.60392378292525
+      },
+      {
+        "column_id": "candidate-ec51a64ea21702da1a90",
+        "table_id": "table-candidate-ec51a64ea21702da1a90",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 84.76250097719594
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-clean_keys-3",
+    "case": "clean_keys",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-876f26b8a92dc4ff64f9",
+        "table_id": "table-candidate-876f26b8a92dc4ff64f9",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 101.62485704385678
+      },
+      {
+        "column_id": "candidate-05a8794e10b2aba71890",
+        "table_id": "table-candidate-05a8794e10b2aba71890",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 97.38819625945442
+      },
+      {
+        "column_id": "candidate-180cbf2eb9c7b14f8ecd",
+        "table_id": "table-candidate-180cbf2eb9c7b14f8ecd",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 97.19404024501347
+      },
+      {
+        "column_id": "candidate-d3c566ea6db589ddbfa4",
+        "table_id": "table-candidate-d3c566ea6db589ddbfa4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 92.96574771028162
+      },
+      {
+        "column_id": "candidate-53f9cb6b8cf976d9d993",
+        "table_id": "table-candidate-53f9cb6b8cf976d9d993",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 92.8322163176571
+      },
+      {
+        "column_id": "candidate-f252471bbddd1ced45c4",
+        "table_id": "table-candidate-f252471bbddd1ced45c4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 21,
+        "coverage": 0.875,
+        "information": 89.13732596087014
+      },
+      {
+        "column_id": "candidate-f4cd4580d4ad38220838",
+        "table_id": "table-candidate-f4cd4580d4ad38220838",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 21,
+        "coverage": 0.875,
+        "information": 88.72908692587926
+      },
+      {
+        "column_id": "candidate-512fafe8ffc48958c313",
+        "table_id": "table-candidate-512fafe8ffc48958c313",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 21,
+        "coverage": 0.875,
+        "information": 88.52656266176778
+      },
+      {
+        "column_id": "candidate-dcde98b8c1c8a81263a1",
+        "table_id": "table-candidate-dcde98b8c1c8a81263a1",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 84.7214348122435
+      },
+      {
+        "column_id": "candidate-ce883b11807d7cf175a0",
+        "table_id": "table-candidate-ce883b11807d7cf175a0",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 84.54958455531686
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-partial_coverage-0",
+    "case": "partial_coverage",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-5d025f3c7976313945fb",
+        "table_id": "table-candidate-5d025f3c7976313945fb",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 79.87363452806325
+      },
+      {
+        "column_id": "candidate-3fe42eaa3d4804e0cc65",
+        "table_id": "table-candidate-3fe42eaa3d4804e0cc65",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 79.8054262780367
+      },
+      {
+        "column_id": "candidate-dc9d27c5387db54f0e55",
+        "table_id": "table-candidate-dc9d27c5387db54f0e55",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 66.91188358906876
+      },
+      {
+        "column_id": "candidate-e5980dc6ec172f9d1694",
+        "table_id": "table-candidate-e5980dc6ec172f9d1694",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 66.36022478203392
+      },
+      {
+        "column_id": "candidate-d978ea1e90416f01dd4b",
+        "table_id": "table-candidate-d978ea1e90416f01dd4b",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 66.0288676460795
+      },
+      {
+        "column_id": "candidate-1cb795fe4213353560b5",
+        "table_id": "table-candidate-1cb795fe4213353560b5",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 62.494754816521784
+      },
+      {
+        "column_id": "candidate-5ceef8df827954563497",
+        "table_id": "table-candidate-5ceef8df827954563497",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 57.865499304566065
+      },
+      {
+        "column_id": "candidate-6796a5a8f9c328b0d6a6",
+        "table_id": "table-candidate-6796a5a8f9c328b0d6a6",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 57.6007709728037
+      },
+      {
+        "column_id": "candidate-d18c096281c68fff359b",
+        "table_id": "table-candidate-d18c096281c68fff359b",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 57.226657468863664
+      },
+      {
+        "column_id": "candidate-7c37ae117ab080987a20",
+        "table_id": "table-candidate-7c37ae117ab080987a20",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 12,
+        "coverage": 0.5,
+        "information": 53.41137724787537
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-partial_coverage-1",
+    "case": "partial_coverage",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-abb8ce0ec2a57c8d338b",
+        "table_id": "table-candidate-abb8ce0ec2a57c8d338b",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 81.08563542286193
+      },
+      {
+        "column_id": "candidate-e13111ef30a53fab9fd7",
+        "table_id": "table-candidate-e13111ef30a53fab9fd7",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 76.47671470316887
+      },
+      {
+        "column_id": "candidate-233659f287b6aea8e8ca",
+        "table_id": "table-candidate-233659f287b6aea8e8ca",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 72.32661130746123
+      },
+      {
+        "column_id": "candidate-d38ec3c2e4cef12a36a4",
+        "table_id": "table-candidate-d38ec3c2e4cef12a36a4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 71.70806110074254
+      },
+      {
+        "column_id": "candidate-f387f911562989b32b90",
+        "table_id": "table-candidate-f387f911562989b32b90",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 67.33333376855026
+      },
+      {
+        "column_id": "candidate-ec852a7c4a9781f062f3",
+        "table_id": "table-candidate-ec852a7c4a9781f062f3",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 63.04895176716737
+      },
+      {
+        "column_id": "candidate-411986dd4b3227f5aa84",
+        "table_id": "table-candidate-411986dd4b3227f5aa84",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 63.02907969301537
+      },
+      {
+        "column_id": "candidate-fbe4f78972739917e8a1",
+        "table_id": "table-candidate-fbe4f78972739917e8a1",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 58.563340621778984
+      },
+      {
+        "column_id": "candidate-52594dbc4c983b2f2d21",
+        "table_id": "table-candidate-52594dbc4c983b2f2d21",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 58.5588054666136
+      },
+      {
+        "column_id": "candidate-1425342a5b2deef28078",
+        "table_id": "table-candidate-1425342a5b2deef28078",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 58.13499121983724
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-partial_coverage-2",
+    "case": "partial_coverage",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-7abda48c7478c8961968",
+        "table_id": "table-candidate-7abda48c7478c8961968",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 82.91719555074464
+      },
+      {
+        "column_id": "candidate-052c14dd6a58a11ee476",
+        "table_id": "table-candidate-052c14dd6a58a11ee476",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 78.11353887110924
+      },
+      {
+        "column_id": "candidate-c900e46a3316bdf64734",
+        "table_id": "table-candidate-c900e46a3316bdf64734",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 64.30799270227875
+      },
+      {
+        "column_id": "candidate-d017f869bae8d8f3b901",
+        "table_id": "table-candidate-d017f869bae8d8f3b901",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 63.945133710484356
+      },
+      {
+        "column_id": "candidate-74894183bdf8de36443f",
+        "table_id": "table-candidate-74894183bdf8de36443f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 63.92500045002265
+      },
+      {
+        "column_id": "candidate-7b027adb7cbdf0b13266",
+        "table_id": "table-candidate-7b027adb7cbdf0b13266",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 59.50186749510004
+      },
+      {
+        "column_id": "candidate-93d96b5ef9b780afe240",
+        "table_id": "table-candidate-93d96b5ef9b780afe240",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 59.390019194963465
+      },
+      {
+        "column_id": "candidate-e73583caedad5a3007b4",
+        "table_id": "table-candidate-e73583caedad5a3007b4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 12,
+        "coverage": 0.5,
+        "information": 54.91408196083968
+      },
+      {
+        "column_id": "candidate-a4fecd0b95a6bd45e53f",
+        "table_id": "table-candidate-a4fecd0b95a6bd45e53f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 11,
+        "coverage": 0.4583333333333333,
+        "information": 50.24907177449557
+      },
+      {
+        "column_id": "candidate-74772bd05864db66c543",
+        "table_id": "table-candidate-74772bd05864db66c543",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 11,
+        "coverage": 0.4583333333333333,
+        "information": 49.45893232794831
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-partial_coverage-3",
+    "case": "partial_coverage",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-3b3f4bb180260aa0fe84",
+        "table_id": "table-candidate-3b3f4bb180260aa0fe84",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 81.65548579625947
+      },
+      {
+        "column_id": "candidate-c1646cc91805947e0066",
+        "table_id": "table-candidate-c1646cc91805947e0066",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 80.81923777205886
+      },
+      {
+        "column_id": "candidate-d936b77b7986dbf4e3dd",
+        "table_id": "table-candidate-d936b77b7986dbf4e3dd",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 76.0994682525623
+      },
+      {
+        "column_id": "candidate-4c74600e2f5c8ee05a8e",
+        "table_id": "table-candidate-4c74600e2f5c8ee05a8e",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 68.15985643214557
+      },
+      {
+        "column_id": "candidate-256e473f2704527f2522",
+        "table_id": "table-candidate-256e473f2704527f2522",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 67.44310995235902
+      },
+      {
+        "column_id": "candidate-21a21f1b88c75ca0140b",
+        "table_id": "table-candidate-21a21f1b88c75ca0140b",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 58.20166780456422
+      },
+      {
+        "column_id": "candidate-54d85944498000eb8348",
+        "table_id": "table-candidate-54d85944498000eb8348",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 12,
+        "coverage": 0.5,
+        "information": 53.90224433475602
+      },
+      {
+        "column_id": "candidate-f3ba1bdf0055bab3f3ac",
+        "table_id": "table-candidate-f3ba1bdf0055bab3f3ac",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 12,
+        "coverage": 0.5,
+        "information": 53.8122209072964
+      },
+      {
+        "column_id": "candidate-8fc491e7bfe65d85d959",
+        "table_id": "table-candidate-8fc491e7bfe65d85d959",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 12,
+        "coverage": 0.5,
+        "information": 53.7722155726827
+      },
+      {
+        "column_id": "candidate-e843f2666ee0032cda57",
+        "table_id": "table-candidate-e843f2666ee0032cda57",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 12,
+        "coverage": 0.5,
+        "information": 53.43266166952408
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-noise_and_duplicates-0",
+    "case": "noise_and_duplicates",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-46859aaa61b9170fd295",
+        "table_id": "table-candidate-46859aaa61b9170fd295",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 81.68624370194897
+      },
+      {
+        "column_id": "candidate-d4d060cf8f483db8bb29",
+        "table_id": "table-candidate-d4d060cf8f483db8bb29",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 81.38086205239779
+      },
+      {
+        "column_id": "candidate-84165363ccecb350ff7a",
+        "table_id": "table-candidate-84165363ccecb350ff7a",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 77.34227118175752
+      },
+      {
+        "column_id": "candidate-5eca459d72a2385021c8",
+        "table_id": "table-candidate-5eca459d72a2385021c8",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 73.14506923409573
+      },
+      {
+        "column_id": "candidate-2419fdbac54094c90240",
+        "table_id": "table-candidate-2419fdbac54094c90240",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 73.03760566824111
+      },
+      {
+        "column_id": "candidate-b74ce424efa2ca865cad",
+        "table_id": "table-candidate-b74ce424efa2ca865cad",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 68.51717671070811
+      },
+      {
+        "column_id": "candidate-c3e7da35e83e5eb25be4",
+        "table_id": "table-candidate-c3e7da35e83e5eb25be4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 64.24496494204143
+      },
+      {
+        "column_id": "candidate-4f180b75f57229494ed6",
+        "table_id": "table-candidate-4f180b75f57229494ed6",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 63.97122037743343
+      },
+      {
+        "column_id": "candidate-49a84d588ea324edc538",
+        "table_id": "table-candidate-49a84d588ea324edc538",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 60.39216183617161
+      },
+      {
+        "column_id": "candidate-69112417405d1fa71a40",
+        "table_id": "table-candidate-69112417405d1fa71a40",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 55.298173536014495
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-noise_and_duplicates-1",
+    "case": "noise_and_duplicates",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-1ec73fca708feb0575af",
+        "table_id": "table-candidate-1ec73fca708feb0575af",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 83.90598709577222
+      },
+      {
+        "column_id": "candidate-80a089ce7e85c988c7c5",
+        "table_id": "table-candidate-80a089ce7e85c988c7c5",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 80.42312484107711
+      },
+      {
+        "column_id": "candidate-733eed4ddbc587d74856",
+        "table_id": "table-candidate-733eed4ddbc587d74856",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 79.93436080439322
+      },
+      {
+        "column_id": "candidate-441198381cf606a418dd",
+        "table_id": "table-candidate-441198381cf606a418dd",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 79.40106232477518
+      },
+      {
+        "column_id": "candidate-959850f74f05e8a8c457",
+        "table_id": "table-candidate-959850f74f05e8a8c457",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 76.13826195485686
+      },
+      {
+        "column_id": "candidate-b464685f226ff3262adb",
+        "table_id": "table-candidate-b464685f226ff3262adb",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 75.61320296196796
+      },
+      {
+        "column_id": "candidate-4f7eca5e570af82acd31",
+        "table_id": "table-candidate-4f7eca5e570af82acd31",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 75.30403617603703
+      },
+      {
+        "column_id": "candidate-ad06cbc6222a4de2bc8b",
+        "table_id": "table-candidate-ad06cbc6222a4de2bc8b",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 75.25792759838366
+      },
+      {
+        "column_id": "candidate-2a103e1df089604e4122",
+        "table_id": "table-candidate-2a103e1df089604e4122",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 71.17640563618144
+      },
+      {
+        "column_id": "candidate-032d0f99ec8e07883662",
+        "table_id": "table-candidate-032d0f99ec8e07883662",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 71.05025435085454
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-noise_and_duplicates-2",
+    "case": "noise_and_duplicates",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-ec7e512b4908338975a2",
+        "table_id": "table-candidate-ec7e512b4908338975a2",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 85.36934025060862
+      },
+      {
+        "column_id": "candidate-0f231f51f0db2eee8ec7",
+        "table_id": "table-candidate-0f231f51f0db2eee8ec7",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 81.90892412443469
+      },
+      {
+        "column_id": "candidate-432675417407efd6a49e",
+        "table_id": "table-candidate-432675417407efd6a49e",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 81.46420370049846
+      },
+      {
+        "column_id": "candidate-d6ad5957d98731b6892b",
+        "table_id": "table-candidate-d6ad5957d98731b6892b",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 77.74056393042552
+      },
+      {
+        "column_id": "candidate-6d3b6b156f4a14dee2f1",
+        "table_id": "table-candidate-6d3b6b156f4a14dee2f1",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 76.8733711023755
+      },
+      {
+        "column_id": "candidate-162a1dbe9cd9a7c9f219",
+        "table_id": "table-candidate-162a1dbe9cd9a7c9f219",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 72.84801941164034
+      },
+      {
+        "column_id": "candidate-74b9704c799641e6be01",
+        "table_id": "table-candidate-74b9704c799641e6be01",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 72.80378729614714
+      },
+      {
+        "column_id": "candidate-dd0f8b9baaf2a52e70d4",
+        "table_id": "table-candidate-dd0f8b9baaf2a52e70d4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 72.77425326140074
+      },
+      {
+        "column_id": "candidate-b1bea6f7e92963b9ab6f",
+        "table_id": "table-candidate-b1bea6f7e92963b9ab6f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 72.26201686853172
+      },
+      {
+        "column_id": "candidate-9ab34d32eb0a3ee67808",
+        "table_id": "table-candidate-9ab34d32eb0a3ee67808",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 68.34075487604134
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-noise_and_duplicates-3",
+    "case": "noise_and_duplicates",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-662f7a2fabcb09c4763f",
+        "table_id": "table-candidate-662f7a2fabcb09c4763f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 85.20480095127739
+      },
+      {
+        "column_id": "candidate-2f8f2882eb36ea510afc",
+        "table_id": "table-candidate-2f8f2882eb36ea510afc",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 80.95630570922805
+      },
+      {
+        "column_id": "candidate-7f82becbf9f705148b5d",
+        "table_id": "table-candidate-7f82becbf9f705148b5d",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 77.21262518827167
+      },
+      {
+        "column_id": "candidate-f93cd4d0e62b7402ba34",
+        "table_id": "table-candidate-f93cd4d0e62b7402ba34",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 76.92583891782613
+      },
+      {
+        "column_id": "candidate-fd5282b92a159f161137",
+        "table_id": "table-candidate-fd5282b92a159f161137",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 76.54123726735287
+      },
+      {
+        "column_id": "candidate-2bc1593b72a0de2e0dd4",
+        "table_id": "table-candidate-2bc1593b72a0de2e0dd4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 72.23459601035064
+      },
+      {
+        "column_id": "candidate-6ac08ac844ffe3afbec0",
+        "table_id": "table-candidate-6ac08ac844ffe3afbec0",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 68.30950884574737
+      },
+      {
+        "column_id": "candidate-4ec537fa3258689bb227",
+        "table_id": "table-candidate-4ec537fa3258689bb227",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 64.14913231292135
+      },
+      {
+        "column_id": "candidate-a6c3e40783e4788aab3f",
+        "table_id": "table-candidate-a6c3e40783e4788aab3f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 63.85563627060415
+      },
+      {
+        "column_id": "candidate-302755650a651a3dc528",
+        "table_id": "table-candidate-302755650a651a3dc528",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 59.657779619469856
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-common_tokens-0",
+    "case": "common_tokens",
+    "candidate_count": 131,
+    "ranking": [
+      {
+        "column_id": "candidate-1a64b61e722419067ca6",
+        "table_id": "table-candidate-1a64b61e722419067ca6",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 74.3861832339219
+      },
+      {
+        "column_id": "candidate-4bec89f5c93ba4ddadc2",
+        "table_id": "table-candidate-4bec89f5c93ba4ddadc2",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 72.37128021337963
+      },
+      {
+        "column_id": "candidate-5cae630351f82f1e236e",
+        "table_id": "table-candidate-5cae630351f82f1e236e",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 71.49496149722403
+      },
+      {
+        "column_id": "candidate-31ee29fea727ec767141",
+        "table_id": "table-candidate-31ee29fea727ec767141",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 64.03285629865873
+      },
+      {
+        "column_id": "candidate-c45f4635a43d06a432f4",
+        "table_id": "table-candidate-c45f4635a43d06a432f4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 61.62936504035623
+      },
+      {
+        "column_id": "candidate-a67d16bdb7d9a5678fad",
+        "table_id": "table-candidate-a67d16bdb7d9a5678fad",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 58.8086469042644
+      },
+      {
+        "column_id": "candidate-592d8a5f1162db051018",
+        "table_id": "table-candidate-592d8a5f1162db051018",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 58.66388580997325
+      },
+      {
+        "column_id": "candidate-156132ed09c9a85bdc0e",
+        "table_id": "table-candidate-156132ed09c9a85bdc0e",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 52.60119670364262
+      },
+      {
+        "column_id": "candidate-9297a30919a0e4b5eefe",
+        "table_id": "table-candidate-9297a30919a0e4b5eefe",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 12,
+        "coverage": 0.5,
+        "information": 51.565942840158506
+      },
+      {
+        "column_id": "candidate-8ec6fcd92d78f1eea22c",
+        "table_id": "table-candidate-8ec6fcd92d78f1eea22c",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 12,
+        "coverage": 0.5,
+        "information": 47.81276903533917
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-common_tokens-1",
+    "case": "common_tokens",
+    "candidate_count": 131,
+    "ranking": [
+      {
+        "column_id": "candidate-5edf95d4532cfc5ca8cd",
+        "table_id": "table-candidate-5edf95d4532cfc5ca8cd",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 73.58270184171855
+      },
+      {
+        "column_id": "candidate-ffedaa0e8a4914425ced",
+        "table_id": "table-candidate-ffedaa0e8a4914425ced",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 71.15536504375204
+      },
+      {
+        "column_id": "candidate-3e220ec830f7f3168fd0",
+        "table_id": "table-candidate-3e220ec830f7f3168fd0",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 71.0600548639477
+      },
+      {
+        "column_id": "candidate-ea5f6fe1fea3467e2e80",
+        "table_id": "table-candidate-ea5f6fe1fea3467e2e80",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 68.17551014021291
+      },
+      {
+        "column_id": "candidate-b92f576c2cff90161946",
+        "table_id": "table-candidate-b92f576c2cff90161946",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 63.49110876455414
+      },
+      {
+        "column_id": "candidate-0f2203befcedf594cf83",
+        "table_id": "table-candidate-0f2203befcedf594cf83",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 57.97458308187862
+      },
+      {
+        "column_id": "candidate-b617c090f1a1de540ec7",
+        "table_id": "table-candidate-b617c090f1a1de540ec7",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 58.28558798898416
+      },
+      {
+        "column_id": "candidate-c1779b8709f5785b30a0",
+        "table_id": "table-candidate-c1779b8709f5785b30a0",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 55.80586001467462
+      },
+      {
+        "column_id": "candidate-2a9ec3ad26554f4b3d3e",
+        "table_id": "table-candidate-2a9ec3ad26554f4b3d3e",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 54.38732172656771
+      },
+      {
+        "column_id": "candidate-62fe81c7a6784245378b",
+        "table_id": "table-candidate-62fe81c7a6784245378b",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 51.72160424910486
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-common_tokens-2",
+    "case": "common_tokens",
+    "candidate_count": 131,
+    "ranking": [
+      {
+        "column_id": "candidate-306e66ccdf60a8216613",
+        "table_id": "table-candidate-306e66ccdf60a8216613",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 78.70367134745821
+      },
+      {
+        "column_id": "candidate-200c5af05861638359c4",
+        "table_id": "table-candidate-200c5af05861638359c4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 76.04522282852831
+      },
+      {
+        "column_id": "candidate-f7be24d748afaf2f00dc",
+        "table_id": "table-candidate-f7be24d748afaf2f00dc",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 68.12723932167965
+      },
+      {
+        "column_id": "candidate-e62aeb089f5a9e1d3499",
+        "table_id": "table-candidate-e62aeb089f5a9e1d3499",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 63.39765215339914
+      },
+      {
+        "column_id": "candidate-e063cff82d8dbfad57ef",
+        "table_id": "table-candidate-e063cff82d8dbfad57ef",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 55.41233727186811
+      },
+      {
+        "column_id": "candidate-b04a470c6368d25438b8",
+        "table_id": "table-candidate-b04a470c6368d25438b8",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 52.51600043450348
+      },
+      {
+        "column_id": "candidate-6046fff84147808ba255",
+        "table_id": "table-candidate-6046fff84147808ba255",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 11,
+        "coverage": 0.4583333333333333,
+        "information": 52.285738692341795
+      },
+      {
+        "column_id": "candidate-7afa2b349128087caea9",
+        "table_id": "table-candidate-7afa2b349128087caea9",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 11,
+        "coverage": 0.4583333333333333,
+        "information": 41.124033590487386
+      },
+      {
+        "column_id": "candidate-674e8cfba1ef3681261f",
+        "table_id": "table-candidate-674e8cfba1ef3681261f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 10,
+        "coverage": 0.4166666666666667,
+        "information": 42.02079581788022
+      },
+      {
+        "column_id": "candidate-1c7d353d044de5ecf077",
+        "table_id": "table-candidate-1c7d353d044de5ecf077",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 9,
+        "coverage": 0.375,
+        "information": 37.202901510395776
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-common_tokens-3",
+    "case": "common_tokens",
+    "candidate_count": 131,
+    "ranking": [
+      {
+        "column_id": "candidate-17385716b1409336104f",
+        "table_id": "table-candidate-17385716b1409336104f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 70.55320270569376
+      },
+      {
+        "column_id": "candidate-84c02670f9b3608762f5",
+        "table_id": "table-candidate-84c02670f9b3608762f5",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 69.92894636101025
+      },
+      {
+        "column_id": "candidate-e58e3603afab351a4da6",
+        "table_id": "table-candidate-e58e3603afab351a4da6",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 68.76922342378467
+      },
+      {
+        "column_id": "candidate-fd531aad97d52c4886fa",
+        "table_id": "table-candidate-fd531aad97d52c4886fa",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 68.26711391285905
+      },
+      {
+        "column_id": "candidate-c1f8e6f7a6bb12512f81",
+        "table_id": "table-candidate-c1f8e6f7a6bb12512f81",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 61.74553867779546
+      },
+      {
+        "column_id": "candidate-ed3fc6b232f5f846f7bd",
+        "table_id": "table-candidate-ed3fc6b232f5f846f7bd",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 64.7410267809173
+      },
+      {
+        "column_id": "candidate-268bb0ee1b85b7f6043a",
+        "table_id": "table-candidate-268bb0ee1b85b7f6043a",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 60.80738498795331
+      },
+      {
+        "column_id": "candidate-1cbd60ca8ad46d0c4625",
+        "table_id": "table-candidate-1cbd60ca8ad46d0c4625",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 59.404732371981225
+      },
+      {
+        "column_id": "candidate-68b723c6b51099aaa460",
+        "table_id": "table-candidate-68b723c6b51099aaa460",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 58.079462712699105
+      },
+      {
+        "column_id": "candidate-cc4eb349000fbfde597f",
+        "table_id": "table-candidate-cc4eb349000fbfde597f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 48.68865435257829
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-numeric_collisions-0",
+    "case": "numeric_collisions",
+    "candidate_count": 131,
+    "ranking": [
+      {
+        "column_id": "candidate-6f49ce7e69f6055528de",
+        "table_id": "table-candidate-6f49ce7e69f6055528de",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-ccc9835c3ba86af1e3c3",
+        "table_id": "table-candidate-ccc9835c3ba86af1e3c3",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-d9fea9892c34f4996df6",
+        "table_id": "table-candidate-d9fea9892c34f4996df6",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-f3ec694d5dd7bfd2eb35",
+        "table_id": "table-candidate-f3ec694d5dd7bfd2eb35",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-fc6e33a7219a50dab4b6",
+        "table_id": "table-candidate-fc6e33a7219a50dab4b6",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-fdfab4256604e30c9837",
+        "table_id": "table-candidate-fdfab4256604e30c9837",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-1",
+        "table_id": "table-query-numeric_collisions-1",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-2",
+        "table_id": "table-query-numeric_collisions-2",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-3",
+        "table_id": "table-query-numeric_collisions-3",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-0ee4fb8dc72ec2e01c4c",
+        "table_id": "table-candidate-0ee4fb8dc72ec2e01c4c",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 58.72372680657599
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "5": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "10": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "5": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "10": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "query-numeric_collisions-1",
+    "case": "numeric_collisions",
+    "candidate_count": 131,
+    "ranking": [
+      {
+        "column_id": "candidate-6f49ce7e69f6055528de",
+        "table_id": "table-candidate-6f49ce7e69f6055528de",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-ccc9835c3ba86af1e3c3",
+        "table_id": "table-candidate-ccc9835c3ba86af1e3c3",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-d9fea9892c34f4996df6",
+        "table_id": "table-candidate-d9fea9892c34f4996df6",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-f3ec694d5dd7bfd2eb35",
+        "table_id": "table-candidate-f3ec694d5dd7bfd2eb35",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-fc6e33a7219a50dab4b6",
+        "table_id": "table-candidate-fc6e33a7219a50dab4b6",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-fdfab4256604e30c9837",
+        "table_id": "table-candidate-fdfab4256604e30c9837",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-0",
+        "table_id": "table-query-numeric_collisions-0",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-2",
+        "table_id": "table-query-numeric_collisions-2",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-3",
+        "table_id": "table-query-numeric_collisions-3",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-0ee4fb8dc72ec2e01c4c",
+        "table_id": "table-candidate-0ee4fb8dc72ec2e01c4c",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 58.72372680657599
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "5": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "10": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "5": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "10": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "query-numeric_collisions-2",
+    "case": "numeric_collisions",
+    "candidate_count": 131,
+    "ranking": [
+      {
+        "column_id": "candidate-6f49ce7e69f6055528de",
+        "table_id": "table-candidate-6f49ce7e69f6055528de",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-ccc9835c3ba86af1e3c3",
+        "table_id": "table-candidate-ccc9835c3ba86af1e3c3",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-d9fea9892c34f4996df6",
+        "table_id": "table-candidate-d9fea9892c34f4996df6",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-f3ec694d5dd7bfd2eb35",
+        "table_id": "table-candidate-f3ec694d5dd7bfd2eb35",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-fc6e33a7219a50dab4b6",
+        "table_id": "table-candidate-fc6e33a7219a50dab4b6",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-fdfab4256604e30c9837",
+        "table_id": "table-candidate-fdfab4256604e30c9837",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-0",
+        "table_id": "table-query-numeric_collisions-0",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-1",
+        "table_id": "table-query-numeric_collisions-1",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-3",
+        "table_id": "table-query-numeric_collisions-3",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-0ee4fb8dc72ec2e01c4c",
+        "table_id": "table-candidate-0ee4fb8dc72ec2e01c4c",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 58.72372680657599
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "5": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "10": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "5": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "10": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "query-numeric_collisions-3",
+    "case": "numeric_collisions",
+    "candidate_count": 131,
+    "ranking": [
+      {
+        "column_id": "candidate-6f49ce7e69f6055528de",
+        "table_id": "table-candidate-6f49ce7e69f6055528de",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-ccc9835c3ba86af1e3c3",
+        "table_id": "table-candidate-ccc9835c3ba86af1e3c3",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-d9fea9892c34f4996df6",
+        "table_id": "table-candidate-d9fea9892c34f4996df6",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-f3ec694d5dd7bfd2eb35",
+        "table_id": "table-candidate-f3ec694d5dd7bfd2eb35",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-fc6e33a7219a50dab4b6",
+        "table_id": "table-candidate-fc6e33a7219a50dab4b6",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-fdfab4256604e30c9837",
+        "table_id": "table-candidate-fdfab4256604e30c9837",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-0",
+        "table_id": "table-query-numeric_collisions-0",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-1",
+        "table_id": "table-query-numeric_collisions-1",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "query-numeric_collisions-2",
+        "table_id": "table-query-numeric_collisions-2",
+        "header": "Entity key",
+        "source": "authored-synthetic-world",
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 61.26100144188131
+      },
+      {
+        "column_id": "candidate-0ee4fb8dc72ec2e01c4c",
+        "table_id": "table-candidate-0ee4fb8dc72ec2e01c4c",
+        "header": "Other namespace key",
+        "source": "authored-synthetic-world",
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 58.72372680657599
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "5": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "10": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "5": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      },
+      "10": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "relevant": 0,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "query-format_variants-0",
+    "case": "format_variants",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-676097fedff80bfec49d",
+        "table_id": "table-candidate-676097fedff80bfec49d",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 84.89865668406428
+      },
+      {
+        "column_id": "candidate-b3a64ef9273c7fb07422",
+        "table_id": "table-candidate-b3a64ef9273c7fb07422",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 84.81861397639074
+      },
+      {
+        "column_id": "candidate-7860930ceb209404050a",
+        "table_id": "table-candidate-7860930ceb209404050a",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 79.74117001262238
+      },
+      {
+        "column_id": "candidate-9fd4c56cfffe4631ce20",
+        "table_id": "table-candidate-9fd4c56cfffe4631ce20",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 76.12354843662624
+      },
+      {
+        "column_id": "candidate-fa56e3be524f4970844b",
+        "table_id": "table-candidate-fa56e3be524f4970844b",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 71.34747971350967
+      },
+      {
+        "column_id": "candidate-e02eeb2534d4a6ca3bac",
+        "table_id": "table-candidate-e02eeb2534d4a6ca3bac",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 71.18636036436631
+      },
+      {
+        "column_id": "candidate-c436f95a82d64128d472",
+        "table_id": "table-candidate-c436f95a82d64128d472",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 70.5996426466531
+      },
+      {
+        "column_id": "candidate-a6eec8ccdb1a0d6dcd2e",
+        "table_id": "table-candidate-a6eec8ccdb1a0d6dcd2e",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 66.75969417924931
+      },
+      {
+        "column_id": "candidate-9c9a3af30d288e490f81",
+        "table_id": "table-candidate-9c9a3af30d288e490f81",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 62.39341590154356
+      },
+      {
+        "column_id": "candidate-a66494f47991df30db88",
+        "table_id": "table-candidate-a66494f47991df30db88",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 57.65244417439641
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-format_variants-1",
+    "case": "format_variants",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-f1552c96f275a3effb6a",
+        "table_id": "table-candidate-f1552c96f275a3effb6a",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 89.6069650986043
+      },
+      {
+        "column_id": "candidate-f166cb61e5ab99ac5bf8",
+        "table_id": "table-candidate-f166cb61e5ab99ac5bf8",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 84.85494353527055
+      },
+      {
+        "column_id": "candidate-81f917c260139ef287b4",
+        "table_id": "table-candidate-81f917c260139ef287b4",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 81.42046017597492
+      },
+      {
+        "column_id": "candidate-8635592cf79acd49b03f",
+        "table_id": "table-candidate-8635592cf79acd49b03f",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 72.0267987468717
+      },
+      {
+        "column_id": "candidate-93cf04a42ef8e69a8152",
+        "table_id": "table-candidate-93cf04a42ef8e69a8152",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 71.70195926688494
+      },
+      {
+        "column_id": "candidate-8c53dc1fa15faf362cd0",
+        "table_id": "table-candidate-8c53dc1fa15faf362cd0",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 67.56564295813767
+      },
+      {
+        "column_id": "candidate-37a5c7d440281ed6d080",
+        "table_id": "table-candidate-37a5c7d440281ed6d080",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 67.32188011962073
+      },
+      {
+        "column_id": "candidate-a5cf5df878eefcbf94ca",
+        "table_id": "table-candidate-a5cf5df878eefcbf94ca",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 67.17308125486541
+      },
+      {
+        "column_id": "candidate-2b53189da3200c503e01",
+        "table_id": "table-candidate-2b53189da3200c503e01",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 14,
+        "coverage": 0.5833333333333334,
+        "information": 62.47260088907301
+      },
+      {
+        "column_id": "candidate-df8f7596b509c95883fa",
+        "table_id": "table-candidate-df8f7596b509c95883fa",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 58.72981617012286
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-format_variants-2",
+    "case": "format_variants",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-e7873d1824e4fe4e4cdb",
+        "table_id": "table-candidate-e7873d1824e4fe4e4cdb",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 86.72688378926043
+      },
+      {
+        "column_id": "candidate-aa9ce3929da0e871ed0c",
+        "table_id": "table-candidate-aa9ce3929da0e871ed0c",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 86.44877116782479
+      },
+      {
+        "column_id": "candidate-8b5d0dbfb82a2df49130",
+        "table_id": "table-candidate-8b5d0dbfb82a2df49130",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 86.16500299469415
+      },
+      {
+        "column_id": "candidate-6e2e50323cb743cd9ff2",
+        "table_id": "table-candidate-6e2e50323cb743cd9ff2",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 85.97708545239607
+      },
+      {
+        "column_id": "candidate-c0a95eab9dc75e53d9c9",
+        "table_id": "table-candidate-c0a95eab9dc75e53d9c9",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 85.63615886542547
+      },
+      {
+        "column_id": "candidate-cce0eb8443dafd3eb2aa",
+        "table_id": "table-candidate-cce0eb8443dafd3eb2aa",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 82.05610613494586
+      },
+      {
+        "column_id": "candidate-be005a4cd5c5e2ddb5fc",
+        "table_id": "table-candidate-be005a4cd5c5e2ddb5fc",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 19,
+        "coverage": 0.7916666666666666,
+        "information": 81.57612161670244
+      },
+      {
+        "column_id": "candidate-bf2d250e093716139e5b",
+        "table_id": "table-candidate-bf2d250e093716139e5b",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 78.06828337593713
+      },
+      {
+        "column_id": "candidate-05e0bddf97ea75f8b2e0",
+        "table_id": "table-candidate-05e0bddf97ea75f8b2e0",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 77.9809301770334
+      },
+      {
+        "column_id": "candidate-0fbfd20f7951c7bfe31e",
+        "table_id": "table-candidate-0fbfd20f7951c7bfe31e",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 77.7290372124332
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  },
+  {
+    "query_id": "query-format_variants-3",
+    "case": "format_variants",
+    "candidate_count": 32,
+    "ranking": [
+      {
+        "column_id": "candidate-66144a424ec6b2fa25ad",
+        "table_id": "table-candidate-66144a424ec6b2fa25ad",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 89.61604595865076
+      },
+      {
+        "column_id": "candidate-e74b8295c2aed2af1388",
+        "table_id": "table-candidate-e74b8295c2aed2af1388",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 20,
+        "coverage": 0.8333333333333334,
+        "information": 89.25107221189734
+      },
+      {
+        "column_id": "candidate-7af2ac79b4e9eadf1bfd",
+        "table_id": "table-candidate-7af2ac79b4e9eadf1bfd",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 80.34098720005696
+      },
+      {
+        "column_id": "candidate-56959a5a2c72efc4b154",
+        "table_id": "table-candidate-56959a5a2c72efc4b154",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 18,
+        "coverage": 0.75,
+        "information": 80.26832459968104
+      },
+      {
+        "column_id": "candidate-2bd459ac56fbd559873c",
+        "table_id": "table-candidate-2bd459ac56fbd559873c",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 17,
+        "coverage": 0.7083333333333334,
+        "information": 75.09330544947751
+      },
+      {
+        "column_id": "candidate-b4c5662cb52e186637c5",
+        "table_id": "table-candidate-b4c5662cb52e186637c5",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 16,
+        "coverage": 0.6666666666666666,
+        "information": 71.90973129653776
+      },
+      {
+        "column_id": "candidate-de3e6e86c412db298872",
+        "table_id": "table-candidate-de3e6e86c412db298872",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 67.06198811541816
+      },
+      {
+        "column_id": "candidate-45fc627f56f70e6d6ae6",
+        "table_id": "table-candidate-45fc627f56f70e6d6ae6",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 15,
+        "coverage": 0.625,
+        "information": 67.01134438259942
+      },
+      {
+        "column_id": "candidate-c35682e284ef740e38b2",
+        "table_id": "table-candidate-c35682e284ef740e38b2",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 13,
+        "coverage": 0.5416666666666666,
+        "information": 57.826141953127475
+      },
+      {
+        "column_id": "candidate-7ec694b9615775e89aa0",
+        "table_id": "table-candidate-7ec694b9615775e89aa0",
+        "header": "Entity reference",
+        "source": "authored-synthetic-world",
+        "overlap": 12,
+        "coverage": 0.5,
+        "information": 53.691996732250715
+      }
+    ],
+    "oracle_scores_verified": true,
+    "oracle_exact_id_order": true,
+    "operational_relevant_total": 16,
+    "operational": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.0625
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.3125
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.625
+      }
+    },
+    "semantic_relevant_total": 24,
+    "semantic": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 1,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 1,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.041666666666666664
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 5,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 5,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.20833333333333334
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "relevant": 10,
+        "undetermined": 0,
+        "missing": 0,
+        "returned": 10,
+        "absent_result_slots": 0,
+        "annotation_completeness": 1.0,
+        "undetermined_rate": 0.0,
+        "recall_synthetic_only": 0.4166666666666667
+      }
+    }
+  }
+]
