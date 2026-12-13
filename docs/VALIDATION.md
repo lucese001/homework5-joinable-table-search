@@ -1,5 +1,15 @@
 # Verifiche correnti
 
+Ultima verifica: **91 test offline superati**, un'integrazione esclusa.
+L'ablation con sorgente incompleta è separata dai test Elasticsearch distruttivi:
+385 ricerche tramite scansione streaming completa, 839 df riconciliati,
+35 baseline identiche e nessun candidato dalla tabella sorgente. Manifest,
+hash e identità fisica degli indici verificati prima e dopo la lettura.
+Le 398 nuove letture AI sono primarie; audit indipendente pendente.
+Riepilogo: `results/validation/incomplete-source-20261213.json`.
+Il precedente test degli header è stato ritirato insieme a risultati, script,
+test e riferimenti; la copia locale reversibile è ignorata da Git e non è input.
+
 ```powershell
 python -m pytest -m "not integration" --tb=short
 ```
@@ -53,13 +63,3 @@ Verificati integrità ZIP, confini delle forme e hash. L'automazione COM locale
 restituisce 0x80048240 anche su una fixture minima; non viene dichiarata
 un'esportazione PDF. Nessuna modifica a UI o sorgenti di produzione successiva
 al checkpoint iniziale `8b15dad`.
-
-## Header visibili con overlap nullo
-
-`results/validation/header-zero-20261213.json`: 90 test offline superati,
-un'integrazione esclusa. Tre nuove fixture controllano l'esclusione delle celle
-header, la conservazione dei testi uguali presenti in vere celle dati e
-l'indipendenza delle metriche dai nomi delle colonne a gold fissata.
-Sul full sono riconciliati tutti gli 839 df delle query: 35 ranking, punteggi
-e conteggi dei candidati identici. Le evidenze e i giudizi restano invariati;
-i nomi delle colonne rimangono visibili al giudice. Nessuna scrittura agli indici.

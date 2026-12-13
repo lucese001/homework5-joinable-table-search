@@ -1,0 +1,2002 @@
+{
+  "packet_sha256": "7ae3f825c656fb17bdd44ad4f19c2dbf9daea4bc1b5c500f777c7b8bb6c245f3",
+  "judge": {
+    "type": "AI primary evidence review",
+    "session_date": "2026-12-13",
+    "independent": false,
+    "rank_and_condition_hidden_in_packet": true,
+    "context": "Same conversation as prior evaluations; no independent audit. New pairs reviewed before scoring. Existing compatibility rubric, conditional cleaning/disambiguation allowed; no claim of executable joins."
+  },
+  "decisions": [
+    [
+      0,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (List_of_Nip/Tuck_episodes)."
+    ],
+    [
+      1,
+      "relevant",
+      "I campioni identificano persone dello sport universitario statunitense o allenatori di football, compatibili con i giocatori sorgente anche attraverso carriere in sport o ruoli diversi. Richiesti disambiguazione personale, normalizzazione di soprannomi e filtraggio di header residui, segnaposto e cognomi isolati non risolti. Sorgente: Name (1920_College_Football_All-Southern_Team); candidato: Name (1917_College_Football_All-Southern_Team)."
+    ],
+    [
+      2,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (List_of_supertall_skyscrapers)."
+    ],
+    [
+      3,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (Malaysia_Airlines_destinations)."
+    ],
+    [
+      4,
+      "relevant",
+      "I campioni identificano persone dello sport universitario statunitense o allenatori di football, compatibili con i giocatori sorgente anche attraverso carriere in sport o ruoli diversi. Richiesti disambiguazione personale, normalizzazione di soprannomi e filtraggio di header residui, segnaposto e cognomi isolati non risolti. Sorgente: Name (1920_College_Football_All-Southern_Team); candidato: Player (1921_Centre_Praying_Colonels_football_team)."
+    ],
+    [
+      5,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (Thai_Airways_destinations)."
+    ],
+    [
+      6,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Nigeria_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      7,
+      "relevant",
+      "Entrambe le colonne identificano coppie di pattinaggio con due nomi separati da /. Collegamento alla stessa granularita di coppia tra competizioni, preservando entrambi i componenti e normalizzando diacritici/traslitterazioni. Sorgente: Name (2008_Cup_of_Russia); candidato: Name (2008_European_Figure_Skating_Championships)."
+    ],
+    [
+      8,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Directed by (List_of_French-language_films)."
+    ],
+    [
+      9,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director(s) (Bodil_Award_for_Best_Non-American_Film)."
+    ],
+    [
+      10,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country name (ISO_3166-1_alpha-2)."
+    ],
+    [
+      11,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Barbagallo_V8_Supercar_round)."
+    ],
+    [
+      12,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Armando_Sadiku)."
+    ],
+    [
+      13,
+      "relevant",
+      "I valori includono gli istituti universitari della sorgente sportiva. Collegamento per universita sensato dopo normalizzazione di abbreviazioni e campus; filtrare scuole, club e segnaposto come No Tournament nelle colonne miste. Sorgente: Winning School (List_of_NCAA_Division_I_men's_basketball_conference_tournament_champions); candidato: College/HS/Club (Denver_Nuggets_draft_history)."
+    ],
+    [
+      14,
+      "relevant",
+      "I campioni identificano citta sudcoreane come nella sorgente. City, Location e capitale amministrativa condividono qui la granularita municipale; normalizzare romanizzazioni e completare con paese per omonimie. Sorgente: City (2013_Challengers_League); candidato: City (Cities_of_East_Asia)."
+    ],
+    [
+      15,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Anier_García)."
+    ],
+    [
+      16,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (List_of_parties_to_international_patent_treaties)."
+    ],
+    [
+      17,
+      "not_relevant",
+      "La sorgente identifica mulini del Wiltshire; il candidato identifica scuole o sobborghi australiani, edifici statunitensi, cavalli, townland irlandesi, localita generiche o campi sportivi. Woodhill/The Beeches e nomi simili sono omonimie in contesti o ruoli incompatibili, senza evidenza di identita del mulino. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Suburb (List_of_schools_in_Perth,_Western_Australia)."
+    ],
+    [
+      18,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Fabiano_Joseph_Naasi)."
+    ],
+    [
+      19,
+      "relevant",
+      "Le colonne descrivono categorie di premi musicali. Il collegamento per categoria e sensato dopo normalizzazione e completamento con circuito/cerimonia e anno: Best Female Artist o Hall of Fame da soli non identificano lo stesso premio tra organizzazioni diverse. Giudizio di compatibilita condizionata, non di join eseguibile sulla sola stringa. Sorgente: Award (List_of_awards_and_nominations_received_by_Kylie_Minogue); candidato: Award (John_Butler_Trio)."
+    ],
+    [
+      20,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (Gossip_Girl_(season_4))."
+    ],
+    [
+      21,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (The_Vampire_Diaries_(season_2))."
+    ],
+    [
+      22,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country (current name and territory) (List_of_LDS_missionary_entries_by_country)."
+    ],
+    [
+      23,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Champions (List_of_Welsh_Premier_League_champions)."
+    ],
+    [
+      24,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Team 1 (2008–09_Welsh_Cup)."
+    ],
+    [
+      25,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (Ebertfest:_Roger_Ebert's_Film_Festival)."
+    ],
+    [
+      26,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Player (List_of_Copa_Libertadores_winning_players)."
+    ],
+    [
+      27,
+      "relevant",
+      "Entrambe le colonne identificano coppie di pattinaggio con due nomi separati da /. Collegamento alla stessa granularita di coppia tra competizioni, preservando entrambi i componenti e normalizzando diacritici/traslitterazioni. Sorgente: Name (2008_Cup_of_Russia); candidato: Name (2007_Trophée_Éric_Bompard)."
+    ],
+    [
+      28,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Boost_Mobile_V8_International)."
+    ],
+    [
+      29,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Blerim_Džemaili)."
+    ],
+    [
+      30,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Uzbekistan_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      31,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: First runner-up (List_of_Pro_Wrestling_Illustrated_awards)."
+    ],
+    [
+      32,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director(s) (16th_Venice_International_Film_Festival)."
+    ],
+    [
+      33,
+      "relevant",
+      "AVN, XRCO e NightMoves sono organizzazioni o circuiti di premi in entrambi i contesti. Il ruolo della chiave e la granularita sono compatibili; distinguere il circuito dal singolo premio o dalla sua edizione. Sorgente: Ceremony (Briana_Banks); candidato: Ceremony (Fashionistas)."
+    ],
+    [
+      34,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (João_Vieira_(racewalker))."
+    ],
+    [
+      35,
+      "not_relevant",
+      "Il candidato elenca giocatori di rugby ITM Cup, la sorgente registi di cortometraggi Disney. La stringa Patrick Osborne condivisa non prova identita e i ruoli/contesti supportano una collisione di nomi, non un collegamento regista-calciatore. Sorgente: Director (List_of_Disney_animated_shorts); candidato: Player | Player (2015_ITM_Cup)."
+    ],
+    [
+      36,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Chris_Harmse)."
+    ],
+    [
+      37,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Jimmy_Floyd_Hasselbaink)."
+    ],
+    [
+      38,
+      "not_relevant",
+      "La sorgente identifica mulini del Wiltshire; il candidato identifica scuole o sobborghi australiani, edifici statunitensi, cavalli, townland irlandesi, localita generiche o campi sportivi. Woodhill/The Beeches e nomi simili sono omonimie in contesti o ruoli incompatibili, senza evidenza di identita del mulino. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Name on the Register (National_Register_of_Historic_Places_listings_in_Robertson_County,_Tennessee)."
+    ],
+    [
+      39,
+      "not_relevant",
+      "La sorgente elenca partiti ciprioti; il candidato descrive attributi nazionali non partitici oppure partiti in contesti esplicitamente iracheni, italiani o canadesi. Democratic Party/Citizens Alliance e altre denominazioni generiche non identificano la stessa organizzazione tra paesi. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: United States of America (United States) (Canada–United_States_relations)."
+    ],
+    [
+      40,
+      "relevant",
+      "I valori includono gli istituti universitari della sorgente sportiva. Collegamento per universita sensato dopo normalizzazione di abbreviazioni e campus; filtrare scuole, club e segnaposto come No Tournament nelle colonne miste. Sorgente: Winning School (List_of_NCAA_Division_I_men's_basketball_conference_tournament_champions); candidato: College (2012_NBA_Development_League_Draft)."
+    ],
+    [
+      41,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Current port (Ship_replica)."
+    ],
+    [
+      42,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: School (Academic_regalia_in_the_United_States)."
+    ],
+    [
+      43,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (List_of_Psych_episodes)."
+    ],
+    [
+      44,
+      "relevant",
+      "AVN, XRCO e NightMoves sono organizzazioni o circuiti di premi in entrambi i contesti. Il ruolo della chiave e la granularita sono compatibili; distinguere il circuito dal singolo premio o dalla sua edizione. Sorgente: Ceremony (Briana_Banks); candidato: Ceremony (Nicole_Sheridan)."
+    ],
+    [
+      45,
+      "relevant",
+      "I campioni includono citta statunitensi e localita del Maine come la citta di licenza sorgente. Compatibile sul sottoinsieme municipale; completare con stato/paese e filtrare Maine come stato o altre localita a diversa granularita. Sorgente: City of license (List_of_television_stations_in_Maine); candidato: City (List_of_Veterans_Affairs_medical_facilities)."
+    ],
+    [
+      46,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Bernard_Lagat)."
+    ],
+    [
+      47,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (List_of_association_football_stadiums_by_capacity)."
+    ],
+    [
+      48,
+      "undetermined",
+      "Il candidato mescola nomi di porti e citta portuali, per esempio Tanjung Priok e Batangas City. Mancano identificatori o una mappatura al comune: non posso stabilire dalla sola stringa se la chiave rappresenti la citta della sorgente o una sua infrastruttura. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: Port (List_of_ports_and_harbors_of_the_Pacific_Ocean)."
+    ],
+    [
+      49,
+      "relevant",
+      "Entrambe le colonne identificano coppie di pattinaggio con due nomi separati da /. Collegamento alla stessa granularita di coppia tra competizioni, preservando entrambi i componenti e normalizzando diacritici/traslitterazioni. Sorgente: Name (2008_Cup_of_Russia); candidato: Name (2009_Rostelecom_Cup)."
+    ],
+    [
+      50,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Australia_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      51,
+      "undetermined",
+      "Il candidato elenca candidati elettorali e righe di riepilogo. Nomi come Mike Bloomfield o Robert Bingham non bastano a identificarli con le persone della lista di decessi; paese, periodo e identita personale non sono risolti dal pacchetto. Sorgente: Name (List_of_drug-related_deaths); candidato: Candidate (Electoral_results_for_the_Division_of_Warringah)."
+    ],
+    [
+      52,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: Institution (List_of_information_schools)."
+    ],
+    [
+      53,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: Champion (Northeast_Delta_Dental_International)."
+    ],
+    [
+      54,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver | Driver | Driver | Driver (2012_NASCAR_Sprint_Cup_Series)."
+    ],
+    [
+      55,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Mary_Jepkosgei_Keitany)."
+    ],
+    [
+      56,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (Cahiers_du_cinéma)."
+    ],
+    [
+      57,
+      "relevant",
+      "I campioni denotano generi cinematografici come drama, comedy e adventure nella sorgente. Allineare maiuscole, sinonimi e tassonomie, separare generi composti; la corrispondenza di genere non identifica lo stesso film. Sorgente: Genre (Jacques_Sernas); candidato: Genre (List_of_Italian_films_of_1970)."
+    ],
+    [
+      58,
+      "relevant",
+      "Le colonne descrivono categorie di premi musicali. Il collegamento per categoria e sensato dopo normalizzazione e completamento con circuito/cerimonia e anno: Best Female Artist o Hall of Fame da soli non identificano lo stesso premio tra organizzazioni diverse. Giudizio di compatibilita condizionata, non di join eseguibile sulla sola stringa. Sorgente: Award (List_of_awards_and_nominations_received_by_Kylie_Minogue); candidato: Award (Kimbra)."
+    ],
+    [
+      59,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (South_Korea_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      60,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Sabien_Lilaj)."
+    ],
+    [
+      61,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Sun_Yingjie)."
+    ],
+    [
+      62,
+      "not_relevant",
+      "La sorgente elenca partiti ciprioti; il candidato descrive attributi nazionali non partitici oppure partiti in contesti esplicitamente iracheni, italiani o canadesi. Democratic Party/Citizens Alliance e altre denominazioni generiche non identificano la stessa organizzazione tra paesi. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: Party/Coalition (Babil_governorate_election,_2013)."
+    ],
+    [
+      63,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (Psych_(season_2))."
+    ],
+    [
+      64,
+      "relevant",
+      "AVN, XRCO e NightMoves sono organizzazioni o circuiti di premi in entrambi i contesti. Il ruolo della chiave e la granularita sono compatibili; distinguere il circuito dal singolo premio o dalla sua edizione. Sorgente: Ceremony (Briana_Banks); candidato: Ceremony (Ava_Addams)."
+    ],
+    [
+      65,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (List_of_delegates_to_the_Millennium_Summit)."
+    ],
+    [
+      66,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Territory (List_of_UEFA_Champions_League_broadcasters)."
+    ],
+    [
+      67,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: School Name (List_of_Kappa_Sigma_chapters)."
+    ],
+    [
+      68,
+      "relevant",
+      "AVN, XRCO e NightMoves sono organizzazioni o circuiti di premi in entrambi i contesti. Il ruolo della chiave e la granularita sono compatibili; distinguere il circuito dal singolo premio o dalla sua edizione. Sorgente: Ceremony (Briana_Banks); candidato: Ceremony (Flower_Tucci)."
+    ],
+    [
+      69,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: University (Delta_Kappa_Alpha)."
+    ],
+    [
+      70,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (Nip/Tuck_(season_1))."
+    ],
+    [
+      71,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (List_of_cities_with_the_most_skyscrapers)."
+    ],
+    [
+      72,
+      "undetermined",
+      "La sorgente contiene partiti ciprioti mentre il candidato raccoglie partiti o alleanze europee di paesi diversi. Dal campione e dalle denominazioni generiche non si risolve il paese del partito condiviso; occorre una chiave organizzazione-paese. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: National Electoral Alliance (European_United_Left–Nordic_Green_Left)."
+    ],
+    [
+      73,
+      "relevant",
+      "I valori denotano registi cinematografici in film e festival, compatibili con i registi greci sorgente. Normalizzare alias e traslitterazioni, separare regie multiple e disambiguare persone omonime. Sorgente: Director (List_of_Greek_films_of_the_1980s); candidato: Director(s) (List_of_submissions_to_the_60th_Academy_Awards_for_Best_Foreign_Language_Film)."
+    ],
+    [
+      74,
+      "relevant",
+      "I valori denotano registi cinematografici in film e festival, compatibili con i registi greci sorgente. Normalizzare alias e traslitterazioni, separare regie multiple e disambiguare persone omonime. Sorgente: Director (List_of_Greek_films_of_the_1980s); candidato: Director (List_of_avant-garde_films_of_the_1980s)."
+    ],
+    [
+      75,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Huang_Zhihong)."
+    ],
+    [
+      76,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Opponent (Skonto_FC)."
+    ],
+    [
+      77,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_Emory_Healthcare_500)."
+    ],
+    [
+      78,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Juan_Ignacio_Cerra)."
+    ],
+    [
+      79,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Name (China_at_the_2014_Asian_Games)."
+    ],
+    [
+      80,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (XiamenAir_destinations)."
+    ],
+    [
+      81,
+      "not_relevant",
+      "La sorgente identifica mulini del Wiltshire; il candidato identifica scuole o sobborghi australiani, edifici statunitensi, cavalli, townland irlandesi, localita generiche o campi sportivi. Woodhill/The Beeches e nomi simili sono omonimie in contesti o ruoli incompatibili, senza evidenza di identita del mulino. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Name (1970_Grand_National)."
+    ],
+    [
+      82,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Jefferson_Pérez)."
+    ],
+    [
+      83,
+      "not_relevant",
+      "I valori sono nomi di navi o unita navali, mentre la sorgente elenca persone. Eventuali nomi commemorativi o omonimi non sono identita della stessa entita. Sorgente: Name (List_of_drug-related_deaths); candidato: Ship (List_of_ship_launches_in_1968)."
+    ],
+    [
+      84,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (List_of_Masters_of_Cinema_releases)."
+    ],
+    [
+      85,
+      "relevant",
+      "I campioni contengono citta/municipalita come le sedi delle squadre ecuadoriane sorgente. Compatibile dopo normalizzazione e completamento con paese, specialmente per Cuenca e altre citta omonime. Sorgente: Home city (2013_Campeonato_Ecuatoriano_de_Fútbol_Serie_A); candidato: Home city (2007_Campeonato_Ecuatoriano_de_Fútbol_Serie_A)."
+    ],
+    [
+      86,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Carlos_Gats)."
+    ],
+    [
+      87,
+      "not_relevant",
+      "La sorgente elenca partiti ciprioti; il candidato descrive attributi nazionali non partitici oppure partiti in contesti esplicitamente iracheni, italiani o canadesi. Democratic Party/Citizens Alliance e altre denominazioni generiche non identificano la stessa organizzazione tra paesi. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: Party/Coalition (Basra_governorate_election,_2013)."
+    ],
+    [
+      88,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Macedonia_national_under-21_football_team)."
+    ],
+    [
+      89,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Goalscorer(s) (Dunga)."
+    ],
+    [
+      90,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Mayte_Martínez)."
+    ],
+    [
+      91,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Exposed (2009_MLS_Expansion_Draft)."
+    ],
+    [
+      92,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Winners (FAW_Premier_Cup)."
+    ],
+    [
+      93,
+      "relevant",
+      "I valori denotano registi cinematografici in film e festival, compatibili con i registi greci sorgente. Normalizzare alias e traslitterazioni, separare regie multiple e disambiguare persone omonime. Sorgente: Director (List_of_Greek_films_of_the_1980s); candidato: Director(s) (35th_Berlin_International_Film_Festival)."
+    ],
+    [
+      94,
+      "not_relevant",
+      "La sorgente elenca partiti ciprioti; il candidato descrive attributi nazionali non partitici oppure partiti in contesti esplicitamente iracheni, italiani o canadesi. Democratic Party/Citizens Alliance e altre denominazioni generiche non identificano la stessa organizzazione tra paesi. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: Party/Coalition (Baghdad_governorate_election,_2013)."
+    ],
+    [
+      95,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Adam_Nelson)."
+    ],
+    [
+      96,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Name (2010_FIFA_World_Cup_disciplinary_record)."
+    ],
+    [
+      97,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Zulia_Calatayud)."
+    ],
+    [
+      98,
+      "relevant",
+      "I valori sono atleti dei 3000 m siepi o di eventi di atletica, compatibili con la sorgente All-Africa Games. Chiave personale sensata tra edizioni; normalizzare traslitterazioni e disambiguare omonimi. Sorgente: Athlete (Athletics_at_the_2011_All-Africa_Games_–_Men's_3000_metres_steeplechase); candidato: Athlete (Athletics_at_the_2016_Summer_Olympics_–_Men's_3000_metres_steeplechase)."
+    ],
+    [
+      99,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Obadele_Thompson)."
+    ],
+    [
+      100,
+      "not_relevant",
+      "I valori sono nomi di navi o unita navali, mentre la sorgente elenca persone. Eventuali nomi commemorativi o omonimi non sono identita della stessa entita. Sorgente: Name (List_of_drug-related_deaths); candidato: Ship (List_of_ship_commissionings_in_1968)."
+    ],
+    [
+      101,
+      "relevant",
+      "I campioni identificano citta sudcoreane come nella sorgente. City, Location e capitale amministrativa condividono qui la granularita municipale; normalizzare romanizzazioni e completare con paese per omonimie. Sorgente: City (2013_Challengers_League); candidato: City (List_of_districts_in_South_Korea)."
+    ],
+    [
+      102,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Huang_Le)."
+    ],
+    [
+      103,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: Education (Members_of_the_110th_United_States_Congress)."
+    ],
+    [
+      104,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Team 2 (2011–12_Welsh_Cup)."
+    ],
+    [
+      105,
+      "not_relevant",
+      "I valori sono nomi di navi o unita navali, mentre la sorgente elenca persone. Eventuali nomi commemorativi o omonimi non sono identita della stessa entita. Sorgente: Name (List_of_drug-related_deaths); candidato: Ship (Attack-class_patrol_boat)."
+    ],
+    [
+      106,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: College/Country/School (Cleveland_Cavaliers_draft_history)."
+    ],
+    [
+      107,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (EVA_Air_destinations)."
+    ],
+    [
+      108,
+      "relevant",
+      "Le colonne elencano club calcistici panamensi o club nelle competizioni CONCACAF. Compatibile con le squadre della Liga Panamena sorgente; normalizzare alias come Independiente F.C. e qualificare per paese i nomi generici. Sorgente: Team (2014–15_Liga_Panameña_de_Fútbol_season); candidato: Club (2012–13_Liga_Panameña_de_Fútbol_season)."
+    ],
+    [
+      109,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Player of the Month | Club (2008–09_Welsh_Premier_League)."
+    ],
+    [
+      110,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Member state (Member_states_of_the_United_Nations)."
+    ],
+    [
+      111,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Name (Athletics_at_the_2010_Central_American_Games_–_Results)."
+    ],
+    [
+      112,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event (Boxing_at_the_1968_Summer_Olympics)."
+    ],
+    [
+      113,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: Father/mother (List_of_people_considered_father_or_mother_of_a_field)."
+    ],
+    [
+      114,
+      "not_relevant",
+      "La sorgente elenca partiti ciprioti; il candidato descrive attributi nazionali non partitici oppure partiti in contesti esplicitamente iracheni, italiani o canadesi. Democratic Party/Citizens Alliance e altre denominazioni generiche non identificano la stessa organizzazione tra paesi. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: Party/Coalition (Najaf_governorate_election,_2013)."
+    ],
+    [
+      115,
+      "relevant",
+      "AVN, XRCO e NightMoves sono organizzazioni o circuiti di premi in entrambi i contesti. Il ruolo della chiave e la granularita sono compatibili; distinguere il circuito dal singolo premio o dalla sua edizione. Sorgente: Ceremony (Briana_Banks); candidato: Ceremony (Kaylynn)."
+    ],
+    [
+      116,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (KLM_destinations)."
+    ],
+    [
+      117,
+      "not_relevant",
+      "La sorgente elenca partiti ciprioti; il candidato descrive attributi nazionali non partitici oppure partiti in contesti esplicitamente iracheni, italiani o canadesi. Democratic Party/Citizens Alliance e altre denominazioni generiche non identificano la stessa organizzazione tra paesi. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: Party/Coalition (Al_Muthanna_governorate_election,_2013)."
+    ],
+    [
+      118,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Juan_Pedro_Toledo)."
+    ],
+    [
+      119,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Sonia_Bisset)."
+    ],
+    [
+      120,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Player (2010_FIFA_Ballon_d'Or)."
+    ],
+    [
+      121,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (List_of_indie_game_developers)."
+    ],
+    [
+      122,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_Showtime_Southern_500)."
+    ],
+    [
+      123,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Barbagallo_V8_Supercar_round)."
+    ],
+    [
+      124,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Stefan_Holm)."
+    ],
+    [
+      125,
+      "relevant",
+      "Le colonne descrivono categorie di premi musicali. Il collegamento per categoria e sensato dopo normalizzazione e completamento con circuito/cerimonia e anno: Best Female Artist o Hall of Fame da soli non identificano lo stesso premio tra organizzazioni diverse. Giudizio di compatibilita condizionata, non di join eseguibile sulla sola stringa. Sorgente: Award (List_of_awards_and_nominations_received_by_Kylie_Minogue); candidato: Award (List_of_awards_and_nominations_received_by_the_Veronicas)."
+    ],
+    [
+      126,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_Emory_Healthcare_500)."
+    ],
+    [
+      127,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (Qantas_destinations)."
+    ],
+    [
+      128,
+      "relevant",
+      "I campioni contengono citta/municipalita come le sedi delle squadre ecuadoriane sorgente. Compatibile dopo normalizzazione e completamento con paese, specialmente per Cuenca e altre citta omonime. Sorgente: Home city (2013_Campeonato_Ecuatoriano_de_Fútbol_Serie_A); candidato: Hometown (Miss_Ecuador_2015)."
+    ],
+    [
+      129,
+      "relevant",
+      "I valori denotano registi cinematografici in film e festival, compatibili con i registi greci sorgente. Normalizzare alias e traslitterazioni, separare regie multiple e disambiguare persone omonime. Sorgente: Director (List_of_Greek_films_of_the_1980s); candidato: Director (List_of_avant-garde_films_of_the_2000s)."
+    ],
+    [
+      130,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: Represented City (Miss_Chinese_International_Pageant_1988)."
+    ],
+    [
+      131,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country or unrecognized territory (List_of_mobile_phone_number_series_by_country)."
+    ],
+    [
+      132,
+      "relevant",
+      "I valori denotano registi cinematografici in film e festival, compatibili con i registi greci sorgente. Normalizzare alias e traslitterazioni, separare regie multiple e disambiguare persone omonime. Sorgente: Director (List_of_Greek_films_of_the_1980s); candidato: Director(s) (32nd_Cairo_International_Film_Festival)."
+    ],
+    [
+      133,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Name (2014–15_Maccabi_Haifa_F.C._season)."
+    ],
+    [
+      134,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (List_of_Avril_Lavigne_concert_tours)."
+    ],
+    [
+      135,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country (List_of_parties_to_international_treaties_protecting_rights_related_to_copyright)."
+    ],
+    [
+      136,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Ekaterini_Thanou)."
+    ],
+    [
+      137,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Idrissa_Sanou)."
+    ],
+    [
+      138,
+      "relevant",
+      "I valori sono atleti dei 3000 m siepi o di eventi di atletica, compatibili con la sorgente All-Africa Games. Chiave personale sensata tra edizioni; normalizzare traslitterazioni e disambiguare omonimi. Sorgente: Athlete (Athletics_at_the_2011_All-Africa_Games_–_Men's_3000_metres_steeplechase); candidato: Athlete (Athletics_at_the_2016_Summer_Olympics_–_Men's_3000_metres_steeplechase)."
+    ],
+    [
+      139,
+      "relevant",
+      "Le colonne elencano club calcistici panamensi o club nelle competizioni CONCACAF. Compatibile con le squadre della Liga Panamena sorgente; normalizzare alias come Independiente F.C. e qualificare per paese i nomi generici. Sorgente: Team (2014–15_Liga_Panameña_de_Fútbol_season); candidato: Team (CONCACAF_Champions'_Cup_and_Champions_League_records_and_statistics)."
+    ],
+    [
+      140,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (Delta_Air_Lines_destinations)."
+    ],
+    [
+      141,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (List_of_film_festivals)."
+    ],
+    [
+      142,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (Resolution_Tour)."
+    ],
+    [
+      143,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_VIP_Petfoods_Queensland_500)."
+    ],
+    [
+      144,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Team 1 (2012–13_Welsh_Cup)."
+    ],
+    [
+      145,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: Subject(s) (List_of_biographical_films)."
+    ],
+    [
+      146,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Turkey_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      147,
+      "not_relevant",
+      "La sorgente identifica mulini del Wiltshire; il candidato identifica scuole o sobborghi australiani, edifici statunitensi, cavalli, townland irlandesi, localita generiche o campi sportivi. Woodhill/The Beeches e nomi simili sono omonimie in contesti o ruoli incompatibili, senza evidenza di identita del mulino. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Name on the Register (National_Register_of_Historic_Places_listings_in_Kanawha_County,_West_Virginia)."
+    ],
+    [
+      148,
+      "relevant",
+      "Entrambe le colonne identificano coppie di pattinaggio con due nomi separati da /. Collegamento alla stessa granularita di coppia tra competizioni, preservando entrambi i componenti e normalizzando diacritici/traslitterazioni. Sorgente: Name (2008_Cup_of_Russia); candidato: Name (2010_European_Figure_Skating_Championships)."
+    ],
+    [
+      149,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Origin | Origin (List_of_dog_breeds)."
+    ],
+    [
+      150,
+      "undetermined",
+      "La sorgente contiene partiti ciprioti mentre il candidato raccoglie partiti o alleanze europee di paesi diversi. Dal campione e dalle denominazioni generiche non si risolve il paese del partito condiviso; occorre una chiave organizzazione-paese. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: Political party (Alliance_of_Liberals_and_Democrats_for_Europe_Party)."
+    ],
+    [
+      151,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Mario_Pestano)."
+    ],
+    [
+      152,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Vicente_de_Lima)."
+    ],
+    [
+      153,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (List_of_sports_venues_by_capacity)."
+    ],
+    [
+      154,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: University (Architecture_school_in_the_United_States)."
+    ],
+    [
+      155,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (EVA_Air_destinations)."
+    ],
+    [
+      156,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Zoltán_Kővágó)."
+    ],
+    [
+      157,
+      "not_relevant",
+      "Il candidato elenca giocatori di rugby ITM Cup, la sorgente registi di cortometraggi Disney. La stringa Patrick Osborne condivisa non prova identita e i ruoli/contesti supportano una collisione di nomi, non un collegamento regista-calciatore. Sorgente: Director (List_of_Disney_animated_shorts); candidato: Player | Player (2014_ITM_Cup)."
+    ],
+    [
+      158,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event (Boxing_at_the_1976_Summer_Olympics)."
+    ],
+    [
+      159,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_AAA_Texas_500)."
+    ],
+    [
+      160,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (List_of_The_Vampire_Diaries_episodes)."
+    ],
+    [
+      161,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country | Country | Country | Country (Congressional_canvass_for_the_Philippine_presidential_election,_2016)."
+    ],
+    [
+      162,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Mihaela_Botezan)."
+    ],
+    [
+      163,
+      "relevant",
+      "I campioni identificano persone dello sport universitario statunitense o allenatori di football, compatibili con i giocatori sorgente anche attraverso carriere in sport o ruoli diversi. Richiesti disambiguazione personale, normalizzazione di soprannomi e filtraggio di header residui, segnaposto e cognomi isolati non risolti. Sorgente: Name (1920_College_Football_All-Southern_Team); candidato: Name (1923_College_Football_All-Southern_Team)."
+    ],
+    [
+      164,
+      "relevant",
+      "I campioni includono citta statunitensi e localita del Maine come la citta di licenza sorgente. Compatibile sul sottoinsieme municipale; completare con stato/paese e filtrare Maine come stato o altre localita a diversa granularita. Sorgente: City of license (List_of_television_stations_in_Maine); candidato: City of license (List_of_campus_radio_stations)."
+    ],
+    [
+      165,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Great_Britain_at_the_1992_Summer_Olympics)."
+    ],
+    [
+      166,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Haile_Gebrselassie)."
+    ],
+    [
+      167,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Name (2014–15_Maccabi_Haifa_F.C._season)."
+    ],
+    [
+      168,
+      "relevant",
+      "I campioni denotano generi cinematografici come drama, comedy e adventure nella sorgente. Allineare maiuscole, sinonimi e tassonomie, separare generi composti; la corrispondenza di genere non identifica lo stesso film. Sorgente: Genre (Jacques_Sernas); candidato: Genre (List_of_Austrian_films_of_the_1930s)."
+    ],
+    [
+      169,
+      "relevant",
+      "I valori sono atleti dei 3000 m siepi o di eventi di atletica, compatibili con la sorgente All-Africa Games. Chiave personale sensata tra edizioni; normalizzare traslitterazioni e disambiguare omonimi. Sorgente: Athlete (Athletics_at_the_2011_All-Africa_Games_–_Men's_3000_metres_steeplechase); candidato: Athlete (2010_IAAF_Continental_Cup_results)."
+    ],
+    [
+      170,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (List_of_World_Trade_Centers)."
+    ],
+    [
+      171,
+      "relevant",
+      "I campioni denotano parlamentari britannici in periodi compatibili. Vincitore, membro ed ex titolare sono ruoli riferiti a persone; normalizzare titoli e completare con periodo/circoscrizione per gli omonimi. Sorgente: Winner (List_of_United_Kingdom_by-elections_(1806–18)); candidato: 1st Member (Yarmouth_(Isle_of_Wight)_(UK_Parliament_constituency))."
+    ],
+    [
+      172,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (China_Southern_Airlines_destinations)."
+    ],
+    [
+      173,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (List_of_French_films_of_1966)."
+    ],
+    [
+      174,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_Price_Chopper_400)."
+    ],
+    [
+      175,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Footballer (Lesley_Manyathela_Golden_Boot)."
+    ],
+    [
+      176,
+      "relevant",
+      "Le colonne elencano club calcistici panamensi o club nelle competizioni CONCACAF. Compatibile con le squadre della Liga Panamena sorgente; normalizzare alias come Independiente F.C. e qualificare per paese i nomi generici. Sorgente: Team (2014–15_Liga_Panameña_de_Fútbol_season); candidato: Club (2014–15_Liga_Panameña_de_Fútbol_season)."
+    ],
+    [
+      177,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Hideaki_Kawamura)."
+    ],
+    [
+      178,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Ben_Sahar)."
+    ],
+    [
+      179,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (Hong_Kong_Airlines_destinations)."
+    ],
+    [
+      180,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Marcel_Tschopp)."
+    ],
+    [
+      181,
+      "relevant",
+      "I valori sono atleti dei 3000 m siepi o di eventi di atletica, compatibili con la sorgente All-Africa Games. Chiave personale sensata tra edizioni; normalizzare traslitterazioni e disambiguare omonimi. Sorgente: Athlete (Athletics_at_the_2011_All-Africa_Games_–_Men's_3000_metres_steeplechase); candidato: Name (2013_World_Championships_in_Athletics_–_Men's_3000_metres_steeplechase)."
+    ],
+    [
+      182,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (Cahiers_du_cinéma)."
+    ],
+    [
+      183,
+      "relevant",
+      "Le colonne descrivono categorie di premi musicali. Il collegamento per categoria e sensato dopo normalizzazione e completamento con circuito/cerimonia e anno: Best Female Artist o Hall of Fame da soli non identificano lo stesso premio tra organizzazioni diverse. Giudizio di compatibilita condizionata, non di join eseguibile sulla sola stringa. Sorgente: Award (List_of_awards_and_nominations_received_by_Kylie_Minogue); candidato: Award (Wendy_Matthews)."
+    ],
+    [
+      184,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: Name (List_of_bisexual_people_(A–F))."
+    ],
+    [
+      185,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Club (Treble_(association_football))."
+    ],
+    [
+      186,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Hidden_Valley_V8_Supercar_round)."
+    ],
+    [
+      187,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Barbagallo_V8_Supercar_round)."
+    ],
+    [
+      188,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country (List_of_terrestrial_ecoregions_(WWF))."
+    ],
+    [
+      189,
+      "relevant",
+      "I valori includono gli istituti universitari della sorgente sportiva. Collegamento per universita sensato dopo normalizzazione di abbreviazioni e campus; filtrare scuole, club e segnaposto come No Tournament nelle colonne miste. Sorgente: Winning School (List_of_NCAA_Division_I_men's_basketball_conference_tournament_champions); candidato: Team (1990_NCAA_Men's_Division_I_Basketball_Tournament)."
+    ],
+    [
+      190,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: English short name (upper/lower case) (ISO_3166-1)."
+    ],
+    [
+      191,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Thailand_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      192,
+      "relevant",
+      "I campioni denotano generi cinematografici come drama, comedy e adventure nella sorgente. Allineare maiuscole, sinonimi e tassonomie, separare generi composti; la corrispondenza di genere non identifica lo stesso film. Sorgente: Genre (Jacques_Sernas); candidato: Genre (List_of_Italian_films_of_1987)."
+    ],
+    [
+      193,
+      "relevant",
+      "Entrambe le colonne identificano coppie di pattinaggio con due nomi separati da /. Collegamento alla stessa granularita di coppia tra competizioni, preservando entrambi i componenti e normalizzando diacritici/traslitterazioni. Sorgente: Name (2008_Cup_of_Russia); candidato: Name (2009_European_Figure_Skating_Championships)."
+    ],
+    [
+      194,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (Nip/Tuck_(season_2))."
+    ],
+    [
+      195,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Venezuela_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      196,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Bulgaria_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      197,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Athlete (List_of_Paraguayan_records_in_athletics)."
+    ],
+    [
+      198,
+      "relevant",
+      "Le colonne descrivono categorie di premi musicali. Il collegamento per categoria e sensato dopo normalizzazione e completamento con circuito/cerimonia e anno: Best Female Artist o Hall of Fame da soli non identificano lo stesso premio tra organizzazioni diverse. Giudizio di compatibilita condizionata, non di join eseguibile sulla sola stringa. Sorgente: Award (List_of_awards_and_nominations_received_by_Kylie_Minogue); candidato: Award (Bic_Runga)."
+    ],
+    [
+      199,
+      "undetermined",
+      "Entrambe le colonne descrivono mulini, ma in contee diverse. Nomi generici come Town Mill, Old Mill e New Mill non sono identificatori fisici; il campione non dimostra lo stesso mulino tra Wiltshire e Kent/West Sussex. Servono coordinate o una disambiguazione geografica. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Name of mill and grid reference (List_of_windmills_in_Kent)."
+    ],
+    [
+      200,
+      "relevant",
+      "Le colonne elencano club calcistici panamensi o club nelle competizioni CONCACAF. Compatibile con le squadre della Liga Panamena sorgente; normalizzare alias come Independiente F.C. e qualificare per paese i nomi generici. Sorgente: Team (2014–15_Liga_Panameña_de_Fútbol_season); candidato: Club (Liga_Panameña_de_Fútbol)."
+    ],
+    [
+      201,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Shakti_Singh_(athlete))."
+    ],
+    [
+      202,
+      "relevant",
+      "I campioni includono citta statunitensi e localita del Maine come la citta di licenza sorgente. Compatibile sul sottoinsieme municipale; completare con stato/paese e filtrare Maine come stato o altre localita a diversa granularita. Sorgente: City of license (List_of_television_stations_in_Maine); candidato: City (List_of_botanical_gardens_and_arboretums_in_the_United_States)."
+    ],
+    [
+      203,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (Cahiers_du_cinéma)."
+    ],
+    [
+      204,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Club | Club | Career total (Jamie_Reed_(footballer))."
+    ],
+    [
+      205,
+      "relevant",
+      "I campioni denotano generi cinematografici come drama, comedy e adventure nella sorgente. Allineare maiuscole, sinonimi e tassonomie, separare generi composti; la corrispondenza di genere non identifica lo stesso film. Sorgente: Genre (Jacques_Sernas); candidato: Genre (List_of_Italian_films_of_1981)."
+    ],
+    [
+      206,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (Emirates_destinations)."
+    ],
+    [
+      207,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (Municipality)."
+    ],
+    [
+      208,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Team 1 (2012–13_Welsh_Cup)."
+    ],
+    [
+      209,
+      "undetermined",
+      "La sorgente senza header mescola IPA, Coptic, ICAO spelling alphabet e Thai: lingue, scritture e sistemi di notazione. Il candidato ha un ruolo linguistico piu specifico; la presenza di Thai non basta a stabilire una chiave coerente per la colonna sorgente. Sorgente: None (Outline_of_linguistics); candidato: Language/Script (Sri)."
+    ],
+    [
+      210,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country name (English) (Countries_in_the_International_Organization_for_Standardization)."
+    ],
+    [
+      211,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: Represented City (Miss_Chinese_International_Pageant_2006)."
+    ],
+    [
+      212,
+      "relevant",
+      "I valori denotano registi cinematografici in film e festival, compatibili con i registi greci sorgente. Normalizzare alias e traslitterazioni, separare regie multiple e disambiguare persone omonime. Sorgente: Director (List_of_Greek_films_of_the_1980s); candidato: Director(s) (List_of_submissions_to_the_75th_Academy_Awards_for_Best_Foreign_Language_Film)."
+    ],
+    [
+      213,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Diego_Lugano)."
+    ],
+    [
+      214,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (Friends_(season_1))."
+    ],
+    [
+      215,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (List_of_thriller_films_of_the_1960s)."
+    ],
+    [
+      216,
+      "relevant",
+      "I valori denotano registi cinematografici in film e festival, compatibili con i registi greci sorgente. Normalizzare alias e traslitterazioni, separare regie multiple e disambiguare persone omonime. Sorgente: Director (List_of_Greek_films_of_the_1980s); candidato: Director (List_of_avant-garde_films_of_the_1990s)."
+    ],
+    [
+      217,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (Tigerair_destinations)."
+    ],
+    [
+      218,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (List_of_The_Originals_episodes)."
+    ],
+    [
+      219,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Nation (List_of_ambassadors_to_the_United_States)."
+    ],
+    [
+      220,
+      "relevant",
+      "I campioni identificano persone dello sport universitario statunitense o allenatori di football, compatibili con i giocatori sorgente anche attraverso carriere in sport o ruoli diversi. Richiesti disambiguazione personale, normalizzazione di soprannomi e filtraggio di header residui, segnaposto e cognomi isolati non risolti. Sorgente: Name (1920_College_Football_All-Southern_Team); candidato: Name (1917_Southern_Intercollegiate_Athletic_Association_football_season)."
+    ],
+    [
+      221,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Trecia-Kaye_Smith)."
+    ],
+    [
+      222,
+      "relevant",
+      "I campioni denotano generi cinematografici come drama, comedy e adventure nella sorgente. Allineare maiuscole, sinonimi e tassonomie, separare generi composti; la corrispondenza di genere non identifica lo stesso film. Sorgente: Genre (Jacques_Sernas); candidato: Genre (List_of_Italian_films_of_1979)."
+    ],
+    [
+      223,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Phillip_Island_V8_Supercar_round)."
+    ],
+    [
+      224,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Boost_Mobile_V8_International)."
+    ],
+    [
+      225,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director(s) (Emil_Newman)."
+    ],
+    [
+      226,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (List_of_parties_to_international_treaties_protecting_rights_related_to_copyright)."
+    ],
+    [
+      227,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Diane_Cummins)."
+    ],
+    [
+      228,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Maria_Mutola)."
+    ],
+    [
+      229,
+      "relevant",
+      "I campioni identificano citta sudcoreane come nella sorgente. City, Location e capitale amministrativa condividono qui la granularita municipale; normalizzare romanizzazioni e completare con paese per omonimie. Sorgente: City (2013_Challengers_League); candidato: Present name of capital (Prefectures_of_Japan)."
+    ],
+    [
+      230,
+      "relevant",
+      "I campioni includono citta statunitensi e localita del Maine come la citta di licenza sorgente. Compatibile sul sottoinsieme municipale; completare con stato/paese e filtrare Maine come stato o altre localita a diversa granularita. Sorgente: City of license (List_of_television_stations_in_Maine); candidato: Location (List_of_independent_wrestling_promotions_in_the_United_States)."
+    ],
+    [
+      231,
+      "relevant",
+      "Le colonne descrivono categorie di premi musicali. Il collegamento per categoria e sensato dopo normalizzazione e completamento con circuito/cerimonia e anno: Best Female Artist o Hall of Fame da soli non identificano lo stesso premio tra organizzazioni diverse. Giudizio di compatibilita condizionata, non di join eseguibile sulla sola stringa. Sorgente: Award (List_of_awards_and_nominations_received_by_Kylie_Minogue); candidato: Award (The_Naked_and_Famous)."
+    ],
+    [
+      232,
+      "relevant",
+      "I campioni denotano generi cinematografici come drama, comedy e adventure nella sorgente. Allineare maiuscole, sinonimi e tassonomie, separare generi composti; la corrispondenza di genere non identifica lo stesso film. Sorgente: Genre (Jacques_Sernas); candidato: Genre (List_of_Italian_films_of_1962)."
+    ],
+    [
+      233,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Tatyana_Lebedeva)."
+    ],
+    [
+      234,
+      "relevant",
+      "Le colonne descrivono categorie di premi musicali. Il collegamento per categoria e sensato dopo normalizzazione e completamento con circuito/cerimonia e anno: Best Female Artist o Hall of Fame da soli non identificano lo stesso premio tra organizzazioni diverse. Giudizio di compatibilita condizionata, non di join eseguibile sulla sola stringa. Sorgente: Award (List_of_awards_and_nominations_received_by_Kylie_Minogue); candidato: Award (List_of_awards_and_nominations_received_by_AC/DC)."
+    ],
+    [
+      235,
+      "relevant",
+      "Le colonne descrivono categorie di premi musicali. Il collegamento per categoria e sensato dopo normalizzazione e completamento con circuito/cerimonia e anno: Best Female Artist o Hall of Fame da soli non identificano lo stesso premio tra organizzazioni diverse. Giudizio di compatibilita condizionata, non di join eseguibile sulla sola stringa. Sorgente: Award (List_of_awards_and_nominations_received_by_Kylie_Minogue); candidato: Award (Hilltop_Hoods)."
+    ],
+    [
+      236,
+      "not_relevant",
+      "La sorgente identifica mulini del Wiltshire; il candidato identifica scuole o sobborghi australiani, edifici statunitensi, cavalli, townland irlandesi, localita generiche o campi sportivi. Woodhill/The Beeches e nomi simili sono omonimie in contesti o ruoli incompatibili, senza evidenza di identita del mulino. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: None (List_of_United_Kingdom_locations:_The-Thh)."
+    ],
+    [
+      237,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Amy_Acuff)."
+    ],
+    [
+      238,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: Wrestler (Memphis_Wrestling_Southern_Heavyweight_Championship)."
+    ],
+    [
+      239,
+      "relevant",
+      "Le colonne elencano club calcistici panamensi o club nelle competizioni CONCACAF. Compatibile con le squadre della Liga Panamena sorgente; normalizzare alias come Independiente F.C. e qualificare per paese i nomi generici. Sorgente: Team (2014–15_Liga_Panameña_de_Fútbol_season); candidato: Champions (Liga_Panameña_de_Fútbol)."
+    ],
+    [
+      240,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: Represented City (Miss_Chinese_International_Pageant_2010)."
+    ],
+    [
+      241,
+      "relevant",
+      "AVN, XRCO e NightMoves sono organizzazioni o circuiti di premi in entrambi i contesti. Il ruolo della chiave e la granularita sono compatibili; distinguere il circuito dal singolo premio o dalla sua edizione. Sorgente: Ceremony (Briana_Banks); candidato: Ceremony (Taylor_St._Claire)."
+    ],
+    [
+      242,
+      "relevant",
+      "I valori includono gli istituti universitari della sorgente sportiva. Collegamento per universita sensato dopo normalizzazione di abbreviazioni e campus; filtrare scuole, club e segnaposto come No Tournament nelle colonne miste. Sorgente: Winning School (List_of_NCAA_Division_I_men's_basketball_conference_tournament_champions); candidato: Qualifying School | Qualifying School (2010_NCAA_Men's_Division_I_Basketball_Tournament:_qualifying_teams)."
+    ],
+    [
+      243,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Footballer (PSL_Club_Rookie_of_the_Year)."
+    ],
+    [
+      244,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: College/High School/Club (Philadelphia_76ers_draft_history)."
+    ],
+    [
+      245,
+      "relevant",
+      "I campioni contengono citta/municipalita come le sedi delle squadre ecuadoriane sorgente. Compatibile dopo normalizzazione e completamento con paese, specialmente per Cuenca e altre citta omonime. Sorgente: Home city (2013_Campeonato_Ecuatoriano_de_Fútbol_Serie_A); candidato: Hometown (Miss_Ecuador_2010)."
+    ],
+    [
+      246,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (List_of_Billy_Graham's_crusades)."
+    ],
+    [
+      247,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Top Goalscorer (Campeonato_Paulista)."
+    ],
+    [
+      248,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: School (List_of_campus_radio_stations)."
+    ],
+    [
+      249,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: Name (List_of_American_football_players_who_died_during_their_career)."
+    ],
+    [
+      250,
+      "not_relevant",
+      "La sorgente elenca partiti ciprioti; il candidato descrive attributi nazionali non partitici oppure partiti in contesti esplicitamente iracheni, italiani o canadesi. Democratic Party/Citizens Alliance e altre denominazioni generiche non identificano la stessa organizzazione tra paesi. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: Party (Politics_of_Italy)."
+    ],
+    [
+      251,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (France_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      252,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Australia_at_the_2008_Summer_Olympics)."
+    ],
+    [
+      253,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (Air_Canada_destinations)."
+    ],
+    [
+      254,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (Meteorite_fall)."
+    ],
+    [
+      255,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Dwain_Chambers)."
+    ],
+    [
+      256,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Nominees (PSL_Awards)."
+    ],
+    [
+      257,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Scorer (Goal_of_the_Month_(Germany))."
+    ],
+    [
+      258,
+      "relevant",
+      "I campioni includono citta statunitensi e localita del Maine come la citta di licenza sorgente. Compatibile sul sottoinsieme municipale; completare con stato/paese e filtrare Maine come stato o altre localita a diversa granularita. Sorgente: City of license (List_of_television_stations_in_Maine); candidato: Town (List_of_islands_of_Maine)."
+    ],
+    [
+      259,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Nation (List_of_ambassadors_to_the_United_States)."
+    ],
+    [
+      260,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (List_of_Friends_episodes)."
+    ],
+    [
+      261,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_LifeLock.com_400)."
+    ],
+    [
+      262,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Morocco_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      263,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Player (2011–12_Puebla_F.C._season)."
+    ],
+    [
+      264,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Avard_Moncur)."
+    ],
+    [
+      265,
+      "relevant",
+      "I campioni denotano generi cinematografici come drama, comedy e adventure nella sorgente. Allineare maiuscole, sinonimi e tassonomie, separare generi composti; la corrispondenza di genere non identifica lo stesso film. Sorgente: Genre (Jacques_Sernas); candidato: Genre (List_of_Italian_films_of_1971)."
+    ],
+    [
+      266,
+      "relevant",
+      "I campioni includono citta statunitensi e localita del Maine come la citta di licenza sorgente. Compatibile sul sottoinsieme municipale; completare con stato/paese e filtrare Maine come stato o altre localita a diversa granularita. Sorgente: City of license (List_of_television_stations_in_Maine); candidato: City (List_of_college_athletic_programs_in_Maine)."
+    ],
+    [
+      267,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (List_of_Nip/Tuck_episodes)."
+    ],
+    [
+      268,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Footballer (PSL_Players'_Player_of_the_Season)."
+    ],
+    [
+      269,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Name (2014_IAAF_World_Indoor_Championships_–_Men's_60_metres_hurdles)."
+    ],
+    [
+      270,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Relegated from the League | Relegated from the League (List_of_Welsh_Premier_League_seasons)."
+    ],
+    [
+      271,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: Subject (List_of_Independent_Lens_films)."
+    ],
+    [
+      272,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Gökhan_Inler)."
+    ],
+    [
+      273,
+      "relevant",
+      "I campioni denotano generi cinematografici come drama, comedy e adventure nella sorgente. Allineare maiuscole, sinonimi e tassonomie, separare generi composti; la corrispondenza di genere non identifica lo stesso film. Sorgente: Genre (Jacques_Sernas); candidato: Genre (List_of_Italian_films_of_1985)."
+    ],
+    [
+      274,
+      "not_relevant",
+      "La sorgente identifica mulini del Wiltshire; il candidato identifica scuole o sobborghi australiani, edifici statunitensi, cavalli, townland irlandesi, localita generiche o campi sportivi. Woodhill/The Beeches e nomi simili sono omonimie in contesti o ruoli incompatibili, senza evidenza di identita del mulino. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Suburb (List_of_schools_in_Perth,_Western_Australia)."
+    ],
+    [
+      275,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Jozy_Altidore)."
+    ],
+    [
+      276,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Clipsal_500)."
+    ],
+    [
+      277,
+      "not_relevant",
+      "La sorgente elenca partiti ciprioti; il candidato descrive attributi nazionali non partitici oppure partiti in contesti esplicitamente iracheni, italiani o canadesi. Democratic Party/Citizens Alliance e altre denominazioni generiche non identificano la stessa organizzazione tra paesi. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: Party (Bulkley_Valley-Stikine)."
+    ],
+    [
+      278,
+      "relevant",
+      "AVN, XRCO e NightMoves sono organizzazioni o circuiti di premi in entrambi i contesti. Il ruolo della chiave e la granularita sono compatibili; distinguere il circuito dal singolo premio o dalla sua edizione. Sorgente: Ceremony (Briana_Banks); candidato: Ceremony (Gia_Paloma)."
+    ],
+    [
+      279,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_Bank_of_America_500)."
+    ],
+    [
+      280,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country/Dependency (List_of_aspect_ratios_of_national_flags)."
+    ],
+    [
+      281,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Name (FR_Yugoslavia_at_the_2001_Mediterranean_Games)."
+    ],
+    [
+      282,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Member state (Member_states_of_the_United_Nations)."
+    ],
+    [
+      283,
+      "not_relevant",
+      "La sorgente identifica mulini del Wiltshire; il candidato identifica scuole o sobborghi australiani, edifici statunitensi, cavalli, townland irlandesi, localita generiche o campi sportivi. Woodhill/The Beeches e nomi simili sono omonimie in contesti o ruoli incompatibili, senza evidenza di identita del mulino. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Suburb (List_of_schools_in_Perth,_Western_Australia)."
+    ],
+    [
+      284,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Debbie_Ferguson-McKenzie)."
+    ],
+    [
+      285,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Italy_at_the_2004_Summer_Olympics)."
+    ],
+    [
+      286,
+      "relevant",
+      "I valori includono gli istituti universitari della sorgente sportiva. Collegamento per universita sensato dopo normalizzazione di abbreviazioni e campus; filtrare scuole, club e segnaposto come No Tournament nelle colonne miste. Sorgente: Winning School (List_of_NCAA_Division_I_men's_basketball_conference_tournament_champions); candidato: College (2011_NBA_Development_League_Draft)."
+    ],
+    [
+      287,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Men's Track Winners | Name | Men's Field Winners | Name (2009_Finnish_Athletics_Championships)."
+    ],
+    [
+      288,
+      "not_relevant",
+      "La sorgente identifica mulini del Wiltshire; il candidato identifica scuole o sobborghi australiani, edifici statunitensi, cavalli, townland irlandesi, localita generiche o campi sportivi. Woodhill/The Beeches e nomi simili sono omonimie in contesti o ruoli incompatibili, senza evidenza di identita del mulino. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Townland (List_of_townlands_of_County_Tyrone)."
+    ],
+    [
+      289,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Athlete | Athlete (China_at_the_2012_Summer_Olympics)."
+    ],
+    [
+      290,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Place (National_records_in_the_marathon)."
+    ],
+    [
+      291,
+      "relevant",
+      "I campioni denotano parlamentari britannici in periodi compatibili. Vincitore, membro ed ex titolare sono ruoli riferiti a persone; normalizzare titoli e completare con periodo/circoscrizione per gli omonimi. Sorgente: Winner (List_of_United_Kingdom_by-elections_(1806–18)); candidato: Winner (List_of_Great_Britain_by-elections_(1774–90))."
+    ],
+    [
+      292,
+      "relevant",
+      "Le colonne descrivono categorie di premi musicali. Il collegamento per categoria e sensato dopo normalizzazione e completamento con circuito/cerimonia e anno: Best Female Artist o Hall of Fame da soli non identificano lo stesso premio tra organizzazioni diverse. Giudizio di compatibilita condizionata, non di join eseguibile sulla sola stringa. Sorgente: Award (List_of_awards_and_nominations_received_by_Kylie_Minogue); candidato: Category (Diesel_(musician))."
+    ],
+    [
+      293,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Arvydas_Novikovas)."
+    ],
+    [
+      294,
+      "relevant",
+      "I campioni identificano persone dello sport universitario statunitense o allenatori di football, compatibili con i giocatori sorgente anche attraverso carriere in sport o ruoli diversi. Richiesti disambiguazione personale, normalizzazione di soprannomi e filtraggio di header residui, segnaposto e cognomi isolati non risolti. Sorgente: Name (1920_College_Football_All-Southern_Team); candidato: Name (1919_college_football_season)."
+    ],
+    [
+      295,
+      "relevant",
+      "I campioni identificano persone dello sport universitario statunitense o allenatori di football, compatibili con i giocatori sorgente anche attraverso carriere in sport o ruoli diversi. Richiesti disambiguazione personale, normalizzazione di soprannomi e filtraggio di header residui, segnaposto e cognomi isolati non risolti. Sorgente: Name (1920_College_Football_All-Southern_Team); candidato: None (1921_College_Baseball_All-Southern_Team)."
+    ],
+    [
+      296,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Barbagallo_V8_Supercar_round)."
+    ],
+    [
+      297,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country (List_of_countries_by_national_capital_and_largest_cities)."
+    ],
+    [
+      298,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Name (Athletics_at_the_2004_Summer_Olympics_–_Men's_110_metres_hurdles)."
+    ],
+    [
+      299,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: College/High School/Club (Brooklyn_Nets_draft_history)."
+    ],
+    [
+      300,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Player (Trofeo_Alfredo_Di_Stéfano)."
+    ],
+    [
+      301,
+      "relevant",
+      "I campioni denotano parlamentari britannici in periodi compatibili. Vincitore, membro ed ex titolare sono ruoli riferiti a persone; normalizzare titoli e completare con periodo/circoscrizione per gli omonimi. Sorgente: Winner (List_of_United_Kingdom_by-elections_(1806–18)); candidato: Former Incumbent (List_of_United_Kingdom_by-elections_(1806–18))."
+    ],
+    [
+      302,
+      "relevant",
+      "I campioni identificano citta sudcoreane come nella sorgente. City, Location e capitale amministrativa condividono qui la granularita municipale; normalizzare romanizzazioni e completare con paese per omonimie. Sorgente: City (2013_Challengers_League); candidato: Location (List_of_concert_halls)."
+    ],
+    [
+      303,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Clipsal_500)."
+    ],
+    [
+      304,
+      "undetermined",
+      "La sorgente contiene partiti ciprioti mentre il candidato raccoglie partiti o alleanze europee di paesi diversi. Dal campione e dalle denominazioni generiche non si risolve il paese del partito condiviso; occorre una chiave organizzazione-paese. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: National Party (European_United_Left–Nordic_Green_Left)."
+    ],
+    [
+      305,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Alfreð_Finnbogason)."
+    ],
+    [
+      306,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (Jury_Prize_(Cannes_Film_Festival))."
+    ],
+    [
+      307,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Eastern_Creek_V8_Supercar_round)."
+    ],
+    [
+      308,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: Best Drummer (Australian_pop_music_awards)."
+    ],
+    [
+      309,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country (Emirates_destinations)."
+    ],
+    [
+      310,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Athlete (List_of_Central_American_Games_records_in_athletics)."
+    ],
+    [
+      311,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (List_of_terrestrial_ecoregions_(WWF))."
+    ],
+    [
+      312,
+      "not_relevant",
+      "La sorgente elenca partiti ciprioti; il candidato descrive attributi nazionali non partitici oppure partiti in contesti esplicitamente iracheni, italiani o canadesi. Democratic Party/Citizens Alliance e altre denominazioni generiche non identificano la stessa organizzazione tra paesi. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: Party (Politics_of_Italy)."
+    ],
+    [
+      313,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (List_of_Gossip_Girl_episodes)."
+    ],
+    [
+      314,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (List_of_central_business_districts)."
+    ],
+    [
+      315,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (The_Secret_Circle_(TV_series))."
+    ],
+    [
+      316,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (List_of_countries_by_national_capital_and_largest_cities)."
+    ],
+    [
+      317,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: Drummer (Australian_pop_music_awards)."
+    ],
+    [
+      318,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Director (Wilbur_Fitzgerald)."
+    ],
+    [
+      319,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (List_of_fantasy_films_of_the_1950s)."
+    ],
+    [
+      320,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event | Event (Italy_at_the_2008_Summer_Olympics)."
+    ],
+    [
+      321,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_Gillette_Fusion_ProGlide_500)."
+    ],
+    [
+      322,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Aliann_Pompey)."
+    ],
+    [
+      323,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Javier_Sotomayor)."
+    ],
+    [
+      324,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Kim_Soon-hyung)."
+    ],
+    [
+      325,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Player (List_of_Copa_Sudamericana_top_scorers)."
+    ],
+    [
+      326,
+      "undetermined",
+      "Entrambe le colonne descrivono mulini, ma in contee diverse. Nomi generici come Town Mill, Old Mill e New Mill non sono identificatori fisici; il campione non dimostra lo stesso mulino tra Wiltshire e Kent/West Sussex. Servono coordinate o una disambiguazione geografica. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Name of mill and grid reference (List_of_windmills_in_Kent)."
+    ],
+    [
+      327,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Name (2011_European_Athletics_Indoor_Championships_–_Men's_60_metres)."
+    ],
+    [
+      328,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Wilson_Busienei)."
+    ],
+    [
+      329,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Director (Ugly_Betty_(season_1))."
+    ],
+    [
+      330,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Name (2010–11_Real_Madrid_C.F._season)."
+    ],
+    [
+      331,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Runners-up (List_of_Welsh_Premier_League_champions)."
+    ],
+    [
+      332,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (My_So-Called_Life)."
+    ],
+    [
+      333,
+      "relevant",
+      "I campioni identificano persone dello sport universitario statunitense o allenatori di football, compatibili con i giocatori sorgente anche attraverso carriere in sport o ruoli diversi. Richiesti disambiguazione personale, normalizzazione di soprannomi e filtraggio di header residui, segnaposto e cognomi isolati non risolti. Sorgente: Name (1920_College_Football_All-Southern_Team); candidato: Alabama (Porter_Cup_(trophy))."
+    ],
+    [
+      334,
+      "relevant",
+      "I campioni contengono citta/municipalita come le sedi delle squadre ecuadoriane sorgente. Compatibile dopo normalizzazione e completamento con paese, specialmente per Cuenca e altre citta omonime. Sorgente: Home city (2013_Campeonato_Ecuatoriano_de_Fútbol_Serie_A); candidato: City (Ilusión_World_Tour)."
+    ],
+    [
+      335,
+      "relevant",
+      "I valori includono gli istituti universitari della sorgente sportiva. Collegamento per universita sensato dopo normalizzazione di abbreviazioni e campus; filtrare scuole, club e segnaposto come No Tournament nelle colonne miste. Sorgente: Winning School (List_of_NCAA_Division_I_men's_basketball_conference_tournament_champions); candidato: Tournament Winner (2009–10_NCAA_Division_I_men's_basketball_season)."
+    ],
+    [
+      336,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: Represented City (Miss_Chinese_International_Pageant_1999)."
+    ],
+    [
+      337,
+      "not_relevant",
+      "Il candidato elenca sponsor aziendali, la sorgente club calcistici. Una marca condivisa non identifica la stessa organizzazione sportiva: manca una chiave esplicita club-sponsor. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Sponsor (List_of_teams_named_after_a_sponsor)."
+    ],
+    [
+      338,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Ibrahim_Ismail_Muftah)."
+    ],
+    [
+      339,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Tomer_Hemed)."
+    ],
+    [
+      340,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Abebe_Dinkesa)."
+    ],
+    [
+      341,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Winner (List_of_FAW_Premier_Cup_winners)."
+    ],
+    [
+      342,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (Lufthansa_destinations)."
+    ],
+    [
+      343,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Manager of the Month | Club (2008–09_Welsh_Premier_League)."
+    ],
+    [
+      344,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_Autism_Speaks_400)."
+    ],
+    [
+      345,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Club (Double_(association_football))."
+    ],
+    [
+      346,
+      "relevant",
+      "Le colonne elencano club calcistici panamensi o club nelle competizioni CONCACAF. Compatibile con le squadre della Liga Panamena sorgente; normalizzare alias come Independiente F.C. e qualificare per paese i nomi generici. Sorgente: Team (2014–15_Liga_Panameña_de_Fútbol_season); candidato: Club (2013–14_Liga_Panameña_de_Fútbol_season)."
+    ],
+    [
+      347,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country (Malaysia_Airlines_destinations)."
+    ],
+    [
+      348,
+      "undetermined",
+      "Il candidato elenca candidati elettorali e righe di riepilogo. Nomi come Mike Bloomfield o Robert Bingham non bastano a identificarli con le persone della lista di decessi; paese, periodo e identita personale non sono risolti dal pacchetto. Sorgente: Name (List_of_drug-related_deaths); candidato: Candidate (Salford_City_Council_election,_2015)."
+    ],
+    [
+      349,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2002_V8_Supercar_Championship_Series)."
+    ],
+    [
+      350,
+      "relevant",
+      "I campioni sono nomi di atleti in contesti di atletica compatibili con i 110 m ostacoli sorgente. La chiave persona resta sensata tra eventi diversi; separare squadre/nomi multipli, rimuovere segnaposto e duplicazioni tipografiche e disambiguare omonimi. Sorgente: Name (Athletics_at_the_2009_Summer_Universiade_–_Men's_110_metres_hurdles); candidato: Athlete (List_of_Central_American_Championships_in_athletics_records)."
+    ],
+    [
+      351,
+      "relevant",
+      "I valori includono gli istituti universitari della sorgente sportiva. Collegamento per universita sensato dopo normalizzazione di abbreviazioni e campus; filtrare scuole, club e segnaposto come No Tournament nelle colonne miste. Sorgente: Winning School (List_of_NCAA_Division_I_men's_basketball_conference_tournament_champions); candidato: School (List_of_current_NCAA_Division_I_FCS_football_coaches)."
+    ],
+    [
+      352,
+      "relevant",
+      "I valori identificano categorie di peso della boxe olimpica in entrambe le colonne. Compatibilita condizionata: completare con anno, genere e limiti di peso, perche una denominazione storica uguale non garantisce lo stesso intervallo in kg. Non e un join operativo garantito sulla sola etichetta. Sorgente: Event | Event (Italy_at_the_2012_Summer_Olympics); candidato: Event (Boxing_at_the_1972_Summer_Olympics)."
+    ],
+    [
+      353,
+      "relevant",
+      "AVN, XRCO e NightMoves sono organizzazioni o circuiti di premi in entrambi i contesti. Il ruolo della chiave e la granularita sono compatibili; distinguere il circuito dal singolo premio o dalla sua edizione. Sorgente: Ceremony (Briana_Banks); candidato: Ceremony (Priya_Anjali_Rai)."
+    ],
+    [
+      354,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_Coca-Cola_600)."
+    ],
+    [
+      355,
+      "relevant",
+      "I campioni identificano persone dello sport universitario statunitense o allenatori di football, compatibili con i giocatori sorgente anche attraverso carriere in sport o ruoli diversi. Richiesti disambiguazione personale, normalizzazione di soprannomi e filtraggio di header residui, segnaposto e cognomi isolati non risolti. Sorgente: Name (1920_College_Football_All-Southern_Team); candidato: Coach (List_of_National_Football_League_head_coaches)."
+    ],
+    [
+      356,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (Gossip_Girl_(season_1))."
+    ],
+    [
+      357,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Luis_Fernando_García)."
+    ],
+    [
+      358,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (List_of_Gossip_Girl_episodes)."
+    ],
+    [
+      359,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country accredited to (List_of_High_Commissioners_and_Ambassadors_of_Australia)."
+    ],
+    [
+      360,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Álvaro_Rafael_González)."
+    ],
+    [
+      361,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (List_of_World_War_II_films)."
+    ],
+    [
+      362,
+      "relevant",
+      "I campioni denotano generi cinematografici come drama, comedy e adventure nella sorgente. Allineare maiuscole, sinonimi e tassonomie, separare generi composti; la corrispondenza di genere non identifica lo stesso film. Sorgente: Genre (Jacques_Sernas); candidato: Genre (List_of_Burkinabé_films)."
+    ],
+    [
+      363,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (Cahiers_du_cinéma)."
+    ],
+    [
+      364,
+      "relevant",
+      "I valori includono gli istituti universitari della sorgente sportiva. Collegamento per universita sensato dopo normalizzazione di abbreviazioni e campus; filtrare scuole, club e segnaposto come No Tournament nelle colonne miste. Sorgente: Winning School (List_of_NCAA_Division_I_men's_basketball_conference_tournament_champions); candidato: School (CBI_bids_by_school)."
+    ],
+    [
+      365,
+      "relevant",
+      "I campioni contengono citta/municipalita come le sedi delle squadre ecuadoriane sorgente. Compatibile dopo normalizzazione e completamento con paese, specialmente per Cuenca e altre citta omonime. Sorgente: Home city (2013_Campeonato_Ecuatoriano_de_Fútbol_Serie_A); candidato: Municipality (List_of_Roman_Catholic_basilicas)."
+    ],
+    [
+      366,
+      "relevant",
+      "I campioni contengono persone nominate, anche atleti, musicisti e soggetti biografici, come nella sorgente di decessi. Un collegamento alla persona e sensato sul sottoinsieme di individui identificabili, senza inferire la causa di morte dal nome. Separare nomi multipli, escludere temi impersonali e disambiguare gli omonimi. Sorgente: Name (List_of_drug-related_deaths); candidato: Player (List_of_ice_hockey_players_who_died_during_their_playing_career)."
+    ],
+    [
+      367,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (Back_to_Bass_Tour)."
+    ],
+    [
+      368,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (List_of_astronomers)."
+    ],
+    [
+      369,
+      "relevant",
+      "I valori sono registi di episodi televisivi o film, compatibili con i registi della serie sorgente. Collegamento per persona sensato tra produzioni; normalizzare varianti del nome e disambiguare omonimi. Sorgente: Directed by (List_of_Pretty_Little_Liars_episodes); candidato: Directed by (Pretty_Little_Liars_(season_7))."
+    ],
+    [
+      370,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (List_of_tallest_buildings_in_Asia)."
+    ],
+    [
+      371,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (Thai_Airways_destinations)."
+    ],
+    [
+      372,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Arda_Turan)."
+    ],
+    [
+      373,
+      "relevant",
+      "I campioni sono stadi calcistici con localita e paese, compatibili con le sedi degli incontri della sorgente. Uniformare alias dello stadio e formati stadio/citta/paese; non usare il solo nome della citta come identita dello stadio. Sorgente: Venue (Andriy_Yarmolenko); candidato: Venue (Abel_Hernández)."
+    ],
+    [
+      374,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: Capital (List_of_first-level_administrative_country_subdivisions)."
+    ],
+    [
+      375,
+      "relevant",
+      "I campioni identificano citta come le sedi del torneo sorgente, anche quando il ruolo e capitale o destinazione. Completare con paese, normalizzare alias, separare elenchi di citta ed escludere regioni a diversa granularita. Sorgente: Host city (Asian_Cup_Table_Tennis_Tournament); candidato: City (List_of_tallest_hotels)."
+    ],
+    [
+      376,
+      "relevant",
+      "I valori sono nomi di piloti NASCAR in entrambe le colonne. Collegamento per persona sensato tra gare o stagioni; normalizzare alias e disambiguare eventuali omonimi. Sorgente: Driver (2010_Heluva_Good!_Sour_Cream_Dips_at_the_Glen); candidato: Driver (2010_Lenox_Industrial_Tools_301)."
+    ],
+    [
+      377,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country (List_of_parties_to_international_patent_treaties)."
+    ],
+    [
+      378,
+      "not_relevant",
+      "La sorgente identifica mulini del Wiltshire; il candidato identifica scuole o sobborghi australiani, edifici statunitensi, cavalli, townland irlandesi, localita generiche o campi sportivi. Woodhill/The Beeches e nomi simili sono omonimie in contesti o ruoli incompatibili, senza evidenza di identita del mulino. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Home Ground (List_of_football_clubs_in_the_West_Midlands)."
+    ],
+    [
+      379,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Hidden_Valley_V8_Supercar_round)."
+    ],
+    [
+      380,
+      "relevant",
+      "I campioni identificano registi cinematografici, compatibili con Robert Bresson, Sergei Eisenstein e gli altri registi della sorgente. Normalizzare nomi invertiti o duplicati e separare regie multiple; disambiguare eventuali omonimi. Sorgente: Director (Cahiers_du_cinéma); candidato: Director (Expo_58)."
+    ],
+    [
+      381,
+      "undetermined",
+      "La sorgente senza header mescola IPA, Coptic, ICAO spelling alphabet e Thai: lingue, scritture e sistemi di notazione. Il candidato ha un ruolo linguistico piu specifico; la presenza di Thai non basta a stabilire una chiave coerente per la colonna sorgente. Sorgente: None (Outline_of_linguistics); candidato: Language (Languages_of_Asia)."
+    ],
+    [
+      382,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (John_Cheruiyot_Korir)."
+    ],
+    [
+      383,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_Boost_Mobile_V8_International)."
+    ],
+    [
+      384,
+      "relevant",
+      "I valori includono paesi/territori come nella sorgente. Chiave geografica coerente tra domini diversi; uniformare alias come USA e denominazioni storiche, separare paesi multipli e filtrare aggregati sovranazionali. Sorgente: Country (Greatest_Britons_spin-offs); candidato: Country (Rapture_of_the_Deep_tour)."
+    ],
+    [
+      385,
+      "not_relevant",
+      "La colonna High School identifica istituti scolastici, la sorgente citta di licenza. Bangor/Waterville come nomi scolastici non sono la stessa entita della citta omonima; manca una mappatura scuola-localita. Sorgente: City of license (List_of_television_stations_in_Maine); candidato: High School (Miss_Maine_Basketball)."
+    ],
+    [
+      386,
+      "undetermined",
+      "Il candidato elenca persone di professioni diverse, ma il campione non mostra uno dei registi sorgente e non ne stabilisce l identita. Una possibile corrispondenza nominale in una lista biografica generale richiede evidenza della persona, senza inferire informazioni personali dal solo nome. Sorgente: Director (Cahiers_du_cinéma); candidato: Name (List_of_gay,_lesbian_or_bisexual_people:_D–E)."
+    ],
+    [
+      387,
+      "relevant",
+      "I valori denotano club calcistici, anche nelle sottocolonne Club dei premi mensili. Compatibile con i club gallesi sorgente; normalizzare denominazioni e note di prestito, separare eventuali elenchi e disambiguare club omonimi. Sorgente: Champions (List_of_Welsh_Premier_League_champions); candidato: Club (Double_(association_football))."
+    ],
+    [
+      388,
+      "relevant",
+      "AVN, XRCO e NightMoves sono organizzazioni o circuiti di premi in entrambi i contesti. Il ruolo della chiave e la granularita sono compatibili; distinguere il circuito dal singolo premio o dalla sua edizione. Sorgente: Ceremony (Briana_Banks); candidato: Ceremony (Shelbee_Myne)."
+    ],
+    [
+      389,
+      "not_relevant",
+      "La sorgente elenca partiti ciprioti; il candidato descrive attributi nazionali non partitici oppure partiti in contesti esplicitamente iracheni, italiani o canadesi. Democratic Party/Citizens Alliance e altre denominazioni generiche non identificano la stessa organizzazione tra paesi. Sorgente: National party (List_of_members_of_the_House_of_Representatives_(Cyprus)); candidato: Party/Coalition (Maysan_governorate_election,_2013)."
+    ],
+    [
+      390,
+      "relevant",
+      "I valori sono calciatori o elenchi di marcatori in contesti calcistici compatibili con i candidati al premio sorgente. Chiave persona sensata; separare nomi multipli, conteggi di gol e marcatori di capitano, normalizzare alias e disambiguare omonimi. Sorgente: Player (FIFA_Puskás_Award); candidato: Player (List_of_Copa_Libertadores_top_scorers)."
+    ],
+    [
+      391,
+      "relevant",
+      "I campioni contengono nomi di paesi/territori, compatibili con Country delle destinazioni aeree sorgente. Normalizzare alias e qualificazioni storiche, filtrare eventuali righe aggregate o non geografiche, per esempio Detainee Voters. Sorgente: Country (EVA_Air_destinations); candidato: Country | Country | Country | Country (Congressional_canvass_for_the_Philippine_presidential_election,_2016)."
+    ],
+    [
+      392,
+      "relevant",
+      "I campioni contengono nomi di citta come la sorgente. Collegamento geografico sensato sul sottoinsieme municipale dopo disambiguazione con paese/regione; separare aggregati, province, contee e altri livelli amministrativi presenti nelle colonne miste. Sorgente: Represented City (Miss_Chinese_International_Pageant_1992); candidato: City (Air_France_destinations)."
+    ],
+    [
+      393,
+      "relevant",
+      "I valori del candidato rappresentano localita con paese, come Maebashi, Japan e Sydney, Australia nella sorgente. Collegamento geografico sensato, anche per la localita di un porto. Normalizzare alias e coordinate, completare la chiave geografica e filtrare regioni, sedi proposte o segnaposto non municipali come Diamond League. Sorgente: Venue (Yamna_Oubouhou); candidato: Venue (Blanka_Vlašić)."
+    ],
+    [
+      394,
+      "relevant",
+      "I campioni sono scuderie V8 Supercar, come nella sorgente. Collegamento per squadra sensato tra gare e stagioni, con normalizzazione di alias commerciali e attenzione a rinominazioni nel tempo. Sorgente: Team (2001_Winton_V8_Supercar_round); candidato: Team (2001_GMC_400)."
+    ],
+    [
+      395,
+      "undetermined",
+      "Entrambe le colonne descrivono mulini, ma in contee diverse. Nomi generici come Town Mill, Old Mill e New Mill non sono identificatori fisici; il campione non dimostra lo stesso mulino tra Wiltshire e Kent/West Sussex. Servono coordinate o una disambiguazione geografica. Sorgente: Name of mill and grid reference (List_of_windmills_in_Wiltshire); candidato: Name of mill and grid reference (List_of_windmills_in_West_Sussex)."
+    ],
+    [
+      396,
+      "relevant",
+      "I campioni includono universita, come le affiliazioni della sorgente. Collegamento per istituzione sensato dopo disambiguazione di campus, nomi abbreviati/invertiti e separazione di istruzioni multiple; escludere paesi, club e scuole non universitarie nelle colonne miste. Sorgente: Affiliation (Jean_Nicod_Prize); candidato: University (Founders_of_statistics)."
+    ],
+    [
+      397,
+      "relevant",
+      "I campioni denotano generi cinematografici come drama, comedy e adventure nella sorgente. Allineare maiuscole, sinonimi e tassonomie, separare generi composti; la corrispondenza di genere non identifica lo stesso film. Sorgente: Genre (Jacques_Sernas); candidato: Genre (List_of_Italian_films_of_1986)."
+    ]
+  ]
+}

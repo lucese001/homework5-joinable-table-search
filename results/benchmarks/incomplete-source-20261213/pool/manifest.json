@@ -1,9 +1,9 @@
 {
-  "kind": "source-header-overlap-ablation",
+  "kind": "incomplete-source-pool",
   "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
   "parent_pool_sha256": "c92a74989a5a52fc99d4802f0fbf52f8b20d8e9c39c935e6b2a89ebaf7343562",
   "parent_scores_sha256": "3b47b55e98d71b7af1eb4a6c31f78e8f1fc72ae495685329246fb41ced84a186",
-  "fixed_qrels_sha256": "5f07c102b1741726a370841303c54e5e9d36f7681f3a789738811db9f8848d1c",
+  "implementation_sha256": "3390e818e4f4c5efa82c68a61a2b7b0336ca3ea01a60506095e1e3488641f1fc",
   "index_identities": {
     "exact": {
       "index": "mentor-lexical-analisi-full-02-exact",
@@ -66,21 +66,46 @@
       "seconds": 96.58772659999886
     }
   },
-  "production_changes": false,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "conditions": [
+    "100%",
+    "75%",
+    "50%"
+  ],
+  "scan": {
+    "columns_scanned": 2469387,
+    "nonempty_columns": 2355380,
+    "query_terms": 839,
+    "all_df_reconciled": true,
+    "streaming_seconds": 88.92200000002049,
+    "timing_note": "One combined diagnostic scan, not per-condition latency."
+  },
+  "sampling": "distinct whole values; nested hash masks per query/seed; floor(fraction*n), minimum one",
+  "same_table_excluded": true,
+  "same_page_excluded": false,
+  "frequencies": "fixed original full snapshot, never recomputed on the sampled query",
+  "gold": "original complete source-column meaning; only retrieval input is incomplete",
+  "ndcg_ideal": "fixed union of baseline and all incomplete-source top-tens per source",
   "environment": {
-    "created_at_utc": "2026-12-13T14:33:39.500471+00:00",
+    "created_at_utc": "2026-12-13T14:59:22.522794+00:00",
     "python": "3.12.10",
     "platform": "Windows-11-10.0.26300-SP0",
     "resources": {
       "logical_cpus": 16,
       "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
-      "disk_free_bytes": 638183849984,
+      "disk_free_bytes": 638312280064,
       "total_physical_bytes": 16279846912,
-      "available_physical_bytes": 1213493248,
-      "process_peak_working_set_bytes": 295141376,
-      "process_working_set_bytes": 281845760
+      "available_physical_bytes": 1426231296,
+      "process_peak_working_set_bytes": 263168000,
+      "process_working_set_bytes": 239599616
     },
-    "git_revision": "c65261acecfb8e39db4449761b552a41178fa9a6",
+    "git_revision": "2eaac40beb5b22fff88ac044f1a2429d903fe202",
     "code_sha256": {
       "experiments\\ai_common.py": "b553ab8f07f67af28a20742c6d9b62b0a8d49a0d51869b962b425b4d82b53b9e",
       "experiments\\ai_regrade.py": "dca46812794e8cd8e50895f0a9eafbcba532975685b6cadb2417689926d2afb4",
@@ -93,9 +118,8 @@
     }
   },
   "files": {
-    "metrics.json": "5bb2a2ca85607dc70a010d24188a02ee99448cdc0df935e6c50ffcadcbf2f88f",
-    "per-query.json": "13f45f273bf3f7971dd0e6198ba5b5c1d16c392c8afe83abdc444789bdaf923d",
-    "report.md": "2dac080086dd3c6ba3113b4a33ebf6b8ba3b2b0ccf597dcccad11e0a92a5d04c",
-    "source-header-audit.json": "a08ef7b747130903ef97afb51978a04bdffe3c11e381fc883e53720886fcaf05"
+    "pairs.json": "6dd546c97c774f9520522578ec492db9e5b56c5261275251121ec1451fb21a2b",
+    "runs.json": "3c4f68ac98091e2c239fd9389eefae2214683136433f7587f966fec54dde1e4a",
+    "unjudged-packets.json": "7ae3f825c656fb17bdd44ad4f19c2dbf9daea4bc1b5c500f777c7b8bb6c245f3"
   }
 }

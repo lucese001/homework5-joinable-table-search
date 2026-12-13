@@ -1,0 +1,3257 @@
+[
+  {
+    "query_id": "pilot-002",
+    "article_group": "article:liverpool city council election, 1996",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 350539.0,
+    "expected_logical_postings": 574368.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "pilot-002",
+    "article_group": "article:liverpool city council election, 1996",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 341213.0,
+    "expected_logical_postings": 341216.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "pilot-002",
+    "article_group": "article:liverpool city council election, 1996",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 341213.0,
+    "expected_logical_postings": 341216.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "pilot-003",
+    "article_group": "article:outline of linguistics",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "5": {
+        "precision": 0.6,
+        "success": 1.0,
+        "mrr": 0.5,
+        "ndcg": 0.5296347172140421
+      },
+      "10": {
+        "precision": 0.5,
+        "success": 1.0,
+        "mrr": 0.5,
+        "ndcg": 0.6009453513805992
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 176.0,
+    "expected_logical_postings": 180.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "pilot-003",
+    "article_group": "article:outline of linguistics",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "5": {
+        "precision": 0.6,
+        "success": 1.0,
+        "mrr": 0.5,
+        "ndcg": 0.5296347172140421
+      },
+      "10": {
+        "precision": 0.5,
+        "success": 1.0,
+        "mrr": 0.5,
+        "ndcg": 0.6009453513805992
+      }
+    },
+    "actual_retained_fraction": 0.75,
+    "candidate_count": 143.2,
+    "expected_logical_postings": 146.2,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "pilot-003",
+    "article_group": "article:outline of linguistics",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 0.0,
+        "success": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.1
+      },
+      "5": {
+        "precision": 0.48,
+        "success": 0.8,
+        "mrr": 0.4,
+        "ndcg": 0.5105872660199995
+      },
+      "10": {
+        "precision": 0.4,
+        "success": 0.8,
+        "mrr": 0.4,
+        "ndcg": 0.5917198766890038
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 82.6,
+    "expected_logical_postings": 84.6,
+    "returned": 10.0,
+    "new_top10_members": 2.0
+  },
+  {
+    "query_id": "pilot-004",
+    "article_group": "article:list of windmills in wiltshire",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 0.6,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.8363616234272551
+      },
+      "10": {
+        "precision": 0.3,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.7363941615606296
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 45.0,
+    "expected_logical_postings": 86.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "pilot-004",
+    "article_group": "article:list of windmills in wiltshire",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 0.8,
+        "success": 0.8,
+        "mrr": 0.8,
+        "ndcg": 0.8
+      },
+      "5": {
+        "precision": 0.44000000000000006,
+        "success": 1.0,
+        "mrr": 0.9,
+        "ndcg": 0.674082055930165
+      },
+      "10": {
+        "precision": 0.22000000000000003,
+        "success": 1.0,
+        "mrr": 0.9,
+        "ndcg": 0.5935113191416466
+      }
+    },
+    "actual_retained_fraction": 0.75,
+    "candidate_count": 38.8,
+    "expected_logical_postings": 69.6,
+    "returned": 10.0,
+    "new_top10_members": 1.8
+  },
+  {
+    "query_id": "pilot-004",
+    "article_group": "article:list of windmills in wiltshire",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 0.6,
+        "success": 0.6,
+        "mrr": 0.6,
+        "ndcg": 0.6
+      },
+      "5": {
+        "precision": 0.4,
+        "success": 1.0,
+        "mrr": 0.8,
+        "ndcg": 0.5729652669256966
+      },
+      "10": {
+        "precision": 0.2,
+        "success": 1.0,
+        "mrr": 0.8,
+        "ndcg": 0.5663541790894884
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 27.4,
+    "expected_logical_postings": 47.8,
+    "returned": 10.0,
+    "new_top10_members": 4.2
+  },
+  {
+    "query_id": "replace-004",
+    "article_group": "article:andriy yarmolenko",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 136.0,
+    "expected_logical_postings": 183.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "replace-004",
+    "article_group": "article:andriy yarmolenko",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7368421052631579,
+    "candidate_count": 97.8,
+    "expected_logical_postings": 126.2,
+    "returned": 10.0,
+    "new_top10_members": 3.4
+  },
+  {
+    "query_id": "replace-004",
+    "article_group": "article:andriy yarmolenko",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.47368421052631576,
+    "candidate_count": 67.8,
+    "expected_logical_postings": 83.6,
+    "returned": 10.0,
+    "new_top10_members": 5.2
+  },
+  {
+    "query_id": "text-002",
+    "article_group": "article:list of members of the house of representatives (cyprus)",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 0.6,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9218382134470557
+      },
+      "10": {
+        "precision": 0.4,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9800691864572049
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 217.0,
+    "expected_logical_postings": 240.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-002",
+    "article_group": "article:list of members of the house of representatives (cyprus)",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 0.44000000000000006,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.8397390247654537
+      },
+      "10": {
+        "precision": 0.32,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.86724384692281
+      }
+    },
+    "actual_retained_fraction": 0.7142857142857143,
+    "candidate_count": 134.4,
+    "expected_logical_postings": 149.2,
+    "returned": 10.0,
+    "new_top10_members": 1.4
+  },
+  {
+    "query_id": "text-002",
+    "article_group": "article:list of members of the house of representatives (cyprus)",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 0.2,
+        "success": 0.2,
+        "mrr": 0.2,
+        "ndcg": 0.4
+      },
+      "5": {
+        "precision": 0.2,
+        "success": 0.6,
+        "mrr": 0.3,
+        "ndcg": 0.4296740347502608
+      },
+      "10": {
+        "precision": 0.13999999999999999,
+        "success": 1.0,
+        "mrr": 0.33999999999999997,
+        "ndcg": 0.4831795476624367
+      }
+    },
+    "actual_retained_fraction": 0.42857142857142855,
+    "candidate_count": 91.0,
+    "expected_logical_postings": 97.2,
+    "returned": 10.0,
+    "new_top10_members": 5.6
+  },
+  {
+    "query_id": "text-003",
+    "article_group": "article:eva air destinations",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 9262.0,
+    "expected_logical_postings": 30402.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-003",
+    "article_group": "article:eva air destinations",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7450980392156863,
+    "candidate_count": 7494.4,
+    "expected_logical_postings": 20245.2,
+    "returned": 10.0,
+    "new_top10_members": 2.8
+  },
+  {
+    "query_id": "text-003",
+    "article_group": "article:eva air destinations",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.4901960784313725,
+    "candidate_count": 5836.0,
+    "expected_logical_postings": 13731.0,
+    "returned": 10.0,
+    "new_top10_members": 4.8
+  },
+  {
+    "query_id": "text-004",
+    "article_group": "article:list of awards and nominations received by kylie minogue",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 504.0,
+    "expected_logical_postings": 811.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-004",
+    "article_group": "article:list of awards and nominations received by kylie minogue",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7333333333333333,
+    "candidate_count": 440.2,
+    "expected_logical_postings": 655.2,
+    "returned": 10.0,
+    "new_top10_members": 1.2
+  },
+  {
+    "query_id": "text-004",
+    "article_group": "article:list of awards and nominations received by kylie minogue",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.4666666666666667,
+    "candidate_count": 335.8,
+    "expected_logical_postings": 418.6,
+    "returned": 10.0,
+    "new_top10_members": 2.4
+  },
+  {
+    "query_id": "text-005",
+    "article_group": "article:list of disney animated shorts",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 0.8,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.8701249883466592
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 26.0,
+    "expected_logical_postings": 34.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-005",
+    "article_group": "article:list of disney animated shorts",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 0.6399999999999999,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.7566754131502659
+      }
+    },
+    "actual_retained_fraction": 0.75,
+    "candidate_count": 13.2,
+    "expected_logical_postings": 19.2,
+    "returned": 10.0,
+    "new_top10_members": 1.6
+  },
+  {
+    "query_id": "text-005",
+    "article_group": "article:list of disney animated shorts",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 0.76,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.839581252519117
+      },
+      "10": {
+        "precision": 0.44000000000000006,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.584692031534339
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 10.6,
+    "expected_logical_postings": 14.6,
+    "returned": 8.4,
+    "new_top10_members": 2.6
+  },
+  {
+    "query_id": "text-006",
+    "article_group": "article:list of television stations in maine",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 1731.0,
+    "expected_logical_postings": 2028.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-006",
+    "article_group": "article:list of television stations in maine",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 0.96,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9737589844975316
+      },
+      "10": {
+        "precision": 0.96,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9682985920518037
+      }
+    },
+    "actual_retained_fraction": 0.7,
+    "candidate_count": 1270.8,
+    "expected_logical_postings": 1423.2,
+    "returned": 10.0,
+    "new_top10_members": 2.6
+  },
+  {
+    "query_id": "text-006",
+    "article_group": "article:list of television stations in maine",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 0.96,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9660839794726384
+      },
+      "10": {
+        "precision": 0.96,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9641045789828364
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 515.0,
+    "expected_logical_postings": 571.2,
+    "returned": 10.0,
+    "new_top10_members": 3.6
+  },
+  {
+    "query_id": "text-007",
+    "article_group": "article:list of united kingdom by-elections (1806–18)",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 864.0,
+    "expected_logical_postings": 1507.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-007",
+    "article_group": "article:list of united kingdom by-elections (1806–18)",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7487437185929648,
+    "candidate_count": 688.0,
+    "expected_logical_postings": 1142.6,
+    "returned": 10.0,
+    "new_top10_members": 0.4
+  },
+  {
+    "query_id": "text-007",
+    "article_group": "article:list of united kingdom by-elections (1806–18)",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.4974874371859296,
+    "candidate_count": 491.8,
+    "expected_logical_postings": 782.0,
+    "returned": 10.0,
+    "new_top10_members": 0.6
+  },
+  {
+    "query_id": "text-008",
+    "article_group": "article:yamna oubouhou",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 4806.0,
+    "expected_logical_postings": 6847.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-008",
+    "article_group": "article:yamna oubouhou",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7142857142857143,
+    "candidate_count": 3591.6,
+    "expected_logical_postings": 4896.8,
+    "returned": 10.0,
+    "new_top10_members": 6.0
+  },
+  {
+    "query_id": "text-008",
+    "article_group": "article:yamna oubouhou",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.42857142857142855,
+    "candidate_count": 2484.0,
+    "expected_logical_postings": 2917.4,
+    "returned": 10.0,
+    "new_top10_members": 8.6
+  },
+  {
+    "query_id": "text-009",
+    "article_group": "article:2001 winton v8 supercar round",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 669.0,
+    "expected_logical_postings": 3678.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-009",
+    "article_group": "article:2001 winton v8 supercar round",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.75,
+    "candidate_count": 618.0,
+    "expected_logical_postings": 2649.2,
+    "returned": 10.0,
+    "new_top10_members": 3.8
+  },
+  {
+    "query_id": "text-009",
+    "article_group": "article:2001 winton v8 supercar round",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 579.2,
+    "expected_logical_postings": 1893.4,
+    "returned": 10.0,
+    "new_top10_members": 5.0
+  },
+  {
+    "query_id": "text-010",
+    "article_group": "article:italy at the 2012 summer olympics",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 548.0,
+    "expected_logical_postings": 1458.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-010",
+    "article_group": "article:italy at the 2012 summer olympics",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7142857142857143,
+    "candidate_count": 507.8,
+    "expected_logical_postings": 1102.4,
+    "returned": 10.0,
+    "new_top10_members": 4.2
+  },
+  {
+    "query_id": "text-010",
+    "article_group": "article:italy at the 2012 summer olympics",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.42857142857142855,
+    "candidate_count": 409.4,
+    "expected_logical_postings": 646.0,
+    "returned": 10.0,
+    "new_top10_members": 5.2
+  },
+  {
+    "query_id": "text-011",
+    "article_group": "article:athletics at the 2009 summer universiade – men's 110 metres hurdles",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 91.0,
+    "expected_logical_postings": 133.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-011",
+    "article_group": "article:athletics at the 2009 summer universiade – men's 110 metres hurdles",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.72,
+    "candidate_count": 68.6,
+    "expected_logical_postings": 95.4,
+    "returned": 10.0,
+    "new_top10_members": 3.0
+  },
+  {
+    "query_id": "text-011",
+    "article_group": "article:athletics at the 2009 summer universiade – men's 110 metres hurdles",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.48,
+    "candidate_count": 56.2,
+    "expected_logical_postings": 72.0,
+    "returned": 10.0,
+    "new_top10_members": 4.8
+  },
+  {
+    "query_id": "text-012",
+    "article_group": "article:cahiers du cinéma",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 482.0,
+    "expected_logical_postings": 597.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-012",
+    "article_group": "article:cahiers du cinéma",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.6666666666666666,
+    "candidate_count": 332.6,
+    "expected_logical_postings": 380.4,
+    "returned": 10.0,
+    "new_top10_members": 5.0
+  },
+  {
+    "query_id": "text-012",
+    "article_group": "article:cahiers du cinéma",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 0.96,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9872758423602097
+      }
+    },
+    "actual_retained_fraction": 0.4444444444444445,
+    "candidate_count": 210.2,
+    "expected_logical_postings": 224.8,
+    "returned": 10.0,
+    "new_top10_members": 5.8
+  },
+  {
+    "query_id": "text-013",
+    "article_group": "article:2014–15 liga panameña de fútbol season",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 1572.0,
+    "expected_logical_postings": 1846.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-013",
+    "article_group": "article:2014–15 liga panameña de fútbol season",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7,
+    "candidate_count": 1220.2,
+    "expected_logical_postings": 1398.0,
+    "returned": 10.0,
+    "new_top10_members": 1.0
+  },
+  {
+    "query_id": "text-013",
+    "article_group": "article:2014–15 liga panameña de fútbol season",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 891.4,
+    "expected_logical_postings": 1015.6,
+    "returned": 10.0,
+    "new_top10_members": 2.4
+  },
+  {
+    "query_id": "text-014",
+    "article_group": "article:2013 challengers league",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 825.0,
+    "expected_logical_postings": 1130.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-014",
+    "article_group": "article:2013 challengers league",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.75,
+    "candidate_count": 799.4,
+    "expected_logical_postings": 1013.4,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-014",
+    "article_group": "article:2013 challengers league",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 769.8,
+    "expected_logical_postings": 903.2,
+    "returned": 10.0,
+    "new_top10_members": 0.8
+  },
+  {
+    "query_id": "text-015",
+    "article_group": "article:2008 cup of russia",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 220.0,
+    "expected_logical_postings": 393.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-015",
+    "article_group": "article:2008 cup of russia",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7,
+    "candidate_count": 185.2,
+    "expected_logical_postings": 300.2,
+    "returned": 10.0,
+    "new_top10_members": 1.6
+  },
+  {
+    "query_id": "text-015",
+    "article_group": "article:2008 cup of russia",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 166.6,
+    "expected_logical_postings": 245.6,
+    "returned": 10.0,
+    "new_top10_members": 1.6
+  },
+  {
+    "query_id": "text-016",
+    "article_group": "article:1920 college football all-southern team",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 66.0,
+    "expected_logical_postings": 177.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-016",
+    "article_group": "article:1920 college football all-southern team",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7428571428571429,
+    "candidate_count": 58.0,
+    "expected_logical_postings": 132.4,
+    "returned": 10.0,
+    "new_top10_members": 1.6
+  },
+  {
+    "query_id": "text-016",
+    "article_group": "article:1920 college football all-southern team",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.48571428571428565,
+    "candidate_count": 45.4,
+    "expected_logical_postings": 89.4,
+    "returned": 10.0,
+    "new_top10_members": 3.4
+  },
+  {
+    "query_id": "replace-020",
+    "article_group": "article:fifa puskás award",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 124.0,
+    "expected_logical_postings": 162.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "replace-020",
+    "article_group": "article:fifa puskás award",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7,
+    "candidate_count": 94.2,
+    "expected_logical_postings": 115.6,
+    "returned": 10.0,
+    "new_top10_members": 3.6
+  },
+  {
+    "query_id": "replace-020",
+    "article_group": "article:fifa puskás award",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 69.2,
+    "expected_logical_postings": 81.2,
+    "returned": 10.0,
+    "new_top10_members": 5.2
+  },
+  {
+    "query_id": "text-018",
+    "article_group": "article:list of drug-related deaths",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 0.9,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9266360779006398
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 188.0,
+    "expected_logical_postings": 247.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-018",
+    "article_group": "article:list of drug-related deaths",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 0.9199999999999999,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.923286726525733
+      },
+      "10": {
+        "precision": 0.8800000000000001,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9081486081159467
+      }
+    },
+    "actual_retained_fraction": 0.75,
+    "candidate_count": 131.6,
+    "expected_logical_postings": 174.4,
+    "returned": 10.0,
+    "new_top10_members": 2.6
+  },
+  {
+    "query_id": "text-018",
+    "article_group": "article:list of drug-related deaths",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 0.9199999999999999,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9368703095040971
+      },
+      "10": {
+        "precision": 0.76,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.8502502320829072
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 92.0,
+    "expected_logical_postings": 120.2,
+    "returned": 10.0,
+    "new_top10_members": 5.4
+  },
+  {
+    "query_id": "text-019",
+    "article_group": "article:jean nicod prize",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 457.0,
+    "expected_logical_postings": 827.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-019",
+    "article_group": "article:jean nicod prize",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7333333333333333,
+    "candidate_count": 366.8,
+    "expected_logical_postings": 595.8,
+    "returned": 10.0,
+    "new_top10_members": 1.6
+  },
+  {
+    "query_id": "text-019",
+    "article_group": "article:jean nicod prize",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.4666666666666667,
+    "candidate_count": 267.2,
+    "expected_logical_postings": 387.4,
+    "returned": 10.0,
+    "new_top10_members": 3.0
+  },
+  {
+    "query_id": "text-020",
+    "article_group": "article:list of greek films of the 1980s",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 57.0,
+    "expected_logical_postings": 94.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-020",
+    "article_group": "article:list of greek films of the 1980s",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7142857142857143,
+    "candidate_count": 39.2,
+    "expected_logical_postings": 62.0,
+    "returned": 10.0,
+    "new_top10_members": 1.8
+  },
+  {
+    "query_id": "text-020",
+    "article_group": "article:list of greek films of the 1980s",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 0.9199999999999999,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9454659688621044
+      }
+    },
+    "actual_retained_fraction": 0.47619047619047616,
+    "candidate_count": 21.0,
+    "expected_logical_postings": 35.2,
+    "returned": 9.2,
+    "new_top10_members": 3.2
+  },
+  {
+    "query_id": "text-021",
+    "article_group": "article:jacques sernas",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 1787.0,
+    "expected_logical_postings": 3031.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-021",
+    "article_group": "article:jacques sernas",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.75,
+    "candidate_count": 1664.0,
+    "expected_logical_postings": 2224.4,
+    "returned": 10.0,
+    "new_top10_members": 1.8
+  },
+  {
+    "query_id": "text-021",
+    "article_group": "article:jacques sernas",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 1430.8,
+    "expected_logical_postings": 1529.8,
+    "returned": 10.0,
+    "new_top10_members": 3.4
+  },
+  {
+    "query_id": "text-022",
+    "article_group": "article:california lieutenant gubernatorial election, 2002",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 6692.0,
+    "expected_logical_postings": 14642.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-022",
+    "article_group": "article:california lieutenant gubernatorial election, 2002",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7413793103448276,
+    "candidate_count": 5331.2,
+    "expected_logical_postings": 10965.2,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-022",
+    "article_group": "article:california lieutenant gubernatorial election, 2002",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 3888.2,
+    "expected_logical_postings": 7065.2,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "replace-026",
+    "article_group": "article:greatest britons spin-offs",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 10762.0,
+    "expected_logical_postings": 39685.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "replace-026",
+    "article_group": "article:greatest britons spin-offs",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7428571428571429,
+    "candidate_count": 9482.0,
+    "expected_logical_postings": 29315.2,
+    "returned": 10.0,
+    "new_top10_members": 3.2
+  },
+  {
+    "query_id": "replace-026",
+    "article_group": "article:greatest britons spin-offs",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.48571428571428565,
+    "candidate_count": 7021.2,
+    "expected_logical_postings": 18423.2,
+    "returned": 10.0,
+    "new_top10_members": 5.0
+  },
+  {
+    "query_id": "text-024",
+    "article_group": "article:asian cup table tennis tournament",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 4864.0,
+    "expected_logical_postings": 8806.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-024",
+    "article_group": "article:asian cup table tennis tournament",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7391304347826086,
+    "candidate_count": 4060.0,
+    "expected_logical_postings": 6677.8,
+    "returned": 10.0,
+    "new_top10_members": 1.8
+  },
+  {
+    "query_id": "text-024",
+    "article_group": "article:asian cup table tennis tournament",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.4782608695652174,
+    "candidate_count": 2963.2,
+    "expected_logical_postings": 4151.0,
+    "returned": 10.0,
+    "new_top10_members": 3.0
+  },
+  {
+    "query_id": "text-025",
+    "article_group": "article:athletics at the 2011 all-africa games – men's 3000 metres steeplechase",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 22.0,
+    "expected_logical_postings": 33.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-025",
+    "article_group": "article:athletics at the 2011 all-africa games – men's 3000 metres steeplechase",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7,
+    "candidate_count": 17.6,
+    "expected_logical_postings": 25.4,
+    "returned": 10.0,
+    "new_top10_members": 2.8
+  },
+  {
+    "query_id": "text-025",
+    "article_group": "article:athletics at the 2011 all-africa games – men's 3000 metres steeplechase",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 12.8,
+    "expected_logical_postings": 18.2,
+    "returned": 10.0,
+    "new_top10_members": 5.2
+  },
+  {
+    "query_id": "text-026",
+    "article_group": "article:2013 campeonato ecuatoriano de fútbol serie a",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 355.0,
+    "expected_logical_postings": 542.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-026",
+    "article_group": "article:2013 campeonato ecuatoriano de fútbol serie a",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.75,
+    "candidate_count": 300.6,
+    "expected_logical_postings": 433.8,
+    "returned": 10.0,
+    "new_top10_members": 1.6
+  },
+  {
+    "query_id": "text-026",
+    "article_group": "article:2013 campeonato ecuatoriano de fútbol serie a",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 221.2,
+    "expected_logical_postings": 276.8,
+    "returned": 10.0,
+    "new_top10_members": 2.0
+  },
+  {
+    "query_id": "text-027",
+    "article_group": "article:list of pretty little liars episodes",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 281.0,
+    "expected_logical_postings": 380.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "text-027",
+    "article_group": "article:list of pretty little liars episodes",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7272727272727273,
+    "candidate_count": 221.2,
+    "expected_logical_postings": 283.4,
+    "returned": 10.0,
+    "new_top10_members": 2.6
+  },
+  {
+    "query_id": "text-027",
+    "article_group": "article:list of pretty little liars episodes",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.4545454545454545,
+    "candidate_count": 142.8,
+    "expected_logical_postings": 172.4,
+    "returned": 10.0,
+    "new_top10_members": 5.4
+  },
+  {
+    "query_id": "extra-031",
+    "article_group": "article:2010 heluva good! sour cream dips at the glen",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 1467.0,
+    "expected_logical_postings": 16554.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "extra-031",
+    "article_group": "article:2010 heluva good! sour cream dips at the glen",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7391304347826086,
+    "candidate_count": 1395.2,
+    "expected_logical_postings": 12106.4,
+    "returned": 10.0,
+    "new_top10_members": 1.6
+  },
+  {
+    "query_id": "extra-031",
+    "article_group": "article:2010 heluva good! sour cream dips at the glen",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 1272.2,
+    "expected_logical_postings": 7965.4,
+    "returned": 10.0,
+    "new_top10_members": 4.0
+  },
+  {
+    "query_id": "extra-032",
+    "article_group": "article:list of welsh premier league champions",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 268.0,
+    "expected_logical_postings": 388.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "extra-032",
+    "article_group": "article:list of welsh premier league champions",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.6666666666666666,
+    "candidate_count": 207.2,
+    "expected_logical_postings": 273.0,
+    "returned": 10.0,
+    "new_top10_members": 3.4
+  },
+  {
+    "query_id": "extra-032",
+    "article_group": "article:list of welsh premier league champions",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 0.9800000000000001,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9867491553091222
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 174.8,
+    "expected_logical_postings": 216.4,
+    "returned": 10.0,
+    "new_top10_members": 4.4
+  },
+  {
+    "query_id": "extra-033",
+    "article_group": "article:briana banks",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 32.0,
+    "expected_logical_postings": 79.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "extra-033",
+    "article_group": "article:briana banks",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.6666666666666666,
+    "candidate_count": 30.4,
+    "expected_logical_postings": 61.0,
+    "returned": 10.0,
+    "new_top10_members": 1.4
+  },
+  {
+    "query_id": "extra-033",
+    "article_group": "article:briana banks",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 27.0,
+    "expected_logical_postings": 49.4,
+    "returned": 10.0,
+    "new_top10_members": 4.2
+  },
+  {
+    "query_id": "extra-034",
+    "article_group": "article:list of ncaa division i men's basketball conference tournament champions",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 9664.0,
+    "expected_logical_postings": 13827.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "extra-034",
+    "article_group": "article:list of ncaa division i men's basketball conference tournament champions",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7333333333333333,
+    "candidate_count": 7653.8,
+    "expected_logical_postings": 10179.0,
+    "returned": 10.0,
+    "new_top10_members": 1.2
+  },
+  {
+    "query_id": "extra-034",
+    "article_group": "article:list of ncaa division i men's basketball conference tournament champions",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.5,
+    "candidate_count": 5228.8,
+    "expected_logical_postings": 6402.4,
+    "returned": 10.0,
+    "new_top10_members": 2.4
+  },
+  {
+    "query_id": "extra-035",
+    "article_group": "article:miss chinese international pageant 1992",
+    "condition": "100%",
+    "replicates": 1,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 1.0,
+    "candidate_count": 9924.0,
+    "expected_logical_postings": 18139.0,
+    "returned": 10.0,
+    "new_top10_members": 0.0
+  },
+  {
+    "query_id": "extra-035",
+    "article_group": "article:miss chinese international pageant 1992",
+    "condition": "75%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "actual_retained_fraction": 0.7142857142857143,
+    "candidate_count": 7451.0,
+    "expected_logical_postings": 11976.6,
+    "returned": 10.0,
+    "new_top10_members": 3.6
+  },
+  {
+    "query_id": "extra-035",
+    "article_group": "article:miss chinese international pageant 1992",
+    "condition": "50%",
+    "replicates": 5,
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "10": {
+        "precision": 0.9800000000000001,
+        "success": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9930568778063222
+      }
+    },
+    "actual_retained_fraction": 0.47619047619047616,
+    "candidate_count": 5754.6,
+    "expected_logical_postings": 8696.8,
+    "returned": 10.0,
+    "new_top10_members": 5.0
+  }
+]

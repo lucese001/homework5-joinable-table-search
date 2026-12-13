@@ -1,0 +1,324 @@
+{
+  "status": "complete_primary_provisional_audit",
+  "query_count": 35,
+  "retrieval_runs": 385,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "pooled_pairs": 798,
+  "new_primary_judgments": 398,
+  "missing_labels": 0,
+  "label_counts": {
+    "relevant": 728,
+    "not_relevant": 43,
+    "undetermined": 27
+  },
+  "conditions": {
+    "100%": {
+      "queries": 35,
+      "metrics": {
+        "1": {
+          "precision": {
+            "mean": 0.9714285714285714,
+            "n": 35,
+            "na": 0
+          },
+          "success": {
+            "mean": 0.9714285714285714,
+            "n": 35,
+            "na": 0
+          },
+          "mrr": {
+            "mean": 0.9714285714285714,
+            "n": 35,
+            "na": 0
+          },
+          "ndcg": {
+            "mean": 0.9714285714285714,
+            "n": 35,
+            "na": 0
+          }
+        },
+        "5": {
+          "precision": {
+            "mean": 0.9657142857142856,
+            "n": 35,
+            "na": 0
+          },
+          "success": {
+            "mean": 1.0,
+            "n": 35,
+            "na": 0
+          },
+          "mrr": {
+            "mean": 0.9857142857142858,
+            "n": 35,
+            "na": 0
+          },
+          "ndcg": {
+            "mean": 0.9796524158310959,
+            "n": 35,
+            "na": 0
+          }
+        },
+        "10": {
+          "precision": {
+            "mean": 0.94,
+            "n": 35,
+            "na": 0
+          },
+          "success": {
+            "mean": 1.0,
+            "n": 35,
+            "na": 0
+          },
+          "mrr": {
+            "mean": 0.9857142857142858,
+            "n": 35,
+            "na": 0
+          },
+          "ndcg": {
+            "mean": 0.9746905647327353,
+            "n": 35,
+            "na": 0
+          }
+        }
+      },
+      "actual_retained_fraction": 1.0,
+      "candidate_count": 11992.085714285715,
+      "expected_logical_postings": 21243.82857142857,
+      "returned": 10.0,
+      "new_top10_members": 0.0
+    },
+    "75%": {
+      "queries": 35,
+      "metrics": {
+        "1": {
+          "precision": {
+            "mean": 0.9657142857142856,
+            "n": 35,
+            "na": 0
+          },
+          "success": {
+            "mean": 0.9657142857142856,
+            "n": 35,
+            "na": 0
+          },
+          "mrr": {
+            "mean": 0.9657142857142856,
+            "n": 35,
+            "na": 0
+          },
+          "ndcg": {
+            "mean": 0.9657142857142856,
+            "n": 35,
+            "na": 0
+          }
+        },
+        "5": {
+          "precision": {
+            "mean": 0.9531428571428572,
+            "n": 35,
+            "na": 0
+          },
+          "success": {
+            "mean": 1.0,
+            "n": 35,
+            "na": 0
+          },
+          "mrr": {
+            "mean": 0.9828571428571428,
+            "n": 35,
+            "na": 0
+          },
+          "ndcg": {
+            "mean": 0.9697286145409407,
+            "n": 35,
+            "na": 0
+          }
+        },
+        "10": {
+          "precision": {
+            "mean": 0.9291428571428573,
+            "n": 35,
+            "na": 0
+          },
+          "success": {
+            "mean": 1.0,
+            "n": 35,
+            "na": 0
+          },
+          "mrr": {
+            "mean": 0.9828571428571428,
+            "n": 35,
+            "na": 0
+          },
+          "ndcg": {
+            "mean": 0.9627092323075163,
+            "n": 35,
+            "na": 0
+          }
+        }
+      },
+      "actual_retained_fraction": 0.7187068464970696,
+      "candidate_count": 11353.177142857143,
+      "expected_logical_postings": 13217.994285714285,
+      "returned": 10.0,
+      "new_top10_members": 2.1714285714285713
+    },
+    "50%": {
+      "queries": 35,
+      "metrics": {
+        "1": {
+          "precision": {
+            "mean": 0.937142857142857,
+            "n": 35,
+            "na": 0
+          },
+          "success": {
+            "mean": 0.937142857142857,
+            "n": 35,
+            "na": 0
+          },
+          "mrr": {
+            "mean": 0.937142857142857,
+            "n": 35,
+            "na": 0
+          },
+          "ndcg": {
+            "mean": 0.9457142857142857,
+            "n": 35,
+            "na": 0
+          }
+        },
+        "5": {
+          "precision": {
+            "mean": 0.9348571428571428,
+            "n": 35,
+            "na": 0
+          },
+          "success": {
+            "mean": 0.9828571428571428,
+            "n": 35,
+            "na": 0
+          },
+          "mrr": {
+            "mean": 0.9571428571428572,
+            "n": 35,
+            "na": 0
+          },
+          "ndcg": {
+            "mean": 0.9501646316911945,
+            "n": 35,
+            "na": 0
+          }
+        },
+        "10": {
+          "precision": {
+            "mean": 0.9068571428571428,
+            "n": 35,
+            "na": 0
+          },
+          "success": {
+            "mean": 0.9942857142857142,
+            "n": 35,
+            "na": 0
+          },
+          "mrr": {
+            "mean": 0.9582857142857143,
+            "n": 35,
+            "na": 0
+          },
+          "ndcg": {
+            "mean": 0.9415099511536791,
+            "n": 35,
+            "na": 0
+          }
+        }
+      },
+      "actual_retained_fraction": 0.48461358964445367,
+      "candidate_count": 10939.148571428572,
+      "expected_logical_postings": 12018.42857142857,
+      "returned": 9.931428571428572,
+      "new_top10_members": 3.6971428571428575
+    }
+  },
+  "paired_deltas_at_10": {
+    "75%": {
+      "precision": {
+        "mean_difference": -0.010857142857142859,
+        "paired_cluster_bootstrap_95": [
+          -0.02285714285714287,
+          -0.0022857142857142815
+        ],
+        "replicates_averaged_within_query": 5,
+        "clusters": 35,
+        "bootstrap_seed": 42,
+        "bootstrap_replicates": 2000
+      },
+      "mrr": {
+        "mean_difference": -0.0028571428571428567,
+        "paired_cluster_bootstrap_95": [
+          -0.00857142857142857,
+          0.0
+        ],
+        "replicates_averaged_within_query": 5,
+        "clusters": 35,
+        "bootstrap_seed": 42,
+        "bootstrap_replicates": 2000
+      },
+      "ndcg": {
+        "mean_difference": -0.01198133242521888,
+        "paired_cluster_bootstrap_95": [
+          -0.0248643588365894,
+          -0.001811509025611218
+        ],
+        "replicates_averaged_within_query": 5,
+        "clusters": 35,
+        "bootstrap_seed": 42,
+        "bootstrap_replicates": 2000
+      }
+    },
+    "50%": {
+      "precision": {
+        "mean_difference": -0.03314285714285714,
+        "paired_cluster_bootstrap_95": [
+          -0.06114285714285713,
+          -0.011999999999999995
+        ],
+        "replicates_averaged_within_query": 5,
+        "clusters": 35,
+        "bootstrap_seed": 42,
+        "bootstrap_replicates": 2000
+      },
+      "mrr": {
+        "mean_difference": -0.027428571428571427,
+        "paired_cluster_bootstrap_95": [
+          -0.07371428571428572,
+          0.0
+        ],
+        "replicates_averaged_within_query": 5,
+        "clusters": 35,
+        "bootstrap_seed": 42,
+        "bootstrap_replicates": 2000
+      },
+      "ndcg": {
+        "mean_difference": -0.03318061357905608,
+        "paired_cluster_bootstrap_95": [
+          -0.071537736347141,
+          -0.007186384055706542
+        ],
+        "replicates_averaged_within_query": 5,
+        "clusters": 35,
+        "bootstrap_seed": 42,
+        "bootstrap_replicates": 2000
+      }
+    }
+  },
+  "ndcg_ideal": "same expanded judged union pool for all conditions and replicates",
+  "limits": "Exploratory selected sources; primary AI labels, no independent audit. Query masks are nested; five replicas are averaged per source, not 175 independent sources. No corpus recall or condition latency."
+}
