@@ -1,4 +1,4 @@
-# Python / editor
+# Python and editors
 .venv/
 .venv-codex/
 venv/
@@ -10,35 +10,23 @@ __pycache__/
 !/.vscode/tasks.json
 .idea/
 .DS_Store
-# Local configuration and secrets
+
+# Local configuration and private data
 .env
 .env.*
 !.env.example
-# Data and heavy generated artifacts
 /data/raw/*
 !/data/raw/README.md
 /data/processed/*
 !/data/processed/.gitkeep
 !/data/processed/README.md
-/results/statistics/*
-!/results/statistics/.gitkeep
-!/results/statistics/discovery-prefix.json
-!/results/statistics/discovery-full.json
-!/results/statistics/m2-sample.json
-!/results/statistics/m2-full.json
 /results/benchmarks/raw/
-*.duckdb
-*.duckdb.wal
-# Local teaching materials; not for publication
-/docs/references/course/
-
-!/results/statistics/m3-contracts.json
-
-# Raw Pytest reports include local paths/tracebacks; keep compact validation manifests.
 /results/validation/*.xml
 /results/validation/local/
+*.duckdb
+*.duckdb.wal
 
-# Scratch and large derived data from the unified current-snapshot analysis.
+# Analysis scratch data; published figures/manifests remain visible
 /results/analysis/**/_work/
 /results/analysis/**/*.parquet
 /results/analysis/**/INCOMPLETE.txt

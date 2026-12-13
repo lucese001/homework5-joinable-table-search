@@ -4,17 +4,10 @@ Never builds data/indexes, activates a generation, runs searches or edits overvi
 """
 from __future__ import annotations
 
-import argparse
-from datetime import datetime, timezone
 import hashlib
-import html
-import json
 from pathlib import Path
-import platform
-import subprocess
 from urllib.parse import unquote, urlsplit
 
-import duckdb
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -31,33 +24,6 @@ def digest(path):
     return result.hexdigest()
 
 
-def report_aggregates(path):
-    """Use explicit full-report totals; no invented tail or new raw validation."""
-    report = json.loads(path.read_text(encoding='utf-8'))
-    t = report['totals']
-    if report['scope'] != 'full' or t['invariant_failures']:
-        raise ValueError('Expected a reconciled historical full report')
-    if (t['input_lines'] != t['accepted_tables'] + t['rejected_tables']
-            or t['columns'] != t['empty_columns'] + t['nonempty_columns']
-            or t['columns'] != t['unique_column_ids']):
-        raise ValueError('Historical report totals do not reconcile')
-    top = report['top_values']
-    frequencies = [row['document_frequency'] for row in top]
-    if (len({row['value'] for row in top}) != len(top)
-            or frequencies != sorted(frequencies, reverse=True)
-            or any(v <= 0 or v > t['nonempty_columns'] for v in frequencies)
-            or sum(frequencies) > t['distinct_memberships']):
-        raise ValueError('Invalid top-value frequencies')
-    running, concentration = 0, []
-    for rank, frequency in enumerate(frequencies, 1):
-        running += frequency
-        concentration.append([rank, running / t['distinct_memberships']])
-    return {'scope': 'historical-full-report', 'raw_sha256': report['provenance']['corpus_sha256'],
-            'totals': t, 'issues_nonexclusive': report['issues'],
-            'concentration_top_only': concentration,
-            'concentration_denominator': t['distinct_memberships'],
-            'limits': ['Historical report only; underlying Parquet and index not revalidated.',
-                       'Concentration covers only reported top values, not the vocabulary tail.']}
 
 
 def link_article(href):
@@ -238,7 +204,7 @@ def snapshot_aggregates(db, manifest, *, seed=42, per_stratum=2, coordinates_ver
             'article_groups_log2_bins': article_groups, 'screening_suggestions': probes,
             'selection': {'seed': seed, 'per_stratum': per_stratum,
                           'algorithm': 'ascending SHA256(seed:column_id), then column_id',
-                          'status': 'not screened; use experiments.ai_campaign for 10 pilot/50 final'},
+                          'status': 'selection frozen separately; see docs/AI_EVALUATION.md'},
             'limits': ['No latency, observed postings, AI judgments or verified joins measured.',
                        'Articles use recognized DBpedia resource URIs; link resolution means target article has a table in this snapshot.',
                        'Source/index compatibility must be verified before running probes.']}
@@ -365,77 +331,7 @@ def render(data, output):
     return cards
 
 
-def publish(data, output, inputs):
-    output=output.resolve()
-    protected=[ROOT/'data',ROOT/'results/figures/overview',*(p.resolve() for p in inputs)]
-    if any(output==p or p in output.parents or output in p.parents for p in protected):
-        raise ValueError('Output must be separate from data, overview and input files')
-    output.mkdir(parents=True,exist_ok=False)
-    (output/'aggregates.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    cards=render(data,output)
-    sections=''.join(f'<h2>{html.escape(c["title"])}</h2><img src="{c["id"]}.svg" '
-                     f'alt="{html.escape(c["title"])}"><p>{html.escape(c["explanation"])}</p>' for c in cards)
-    page='<!doctype html><meta charset="utf-8"><html lang="it"><title>Analisi aggiuntive Mentor</title>'
-    page+='<style>body{font:16px/1.5 system-ui;max-width:1100px;margin:30px auto}img{width:100%}</style>'
-    page+=f'<h1>Analisi aggiuntive · {html.escape(data["scope"])}</h1>'
-    page+='<p>'+html.escape(' '.join(data['limits']))+'</p>'+sections+'</html>'
-    (output/'index.html').write_text(page,encoding='utf-8')
-    git=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True,check=False)
-    record={'created_at_utc':datetime.now(timezone.utc).isoformat(),'scope':data['scope'],
-            'raw_sha256':data['raw_sha256'],'git_revision':git.stdout.strip() or None,
-            'git_available':git.returncode==0,'python':platform.python_version(),
-            'matplotlib':matplotlib.__version__,'duckdb':duckdb.__version__,
-            'code_sha256':digest(Path(__file__)),
-            'inputs':{str(p):digest(p) for p in inputs},'charts':cards,
-            'outputs':{p.name:digest(p) for p in sorted(output.iterdir())}}
-    (output/'manifest.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    return record
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    sub=parser.add_subparsers(dest='mode',required=True)
-    reports=sub.add_parser('reports')
-    reports.add_argument('--report',type=Path,default=ROOT/'results/statistics/m2-full.json')
-    reports.add_argument('--output',type=Path,required=True)
-    snapshot=sub.add_parser('snapshot')
-    snapshot.add_argument('source',type=Path)
-    snapshot.add_argument('--output',type=Path,required=True)
-    snapshot.add_argument('--descriptions',type=Path,help='Directory of the separately manifested sixth Parquet')
-    snapshot.add_argument('--memory-limit',default='512MB')
-    args=parser.parse_args()
-    if args.output.exists():
-        parser.error('Choose a new output directory; existing figures are preserved')
-    if args.mode=='reports':
-        data=report_aggregates(args.report)
-        inputs=[args.report]
-    else:
-        from experiments.ai_common import Snapshot, verify_descriptions
-        source=args.source.resolve()
-        with Snapshot(source) as checked:
-            manifest=checked.manifest
-            inputs=[source/'manifest.json',*(source/name for name in manifest['artifacts'])]
-            derived_stamps={}
-            with duckdb.connect(config={'memory_limit':args.memory_limit,'threads':'2'}) as db:
-                for name,file in zip(('r','t','c','x','f'),('registry','catalog','columns','cells','frequencies'),strict=True):
-                    db.read_parquet(str(source/f'{file}.parquet')).create_view(name)
-                data=snapshot_aggregates(db,manifest)
-                if args.descriptions:
-                    derived=args.descriptions
-                    path=derived/'description_inputs.parquet'
-                    derived_stamps={p:(p.stat().st_size,p.stat().st_mtime_ns)
-                                    for p in (derived/'manifest.json',path)}
-                    verify_descriptions(checked, derived)
-                    db.read_parquet(str(path)).create_view('descriptions')
-                    data['description_status']=rows(db,'SELECT status,skip_reason,count(*) n FROM descriptions GROUP BY ALL ORDER BY status,skip_reason')
-                    inputs.extend([derived/'manifest.json',path])
-            if any((p.stat().st_size,p.stat().st_mtime_ns)!=stamp for p,stamp in derived_stamps.items()):
-                raise ValueError('Sixth Parquet changed during analysis')
-        data['configuration']={'memory_limit':args.memory_limit,'threads':2,
-                               'percentiles':'DuckDB quantile_cont, exact continuous interpolation'}
-    result=publish(data,args.output,inputs)
-    print(json.dumps({'scope':result['scope'],'charts':len(result['charts']),'output':str(args.output)}))
 
 
-if __name__=='__main__':
-    main()

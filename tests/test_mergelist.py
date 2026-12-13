@@ -9,7 +9,7 @@ import pytest
 from src.search.brute_force import search as brute_force
 from src.search.mergelist import search
 
-FIXTURE = Path(__file__).resolve().parents[1] / "data/synthetic/m3_search_columns.json"
+FIXTURE = Path(__file__).resolve().parents[1] / "tests/fixtures/search_columns.json"
 
 
 class MemoryBackend:
@@ -33,6 +33,11 @@ class MemoryBackend:
     def metadata(self, ids):
         self.metadata_calls += 1
         return {r["column_id"]:r for r in self.columns if r["column_id"] in ids}
+
+    def frequencies(self, terms):
+        from src.search.frequencies import Frequencies
+        return Frequencies(sum(bool(r['values']) for r in self.columns),
+                           {v: sum(v in r['values'] for r in self.columns) for v in terms})
 
 
 @pytest.mark.parametrize("page_size", [1,2,1000])
@@ -64,4 +69,8 @@ def test_seeded_heap_matches_independent_full_sort():
                 "values":rng.sample([str(i) for i in range(20)], rng.randrange(10))} for i in range(50)]
     for k in (1,2,5,100):
         values = rng.sample([str(i) for i in range(20)],7)
-        assert search(MemoryBackend(columns),values,k).hits == brute_force(columns,values,k)
+        actual = search(MemoryBackend(columns),values,k).hits
+        expected = brute_force(columns,values,k)
+        assert [(h.column_id, h.overlap, h.coverage) for h in actual] == [
+            (h.column_id, h.overlap, h.coverage) for h in expected]
+        assert [h.information for h in actual] == pytest.approx([h.information for h in expected])

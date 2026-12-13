@@ -76,13 +76,14 @@ def render(root, scores, output):
     metrics = load(Path(scores)/'metrics.json')
     queries = select_queries(meta, queries, metrics['split'])
     labels = load(Path(scores)/'qrels.json')
-    originals = {}
+    originals, judges = {}, {}
     for batch in load(Path(scores)/'judgments-original.json'):
         for item in batch['response']['judgments']:
             pid = item['pair_id']
             if pid in originals:
                 raise ValueError('Duplicate original judgment')
             originals[pid] = item
+            judges[pid] = batch['response']['judge']
     views = []
     for q in queries:
         if len(q['hits']) != 10:
@@ -100,9 +101,72 @@ def render(root, scores, output):
                 raise ValueError('Column evidence does not match the frozen ranking')
             results.append({'rank': rank, 'pair_id': pid, 'candidate': column_view(pair['candidate']),
                             'label': judgment['label'], 'reason': judgment['reason']})
+            if judges[pid].get('model') == 'human':
+                results[-1]['corrected_by_user'] = True
         views.append({'query_id': q['query_id'], 'source': column_view(source), 'top10': results})
+    expanded = bool(meta.get('query_counts', {}).get('exploratory'))
+    title = ('Colonne e valutazioni · ' + str(len(views)) + ' query' if expanded else
+             'Colonne e valutazioni · mini test reale')
+    scope_note = ('<p class="intro">Tre query e i relativi giudizi sono conservati dalla prova precedente. '
+                  'Le 27 nuove sorgenti hanno almeno 7 record validi, valori testuali informativi e '
+                  'almeno 20 candidati esterni con overlap positivo. La selezione è esplorativa, '
+                  'distinta dalle 50 query finali riservate.</p>') if expanded else ''
+    reranked = bool(meta.get('reranked_from'))
+    if reranked:
+        reuse = meta['reuse']
+        scope_note = ('<p class="intro">Stesse ' + str(len(views)) + ' query, con top-10 ricalcolata: '
+                      'overlap decrescente, poi informatività dei valori condivisi. '
+                      + str(reuse['retained']) + ' giudizi precedenti riutilizzati senza modifiche; '
+                      + str(reuse['new']) + ' nuove coppie valutate. Le coppie uscite dalla top-10 '
+                      'sono escluse da questa presentazione e dalle metriche correnti.</p>')
+    if meta.get('refresh_from'):
+        reuse = meta['reuse']
+        scope_note = ('<p class="intro">27 sorgenti mantenute, tre sostituite nelle posizioni 4, 20 e 26; '
+                      'cinque sorgenti aggiunte nelle posizioni 31–35. '
+                      + str(reuse['unchanged_judgments']) + ' giudizi precedenti invariati, '
+                      + str(reuse['user_corrections']) + ' correzioni esplicite dell’utente e '
+                      + str(reuse['new']) + ' nuove coppie valutate. '
+                      'Le sorgenti sostituite sono escluse dai risultati correnti.</p>')
     nav = ''.join('<a href="#' + escape(v['query_id'], quote=True) + '">' +
-                  escape(v['source']['header']) + '</a>' for v in views)
+                  escape((str(i) + '. ' if expanded else '') + v['source']['header'] +
+                         (' · ' + v['source']['context'].replace('_', ' ') if expanded else '')) +
+                  '</a>' for i, v in enumerate(views, 1))
+    metric_summary = ''
+    macro = metrics['metrics']['macro']
+    if 'precision' in macro.get('10', {}):
+        rows = []
+        for k in ('1', '5', '10'):
+            for name, title_name in (('precision', 'P'), ('success', 'Success')):
+                value = macro[k][name]['mean']
+                rows.append(f'<tr><td>{title_name}@{k}</td><td>' +
+                            (f'{value:.2%}' if value is not None else 'N/A') + '</td></tr>')
+        for name, title_name in (('mrr', 'MRR@10'), ('ndcg', 'nDCG@10')):
+            value = macro['10'][name]['mean']
+            rows.append(f'<tr><td>{title_name}</td><td>' +
+                        (f'{value:.4f}' if value is not None else 'N/A') + '</td></tr>')
+        metric_summary = ('<section id="metriche"><h2>Metriche</h2><table>'
+                          '<thead><tr><th>Misura macro</th><th>Valore</th></tr></thead><tbody>' +
+                          ''.join(rows) + '</tbody></table><p class="sample">'
+                          'Precisione, Success e MRR standard: rilevante = 1; '
+                          'non determinabile e non rilevante = 0. '
+                          'nDCG: rilevante = 2; non determinabile = 1; non rilevante = 0. '
+                          'nDCG confronta l’ordine con quello ideale delle stesse dieci coppie giudicate, '
+                          'non dell’intero corpus. Nessuna recall del corpus. Audit ancora pendente.</p></section>')
+    if meta.get('binary_transition'):
+        transition = meta['binary_transition']
+        scope_note += ('<p class="intro">Protocollo binario: '
+                       + str(transition['carried_binary_judgments']) + ' giudizi binari conservati e '
+                       + str(transition['explicitly_rejudged']) + ' coppie riesaminate con decisione binaria. '
+                       'Nessuna nuova valutazione cieca dei giudizi conservati.</p>')
+    if meta.get('regrade'):
+        revision = meta['regrade']
+        human_count = sum(bool(r.get('corrected_by_user')) for v in views for r in v['top10'])
+        scope_note = ('<p class="intro">Stesse ' + str(len(views)) + ' query e stessi ranking. '
+                      'Rivalutata la top-10 della query ' + str(revision['query_position']) +
+                      ' usando le evidenze originali, senza mostrare rango, score o giudizi precedenti. '
+                      + str(revision['retained']) + ' giudizi delle altre query conservati; '
+                      + str(human_count) + ' correzioni dell’utente ancora attive. '
+                      'La rilettura è nella stessa conversazione e non costituisce un audit cieco indipendente.</p>')
     sections = []
     for i, view in enumerate(views, 1):
         cards = []
@@ -110,26 +174,30 @@ def render(root, scores, output):
             label = result['label']
             reason_title = {'not_relevant': 'Perché l’ho rifiutata', 'undetermined': 'Perché non posso decidere',
                             'relevant': 'Perché l’ho considerata rilevante'}[label]
+            if result.get('corrected_by_user'):
+                reason_title = 'Correzione dell’utente'
             cards.append('<article class="result" data-label="' + label + '">' +
                          '<div class="result-head"><h3>' + str(result['rank']) + '. ' +
                          escape(result['candidate']['header']) + '</h3><span class="badge ' + label + '">' +
                          LABELS[label] + '</span></div>' + column_html(result['candidate']) +
                          '<p class="reason"><strong>' + reason_title + '</strong>' +
                          escape(result['reason']) + '</p></article>')
+        informative = meta.get('config', {}).get('ranking') == 'overlap-information-v2'
+        ranking_title = 'Top 10 · overlap, poi informatività' if informative else 'Top 10 · ordine originale'
         sections.append('<section id="' + escape(view['query_id'], quote=True) + '"><h2>' +
                         str(i) + '. ' + escape(view['source']['header']) + '</h2><div class="columns">' +
                         '<aside class="source"><p class="eyebrow">Colonna query</p>' +
-                        column_html(view['source']) + '</aside><div><h3 class="top-title">Top 10 · ordine originale</h3>' +
+                        column_html(view['source']) + '</aside><div><h3 class="top-title">' + ranking_title + '</h3>' +
                         ''.join(cards) + '</div></div></section>')
     document = ('<!doctype html><html lang="it"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
-                '<title>Colonne e valutazioni · mini test reale</title><style>' + STYLE + '</style></head>'
-                '<body><main><h1>Colonne e valutazioni · mini test reale</h1>'
+                '<title>' + escape(title) + '</title><style>' + STYLE + '</style></head>'
+                '<body><main><h1>' + escape(title) + '</h1>'
                 '<p class="intro">La colonna query è affiancata ai suoi dieci risultati. '
                 'Ogni risultato mostra header, record e valutazione già assegnata, con la motivazione originale.</p>'
                 '<p class="intro">I record sono gli stessi delle schede di giudizio, fino a 12 per colonna. '
                 'Le valutazioni sono provvisorie: la seconda lettura cieca è ancora da completare.</p>'
-                '<nav aria-label="Scegli una colonna query">' + nav + '</nav>' + ''.join(sections) +
+                + scope_note + metric_summary + '<nav aria-label="Scegli una colonna query">' + nav + '</nav>' + ''.join(sections) +
                 '</main></body></html>')
     with bundle(output, {'kind': 'semantic-relevance-column-presentation', 'evaluation_id': meta['evaluation_id'],
                          'evaluation_manifest_sha256': sha(Path(root)/'manifest.json'),

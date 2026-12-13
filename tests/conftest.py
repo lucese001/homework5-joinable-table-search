@@ -53,6 +53,11 @@ class MemoryBackend:
         wanted = set(ids)
         return {r['column_id']: r for r in self.columns if r['column_id'] in wanted}
 
+    def frequencies(self, terms):
+        from src.search.frequencies import Frequencies
+        return Frequencies(sum(bool(r['values']) for r in self.columns),
+                           {v: sum(v in r['values'] for r in self.columns) for v in terms})
+
 
 @pytest.fixture
 def memory_backend():
@@ -61,7 +66,7 @@ def memory_backend():
 
 @pytest.fixture
 def m4_manual():
-    path = Path(__file__).resolve().parents[1] / 'data/synthetic/m4_ground_truth.json'
+    path = Path(__file__).resolve().parents[1] / 'tests/fixtures/search_ground_truth.json'
     return json.loads(path.read_text(encoding='utf-8'))
 
 

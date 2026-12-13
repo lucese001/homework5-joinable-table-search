@@ -6,6 +6,17 @@ import math
 import random
 
 LABELS = {'relevant', 'not_relevant', 'undetermined'}
+POLICY = 'strict-binary-graded-ndcg-v1'
+GAINS = {'not_relevant': 0, 'undetermined': 1, 'relevant': 2}
+DEFINITION = {
+    'id': POLICY, 'ndcg_gains': GAINS,
+    'binary_gains': {'not_relevant': 0, 'undetermined': 0, 'relevant': 1},
+    'precision': 'relevant / k; undetermined, not_relevant and absent slots count zero',
+    'success': '1 iff at least one relevant within k',
+    'mrr': 'standard strict reciprocal rank of first relevant, zero if none',
+    'ndcg': 'linear gain / log2(rank+1); ideal sorts the same judged top-10, not the corpus',
+    'zero_idcg': 0, 'missing_annotations': 'N/A, not zero',
+}
 
 
 def query_metrics(labels, k):
@@ -19,15 +30,14 @@ def query_metrics(labels, k):
     relevant = top.count('relevant')
     # Missing annotations are data errors, not uncertain semantic decisions.
     complete = missing == 0
-    def first(optimistic):
-        return next((1 / (i + 1) for i, v in enumerate(top)
-                     if v == 'relevant' or (optimistic and v == 'undetermined')), 0.0)
-    return {'precision_lower': relevant / k if complete else None,
-            'precision_upper': (relevant + unknown) / k if complete else None,
-            'success_lower': float(relevant > 0) if complete else None,
-            'success_upper': float(relevant + unknown > 0) if complete else None,
-            'mrr_lower': first(False) if complete else None,
-            'mrr_upper': first(True) if complete else None,
+    rr = next((1 / (i + 1) for i, v in enumerate(top) if v == 'relevant'), 0.0)
+    gains = [GAINS.get(v, 0) for v in labels]
+    dcg = sum(g / math.log2(i + 2) for i, g in enumerate(gains[:k]))
+    ideal = sum(g / math.log2(i + 2) for i, g in enumerate(sorted(gains, reverse=True)[:k]))
+    return {'precision': relevant / k if complete else None,
+            'success': float(relevant > 0) if complete else None,
+            'mrr': rr if complete else None,
+            'ndcg': (dcg / ideal if ideal else 0.0) if None not in labels else None,
             'relevant': relevant, 'undetermined': unknown, 'missing': missing,
             'returned': len(top), 'absent_result_slots': max(0, k - len(top)),
             'annotation_completeness': (len(top) - missing) / len(top) if top else None,
@@ -41,15 +51,15 @@ def aggregate(queries, labels, *, bootstrap=2000):
             [labels.get(h['pair_id']) for h in q['hits']], k) for k in (1, 5, 10)}
         groups[q['article_group']].append(q['query_id'])
         strata[f'{q["cardinality_band"]}|{q["cost_band"]}'].append(q['query_id'])
-    names = ('precision_lower', 'precision_upper', 'success_lower', 'success_upper',
-             'mrr_lower', 'mrr_upper', 'annotation_completeness', 'undetermined_rate')
+    names = ('precision', 'success', 'mrr', 'ndcg',
+             'annotation_completeness', 'undetermined_rate')
     def summarize(ids):
         output = {}
         for k in ('1', '5', '10'):
             output[k] = {}
             for name in names:
-                # Only MRR@10 is a published ranking measure.
-                if name.startswith('mrr_') and k != '10':
+                # Ranking measures are published at depth ten only.
+                if name in ('mrr', 'ndcg') and k != '10':
                     continue
                 values = [per_query[i][k][name] for i in ids if per_query[i][k][name] is not None]
                 output[k][name] = {'mean': sum(values) / len(values) if values else None,
@@ -72,8 +82,8 @@ def aggregate(queries, labels, *, bootstrap=2000):
             values.sort()
             summary[k][name]['bootstrap_95'] = [values[max(0, math.ceil(.025 * len(values)) - 1)],
                                                 values[math.ceil(.975 * len(values)) - 1]]
-    return {'per_query': per_query, 'macro': summary,
+    return {'metric_policy': DEFINITION, 'per_query': per_query, 'macro': summary,
             'by_stratum': {s: {'query_count': len(ids), 'macro': summarize(ids)} for s, ids in sorted(strata.items())},
             'bootstrap': {'seed': 42, 'replicates': bootstrap, 'unit': 'article_group',
                           'clusters': len(keys), 'method': 'percentile nearest-rank',
-                          'note': 'Sampling intervals are separate from semantic uncertainty bounds.'}}
+                          'note': 'Sampling intervals; strict labels and fixed ordinal gains, no label bounds.'}}

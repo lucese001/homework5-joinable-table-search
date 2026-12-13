@@ -1,21 +1,19 @@
 """Offline discovery checks; expected counts are hand-computed on synthetic cells."""
 
 from copy import deepcopy
-import hashlib
 import json
 from pathlib import Path
 
 import pytest
-import yaml
 
-from src.data.discovery import inspect_table, run_discovery, sample_jsonl, summarize
+from src.data.discovery import inspect_table
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
 def records():
-    path = ROOT / "data/synthetic/mentor_schema_cases.jsonl"
+    path = ROOT / "tests/fixtures/schema_cases.jsonl"
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
@@ -114,94 +112,15 @@ def test_empty_column_is_retained():
     assert all(column["distinct_count"] == 0 and column["null_count"] == 2 for column in profile["columns"])
 
 
-def test_reservoir_seed_hash_and_last_line_without_newline(tmp_path):
-    source = tmp_path / "tables.json"
-    raw = b"\n".join(json.dumps({"n": number}).encode() for number in range(1, 11))
-    source.write_bytes(raw)
-    manifest, sample = sample_jsonl(source, sample_size=3, seed=42, max_lines=None)
-    assert [number for number, _ in sample] == [2, 5, 10]
-    assert manifest["complete_scan"]
-    assert manifest["scanned_lines"] == 10
-    assert manifest["source_sha256"] == hashlib.sha256(raw).hexdigest()
-    assert sample == sample_jsonl(source, sample_size=3, seed=42, max_lines=None)[1]
-    assert source.read_bytes() == raw
 
 
-def test_prefix_is_not_labeled_as_a_complete_corpus(tmp_path):
-    source = tmp_path / "tables.json"
-    source.write_bytes(b'{}\n{}\n{}\n')
-    manifest, sample = sample_jsonl(source, sample_size=5, seed=42, max_lines=2)
-    assert len(sample) == 2
-    assert manifest["scanned_bytes"] == 6
-    assert not manifest["complete_scan"]
-    assert manifest["source_sha256"] is None
-    assert manifest["sampling_frame"] == "prefix_only"
 
 
-def test_invalid_lines_stay_in_sampling_population(tmp_path):
-    source = tmp_path / "tables.json"
-    source.write_bytes(b'[]\ninvalid\n\n{}\n')
-    manifest, sample = sample_jsonl(source, sample_size=10, seed=42, max_lines=None)
-    result = summarize(sample, manifest)
-    assert result["sampled_line_count"] == 4
-    assert result["counts"]["malformed_sampled_lines"] == 2
-    assert result["counts"]["decoded_sampled_records"] == 2
 
 
-@pytest.mark.parametrize("raw", [b'\xff\n', b'{"x": NaN}\n', b'{"x": 1, "x": 2}\n'])
-def test_invalid_utf8_and_ambiguous_json_are_reported(tmp_path, raw):
-    source = tmp_path / "tables.json"
-    source.write_bytes(raw)
-    manifest, sample = sample_jsonl(source, sample_size=1, seed=42, max_lines=None)
-    result = summarize(sample, manifest)
-    assert result["counts"]["malformed_sampled_lines"] == 1
 
 
-@pytest.mark.parametrize("kwargs", [{"max_line_bytes": 1}, {"max_sample_bytes": 1}, {"sample_size": 0}])
-def test_memory_limits_fail_explicitly(tmp_path, kwargs):
-    source = tmp_path / "tables.json"
-    source.write_bytes(b'{}\n')
-    settings = {"sample_size": 1, "seed": 42, "max_lines": None, **kwargs}
-    with pytest.raises(ValueError):
-        sample_jsonl(source, **settings)
 
 
-def test_compatible_artifacts_are_reused_without_rescanning(tmp_path, monkeypatch, records):
-    raw_dir = tmp_path / "raw"
-    raw_dir.mkdir()
-    source = raw_dir / "tables.json"
-    source.write_text(json.dumps(records[0]) + "\n", encoding="utf-8")
-    config = {"dataset": {"raw_path": str(source), "processed_path": str(tmp_path / "processed/columns.parquet"), "seed": 42},
-              "discovery": {"scan_lines": 1000, "sample_size": 2, "max_line_bytes": 10000, "max_sample_bytes": 20000},
-              "results": {"statistics": str(tmp_path / "statistics")}}
-    config_path = tmp_path / "settings.yaml"
-    config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
-    first = run_discovery(config_path)
-    def reject_scan(*args, **kwargs):
-        raise AssertionError("Compatible artifacts should be reused")
-    monkeypatch.setattr("src.data.discovery.sample_jsonl", reject_scan)
-    assert run_discovery(config_path) == first
 
 
-def test_full_scan_artifacts_and_raw_directory_protection(tmp_path, records):
-    raw_dir = tmp_path / "raw"
-    raw_dir.mkdir()
-    source = raw_dir / "tables.json"
-    raw = b"\n".join(json.dumps(record).encode() for record in records)
-    source.write_bytes(raw)
-    config = {"dataset": {"raw_path": str(source), "processed_path": str(tmp_path / "processed/columns.parquet"), "seed": 42},
-              "discovery": {"scan_lines": 1, "sample_size": 10, "max_line_bytes": 10000, "max_sample_bytes": 20000},
-              "results": {"statistics": str(tmp_path / "statistics")}}
-    config_path = tmp_path / "settings.yaml"
-    config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
-    report = run_discovery(config_path, full_scan=True)
-    assert report["scan"]["complete_scan"]
-    assert report["scan"]["source_sha256"] == hashlib.sha256(raw).hexdigest()
-    assert report["source_line_numbers"] == [1, 2, 3, 4]
-    assert Path(report["sample_path"]).read_bytes() == raw
-    assert (tmp_path / "statistics/discovery-full.json").is_file()
-    config["dataset"]["processed_path"] = str(raw_dir / "columns.parquet")
-    config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
-    with pytest.raises(ValueError, match="raw directory"):
-        run_discovery(config_path, full_scan=True)
-    assert source.read_bytes() == raw

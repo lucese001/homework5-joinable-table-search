@@ -1,4 +1,4 @@
-﻿"""Build and activate immutable lexical generations from Mentor JSONL."""
+"""Build and activate immutable lexical generations from Mentor JSONL."""
 from __future__ import annotations
 
 from contextlib import closing, ExitStack
@@ -21,7 +21,7 @@ from src.data.dataset_reader import ReadState, read_jsonl
 from src.data.pipeline import (BatchWriter, COLUMN_SCHEMA, TABLE_SCHEMA, code_fingerprint,
                                connect_analytics, reconcile, resource_snapshot, sha256_file)
 from src.data.preprocessing import NORMALIZATION_VERSION, normalize_value
-from src.tables.full_tables import estimated_payload
+from src.data.pipeline import estimated_payload
 from src.tables.full_table_schema import CELL, TABLE_METADATA, audit_raw, project_accepted
 
 VERSION = "mentor-lexical-v1"

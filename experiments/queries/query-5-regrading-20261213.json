@@ -1,0 +1,78 @@
+{
+  "query_position": 5,
+  "source_column_id": "mentor:5a70d68cc868a712fd798f69:1",
+  "judge": {"session_id": "codex-query5-evidence-reassessment-20261213", "model": "unknown"},
+  "limitations": "Same conversation: earlier user corrections already visible. Evidence presented without rank, overlap, score or previous labels; not an independent blind audit. Decisions recorded before comparison with previous labels.",
+  "judgments": [
+    {
+      "pair_id": "045f5c7757fb84228744fe34a118306d",
+      "evidence_hash": "ee93f4be1d2fb2806d663b2690d1db1b93d5be33eaebcd635fcbe0cf5aea367f",
+      "label": "undetermined",
+      "reason": "Il ruolo è compatibile: entrambe elencano partiti nazionali. Nella candidata compaiono però due Democratic Party e più Social Democratic Party senza paese, insieme a partiti ungheresi e bulgari. La scheda non permette di attribuire i nomi omonimi ai partiti ciprioti della sorgente. Un collegamento potrebbe essere sensato, ma richiede evidenze di identità e paese non presenti; non è dimostrata un'incompatibilità.",
+      "evidence_refs": ["source.header", "source.context", "source.examples", "candidate.header", "candidate.context", "candidate.examples[2]", "candidate.examples[10]"]
+    },
+    {
+      "pair_id": "0da7b998fca8baad1327be5681842bd0",
+      "evidence_hash": "d00ef80835323eba1c9c25065e41f9dd37462f721b38277f1bf616a9de10220d",
+      "label": "relevant",
+      "reason": "Entrambe identificano partiti della Repubblica di Cipro: i contesti sono il parlamento e la presidenza. Democratic Rally, Democratic Party e Progressive Party of Working People ricorrono esplicitamente con lo stesso ruolo. Occorre distinguere Independent e separare l'affiliazione dalle formule supported by; queste condizioni non impediscono un collegamento sensato sui partiti identificati.",
+      "evidence_refs": ["source.context", "source.examples", "candidate.context", "candidate.examples[0]", "candidate.examples[3]", "candidate.examples[6]", "candidate.examples[8]"]
+    },
+    {
+      "pair_id": "361ff65bffec30d5e01ab554ba6b5c08",
+      "evidence_hash": "1435a833db5b3ad507b12534ac682e691a1a32fdd505bbd1aadbd1ab29301474",
+      "label": "undetermined",
+      "reason": "La candidata mescola partiti, una fondazione e una confederazione sindacale. Un sottoinsieme di partiti potrebbe essere compatibile con la sorgente, ma i record forniti non identificano un partito cipriota e nomi generici come Socialist Party non sono chiavi disambiguate. Servono paese e tipo di organizzazione: la scheda non basta a confermare o escludere il collegamento.",
+      "evidence_refs": ["source.context", "source.examples", "candidate.header", "candidate.examples[1]", "candidate.examples[2]", "candidate.examples[5]", "candidate.examples[8]"]
+    },
+    {
+      "pair_id": "5b9b2be4cde7f37835b8d8af968edad8",
+      "evidence_hash": "c9e4f99c5ed6218bc222b53507218ede3483d6f614b51421d98d7164ae21ba93",
+      "label": "relevant",
+      "reason": "Le due National party descrivono affiliazioni a partiti ciprioti, rispettivamente nel parlamento nazionale e in quello europeo. I sei record candidati sono completi e contengono quattro partiti presenti anche negli esempi sorgente. Dominio, ruolo e granularità sono coerenti; le legislature diverse non cambiano l'identità delle organizzazioni.",
+      "evidence_refs": ["source.header", "source.context", "source.examples", "candidate.header", "candidate.context", "candidate.examples"]
+    },
+    {
+      "pair_id": "6ccf1fcfab57030a5dd5b3697b6adb24",
+      "evidence_hash": "86e09733450b707239952ca43363366dfbe05564839d1830488e3029c746d6cd",
+      "label": "undetermined",
+      "reason": "La candidata contiene partiti nazionali europei, quindi non presenta un'incompatibilità di tipo. Tuttavia gli esempi identificano organizzazioni di altri paesi e non documentano un'identità con i partiti della sorgente; Labour Party resta senza paese. Il contesto Party of European Socialists non basta da solo a identificare membri ciprioti. Occorrono evidenze aggiuntive, senza dedurre un non match dalla sola assenza nel campione.",
+      "evidence_refs": ["source.context", "source.examples", "candidate.context", "candidate.examples[2]", "candidate.examples[5]", "candidate.examples[6]", "candidate.examples[7]"]
+    },
+    {
+      "pair_id": "b1d5a393468033da661bebe9d3d08b2b",
+      "evidence_hash": "58aac5633a3b1e9014e5812eea75220db13b8498b7c3486a669c59cf4526a3d8",
+      "label": "undetermined",
+      "reason": "La candidata raccoglie partiti di numerosi paesi; alcuni record concatenano persino più organizzazioni. Il dominio politico è compatibile, ma nessun esempio consente di ricondurre un nome a uno specifico partito cipriota della sorgente. Per confermare il collegamento servono paese e separazione delle entità; le evidenze non giustificano né un positivo certo né un'incompatibilità certa.",
+      "evidence_refs": ["source.context", "source.examples", "candidate.header", "candidate.examples[0]", "candidate.examples[2]", "candidate.examples[5]"]
+    },
+    {
+      "pair_id": "b71b038e4843a7b03b39fba3e8b80299",
+      "evidence_hash": "398d73f01b62759398cdc38ab9814d6ae175a9d872d9e7db3209e5db19724d93",
+      "label": "relevant",
+      "reason": "La candidata identifica partiti membri di un'unione internazionale, non l'unione stessa. Il record Democratic Rally compare esplicitamente anche nella sorgente cipriota: è un nome specifico e coerente con il medesimo ruolo di organizzazione politica. È sensato arricchire quel partito con l'appartenenza internazionale. Per nomi più generici e per un join operativo va comunque verificato il paese.",
+      "evidence_refs": ["source.header", "source.context", "source.examples[0]", "candidate.header", "candidate.context", "candidate.examples[1]"]
+    },
+    {
+      "pair_id": "cfa8f85ad20e2b1f852b48ff1eb3d2df",
+      "evidence_hash": "62d17f33e2c8bab9acc7287e47e28f332071c863fec937cfb789ad12ca84cdb3",
+      "label": "relevant",
+      "reason": "Entrambe le colonne National party identificano partiti ciprioti tramite le affiliazioni di parlamentari. Democratic Party, Democratic Rally e Progressive Party of Working People sono espliciti in entrambi i lati. La candidata mostra tutti i sei record: la voce aggiuntiva For Europe non altera la compatibilità delle entità condivise. La legislatura europea diversa non è un ostacolo semantico.",
+      "evidence_refs": ["source.header", "source.context", "source.examples", "candidate.header", "candidate.context", "candidate.examples"]
+    },
+    {
+      "pair_id": "edaef8c453806058e2edeeee43a60489",
+      "evidence_hash": "f76e2ead859d07b2d1279d68dfcad329d00d4e059815dbe7ac663333e34ab629",
+      "label": "undetermined",
+      "reason": "La candidata elenca partiti di un gruppo socialista internazionale, con nomi esplicitamente bulgari, greci, svedesi e albanesi. Le etichette generiche Social Democratic Party e Labour Party non permettono di riconoscere una delle organizzazioni cipriote della sorgente. Il ruolo è compatibile, ma il collegamento resta da dimostrare con paese o identificativi; l'assenza nel campione non prova un'incompatibilità.",
+      "evidence_refs": ["source.context", "source.examples", "candidate.context", "candidate.examples[0]", "candidate.examples[1]", "candidate.examples[2]", "candidate.examples[10]"]
+    },
+    {
+      "pair_id": "f9d0bb812ab01b334f1738dabf1e65fc",
+      "evidence_hash": "54dba4cacfe90def57720dd00f345813c316139c246a27a97bbcc1ff9343075d",
+      "label": "undetermined",
+      "reason": "Il contesto Socialist International e i record chiariscono che Name contiene partiti, compatibili come tipo con la sorgente. Gli esempi identificano però organizzazioni di Senegal, Niger, Italia, Montenegro e altri paesi, senza un'identità cipriota verificabile. L'appartenenza allo stesso dominio non dimostra l'abbinamento delle entità: servono ulteriori record o paese. Non classifico negativamente solo perché il campione non mostra un match.",
+      "evidence_refs": ["source.context", "source.examples", "candidate.header", "candidate.context", "candidate.examples[0]", "candidate.examples[2]", "candidate.examples[4]", "candidate.examples[5]"]
+    }
+  ]
+}

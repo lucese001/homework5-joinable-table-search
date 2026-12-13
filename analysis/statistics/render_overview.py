@@ -1,7 +1,6 @@
 """Readable presentation of existing M2 aggregates; never processes corpus data."""
 from __future__ import annotations
 
-import argparse
 import hashlib
 import html
 import json
@@ -152,14 +151,5 @@ def render(aggregates: Path, summary: Path, output: Path, *, refresh: bool = Fal
     return record
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / 'results/figures/overview')
-    parser.add_argument('--refresh', action='store_true', help='Refresh only an overview with identical source hash')
-    args = parser.parse_args()
-    render(ROOT / 'results/statistics/m2/full/aggregates.json', ROOT / 'results/statistics/m2/full/summary.json', args.output, refresh=args.refresh)
-    print(args.output / 'index.html')
 
 
-if __name__ == '__main__':
-    main()

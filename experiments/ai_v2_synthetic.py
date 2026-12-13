@@ -62,6 +62,11 @@ class PostingBackend:
     def metadata(self, ids):
         return {c['column_id']: c for c in self.columns if c['column_id'] in ids}
 
+    def frequencies(self, terms):
+        from src.search.frequencies import Frequencies
+        return Frequencies(sum(bool(c['values']) for c in self.columns),
+                           {v: sum(v in c['values'] for c in self.columns) for v in terms})
+
 
 def freeze(output):
     columns = definitions()
@@ -112,9 +117,9 @@ def run(gold_root, output):
     def mean(k, name):
         return sum(r['metrics'][str(k)][name] for r in results)/4
     recalls = [r['recall_synthetic_only']['10'] for r in results if r['recall_synthetic_only']['10'] is not None]
-    actual = {'p1_macro': mean(1, 'precision_lower'), 'p5_macro': mean(5, 'precision_lower'),
-              'p10_macro': mean(10, 'precision_lower'), 'success10_macro': mean(10, 'success_lower'),
-              'mrr10_macro': mean(10, 'mrr_lower'), 'recall10_macro_defined': sum(recalls)/len(recalls),
+    actual = {'p1_macro': mean(1, 'precision'), 'p5_macro': mean(5, 'precision'),
+              'p10_macro': mean(10, 'precision'), 'success10_macro': mean(10, 'success'),
+              'mrr10_macro': mean(10, 'mrr'), 'recall10_macro_defined': sum(recalls)/len(recalls),
               'recall10_defined_queries': len(recalls)}
     if any(abs(actual[k]-v) > 1e-12 for k, v in expected_metrics.items()):
         raise ValueError('Synthetic metrics differ from independent authored numeric expectations')

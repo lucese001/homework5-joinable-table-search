@@ -1,4 +1,4 @@
-﻿"""Read the published snapshot through indexed lookups and bounded Parquet reads."""
+"""Read the published snapshot through indexed lookups and bounded Parquet reads."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -19,6 +19,7 @@ class Store:
         self.path = path
         self.lock = RLock()
         self.readers = {}
+        self._query_frequencies = None
 
     def sql(self, query, parameters=()):
         with closing(sqlite_lookup(self.path / "lookup.sqlite")) as db:
@@ -53,6 +54,14 @@ class Store:
     def frequency(self, value):
         rows = self.sql("SELECT df FROM frequencies WHERE value = ?", (value,))
         return rows[0]["df"] if rows else 0
+
+    def query_frequencies(self, terms):
+        """Use precomputed Parquet df for informative overlap scoring."""
+        from src.search.frequencies import SnapshotFrequencies
+        with self.lock:
+            if self._query_frequencies is None:
+                self._query_frequencies = SnapshotFrequencies(self.path)
+            return self._query_frequencies.lookup(terms)
 
     def read_group(self, filename, group, fields):
         with self.lock:

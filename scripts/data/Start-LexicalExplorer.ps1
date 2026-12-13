@@ -1,36 +1,24 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
-    [string]$Generation,
-    [ValidateSet('fixture', 'sample', 'full')][string]$Scope = 'fixture',
-    [string]$Source,
-    [string]$RawSha256,
-    [string]$Archive,
-    [string]$ArchiveSha256,
-    [string]$Selection,
-    [long]$ReserveBytes = 0,
-    [int]$ElasticPort = 9200,
+    [string]$Python = $env:MENTOR_PYTHON,
+    [int]$ElasticPort = 9220,
     [int]$ApiPort = 8511,
     [int]$ExplorerPort = 8503,
     [switch]$UseRunningElastic,
-    [switch]$Audit,
-    [switch]$BuildOnly,
     [switch]$OpenBrowser
 )
 $ErrorActionPreference = 'Stop'
-Set-Location -LiteralPath (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent)
-$python = Join-Path (Get-Location) '.venv\Scripts\python.exe'
+$workspaceRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+Set-Location -LiteralPath $workspaceRoot
+if (-not $Python) { $Python = Join-Path $workspaceRoot '.venv\Scripts\python.exe' }
+if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) {
+    throw 'Ambiente Python assente: eseguire scripts/Setup-Repo.ps1 o passare -Python <python.exe>.'
+}
 $root = 'data/processed/lexical'
-$phase = 'prerequisiti'
 $env:ELASTIC_PORT = "$ElasticPort"
 $env:MENTOR_ELASTIC_URL = "http://127.0.0.1:$ElasticPort"
 $env:MENTOR_EXPLORER_API = "http://127.0.0.1:$ApiPort"
 $env:MENTOR_LEXICAL_ROOT = $root
-
-function Invoke-Checked {
-    param([string]$Program, [string[]]$Arguments)
-    & $Program @Arguments
-    if ($LASTEXITCODE -ne 0) { throw "$Program terminato con codice $LASTEXITCODE" }
-}
 
 function Wait-Endpoint {
     param([string]$Uri, [System.Diagnostics.Process]$Process)
@@ -42,135 +30,30 @@ function Wait-Endpoint {
     throw "Nessuna risposta da $Uri"
 }
 
-$fullLock = $null
-try {
-    if ($Scope -eq 'full' -and ($BuildOnly -or $Generation)) {
-        if (-not $PSBoundParameters.ContainsKey('ReserveBytes')) {
-            $config = Get-Content -LiteralPath 'config/lexical-full.json' -Raw | ConvertFrom-Json
-            $ReserveBytes = [long]$config.reserve_bytes
-        }
-        if ($ReserveBytes -le 0) {
-            throw 'Impostare reserve_bytes in config/lexical-full.json o passare -ReserveBytes con un valore positivo.'
-        }
-    }
-    if ($BuildOnly -and $Scope -eq 'full' -and -not $Generation) {
-        if ($Source -or $Archive -or $RawSha256) {
-            throw 'Per un input personalizzato indicare anche -Generation.'
-        }
-        $inventory = Get-Content -LiteralPath 'results/statistics/discovery-full.json' -Raw | ConvertFrom-Json
-        $Source = 'data/raw/tables.json'
-        if (-not (Test-Path -LiteralPath $Source -PathType Leaf)) {
-            throw "File raw mancante: collocare tables.json in $Source nella repository."
-        }
-        if (-not $inventory.scan.complete_scan -or
-            (Get-Item -LiteralPath $Source).Length -ne $inventory.scan.scanned_bytes) {
-            throw "Dimensione di $Source diversa da quella del corpus full nell'inventario."
-        }
-        $RawSha256 = $inventory.scan.source_sha256
-
-        $directory = New-Item -ItemType Directory -Force -Path $root
-        $lockPath = Join-Path $directory.FullName '.full-build.lock'
-        try {
-            $fullLock = [System.IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None')
-        }
-        catch [System.IO.IOException] {
-            throw "Impossibile acquisire il lock full ($lockPath). Verificare se una build automatica e gia in corso."
-        }
-        $number = 0L
-        foreach ($entry in Get-ChildItem -LiteralPath $root -Force) {
-            if ($entry.Name -match '^mentor-full-(\d+)$') {
-                $number = [Math]::Max($number, [long]$Matches[1])
-            }
-        }
-        $Generation = 'mentor-full-{0:D2}' -f ($number + 1)
-        Write-Host "Generazione selezionata: $Generation"
-    }
-    if ($BuildOnly -and -not $Generation) { throw 'Con -BuildOnly indicare -Generation.' }
-    if ($Generation -and $Scope -eq 'full') {
-        if ($RawSha256.Trim() -notmatch '^[0-9a-f]{64}$') {
-            throw 'Per il full indicare uno SHA-256 di 64 cifre esadecimali.'
-        }
-        Write-Host "Soglia di spazio libero per la build: $ReserveBytes byte"
-        $RawSha256 = $RawSha256.Trim().ToLowerInvariant()
-        if (-not $Source) { $Source = 'data/raw/tables.json' }
-        if (-not $Archive -and -not (Test-Path -LiteralPath $Source -PathType Leaf)) {
-            throw "File raw non trovato: $Source"
-        }
-    }
-    if (-not (Test-Path -LiteralPath $python)) {
-        & (Join-Path (Split-Path $PSScriptRoot -Parent) 'Setup-Repo.ps1')
-    }
-    Invoke-Checked $python @('-c', "import sys, duckdb, pyarrow, elasticsearch, starlette, uvicorn, streamlit; assert sys.version_info[:2] == (3, 12)")
-    $phase = 'avvio Elasticsearch'
-    try {
-        Write-Host "Elasticsearch: $env:MENTOR_ELASTIC_URL"
-        if (-not $UseRunningElastic) { Invoke-Checked docker @('compose', 'up', '-d', 'elasticsearch') }
-        if ($Generation) {
-            $elastic = Wait-Endpoint "$env:MENTOR_ELASTIC_URL/"
-            if ($elastic.version.number -notlike '8.19.*') { throw 'Serve Elasticsearch 8.19.x.' }
-            $null = Wait-Endpoint "$env:MENTOR_ELASTIC_URL/_cluster/health"
-        }
-    }
-    catch {
-        if ($Generation) { throw }
-        Write-Warning 'Elasticsearch indisponibile. Explorer puo aprire il catalogo attivo.'
-    }
-    $base = @('-m', 'src.lexical', '--root', $root, '--url', $env:MENTOR_ELASTIC_URL, '--progress')
-
-    if ($Generation) {
-        if (-not $Source) {
-            if ($Scope -eq 'fixture') { $Source = 'data/synthetic/v2_tables.jsonl' }
-            elseif ($Scope -eq 'full') { $Source = 'data/raw/tables.json' }
-            else { throw 'Per il campione indicare -Source e -Selection.' }
-        }
-        if ($Archive -and -not (Test-Path -LiteralPath (Join-Path $root "$Generation/manifest.json"))) {
-            if (-not $ArchiveSha256 -or -not $RawSha256) { throw 'Indicare entrambi gli SHA-256.' }
-            $phase = 'verifica ed estrazione archivio'
-            Invoke-Checked $python ($base + @('extract', $Archive, $Source, '--archive-sha256', $ArchiveSha256,
-                                               '--sha256', $RawSha256, '--reserve-bytes', "$ReserveBytes"))
-        }
-        $phase = 'Elaborazione raw e verifica Parquet'
-        $arguments = $base + @('build', $Generation, $Source, '--scope', $Scope, '--reserve-bytes', "$ReserveBytes")
-        if ($RawSha256) { $arguments += @('--sha256', $RawSha256) }
-        if ($Selection) { $arguments += @('--selection', $Selection) }
-        if ($Audit) { $arguments += '--audit' }
-        Invoke-Checked $python $arguments
-        $phase = 'Indicizzazione e verifica Elasticsearch'
-        Invoke-Checked $python ($base + @('index', $Generation))
-        if ($BuildOnly) {
-            Write-Host "Generazione verificata e pronta per l'attivazione: $root/$Generation"
-            return
-        }
-        $phase = 'Attivazione generazione'
-        Invoke-Checked $python ($base + @('activate', $Generation))
-    }
-
-    $phase = 'Avvio API ed Explorer'
-    New-Item -ItemType Directory -Force -Path "$root/logs" | Out-Null
-    try { $state = Invoke-RestMethod -Uri "$env:MENTOR_EXPLORER_API/status" -TimeoutSec 2 }
-    catch {
-        $service = Start-Process $python -ArgumentList "-m uvicorn src.lexical.api:app --factory --host 127.0.0.1 --port $ApiPort" `
-            -WindowStyle Hidden -PassThru -RedirectStandardOutput "$root/logs/api.out.log" `
-            -RedirectStandardError "$root/logs/api.err.log"
-        $state = Wait-Endpoint "$env:MENTOR_EXPLORER_API/status" $service
-    }
-    try { $null = Invoke-RestMethod -Uri "http://127.0.0.1:$ExplorerPort/_stcore/health" -TimeoutSec 2 }
-    catch {
-        $ui = Start-Process $python -ArgumentList "-m streamlit run demo/explorer.py --server.address 127.0.0.1 --server.port $ExplorerPort --server.headless true" `
-            -WindowStyle Hidden -PassThru -RedirectStandardOutput "$root/logs/ui.out.log" `
-            -RedirectStandardError "$root/logs/ui.err.log"
-        $null = Wait-Endpoint "http://127.0.0.1:$ExplorerPort/_stcore/health" $ui
-    }
-    Write-Host "Explorer http://127.0.0.1:$ExplorerPort"
-    Write-Host "API $env:MENTOR_EXPLORER_API/status"
-    $state | ConvertTo-Json -Depth 5
-    if ($OpenBrowser) {
-        Start-Process "http://127.0.0.1:$ExplorerPort"
-    }
+if (-not $UseRunningElastic) {
+    & docker compose up -d elasticsearch
+    if ($LASTEXITCODE -ne 0) { throw 'Avvio Elasticsearch fallito.' }
 }
+$null = Wait-Endpoint "$env:MENTOR_ELASTIC_URL/"
+# Activate only the retained generation, validating its Parquet/index identities.
+& $Python -m src.lexical --root $root --url $env:MENTOR_ELASTIC_URL activate analisi-full-02
+if ($LASTEXITCODE -ne 0) { throw 'Verifica o attivazione di analisi-full-02 fallita.' }
+New-Item -ItemType Directory -Force -Path "$root/logs" | Out-Null
+try { $state = Invoke-RestMethod -Uri "$env:MENTOR_EXPLORER_API/status" -TimeoutSec 2 }
 catch {
-    throw "Fase $phase. $($_.Exception.Message)"
+    $service = Start-Process $Python -ArgumentList "-m uvicorn src.lexical.api:app --factory --host 127.0.0.1 --port $ApiPort" `
+        -WorkingDirectory $workspaceRoot -WindowStyle Hidden -PassThru `
+        -RedirectStandardOutput "$root/logs/api.out.log" -RedirectStandardError "$root/logs/api.err.log"
+    $state = Wait-Endpoint "$env:MENTOR_EXPLORER_API/status" $service
 }
-finally {
-    if ($null -ne $fullLock) { $fullLock.Dispose() }
+if ($state.snapshot -ne 'analisi-full-02') { throw 'API gia avviata su uno snapshot diverso: riavviare il relativo processo.' }
+try { $null = Invoke-RestMethod -Uri "http://127.0.0.1:$ExplorerPort/_stcore/health" -TimeoutSec 2 }
+catch {
+    $ui = Start-Process $Python -ArgumentList "-m streamlit run demo/lexical_explorer.py --server.address 127.0.0.1 --server.port $ExplorerPort --server.headless true" `
+        -WorkingDirectory $workspaceRoot -WindowStyle Hidden -PassThru `
+        -RedirectStandardOutput "$root/logs/ui.out.log" -RedirectStandardError "$root/logs/ui.err.log"
+    $null = Wait-Endpoint "http://127.0.0.1:$ExplorerPort/_stcore/health" $ui
 }
+Write-Host "Explorer http://127.0.0.1:$ExplorerPort"
+Write-Host "API $env:MENTOR_EXPLORER_API/status"
+if ($OpenBrowser) { Start-Process "http://127.0.0.1:$ExplorerPort" }

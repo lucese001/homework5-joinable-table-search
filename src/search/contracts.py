@@ -33,6 +33,7 @@ class SearchHit:
     source: str | None
     overlap: int
     coverage: float
+    information: float = 0.0
 
 
 @dataclass

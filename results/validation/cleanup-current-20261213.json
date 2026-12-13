@@ -1,0 +1,411 @@
+{
+  "created_at_utc": "2026-12-13T11:08:54.461067+00:00",
+  "status": "checkout cleaned; obsolete material quarantined, not deleted",
+  "quarantine": "C:\\development\\universita\\data_engineering\\homework5-cleanup-quarantine-20261213",
+  "removed_from_checkout": [
+    "analysis/diagnostics",
+    "analysis/notebooks",
+    "config/lexical-full.json",
+    "config/m5.yaml",
+    "config/mapping.json",
+    "config/settings.yaml",
+    "config/v2.yaml",
+    "data/processed/analysis-sample-20261211",
+    "data/processed/lexical/_analysis-audit",
+    "data/processed/lexical/analisi-fixture-20261211",
+    "data/processed/lexical/analisi-full-01",
+    "data/processed/lexical/analisi-sample-20261211",
+    "data/raw/bicolumnsAll.json",
+    "data/synthetic",
+    "demo/explorer.py",
+    "docs/ANALYSIS_EVALUATION.md",
+    "docs/INITIAL_SEARCH_DESIGN.md",
+    "docs/PRD.md",
+    "docs/ROADMAP.md",
+    "docs/SOURCE_DISCOVERY.md",
+    "experiments/ai_binary.py",
+    "experiments/ai_campaign.py",
+    "experiments/ai_join.py",
+    "experiments/ai_metrics.py",
+    "experiments/ai_refresh.py",
+    "experiments/ai_rerank.py",
+    "experiments/ai_source_policy.py",
+    "experiments/ai_source_pool.py",
+    "experiments/ai_text_expansion.py",
+    "experiments/ai_v2_revise.py",
+    "experiments/correctness.py",
+    "experiments/effectiveness.py",
+    "experiments/efficiency.py",
+    "experiments/m5_common.py",
+    "experiments/plot_m5.py",
+    "experiments/queries/.gitkeep",
+    "experiments/queries/binary-decisions-20261213.json",
+    "experiments/queries/refresh-35-20261213.json",
+    "experiments/queries/text-expansion-27-20261213.json",
+    "results/analysis/analisi-full-02-20261211",
+    "results/analysis/analisi-full-02-20261211-r02",
+    "results/analysis/analisi-full-02-20261211-r03/_work",
+    "results/benchmarks/m5",
+    "results/benchmarks/raw/ai-chat/archive",
+    "results/benchmarks/raw/ai-chat/binary-35-20261213",
+    "results/benchmarks/raw/ai-chat/checkpoints",
+    "results/benchmarks/raw/ai-chat/text-informative-35-20261213",
+    "results/benchmarks/raw/ai-chat/three-label-35-20261213",
+    "results/benchmarks/raw/ai-chat/v2-20261213-r02",
+    "results/evaluations",
+    "results/figures",
+    "results/statistics",
+    "results/validation/ai-binary-35-summary-20261213.json",
+    "results/validation/ai-informative-rerank-summary-20261213.json",
+    "results/validation/ai-milestone4-summary-20261212.json",
+    "results/validation/ai-refresh-35-summary-20261213.json",
+    "results/validation/ai-source-revision-summary-20261213.json",
+    "results/validation/ai-text-expansion-summary-20261213.json",
+    "results/validation/ai-three-label-35-summary-20261213.json",
+    "results/validation/analysis-ai-summary.json",
+    "results/validation/analysis-full-attempt01-20261211.json",
+    "results/validation/analysis-full-summary-20261211.json",
+    "results/validation/analysis-index-summary-20261211.json",
+    "results/validation/analysis-prebuild-summary-20261211.json",
+    "results/validation/analysis-raw-input-20261211.json",
+    "results/validation/analysis-sample-summary-20261211.json",
+    "results/validation/m4-summary.json",
+    "results/validation/m5-preparation-summary.json",
+    "results/validation/m6-summary.json",
+    "results/validation/m7-summary.json",
+    "results/validation/reorganization-source-audit.json",
+    "results/validation/reorganization-summary.json",
+    "results/validation/v2-0-summary.json",
+    "results/validation/v2-1-fixture-summary.json",
+    "results/validation/v2-1-full-summary.json",
+    "results/validation/v2-1-lookup-local.json",
+    "results/validation/v2-1-pilot-summary.json",
+    "results/validation/v2-2-live-summary.json",
+    "results/validation/v2-2-summary.json",
+    "results/validation/v2-3-summary.json",
+    "results/validation/v2-4-summary.json",
+    "results/validation/v2-only-summary.json",
+    "scripts/data/run_m2_full.ps1",
+    "scripts/evaluation",
+    "scripts/index",
+    "scripts/semantic",
+    "src/index/m3.py",
+    "src/index/m3_data.py",
+    "src/join",
+    "src/layout.py",
+    "src/query",
+    "src/tables/full_tables.py",
+    "src/tables/table_catalog.py",
+    "tests/test_ai_refresh.py",
+    "tests/test_ai_rerank.py",
+    "tests/test_ai_source_policy.py",
+    "tests/test_ai_source_pool.py",
+    "tests/test_ai_text_expansion.py",
+    "tests/test_ai_v2_revise.py",
+    "tests/test_ai_workflow.py",
+    "tests/test_bootstrap.py",
+    "tests/test_full_tables.py",
+    "tests/test_indexing.py",
+    "tests/test_m3_contracts.py",
+    "tests/test_m3_failures.py",
+    "tests/test_m4_correctness.py",
+    "tests/test_m4_failures.py",
+    "tests/test_m4_integration.py",
+    "tests/test_m5.py",
+    "tests/test_overview.py",
+    "tests/test_pipeline.py",
+    "tests/test_repository_layout.py",
+    "tests/test_search_integration.py",
+    "tests/test_semantic_descriptions.py",
+    "tests/test_statistics.py",
+    "tests/test_table_catalog.py",
+    "tests/test_v2_frequencies.py",
+    "tests/test_v2_join.py",
+    "tests/test_v2_search.py"
+  ],
+  "retired_path_count": 119,
+  "delete_policy": "Bulk filesystem deletion was rejected by tool policy; used reversible relocation.",
+  "preserved": [
+    "data/raw/tables.json",
+    "data/processed/lexical/analisi-full-02",
+    "results/benchmarks/raw/ai-chat/query5-regraded-35-20261213",
+    "results/analysis/analisi-full-02-20261211-r03"
+  ],
+  "dataset_manifest_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "analysis_manifest_sha256": "30613a65b76035928ccaf3f93af22dc0787aa44d7ec3cf6e2e79c91ca0eb8cae",
+  "metrics_sha256": "ec745d158511c14c86c65be8007ee840adbc503eb36ef0a2d7cabd01b4faa356",
+  "evaluation_manifest_sha256": "cb31688bce64586177f26fc62e48693c2aa2956cff507bb3346122dad216bd89",
+  "metrics_and_judgments_unchanged": true,
+  "metrics_reproduction_exact": true,
+  "ui_retained_byte_identical": true,
+  "current_ui": "demo/lexical_explorer.py",
+  "launcher": "scripts/data/Start-LexicalExplorer.ps1",
+  "launcher_powershell_syntax_verified": true,
+  "ranking": "overlap-information-v2",
+  "missing_frequency_behavior": "error; no ID-ranking fallback",
+  "offline_tests": {
+    "passed": 80,
+    "integration_deselected": 1
+  },
+  "index_cleanup": {
+    "url": "http://127.0.0.1:9220",
+    "kept": {
+      "exact": {
+        "index": "mentor-lexical-analisi-full-02-exact",
+        "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+        "posting_probes": [
+          {
+            "value_excerpt": "! -attention-",
+            "encoded_as_digest": false,
+            "df": 1
+          },
+          {
+            "value_excerpt": "! 0021 230",
+            "encoded_as_digest": false,
+            "df": 1
+          },
+          {
+            "value_excerpt": "\"(Sittin' On) The Dock of the Bay\"",
+            "encoded_as_digest": false,
+            "df": 10
+          },
+          {
+            "value_excerpt": "\"7/11\"",
+            "encoded_as_digest": false,
+            "df": 10
+          },
+          {
+            "value_excerpt": "\"(Love Is Like A) Heat Wave\"",
+            "encoded_as_digest": false,
+            "df": 100
+          },
+          {
+            "value_excerpt": "\"(Sweet Sweet Baby) Since You've Been Gone\"",
+            "encoded_as_digest": false,
+            "df": 100
+          },
+          {
+            "value_excerpt": "Turnout",
+            "encoded_as_digest": false,
+            "df": 341216
+          },
+          {
+            "value_excerpt": "Majority",
+            "encoded_as_digest": false,
+            "df": 233152
+          }
+        ],
+        "bulk_calls": 2356,
+        "retries": 0,
+        "documents": 2355380,
+        "store_bytes": 734795204,
+        "seconds": 558.8862653999968
+      },
+      "catalog": {
+        "index": "mentor-lexical-analisi-full-02-catalog",
+        "uuid": "5G8ggZYgTGGljjFSld1KPQ",
+        "bulk_calls": 551,
+        "retries": 0,
+        "documents": 550271,
+        "store_bytes": 68936215,
+        "seconds": 96.58772659999886
+      }
+    },
+    "closed_obsolete_indexes": [
+      "mentor-lexical-fixture-36ba848d57b0-exact",
+      "mentor-lexical-analisi-sample-20261211-catalog",
+      "mentor-lexical-fixture-70ee4baa5edc-exact",
+      "mentor-lexical-analisi-sample-20261211-exact",
+      "mentor-lexical-fixture-70ee4baa5edc-catalog",
+      "mentor-lexical-fixture-36ba848d57b0-catalog"
+    ],
+    "deletion": "No index deletions; old test/sample indexes closed reversibly.",
+    "active": {
+      "active": "analisi-full-02"
+    },
+    "before": [
+      {
+        "index": "mentor-lexical-fixture-36ba848d57b0-exact",
+        "uuid": "_E0_RqsRRdGKhf7JPi1jLQ",
+        "status": "open",
+        "docs.count": "5"
+      },
+      {
+        "index": "mentor-lexical-analisi-sample-20261211-catalog",
+        "uuid": "1r2p7erwRweJj42gYICHKg",
+        "status": "open",
+        "docs.count": "200"
+      },
+      {
+        "index": "mentor-lexical-analisi-full-02-exact",
+        "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+        "status": "open",
+        "docs.count": "2355380"
+      },
+      {
+        "index": "mentor-lexical-analisi-full-02-catalog",
+        "uuid": "5G8ggZYgTGGljjFSld1KPQ",
+        "status": "open",
+        "docs.count": "550271"
+      },
+      {
+        "index": "mentor-lexical-fixture-70ee4baa5edc-exact",
+        "uuid": "zaQx_3B7TzG4USETGyy58w",
+        "status": "open",
+        "docs.count": "5"
+      },
+      {
+        "index": "mentor-lexical-analisi-sample-20261211-exact",
+        "uuid": "3bR6MUOzTlOH0jalFLywQQ",
+        "status": "open",
+        "docs.count": "876"
+      },
+      {
+        "index": "mentor-lexical-fixture-70ee4baa5edc-catalog",
+        "uuid": "JbwoQGtSR6imfgc0ze6rHQ",
+        "status": "open",
+        "docs.count": "2"
+      },
+      {
+        "index": "mentor-lexical-fixture-36ba848d57b0-catalog",
+        "uuid": "jHpjqYR-Qzq_KRm3xjT5Kw",
+        "status": "open",
+        "docs.count": "2"
+      }
+    ],
+    "after": [
+      {
+        "index": "mentor-lexical-fixture-36ba848d57b0-exact",
+        "uuid": "_E0_RqsRRdGKhf7JPi1jLQ",
+        "status": "close",
+        "docs.count": null
+      },
+      {
+        "index": "mentor-lexical-analisi-sample-20261211-catalog",
+        "uuid": "1r2p7erwRweJj42gYICHKg",
+        "status": "close",
+        "docs.count": null
+      },
+      {
+        "index": "mentor-lexical-analisi-full-02-exact",
+        "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+        "status": "open",
+        "docs.count": "2355380"
+      },
+      {
+        "index": "mentor-lexical-analisi-full-02-catalog",
+        "uuid": "5G8ggZYgTGGljjFSld1KPQ",
+        "status": "open",
+        "docs.count": "550271"
+      },
+      {
+        "index": "mentor-lexical-fixture-70ee4baa5edc-exact",
+        "uuid": "zaQx_3B7TzG4USETGyy58w",
+        "status": "close",
+        "docs.count": null
+      },
+      {
+        "index": "mentor-lexical-analisi-sample-20261211-exact",
+        "uuid": "3bR6MUOzTlOH0jalFLywQQ",
+        "status": "close",
+        "docs.count": null
+      },
+      {
+        "index": "mentor-lexical-fixture-70ee4baa5edc-catalog",
+        "uuid": "JbwoQGtSR6imfgc0ze6rHQ",
+        "status": "close",
+        "docs.count": null
+      },
+      {
+        "index": "mentor-lexical-fixture-36ba848d57b0-catalog",
+        "uuid": "jHpjqYR-Qzq_KRm3xjT5Kw",
+        "status": "close",
+        "docs.count": null
+      }
+    ]
+  },
+  "full_read_only_probe": {
+    "query_id": "text-002",
+    "ranking": "overlap-information-v2",
+    "ordered_top10_matches_frozen": true,
+    "full_reads_reconciled": true,
+    "metrics": {
+      "query_cardinality": 7,
+      "postings_read": 240,
+      "candidate_count": 217,
+      "http_requests": 4,
+      "posting_requests": 2,
+      "posting_pages": 1,
+      "metadata_requests": 0,
+      "pit_requests": 2,
+      "retries": 0,
+      "retrieval_time_ms": 347.82589998212643,
+      "counting_time_ms": 0.1543999824207276,
+      "ranking_time_ms": 0.11230001109652221,
+      "metadata_time_ms": 25.64520001760684,
+      "total_time_ms": 1659.7981999802869,
+      "overhead_time_ms": 1286.0603999870364
+    },
+    "index": {
+      "index": "mentor-lexical-analisi-full-02-exact",
+      "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+      "posting_probes": [
+        {
+          "value_excerpt": "! -attention-",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "! 0021 230",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "\"(Sittin' On) The Dock of the Bay\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"7/11\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"(Love Is Like A) Heat Wave\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "\"(Sweet Sweet Baby) Since You've Been Gone\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "Turnout",
+          "encoded_as_digest": false,
+          "df": 341216
+        },
+        {
+          "value_excerpt": "Majority",
+          "encoded_as_digest": false,
+          "df": 233152
+        }
+      ],
+      "bulk_calls": 2356,
+      "retries": 0,
+      "documents": 2355380,
+      "store_bytes": 734795204,
+      "seconds": 558.8862653999968
+    }
+  },
+  "api_smoke": {
+    "status": 200,
+    "snapshot": "analisi-full-02",
+    "browse": "ready",
+    "preview": "ready",
+    "lexical": "ready",
+    "exact": "ready"
+  },
+  "remaining_semantic_audit_pairs": 75,
+  "published_document_links_verified": true
+}

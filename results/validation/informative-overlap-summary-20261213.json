@@ -1,0 +1,70 @@
+{
+  "kind": "informative-overlap-ranking-validation",
+  "ranking": "overlap-information-v2",
+  "order": [
+    "overlap descending",
+    "sum log(N/df) of shared distinct values descending",
+    "column_id ascending only if both scores tie"
+  ],
+  "generation": "analisi-full-02",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "index": {
+    "index": "mentor-lexical-analisi-full-02-exact",
+    "uuid": "4wScrFdIQSKXVMJv9zSBhw"
+  },
+  "frequency_source": {
+    "artifact": "data/processed/lexical/analisi-full-02/frequencies.parquet",
+    "sha256": "6287a2c57fa3f134f05a7ef614bf66211bed5975ea6d728d565e221a9c00ab53",
+    "schema": [
+      "value:string",
+      "df:int64"
+    ],
+    "documents": 2355380
+  },
+  "offline_tests": {
+    "passed": 329,
+    "integration_tests_deselected": 6,
+    "report": "results/validation/local/informative-overlap-offline-20261213.xml"
+  },
+  "full_probes": [
+    {
+      "query_id": "text-001",
+      "postings_read": 126,
+      "candidate_count": 63,
+      "changed_positions": 3,
+      "new_top10_members": 1,
+      "batch_one_and_sixteen_identical": true
+    },
+    {
+      "query_id": "text-003",
+      "postings_read": 30402,
+      "candidate_count": 9262,
+      "changed_positions": 4,
+      "new_top10_members": 2,
+      "batch_one_and_sixteen_identical": null
+    },
+    {
+      "query_id": "text-023",
+      "postings_read": 33,
+      "candidate_count": 20,
+      "changed_positions": 10,
+      "new_top10_members": 6,
+      "batch_one_and_sixteen_identical": null
+    }
+  ],
+  "full_probe_manifest_sha256": "3bf8a14cd95b658a1c0b75308dbabc98e3d033ac83d8ec36a5332b564f9de0b5",
+  "frozen_evaluation_html_preserved": true,
+  "frozen_evaluation_ranking": "overlap-id-v1",
+  "source_code_sha256": {
+    "src/search/mergelist.py": "7ccfe5d5560717d79e58da94eee79b069074d8cecbafdd0d8350d13e31aaa4da",
+    "src/search/contracts.py": "0f8d289fb3bd61f989b3789505733a3502eb2eb87d02d20a0117423c706162ab",
+    "src/search/brute_force.py": "c5d0f2f28e4e1500145ce2da710d2975868eb9736e543a046aa0ca691c9e829c",
+    "src/lexical/indexes.py": "bd7117858883df6e6c9e634623e9ff5098cc3bbcbbc58012a9b55c536ad72833",
+    "src/lexical/store.py": "a34ccd4b955a8db00974c420bf50197bf73d660b70394b1ee02f51fa4da541b0",
+    "src/lexical/api.py": "5ff3a469fe2b1a25d41f9a69bd6ee36656e04f93cd939557be03f9078d5a450a",
+    "src/query/frequencies.py": "2bee957a2fbe12082fef6b6beb3b1a470991d813d0b5604c5014fd740d713ce9",
+    "experiments/ai_campaign.py": "45d3f404f76d37a8acbf964d0ac60fa3c5b0b3366bd58397dbc05801c1db387b",
+    "experiments/ai_v2.py": "8e89367e7f6f0cc8231e1e56b63b4ecceaaf8c19503e33bf08e6813babc6246d"
+  },
+  "limits": "Full checks cover three read-only diagnostic queries, returned-hit intersections and scores, complete posting counts and one batching comparison. Independent Brute Force parity is tested on fixtures; no semantic rejudging or full-corpus Brute Force."
+}

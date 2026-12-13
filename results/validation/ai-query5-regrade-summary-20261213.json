@@ -1,0 +1,147 @@
+{
+  "generation": "analisi-full-02",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "query_position": 5,
+  "query_id": "text-002",
+  "new_query_labels": {
+    "undetermined": 6,
+    "relevant": 4
+  },
+  "retained_other_judgments": 340,
+  "rejudged_pairs": 10,
+  "rankings_and_evidence_unchanged": true,
+  "overall_labels": {
+    "relevant": 329,
+    "not_relevant": 14,
+    "undetermined": 7
+  },
+  "active_user_corrections": 8,
+  "superseded_user_corrections_query5": 5,
+  "query_metrics": {
+    "1": {
+      "precision": 1.0,
+      "success": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "relevant": 1,
+      "undetermined": 0,
+      "missing": 0,
+      "returned": 1,
+      "absent_result_slots": 0,
+      "annotation_completeness": 1.0,
+      "undetermined_rate": 0.0
+    },
+    "5": {
+      "precision": 0.6,
+      "success": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9218382134470557,
+      "relevant": 3,
+      "undetermined": 2,
+      "missing": 0,
+      "returned": 5,
+      "absent_result_slots": 0,
+      "annotation_completeness": 1.0,
+      "undetermined_rate": 0.4
+    },
+    "10": {
+      "precision": 0.4,
+      "success": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9800691864572049,
+      "relevant": 4,
+      "undetermined": 6,
+      "missing": 0,
+      "returned": 10,
+      "absent_result_slots": 0,
+      "annotation_completeness": 1.0,
+      "undetermined_rate": 0.6
+    }
+  },
+  "macro_metrics": {
+    "1": {
+      "precision": {
+        "mean": 0.9714285714285714,
+        "n": 35,
+        "na": 0
+      },
+      "success": {
+        "mean": 0.9714285714285714,
+        "n": 35,
+        "na": 0
+      },
+      "annotation_completeness": {
+        "mean": 1.0,
+        "n": 35,
+        "na": 0
+      },
+      "undetermined_rate": {
+        "mean": 0.0,
+        "n": 35,
+        "na": 0
+      }
+    },
+    "5": {
+      "precision": {
+        "mean": 0.9657142857142856,
+        "n": 35,
+        "na": 0
+      },
+      "success": {
+        "mean": 1.0,
+        "n": 35,
+        "na": 0
+      },
+      "annotation_completeness": {
+        "mean": 1.0,
+        "n": 35,
+        "na": 0
+      },
+      "undetermined_rate": {
+        "mean": 0.017142857142857144,
+        "n": 35,
+        "na": 0
+      }
+    },
+    "10": {
+      "precision": {
+        "mean": 0.94,
+        "n": 35,
+        "na": 0
+      },
+      "success": {
+        "mean": 1.0,
+        "n": 35,
+        "na": 0
+      },
+      "mrr": {
+        "mean": 0.9857142857142858,
+        "n": 35,
+        "na": 0
+      },
+      "ndcg": {
+        "mean": 0.9896707083464104,
+        "n": 35,
+        "na": 0
+      },
+      "annotation_completeness": {
+        "mean": 1.0,
+        "n": 35,
+        "na": 0
+      },
+      "undetermined_rate": {
+        "mean": 0.02,
+        "n": 35,
+        "na": 0
+      }
+    }
+  },
+  "audit_pending": 75,
+  "targeted_tests_passed": 24,
+  "limits": "Same conversation: earlier user corrections already visible. Evidence presented without rank, overlap, score or previous labels; not an independent blind audit. Decisions recorded before comparison with previous labels.",
+  "scores_manifest_sha256": "bfb027a05ae8884d7bfcda58d08efc03bc60ff5eada0793d7cbd51690231d67a",
+  "evaluation_manifest_sha256": "cb31688bce64586177f26fc62e48693c2aa2956cff507bb3346122dad216bd89",
+  "published_html": "results\\benchmarks\\raw\\ai-chat\\query5-regraded-35-20261213\\presentation\\index.html",
+  "published_html_sha256": "2ec525507ccd9489840b63b1918904bdf65b8f77ca2c52c61b63678c6208d4dd",
+  "cleanup_note": "Presentation retained at its canonical campaign path; labels and reasons unchanged."
+}

@@ -1,31 +1,14 @@
 {
-  "name": "Joinable Table Search V2 (Python 3.12)",
+  "name": "Informative Lexical Search (Python 3.12)",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "customizations": {
-    "codespaces": {
-      "openFiles": [
-        "README.md",
-        "demo/explorer.py"
-      ]
-    },
+    "codespaces": {"openFiles": ["README.md", "demo/lexical_explorer.py"]},
     "vscode": {
-      "extensions": [
-        "ms-python.python",
-        "ms-python.vscode-pylance"
-      ]
+      "extensions": ["ms-python.python", "ms-python.vscode-pylance"],
+      "settings": {"python.defaultInterpreterPath": "${workspaceFolder}/.venv-codex/bin/python"}
     }
   },
-  "updateContentCommand": "python -m pip install --user -r requirements.txt && python -m pip check",
-  "postAttachCommand": {
-    "explorer": "python -m streamlit run demo/explorer.py --server.port 8502"
-  },
-  "portsAttributes": {
-    "8502": {
-      "label": "Table Explorer V2",
-      "onAutoForward": "openPreview"
-    }
-  },
-  "forwardPorts": [
-    8502
-  ]
+  "postCreateCommand": "bash scripts/setup_codex.sh",
+  "portsAttributes": {"8503": {"label": "Lexical Explorer", "onAutoForward": "notify"}},
+  "forwardPorts": [8503, 8511]
 }

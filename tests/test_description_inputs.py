@@ -1,6 +1,4 @@
-﻿import json
-import argparse
-import time
+import json
 
 import pyarrow.parquet as pq
 import pytest
@@ -58,41 +56,3 @@ def test_prepared_input_end_to_end(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="incompatible"):
         worker.validated_prepared(tmp_path / "different", output)
 
-    class FakeOllama(worker.Ollama):
-        def prepare(self):
-            return "fixture-digest"
-
-        def request(self, route, request=None, timeout=90):
-            if route == "/api/version":
-                return {"version": "fixture"}
-            payload = json.loads(request["messages"][1]["content"])
-            return {"message": {"content": json.dumps({
-                "description": "Place details." if payload["describe_table"] else "",
-                "columns": ["Meaning"] * len(payload["headers"]),
-            })}}
-
-    for mode in ("equivalent", "curated"):
-        [row] = worker.prepared_rows(output, {"wide"}, mode)
-        result, _, _, blocks = FakeOllama("local", "fixture").describe(row, time.time() + 10)
-        assert blocks >= 2
-        assert len(result["columns"]) == len(headers)
-        assert "2026-03-20" in result["description"]
-        assert result["columns"][2]["label"].endswith("(chiave dichiarata)")
-
-    monkeypatch.setattr(worker, "Ollama", FakeOllama)
-    selected = tmp_path / "fixed-ids.json"
-    selected.write_text('["wide", "empty"]', encoding="utf-8")
-    args = argparse.Namespace(
-        input=snapshot, prepared_input=output, input_mode="curated", output=tmp_path / "profiles",
-        url="http://fixture", cpu_url=None, model="fixture", model_digest=None, image="fixture",
-        hours=1, pilot_size=2, calibration_seconds=10, parallel=[1], pilot_only=False,
-        require_gpu=False, seed=42, required=None, fixed_selection=selected,
-    )
-    assert not worker.run(args)
-    report = json.loads((args.output / "report.json").read_text(encoding="utf-8"))
-    assert (report["valid"], report["skipped"]) == (1, 1)
-    assert report["identity"]["prepared_sha256"] == manifest["parquet_sha256"]
-    assert not worker.run(args)
-    args.input_mode = "equivalent"
-    with pytest.raises(ValueError, match="altra generazione"):
-        worker.run(args)

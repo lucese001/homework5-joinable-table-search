@@ -257,19 +257,30 @@ class VerifiedSession:
         self.batch_size = batch_size
 
     def matching_pages(self, values):
+        yield from self._matching_pages(values)
+
+    def weighted_matching_pages(self, values, weights):
+        """Preserve which term contributed each hit, including batched probes."""
+        yield from self._matching_pages(values, weights)
+
+    def _matching_pages(self, values, weights=None):
         direct = []
         for value in values:
             if self.batch_size == 1 or encode(value)[1]:
-                yield from self.posting_pages(value)
+                if direct:
+                    yield from self.direct_pages(direct, weights)
+                    direct.clear()
+                for page in self.posting_pages(value):
+                    yield page if weights is None else [(oid, weights[value]) for oid in page]
             else:
                 direct.append(value)
                 if len(direct) == self.batch_size:
-                    yield from self.direct_pages(direct)
+                    yield from self.direct_pages(direct, weights)
                     direct.clear()
         if direct:
-            yield from self.direct_pages(direct)
+            yield from self.direct_pages(direct, weights)
 
-    def direct_pages(self, values):
+    def direct_pages(self, values, weights=None):
         terms = [encode(value)[0] for value in values]
         expected = [self.store.frequency(value) for value in values]
         observed = [0 for _ in terms]
@@ -281,9 +292,9 @@ class VerifiedSession:
                     not 0 <= index < len(terms) for index in indexes
                 ):
                     raise RuntimeError("Invalid exact matches in batched posting")
-                for index in indexes:
+                for index in sorted(indexes):
                     observed[index] += 1
-                    contributions.append(oid)
+                    contributions.append(oid if weights is None else (oid, weights[values[index]]))
             yield contributions
         self.check_deadline()
         if observed != expected:
@@ -321,6 +332,9 @@ class VerifiedBackend:
         self.store = store
         self.timeout = timeout
         self.batch_size = batch_size
+
+    def frequencies(self, terms):
+        return self.store.query_frequencies(terms)
 
     @contextmanager
     def snapshot(self, metrics):

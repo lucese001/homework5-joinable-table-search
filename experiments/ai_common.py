@@ -164,12 +164,6 @@ class Snapshot:
                 'observed_forms_population': 'normalized distinct strings',
                 'measurement': 'complete column; examples sampled; no inferred semantic type'}
 
-    def source_pool(self, limit=600, seed=42, policy=None):
-        """Bound the screening workload; one source/table, balanced across 9 strata."""
-        if type(limit) is not int or limit < 1:
-            raise ValueError('Screening limit must be positive')
-        from experiments.ai_source_pool import source_pool
-        return source_pool(self.path,limit,seed,policy)
 
 
 def verify_descriptions(snapshot, directory):

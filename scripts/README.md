@@ -1,13 +1,10 @@
-# Comandi operativi
+# Comandi correnti
 
-| Percorso | Scopo |
-|---|---|
-| `check.ps1` | Unico controllo corrente: test offline + dipendenze; nessun servizio o rebuild |
-| `Setup-Repo.ps1` | Setup Windows di Python 3.12 e dipendenze. Disponibile dalle [task VS Code](../docs/README.md#task-vs-code-su-windows) |
-| `data/Start-LexicalExplorer.ps1` | Build lessicale con avanzamento e indici verificati. `-BuildOnly` si ferma prima dell'attivazione. [Comando full](../docs/README.md#generare-gli-artefatti-lessicali-full) |
-| `data/run_m2_full.ps1` | Preparazione M2 storica, costosa: non rilanciare su artefatti validi |
-| `index/run_m3_scope.ps1` | Indicizzazione esplicitamente autorizzata per uno scope |
-| `evaluation/run_m5_preparation.ps1` | Preparazione esperimenti; richiede autorizzazione |
-| `setup_codex.sh` | Ambiente offline Linux/Codex |
+- `Setup-Repo.ps1`: ambiente Python 3.12 e dipendenze.
+- `data/Start-LexicalExplorer.ps1`: avvia API ed Explorer su `analisi-full-02`.
+- `check.ps1`: verifiche offline e dipendenze.
+- `setup_codex.sh`: ambiente isolato e verifiche su Linux.
 
-I vecchi `analysis/check_v2_2.ps1` e `check_v2_3.ps1` sono stati consolidati in `check.ps1`. I report storici mantengono il comando realmente eseguito. Le guide attive usano i nuovi percorsi.
+Build e indicizzazione esplicite: `python -m src.lexical --help`.
+Analisi: `python -m analysis.statistics.full_snapshot --help`.
+Metriche: `python -m experiments.ai_v2 --help`.

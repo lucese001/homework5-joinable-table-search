@@ -160,7 +160,8 @@ class Explorer:
                                        "header": excerpt(hit.header, 240), "source": excerpt(hit.source, 240),
                                        "shared": [excerpt(value, 240) for value in shared[:5]],
                                        "missing": [excerpt(value, 240) for value in islice(missing, 5)]})
-        return {"items": items, "query_distinct": len(values), "metrics": result.metrics.to_dict()}
+        return {"items": items, "query_distinct": len(values), "metrics": result.metrics.to_dict(),
+                "ranking": result.ranking}
 
     def execute(self, action, fields):
         if action == "status":
@@ -286,7 +287,7 @@ def create_app(root, url="http://127.0.0.1:9200", *, client=None, page_size=4000
 
 def app():
     return create_app(Path(os.environ.get("MENTOR_LEXICAL_ROOT", "data/processed/lexical")),
-                      os.environ.get("MENTOR_ELASTIC_URL", "http://127.0.0.1:9200"),
+                      os.environ.get("MENTOR_ELASTIC_URL", "http://127.0.0.1:9220"),
                       page_size=int(os.environ.get("MENTOR_POSTING_PAGE_SIZE", "1000")),
                       batch_size=int(os.environ.get("MENTOR_POSTING_BATCH_SIZE", "1")))
 

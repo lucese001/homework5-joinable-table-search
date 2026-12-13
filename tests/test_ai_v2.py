@@ -1,5 +1,6 @@
 """Independent numerical expectations and immutable protocol-v2 workflow checks."""
 import copy
+import math
 from pathlib import Path
 import tempfile
 import unittest
@@ -11,12 +12,12 @@ from experiments.ai_v2_metrics import aggregate, query_metrics
 from experiments.ai_v2_synthetic import freeze, run
 
 
-def campaign(root, pilots=5):
+def evaluation_fixture(root, pilots=5):
     queries, pairs = [], {}
     for i in range(pilots+1):
         split = 'pilot' if i < pilots else 'final'
         hits = []
-        for j in range(20):
+        for j in range(10):
             pid = f'p-{i}-{j:02}'
             examples = [{'text':'Rome','row_index':0,'truncated':False}]
             content = {'source': {'header': 'City', 'examples': examples, 'column_id':f'q{i}',
@@ -29,32 +30,52 @@ def campaign(root, pilots=5):
                         'table_id': f't{i}', 'article_group': f'a{i}', 'cardinality_band': '1-5',
                         'cost_band': '1-100', 'candidate_count': 20, 'expected_postings': 21,
                         'values': ['Rome'], 'excluded_ids': [f'q{i}'], 'hits': hits})
-    with bundle(root, {'kind': 'ai-chat-campaign', 'campaign_id': 'original-v1',
+    with bundle(root, {'kind': 'semantic-relevance-evaluation',
+                       'protocol': v2.VERSION, 'rubric_sha256': v2.RUBRIC_HASH,
+                       'evaluation_id': f'fixture-{pilots}',
                        'snapshot_sha256': 'snapshot', 'generation': 'fixture', 'index_identity': {},
-                       'config': {}, 'population': 'fixture'}) as stage:
+                       'config': {'ranking': 'overlap-information-v2'}, 'population': 'fixture',
+                       'mini_query_ids': [q['query_id'] for q in queries[:5]]}) as stage:
         write(stage/'queries.json', queries); write(stage/'pairs.json', pairs)
 
 
+
 class MetricsTest(unittest.TestCase):
-    def test_uncertainty_bounds_are_not_missing_annotations(self):
+    def test_strict_scores_are_not_missing_annotations(self):
         result = query_metrics(['not_relevant', 'undetermined', 'relevant', 'not_relevant', 'undetermined'], 5)
-        self.assertEqual((result['precision_lower'], result['precision_upper']), (.2, .6))
-        self.assertEqual((result['mrr_lower'], result['mrr_upper']), (1/3, 1/2))
+        self.assertEqual(result['precision'], .2)
+        self.assertEqual(result['success'], 1)
+        self.assertEqual(result['mrr'], 1/3)
+        dcg = 1/math.log2(3) + 2/math.log2(4) + 1/math.log2(6)
+        ideal = 2 + 1/math.log2(3) + 1/math.log2(4)
+        self.assertAlmostEqual(result['ndcg'], dcg/ideal)
         self.assertEqual(result['undetermined_rate'], .4)
         self.assertEqual(result['annotation_completeness'], 1)
         result = query_metrics(['relevant', None], 5)
-        self.assertIsNone(result['precision_lower'])
+        self.assertIsNone(result['precision'])
+        self.assertIsNone(result['ndcg'])
         self.assertEqual(result['missing'], 1)
         self.assertEqual(result['undetermined'], 0)
         self.assertEqual(result['annotation_completeness'], .5)
 
     def test_zero_positives_empty_lists_and_absent_slots(self):
-        self.assertEqual(query_metrics(['not_relevant']*10, 10)['mrr_upper'], 0)
-        self.assertEqual(query_metrics([], 10)['precision_upper'], 0)
+        self.assertEqual(query_metrics(['not_relevant']*10, 10)['mrr'], 0)
+        self.assertEqual(query_metrics([], 10)['precision'], 0)
+        self.assertEqual(query_metrics([], 10)['ndcg'], 0)
         self.assertIsNone(query_metrics([], 10)['annotation_completeness'])
-        self.assertEqual(query_metrics(['relevant'], 10)['precision_lower'], .1)
-        self.assertEqual(query_metrics(['undetermined'], 1)['success_upper'], 1)
-        self.assertEqual(query_metrics(['undetermined'], 1)['success_lower'], 0)
+        self.assertEqual(query_metrics(['relevant'], 10)['precision'], .1)
+        self.assertEqual(query_metrics(['undetermined'], 1)['success'], 0)
+        self.assertEqual(query_metrics(['undetermined'], 1)['mrr'], 0)
+        self.assertEqual(query_metrics(['undetermined'], 1)['ndcg'], 1)
+
+    def test_binary_order_and_top_ten_ideal(self):
+        ideal = query_metrics(['relevant', 'not_relevant', 'not_relevant'], 10)
+        swapped = query_metrics(['not_relevant', 'relevant', 'not_relevant'], 10)
+        self.assertEqual(ideal['ndcg'], 1)
+        self.assertAlmostEqual(swapped['ndcg'], 1/math.log2(3))
+        self.assertEqual(swapped['mrr'], .5)
+        self.assertEqual(query_metrics(['not_relevant']*10, 10)['ndcg'], 0)
+        self.assertEqual(query_metrics(['undetermined']+['not_relevant']*9, 10)['precision'], 0)
 
     def test_legacy_and_invalid_k_rejected(self):
         for label in ('direct', 'conditional', 'no_match', 'uncertain'):
@@ -69,11 +90,12 @@ class MetricsTest(unittest.TestCase):
         a = aggregate(queries, labels)
         self.assertEqual(a, aggregate(queries, labels))
         self.assertEqual(a['bootstrap']['replicates'], 2000)
-        self.assertEqual(a['macro']['1']['precision_lower']['mean'], 1/3)
-        self.assertEqual(a['macro']['1']['precision_upper']['mean'], 2/3)
-        self.assertIn('bootstrap_95', a['macro']['10']['mrr_lower'])
+        self.assertEqual(a['macro']['1']['precision']['mean'], 1/3)
+        self.assertEqual(a['macro']['10']['ndcg']['mean'], 2/3)
+        self.assertIn('bootstrap_95', a['macro']['10']['mrr'])
+        self.assertIn('bootstrap_95', a['macro']['10']['ndcg'])
         import json
-        for term in ('recall', 'ndcg', 'f1'):
+        for term in ('recall', 'f1', 'precision_upper', 'mrr_upper'):
             self.assertNotIn(term, json.dumps(a).lower())
 
 
@@ -81,43 +103,49 @@ class ProtocolTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.campaign = self.root/'v1'; campaign(self.campaign)
-        self.v1_hash = sha(self.campaign/'manifest.json')
-        self.ev = self.root/'v2'; v2.prepare(self.campaign, self.ev)
+        self.ev = self.root/'evaluation'; evaluation_fixture(self.ev)
         self.meta, self.queries, self.pairs = v2.evaluation(self.ev)
         self.responses = self.root/'responses'; self.responses.mkdir()
         self.pilot = {h['pair_id'] for q in self.queries if q['split'] == 'pilot' for h in q['hits']}
 
     def tearDown(self): self.temp.cleanup()
 
+
+    def test_query_regrading_preserves_other_originals_and_requires_complete_top_ten(self):
+        from experiments.ai_regrade import prepare
+        original = self.values(set(self.pairs))
+        write(self.responses/'all.json', original)
+        selected = self.queries[0]
+        revised = [copy.deepcopy(j) for j in original['judgments']
+                   if j['pair_id'] in {h['pair_id'] for h in selected['hits']}]
+        for item in revised:
+            item.update(label='undetermined', reason='Country missing for ambiguous party identities.')
+        decisions = {'query_position': 1, 'source_column_id': selected['column_id'],
+                     'judge': {'session_id': 'regrading', 'model': 'unknown'},
+                     'limitations': 'Same conversation, not an independent audit.', 'judgments': revised}
+        path = self.root/'regrading.json'; write(path, decisions)
+        target = self.root/'regraded'
+        prepare(self.ev, self.responses, path, target)
+        meta, queries, pairs = v2.evaluation(target)
+        self.assertEqual((queries, pairs), (self.queries, self.pairs))
+        labels, saved = v2.import_judgments(target/'responses', meta, pairs)
+        self.assertEqual(sum(v == 'undetermined' for v in labels.values()), 10)
+        before = {j['pair_id']: j for j in original['judgments']}
+        self.assertTrue(all(j == before[j['pair_id']] for b in saved for j in b['response']['judgments']
+                            if j['pair_id'] not in {h['pair_id'] for h in selected['hits']}))
+        decisions['judgments'] = revised[:-1]
+        incomplete = self.root/'incomplete.json'; write(incomplete, decisions)
+        with self.assertRaisesRegex(ValueError, 'complete selected top-10'):
+            prepare(self.ev, self.responses, incomplete, self.root/'bad-regrade')
+
+
+
     def values(self, ids=None, session='first'):
         return v2.response(self.meta, [{'pair_id': p, 'evidence_hash': self.pairs[p]['evidence_hash'],
                 'label': 'relevant', 'reason': 'Same city role in both headers.',
                 'evidence_refs': ['source.header', 'candidate.examples[0]']} for p in sorted(ids or self.pilot)], session)
 
-    def test_original_and_pair_ids_preserved_top_ten_only(self):
-        self.assertEqual(sha(self.campaign/'manifest.json'), self.v1_hash)
-        checked_bundle(self.campaign)
-        self.assertEqual(len(self.pairs), 60)
-        self.assertEqual(len(self.meta['mini_query_ids']), 5)
-        self.assertTrue(all(len(q['hits']) == 10 for q in self.queries))
-        original = load(self.campaign/'pairs.json')
-        self.assertTrue(all(original[p] == content for p, content in self.pairs.items()))
-        self.assertEqual(self.meta['campaign_manifest_sha256'], self.v1_hash)
-        with self.assertRaises(ValueError): v2.evaluation(self.campaign)
 
-    def test_packets_blind_and_archives_valid(self):
-        import json, zipfile
-        count = 0
-        for path in (self.ev/'packets').glob('mini-*.md'):
-            payload = json.loads(path.read_text(encoding='utf-8').split('```json\n')[1].split('\n```')[0])
-            for pair in payload['pairs']:
-                self.assertEqual(set(pair), {'pair_id', 'source', 'candidate', 'evidence_hash'})
-                count += 1
-        self.assertEqual(count, 50)
-        with zipfile.ZipFile(self.ev/'mini-packets.zip') as archive:
-            self.assertIsNone(archive.testzip())
-            self.assertEqual(len(archive.namelist()), 5)
 
     def test_partial_missing_is_provisional_and_never_undetermined(self):
         write(self.responses/'one.json', self.values([sorted(self.pilot)[0]]))
@@ -183,11 +211,6 @@ class ProtocolTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             v2.score(self.ev, self.responses, self.root/'bad-score', audit_root=audit, audit_responses=reread)
 
-    def test_v1_importer_rejects_v2(self):
-        from experiments.ai_campaign import import_judgments
-        write(self.responses/'one.json', self.values())
-        with self.assertRaises(ValueError):
-            import_judgments(self.responses, checked_bundle(self.campaign), load(self.campaign/'pairs.json'))
 
     def test_measure_requests_ten_and_never_calls_brute_force(self):
         from types import SimpleNamespace
@@ -196,7 +219,7 @@ class ProtocolTest(unittest.TestCase):
         snapshot = SimpleNamespace(identity='snapshot', path=self.root/'snapshot', guard=lambda: None)
         metrics = Metrics(postings_read=21, candidate_count=20)
         hits = [SimpleNamespace(column_id=h['column_id'], overlap=h['overlap']) for h in q['hits']]
-        with patch('experiments.ai_campaign.oracle', side_effect=AssertionError('No full corpus oracle')):
+        with patch('src.search.brute_force.search', side_effect=AssertionError('No full corpus oracle')):
             with patch('experiments.ai_v2.observed_search', return_value=(SimpleNamespace(hits=hits, metrics=metrics), {})) as observed:
                 result = v2.measure(self.ev, snapshot, None, self.root/'measurement', 'final')
                 self.assertEqual(result['successful_runs'], 20)
@@ -207,13 +230,21 @@ class ProtocolTest(unittest.TestCase):
         import zipfile
         from experiments.ai_v2_report import handoff
         # Include a pilot outside the five-query mini so the remaining archive is nonempty.
-        source=self.root/'six-pilot-source';campaign(source,pilots=6)
-        ev=self.root/'six-pilot';v2.prepare(source,ev)
+        ev=self.root/'six-pilot';evaluation_fixture(ev,pilots=6)
         meta,queries,pairs=v2.evaluation(ev)
         ids={h['pair_id'] for q in queries if q['query_id'] in meta['mini_query_ids'] for h in q['hits']}
         write(self.responses/'one.json',v2.response(meta,[
             {'pair_id':p,'evidence_hash':pairs[p]['evidence_hash'],'label':'relevant',
              'reason':'Same city role.','evidence_refs':['source.header']} for p in sorted(ids)],'first'))
+        write(ev/'response-template.json',v2.response(meta, [], 'template'))
+        for prefix, selected in [('pilot-remaining', {h['pair_id'] for q in queries if q['split']=='pilot' for h in q['hits']}-ids),
+                                 ('final', {h['pair_id'] for q in queries if q['split']=='final' for h in q['hits']})]:
+            v2.packet_files(ev,meta,pairs,selected,prefix)
+        # Inputs were completed before the handoff freezes their identity.
+        from experiments.ai_common import environment
+        manifest=load(ev/'manifest.json')
+        manifest['files']={str(p.relative_to(ev)).replace('\\','/'):sha(p) for p in ev.rglob('*') if p.is_file() and p.name!='manifest.json'}
+        (ev/'manifest.json').write_text(__import__('json').dumps(manifest),encoding='utf-8')
         audit=self.root/'audit';v2.export_audit(ev,self.responses,audit,'mini')
         output=self.root/'handoff';handoff(ev,audit,output)
         checked_bundle(output)

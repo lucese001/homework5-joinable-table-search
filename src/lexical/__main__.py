@@ -1,26 +1,14 @@
-﻿"""Operator entry point for build, index, activation and rollback."""
+"""Operator entry point for build, index and explicit activation."""
 import argparse
 import json
 from pathlib import Path
-import re
 
 from src.index.identity import client_for
 from src.lexical.archive import extract_archive
 from src.lexical.generation import build, generation_path, Options, read_manifest, write_json
-from src.lexical.indexes import INDEX_FILE, build_indexes, load_indexes, verify_role
+from src.lexical.indexes import build_indexes, load_indexes, verify_role
 from src.lexical.progress import TerminalProgress
 from src.lexical.sampling import sample
-
-
-def latest_full(root):
-    candidates = []
-    for path in root.glob("mentor-full-*"):
-        match = re.fullmatch(r"mentor-full-([0-9]+)", path.name)
-        if match and (path / "manifest.json").is_file() and (path / INDEX_FILE).is_file():
-            candidates.append((int(match[1]), path.name))
-    if not candidates:
-        raise ValueError(f"Nessuna generazione full con manifest Parquet e indici in {root}")
-    return max(candidates)[1]
 
 
 def activate(root, name, client, *, require_full=False):
@@ -37,7 +25,7 @@ def activate(root, name, client, *, require_full=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("data/processed/lexical"))
-    parser.add_argument("--url", default="http://127.0.0.1:9200")
+    parser.add_argument("--url", default="http://127.0.0.1:9220")
     parser.add_argument("--progress", action="store_true", help="show build and index progress on stderr")
     actions = parser.add_subparsers(dest="action", required=True)
     builder = actions.add_parser("build")
@@ -71,10 +59,7 @@ def main():
     indexer.add_argument("--max-docs", type=int, default=1000)
     indexer.add_argument("--max-bytes", type=int, default=5 * 1024**2)
     indexer.add_argument("--page-size", type=int, default=1000)
-    activation = actions.add_parser("activate").add_mutually_exclusive_group(required=True)
-    activation.add_argument("generation", nargs="?")
-    activation.add_argument("--latest-full", action="store_true")
-    actions.add_parser("rollback").add_argument("generation")
+    actions.add_parser("activate").add_argument("generation")
     args = parser.parse_args()
     progress = TerminalProgress() if args.progress else None
     try:
@@ -106,8 +91,6 @@ def run(args, progress):
                 result = build_indexes(client, generation_path(args.root, args.generation),
                                        max_docs=args.max_docs, max_bytes=args.max_bytes,
                                        page_size=args.page_size, progress=progress)
-            elif args.action == "activate" and args.latest_full:
-                result = activate(args.root, latest_full(args.root), client, require_full=True)
             else:
                 result = activate(args.root, args.generation, client)
     return result

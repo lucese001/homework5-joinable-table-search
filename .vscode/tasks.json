@@ -1,95 +1,14 @@
 {
   "version": "2.0.0",
   "tasks": [
-    {
-      "label": "Mentor · Setup repository",
-      "type": "process",
-      "command": "powershell.exe",
-      "args": [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        ".\\scripts\\Setup-Repo.ps1"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Mentor · Avvia progetto e apri Explorer",
-      "type": "process",
-      "command": "powershell.exe",
-      "args": [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        ".\\scripts\\data\\Start-LexicalExplorer.ps1",
-        "-ElasticPort",
-        "9220",
-        "-OpenBrowser"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Mentor · Genera artefatti full",
-      "type": "process",
-      "command": "powershell.exe",
-      "args": [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        ".\\scripts\\data\\Start-LexicalExplorer.ps1",
-        "-BuildOnly",
-        "-Scope",
-        "full",
-        "-ElasticPort",
-        "9220"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Mentor · Attiva generazione verificata",
-      "type": "process",
-      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
-      "args": [
-        "-m",
-        "src.lexical",
-        "--url",
-        "http://127.0.0.1:9220",
-        "activate",
-        "--latest-full"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Mentor · Ferma container Elasticsearch",
-      "type": "process",
-      "command": "docker",
-      "args": [
-        "compose",
-        "stop",
-        "elasticsearch"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "ELASTIC_PORT": "9220"
-        }
-      },
-      "problemMatcher": []
-    }
+    {"label": "Mentor: setup", "type": "process", "command": "powershell.exe",
+     "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".\\scripts\\Setup-Repo.ps1"],
+     "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []},
+    {"label": "Mentor: Explorer corrente", "type": "process", "command": "powershell.exe",
+     "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".\\scripts\\data\\Start-LexicalExplorer.ps1", "-OpenBrowser"],
+     "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []},
+    {"label": "Mentor: verifiche offline", "type": "process", "command": "powershell.exe",
+     "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".\\scripts\\check.ps1"],
+     "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []}
   ]
 }
