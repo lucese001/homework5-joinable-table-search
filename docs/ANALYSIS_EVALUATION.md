@@ -149,6 +149,19 @@ Per riprodurre il sintetico, congelare prima tutti i giudizi e usare output nuov
 I 50 giudizi reali sono risposte originali dell'assistente: per riprodurre il
 calcolo si importano quei JSON; una nuova inferenza non è necessariamente identica.
 
+La [vista delle colonne e dei giudizi](../results/benchmarks/raw/ai-chat/v2-20261213/presentation-mini/index.html)
+affianca ogni query ai dieci risultati ordinati. Mostra header, gli stessi record
+delle schede e motivazioni originali, comprese quelle dei rifiuti e dei casi non
+determinabili. Nessuna nuova valutazione. Per rigenerarla usare un output nuovo:
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.ai_v2_columns $mentorEvaluation "$mentorV2/mini-score" --output "$mentorV2/presentation-mini-r02"
+```
+
+Aprire `index.html` nel browser. Il file è autonomo e funziona senza server;
+record e giudizi rimangono nel percorso locale ignorato da Git. I report precedenti
+e i relativi manifest restano immutati.
+
 ```powershell
 .\.venv\Scripts\python.exe -m experiments.ai_v2 measure $mentorEvaluation --snapshot $mentorSnapshot --split pilot --url http://127.0.0.1:9220 --output "$mentorV2/efficiency-pilot-r02"
 .\.venv\Scripts\python.exe -m experiments.ai_v2 measure $mentorEvaluation --snapshot $mentorSnapshot --split final --url http://127.0.0.1:9220 --output "$mentorV2/efficiency-final-r02"

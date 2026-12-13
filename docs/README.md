@@ -32,6 +32,8 @@ Milestone 4 completata: **10 query pilot, 50 finali e 1.200 coppie** congelate
 sul full. [Schede per l’altra chat](AI_EVALUATION.md#campagna-full-congelata--12-dicembre-2026)
 · [Report](../results/validation/ai-milestone4-summary-20261212.json).
 Milestone 5: protocollo semantico v2, top-10; [due mini report e misure](../results/evaluations/semantic-v2-20261213/README.md).
+[Visualizza colonne, top-10 e motivazioni](../results/benchmarks/raw/ai-chat/v2-20261213/presentation-mini/index.html)
+nel report HTML locale del mini test.
 Annotate 50 coppie reali; restano 50 giudizi pilot, 500 finali e le riletture cieche.
 La precedente verifica
 del 9 dicembre (248 test) resta nel [verbale storico](../results/validation/v2-only-summary.json).

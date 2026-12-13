@@ -8,6 +8,11 @@ non certifica la rilevanza semantica.
 [Due mini report, misure e stato](../results/evaluations/semantic-v2-20261213/README.md)
 · [Comandi](ANALYSIS_EVALUATION.md#3-query-congelate-e-consegna).
 
+[Vista delle colonne e dei 50 giudizi](../results/benchmarks/raw/ai-chat/v2-20261213/presentation-mini/index.html):
+colonna query affiancata alla top-10, con header, record originali delle schede,
+valutazioni e motivazioni. La vista è un file HTML locale autonomo; le colonne
+con più di 12 record validi mostrano il campione usato nel giudizio.
+
 ## Popolazione e immutabilità
 
 La campagna v1 della milestone 4 resta immutata, inclusi i 1.200 accoppiamenti
