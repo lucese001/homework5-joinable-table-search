@@ -1,0 +1,34 @@
+{
+  "kind": "operational-join-diagnostics",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "pool_manifest_sha256": "c92a74989a5a52fc99d4802f0fbf52f8b20d8e9c39c935e6b2a89ebaf7343562",
+  "environment": {
+    "created_at_utc": "2026-12-13T13:07:11.782750+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "resources": {
+      "logical_cpus": 16,
+      "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+      "disk_free_bytes": 641390424064,
+      "total_physical_bytes": 16279846912,
+      "available_physical_bytes": 1124626432,
+      "process_peak_working_set_bytes": 246534144,
+      "process_working_set_bytes": 176685056
+    },
+    "git_revision": "ce38503d992bcf62c6ea1b2aa0ff281e5565738d",
+    "code_sha256": {
+      "experiments\\ai_common.py": "b553ab8f07f67af28a20742c6d9b62b0a8d49a0d51869b962b425b4d82b53b9e",
+      "experiments\\ai_regrade.py": "dca46812794e8cd8e50895f0a9eafbcba532975685b6cadb2417689926d2afb4",
+      "experiments\\ai_runtime.py": "c8f00dca6ed0c94948f2728d5af4e8f9d59d3eb111ad42e2993d9223e245aef7",
+      "experiments\\ai_v2.py": "37c8a6d7fe61e9ad6f646a8eb8ded9e4b3328c143b7b9715920a39b5f9e36c9e",
+      "experiments\\ai_v2_columns.py": "6daaf8e5ad4b9b1444c1cc1672e9a338f1a1b3dc2cc2c2f7ae72b993c377e3fd",
+      "experiments\\ai_v2_metrics.py": "b3691380ec80b57fe0b13e84dd202320abf3e3ef15d7af8e991317fb029645e2",
+      "experiments\\ai_v2_report.py": "16dc03bbeda0dee43ee93142d180f221ba374916ce4857cb7767e46a6e6cde0d",
+      "experiments\\ai_v2_synthetic.py": "09be8f50f34365ba74931836b1a088d24ebc58bae4dffaca64fd8cdecb3c0eac"
+    }
+  },
+  "files": {
+    "per-pair.json": "b344f58f08361f32d497e7c6831a96ccefb03136902e5c11cd53fb380fc4c83b",
+    "summary.json": "c2539cbb8aaf63a169f5f35e3bc063cf4bcdb7a2ac6af95e3ef0f1ee8eeee2ad"
+  }
+}

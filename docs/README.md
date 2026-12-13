@@ -3,6 +3,11 @@
 La repository mantiene un solo dataset reale, `analisi-full-02`, il motore
 lessicale con spareggio informativo e la valutazione corrente. Nessuna roadmap.
 
+Nuovi esperimenti del 13 dicembre: [sintetico bilanciato](../results/benchmarks/synthetic-rich-20261213-r02/scores/report.md)
+e [due ablation lessicali](../results/benchmarks/lexical-ablation-20261213/scores-paired/report.md).
+La [diagnostica operativa](../results/benchmarks/lexical-ablation-20261213/operational/summary.json)
+separa copertura e moltiplicazione delle righe dalla rilevanza semantica.
+
 - [Analisi del dataset: 20 grafici e aggregati](../results/analysis/analisi-full-02-20261211-r03/index.html).
 - [Metriche e colonne delle 35 query](../results/benchmarks/raw/ai-chat/query5-regraded-35-20261213/presentation/index.html#metriche).
 - [Metriche JSON](../results/benchmarks/raw/ai-chat/query5-regraded-35-20261213/scores/metrics.json).

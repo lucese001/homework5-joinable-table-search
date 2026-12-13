@@ -1,0 +1,19 @@
+{
+  "pairs": 350,
+  "same_table_pairs": 0,
+  "same_page_distinct_table_pairs": 19,
+  "pairs_with_row_multiplication": 156,
+  "semantic_relevant_with_row_multiplication": 151,
+  "pairs_with_nonunique_target_key": 203,
+  "left_join_expansion": {
+    "median": 1.0,
+    "p95": 3.957894736842105,
+    "max": 174.56842105263158
+  },
+  "source_row_coverage": {
+    "mean": 0.5384157395647508,
+    "median": 0.5857771260997068
+  },
+  "measurement": "complete original column cells; header rows excluded; trim case-sensitive equality",
+  "limits": "Mechanical execution properties, not semantic ground truth; 350 selected baseline pairs only."
+}

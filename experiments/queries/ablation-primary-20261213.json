@@ -1,0 +1,361 @@
+{
+  "packet_sha256": "0e594c9bafebc03a413a3b0ccf4867f503136a336113bcf4013d2d0e0f99f696",
+  "judge": {
+    "session_id": "codex-ablation-primary-20261213",
+    "model": "unknown",
+    "independent": false,
+    "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+  },
+  "decisions": [
+    [
+      0,
+      "relevant",
+      "Entrambe sono città di provenienza dei club nello stesso campionato ecuadoriano, in anni diversi; Quito e Guayaquil sono esplicite."
+    ],
+    [
+      1,
+      "relevant",
+      "Atleti di gare di atletica in entrambe le colonne; Jairus Kipchoge Birech è osservato in entrambe."
+    ],
+    [
+      2,
+      "relevant",
+      "Registi cinematografici in entrambe le intestazioni e nei contesti; eventuali varianti dei nomi richiedono disambiguazione."
+    ],
+    [
+      3,
+      "relevant",
+      "Ruolo di regista in produzioni animate; Lauren MacMullan compare in entrambe."
+    ],
+    [
+      4,
+      "not_relevant",
+      "Nomi di mulini e riferimenti cartografici contro stazioni ferroviarie londinesi: il ruolo dell'entità è incompatibile."
+    ],
+    [
+      5,
+      "relevant",
+      "Affiliazioni accademiche e istituzioni universitarie; Princeton University compare in entrambe, con eventuale separazione dei sistemi universitari."
+    ],
+    [
+      6,
+      "relevant",
+      "Luoghi di competizioni in forma città e paese; Berlin, Germany e Rio de Janeiro, Brazil sono espliciti in entrambe."
+    ],
+    [
+      7,
+      "undetermined",
+      "Persone decedute e attori sono domini potenzialmente collegabili, ma il campione non dimostra l'identità delle persone comuni."
+    ],
+    [
+      8,
+      "relevant",
+      "Paesi delle destinazioni e dei locali; United States è esplicito in entrambe. Territori e qualificatori richiedono normalizzazione."
+    ],
+    [
+      9,
+      "relevant",
+      "Registi di animazione in entrambe; Lauren MacMullan è esplicita."
+    ],
+    [
+      10,
+      "not_relevant",
+      "Mulini del Wiltshire e stazioni della zona tariffaria londinese sono entità di ruoli diversi, non chiavi equivalenti."
+    ],
+    [
+      11,
+      "relevant",
+      "Comuni del Maine in entrambe: Biddeford e Portland sono espliciti; residenza e città di licenza possono collegarsi attraverso il comune."
+    ],
+    [
+      12,
+      "undetermined",
+      "Tom Baker è l'unico nome comune mostrato; senza identificatori o biografia non è possibile confermare che sia la stessa persona."
+    ],
+    [
+      13,
+      "undetermined",
+      "Swindon Works compare in entrambe, ma come nome in un elenco di mulini e come fabbricante ferroviario: il contesto non risolve l'identità o l'errore di classificazione."
+    ],
+    [
+      14,
+      "relevant",
+      "Atleti di atletica e record nazionali condividono il ruolo della chiave; i valori composti richiedono separazione delle staffette."
+    ],
+    [
+      15,
+      "relevant",
+      "Lauren MacMullan e il ruolo di regista sono espliciti nelle due produzioni animate."
+    ],
+    [
+      16,
+      "relevant",
+      "Città ecuadoriane come sedi di club o aeroporti: Loja compare in entrambe; occorre separare gli alias tra parentesi."
+    ],
+    [
+      17,
+      "relevant",
+      "Piloti nello stesso campionato e anno; Elliott Sadler e A. J. Allmendinger sono espliciti in entrambe."
+    ],
+    [
+      18,
+      "undetermined",
+      "La candidata mescola partiti nazionali di diversi paesi; le evidenze non identificano il paese dei nomi omonimi rispetto ai partiti ciprioti."
+    ],
+    [
+      19,
+      "relevant",
+      "Piloti NASCAR del 2010 in entrambe; Joe Nemechek, Elliott Sadler e Clint Bowyer sono espliciti."
+    ],
+    [
+      20,
+      "relevant",
+      "Persone nel ruolo di atleti di atletica; la disciplina diversa non impedisce un collegamento sull'identità dell'atleta, previa disambiguazione."
+    ],
+    [
+      21,
+      "relevant",
+      "Scuderie della stessa stagione V8; Team Kiwi Racing, Stone Brothers Racing e Perkins Engineering sono esplicite."
+    ],
+    [
+      22,
+      "not_relevant",
+      "Nome del mulino e località di carceri non rappresentano lo stesso ruolo o granularità della chiave."
+    ],
+    [
+      23,
+      "undetermined",
+      "La sorgente senza header mescola IPA, Coptic, ICAO spelling e Thai; la candidata contiene etichette di righe di un alfabeto. Il ruolo non è determinabile."
+    ],
+    [
+      24,
+      "relevant",
+      "Calciatori candidati a premi individuali in entrambe; il ruolo è compatibile, con disambiguazione dei nomi abbreviati."
+    ],
+    [
+      25,
+      "relevant",
+      "Città sedi di tornei e destinazioni aeree; Mumbai è esplicita in entrambe e la granularità urbana è compatibile."
+    ],
+    [
+      26,
+      "relevant",
+      "Registi cinematografici in classifiche e premi; eventuali celle con più registi richiedono separazione dei nomi."
+    ],
+    [
+      27,
+      "relevant",
+      "Atleti di atletica in entrambe, con Jacob Araptany esplicito; discipline diverse non cambiano l'identità della persona."
+    ],
+    [
+      28,
+      "relevant",
+      "Scuole vincitrici e istituzioni sedi di capitoli universitari; è possibile un collegamento istituzionale dopo risoluzione di abbreviazioni e campus."
+    ],
+    [
+      29,
+      "relevant",
+      "Nonostante l'header Drivers, i valori candidati sono scuderie V8 come Perkins Engineering e Glenn Seton Racing, presenti nella sorgente."
+    ],
+    [
+      30,
+      "not_relevant",
+      "Mulini nel Wiltshire e comuni del Québec appartengono a ruoli e contesti geografici incompatibili; nomi uguali non dimostrano un'identità."
+    ],
+    [
+      31,
+      "relevant",
+      "Scuderie nello stesso campionato e anno; John Faulkner Racing e McDougall Motorsport sono esplicite in entrambe."
+    ],
+    [
+      32,
+      "relevant",
+      "Sedi di gare espresse come città e paese; Edmonton, Berlin e Sydney sono esplicite in entrambe."
+    ],
+    [
+      33,
+      "undetermined",
+      "La sorgente priva di header mescola scritture, trascrizioni e nomi; i valori candidati sono traslitterazioni di domini. Le evidenze non stabiliscono un ruolo comune."
+    ],
+    [
+      34,
+      "relevant",
+      "Registi cinematografici nello stesso tipo di classifica; Fritz Lang, Alfred Hitchcock e Ingmar Bergman sono espliciti."
+    ],
+    [
+      35,
+      "relevant",
+      "Generi cinematografici in entrambe; Comedy, Drama e adventure sono espliciti. Generi composti richiedono normalizzazione."
+    ],
+    [
+      36,
+      "relevant",
+      "Stadi e localizzazione di incontri calcistici; Kufstein Arena e Arena Lviv sono espliciti con città e paese."
+    ],
+    [
+      37,
+      "relevant",
+      "Club della lega panamense in stagioni e albo dei secondi classificati; Independiente, Chorrillo e Tauro sono espliciti."
+    ],
+    [
+      38,
+      "relevant",
+      "Atleti di atletica nei due contesti sportivi; il collegamento è sull'identità della persona, previa disambiguazione dei nomi."
+    ],
+    [
+      39,
+      "relevant",
+      "Entrambe le colonne identificano stadi con città e paese; alias come Kiev e Kyiv richiedono normalizzazione."
+    ],
+    [
+      40,
+      "undetermined",
+      "La candidata è una colonna di lingue, ma la sorgente senza header contiene anche sistemi di trascrizione; Thai da solo non chiarisce il ruolo dell'intera colonna."
+    ],
+    [
+      41,
+      "relevant",
+      "Venue di incontri calcistici, con Kufstein Arena, Kufstein, Austria esplicita in entrambe."
+    ],
+    [
+      42,
+      "undetermined",
+      "Thai e altri nomi possono indicare scritture, ma la sorgente mescola IPA e ICAO spelling senza header; compatibilità non dimostrata."
+    ],
+    [
+      43,
+      "not_relevant",
+      "Nomi di mulini contro stadi domestici di club calcistici: entità e ruoli incompatibili nonostante possibili nomi riutilizzati."
+    ],
+    [
+      44,
+      "relevant",
+      "Registi di film e vincitori della Palma d'oro: stessa classe di persone e ruolo, anche con nomi o collaborazioni da normalizzare."
+    ],
+    [
+      45,
+      "relevant",
+      "Città e paese delle gare; Seville e Sydney sono esplicite in entrambe."
+    ],
+    [
+      46,
+      "undetermined",
+      "Lingue delle versioni di Cinderella contro una sorgente senza header con termini misti; non è possibile inferire una chiave linguistica coerente."
+    ],
+    [
+      47,
+      "not_relevant",
+      "Nomi di mulini nel Wiltshire contro indirizzi di chiese londinesi: diversa granularità e contesto, la coincidenza di Wood Street non basta."
+    ],
+    [
+      48,
+      "relevant",
+      "Venue di atletica espresse come città e paese; Sydney, Berlin, Rio de Janeiro ed Edmonton sono espliciti in entrambe."
+    ],
+    [
+      49,
+      "relevant",
+      "Registi di animazione con Lauren MacMullan esplicita in entrambe; stesso ruolo di persona."
+    ],
+    [
+      50,
+      "relevant",
+      "Calciatori in premi individuali; Cristiano Ronaldo è esplicito e i ruoli delle chiavi coincidono."
+    ],
+    [
+      51,
+      "relevant",
+      "Entrambe sono colonne di registi cinematografici; le collaborazioni in celle composte richiedono separazione prima del collegamento."
+    ],
+    [
+      52,
+      "relevant",
+      "Registi di animazione; Lauren MacMullan è presente nei due campioni."
+    ],
+    [
+      53,
+      "undetermined",
+      "Persone decedute e leader musicali sono collegabili in principio, ma il campione non mostra una persona comune né identificatori per confermarne l'identità."
+    ],
+    [
+      54,
+      "not_relevant",
+      "Mulini del Wiltshire e destinazioni di una strada neozelandese hanno contesti geografici e ruoli incompatibili; Wood Street è un nome generico."
+    ],
+    [
+      55,
+      "undetermined",
+      "Lingue madri demografiche contro una colonna senza header con IPA e ICAO spelling: le evidenze non permettono di assegnare un ruolo coerente alla sorgente."
+    ],
+    [
+      56,
+      "relevant",
+      "Lauren MacMullan e il ruolo di regista di animazione sono espliciti in entrambe."
+    ],
+    [
+      57,
+      "not_relevant",
+      "Flag di disponibilità IDN con Yes, No e Unknown contro termini linguistici e sistemi di scrittura: ruoli incompatibili."
+    ],
+    [
+      58,
+      "relevant",
+      "Città rappresentate e destinazioni aeree; Hong Kong è esplicita. Nomi ambigui come Victoria richiedono il paese."
+    ],
+    [
+      59,
+      "relevant",
+      "Registi cinematografici e Theo Angelopoulos esplicito in entrambe; stesso ruolo della persona."
+    ],
+    [
+      60,
+      "not_relevant",
+      "Tipi di operazioni di privatizzazione contro termini linguistici: IPA è una collisione di sigle, non una chiave semanticamente compatibile."
+    ],
+    [
+      61,
+      "relevant",
+      "Registi di episodi televisivi; Jamie Babbit e Paul Lazarus sono espliciti nei due campioni."
+    ],
+    [
+      62,
+      "undetermined",
+      "Nomi di persone decedute e attori sono compatibili in principio, ma il campione non conferma identità condivise; non si deducono biografie da fonti esterne."
+    ],
+    [
+      63,
+      "undetermined",
+      "Codici ISO 15924 contro una sorgente senza header che mescola scritture e sistemi di trascrizione; manca la prova del ruolo comune."
+    ],
+    [
+      64,
+      "relevant",
+      "Entità territoriali e paesi possono essere collegati; vanno separati stati storici e territori immaginari osservati nella candidata."
+    ],
+    [
+      65,
+      "relevant",
+      "Città rappresentate e destinazioni aeree; Bangkok è esplicita e la granularità urbana coincide, previa disambiguazione geografica."
+    ],
+    [
+      66,
+      "relevant",
+      "Lauren MacMullan e il ruolo di regista di animazione sono espliciti in entrambe."
+    ],
+    [
+      67,
+      "undetermined",
+      "La candidata contiene scritture Brahmiche ma la sorgente priva di header include anche IPA e ICAO spelling; la compatibilità della chiave non è dimostrata."
+    ],
+    [
+      68,
+      "relevant",
+      "Registi cinematografici nello stesso contesto di classifiche, con Ingmar Bergman, Alfred Hitchcock e Howard Hawks espliciti."
+    ],
+    [
+      69,
+      "relevant",
+      "Colonne di registi cinematografici; le celle con più registi richiedono separazione delle persone prima del collegamento."
+    ]
+  ]
+}

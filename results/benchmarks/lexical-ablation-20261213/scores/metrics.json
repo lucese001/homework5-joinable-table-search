@@ -1,0 +1,2417 @@
+{
+  "status": "complete_primary_provisional_audit",
+  "query_count": 35,
+  "pool_pairs": 420,
+  "new_annotations": 70,
+  "missing_labels": 0,
+  "label_counts": {
+    "relevant": 376,
+    "not_relevant": 23,
+    "undetermined": 21
+  },
+  "macro": {
+    "overlap_information": {
+      "1": {
+        "precision": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "5": {
+        "precision": {
+          "mean": 0.9657142857142856,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9857142857142858,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9796524158310959,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "10": {
+        "precision": {
+          "mean": 0.94,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9857142857142858,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.978416638798123,
+          "n": 35,
+          "na": 0
+        }
+      }
+    },
+    "overlap_only": {
+      "1": {
+        "precision": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9857142857142858,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "5": {
+        "precision": {
+          "mean": 0.9428571428571428,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9681655644635772,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "10": {
+        "precision": {
+          "mean": 0.9171428571428571,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.967338746644523,
+          "n": 35,
+          "na": 0
+        }
+      }
+    },
+    "information_only": {
+      "1": {
+        "precision": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9714285714285714,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "5": {
+        "precision": {
+          "mean": 0.9657142857142856,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9857142857142858,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.9796524158310959,
+          "n": 35,
+          "na": 0
+        }
+      },
+      "10": {
+        "precision": {
+          "mean": 0.94,
+          "n": 35,
+          "na": 0
+        },
+        "mrr": {
+          "mean": 0.9857142857142858,
+          "n": 35,
+          "na": 0
+        },
+        "ndcg": {
+          "mean": 0.978416638798123,
+          "n": 35,
+          "na": 0
+        }
+      }
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "pilot-002",
+      "article_group": "article:liverpool city council election, 1996",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "pilot-003",
+      "article_group": "article:outline of linguistics",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "precision": 0.6,
+            "mrr": 0.5,
+            "ndcg": 0.5296347172140421
+          },
+          "10": {
+            "precision": 0.5,
+            "mrr": 0.5,
+            "ndcg": 0.6009453513805992
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.5
+          },
+          "5": {
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.5
+          },
+          "10": {
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.5203253765394751
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "precision": 0.6,
+            "mrr": 0.5,
+            "ndcg": 0.5296347172140421
+          },
+          "10": {
+            "precision": 0.5,
+            "mrr": 0.5,
+            "ndcg": 0.6009453513805992
+          }
+        }
+      },
+      "pool_pairs": 20,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 10,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "pilot-004",
+      "article_group": "article:list of windmills in wiltshire",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.8363616234272551
+          },
+          "10": {
+            "precision": 0.3,
+            "mrr": 1.0,
+            "ndcg": 0.8363616234272551
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.3937481555797838
+          },
+          "10": {
+            "precision": 0.1,
+            "mrr": 1.0,
+            "ndcg": 0.4506575266826132
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.8363616234272551
+          },
+          "10": {
+            "precision": 0.3,
+            "mrr": 1.0,
+            "ndcg": 0.8363616234272551
+          }
+        }
+      },
+      "pool_pairs": 18,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 8,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "replace-004",
+      "article_group": "article:andriy yarmolenko",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 13,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 3,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-002",
+      "article_group": "article:list of members of the house of representatives (cyprus)",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.9218382134470557
+          },
+          "10": {
+            "precision": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.9800691864572049
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.8,
+            "mrr": 1.0,
+            "ndcg": 0.9920466006454153
+          },
+          "10": {
+            "precision": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.99383212820091
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.9218382134470557
+          },
+          "10": {
+            "precision": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.9800691864572049
+          }
+        }
+      },
+      "pool_pairs": 11,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 1,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-003",
+      "article_group": "article:eva air destinations",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 12,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 2,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-004",
+      "article_group": "article:list of awards and nominations received by kylie minogue",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-005",
+      "article_group": "article:list of disney animated shorts",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.8,
+            "mrr": 1.0,
+            "ndcg": 0.8701249883466592
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.8,
+            "mrr": 1.0,
+            "ndcg": 0.8701249883466592
+          }
+        }
+      },
+      "pool_pairs": 17,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 7,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-006",
+      "article_group": "article:list of television stations in maine",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 11,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 1,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-007",
+      "article_group": "article:list of united kingdom by-elections (1806–18)",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-008",
+      "article_group": "article:yamna oubouhou",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 14,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 4,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-009",
+      "article_group": "article:2001 winton v8 supercar round",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 13,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 3,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-010",
+      "article_group": "article:italy at the 2012 summer olympics",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-011",
+      "article_group": "article:athletics at the 2009 summer universiade – men's 110 metres hurdles",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 11,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 1,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-012",
+      "article_group": "article:cahiers du cinéma",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 13,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 3,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-013",
+      "article_group": "article:2014–15 liga panameña de fútbol season",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 11,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 1,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-014",
+      "article_group": "article:2013 challengers league",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-015",
+      "article_group": "article:2008 cup of russia",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-016",
+      "article_group": "article:1920 college football all-southern team",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "replace-020",
+      "article_group": "article:fifa puskás award",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 12,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 2,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-018",
+      "article_group": "article:list of drug-related deaths",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.9,
+            "mrr": 1.0,
+            "ndcg": 0.9570812083225838
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.8920411011353054
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.9,
+            "mrr": 1.0,
+            "ndcg": 0.9570812083225838
+          }
+        }
+      },
+      "pool_pairs": 14,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 4,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-019",
+      "article_group": "article:jean nicod prize",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 11,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 1,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-020",
+      "article_group": "article:list of greek films of the 1980s",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 15,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 5,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-021",
+      "article_group": "article:jacques sernas",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 11,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 1,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-022",
+      "article_group": "article:california lieutenant gubernatorial election, 2002",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "replace-026",
+      "article_group": "article:greatest britons spin-offs",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-024",
+      "article_group": "article:asian cup table tennis tournament",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 11,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 1,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-025",
+      "article_group": "article:athletics at the 2011 all-africa games – men's 3000 metres steeplechase",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 14,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 4,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-026",
+      "article_group": "article:2013 campeonato ecuatoriano de fútbol serie a",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 12,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 2,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "text-027",
+      "article_group": "article:list of pretty little liars episodes",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 11,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 1,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "extra-031",
+      "article_group": "article:2010 heluva good! sour cream dips at the glen",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 12,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 2,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "extra-032",
+      "article_group": "article:list of welsh premier league champions",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "extra-033",
+      "article_group": "article:briana banks",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 10,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 0,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "extra-034",
+      "article_group": "article:list of ncaa division i men's basketball conference tournament champions",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 11,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 1,
+        "information_only": 0
+      }
+    },
+    {
+      "query_id": "extra-035",
+      "article_group": "article:miss chinese international pageant 1992",
+      "metrics": {
+        "overlap_information": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "overlap_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        "information_only": {
+          "1": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "pool_pairs": 12,
+      "unjudged": 0,
+      "changed_top10": {
+        "overlap_information": 0,
+        "overlap_only": 2,
+        "information_only": 0
+      }
+    }
+  ],
+  "ndcg_ideal": "same union pool for all methods",
+  "limits": "Exploratory selected text queries; inherited and new primary AI labels, no independent audit. No corpus recall or F1."
+}

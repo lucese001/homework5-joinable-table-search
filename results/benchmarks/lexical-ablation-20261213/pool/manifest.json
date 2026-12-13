@@ -1,0 +1,114 @@
+{
+  "kind": "lexical-ablation-pool",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "index_identities": {
+    "exact": {
+      "index": "mentor-lexical-analisi-full-02-exact",
+      "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+      "posting_probes": [
+        {
+          "value_excerpt": "! -attention-",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "! 0021 230",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "\"(Sittin' On) The Dock of the Bay\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"7/11\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"(Love Is Like A) Heat Wave\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "\"(Sweet Sweet Baby) Since You've Been Gone\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "Turnout",
+          "encoded_as_digest": false,
+          "df": 341216
+        },
+        {
+          "value_excerpt": "Majority",
+          "encoded_as_digest": false,
+          "df": 233152
+        }
+      ],
+      "bulk_calls": 2356,
+      "retries": 0,
+      "documents": 2355380,
+      "store_bytes": 734795204,
+      "seconds": 558.8862653999968
+    },
+    "catalog": {
+      "index": "mentor-lexical-analisi-full-02-catalog",
+      "uuid": "5G8ggZYgTGGljjFSld1KPQ",
+      "bulk_calls": 551,
+      "retries": 0,
+      "documents": 550271,
+      "store_bytes": 68936215,
+      "seconds": 96.58772659999886
+    }
+  },
+  "parent_evaluation_sha256": "cb31688bce64586177f26fc62e48693c2aa2956cff507bb3346122dad216bd89",
+  "methods": [
+    "overlap_information",
+    "overlap_only",
+    "information_only"
+  ],
+  "same_table_excluded": true,
+  "same_page_excluded": false,
+  "ranking_source": "independent streaming scan, baseline IDs and counts match all frozen queries",
+  "judgment_policy": "inherit unchanged semantic judgments; missing are N/A, never negative",
+  "ndcg_ideal": "fixed union of all three top-tens for each query",
+  "scan": {
+    "columns_scanned": 2469387,
+    "nonempty_columns": 2355380,
+    "query_terms": 839,
+    "all_query_df_reconciled": true,
+    "seconds": 38.29700000002049
+  },
+  "environment": {
+    "created_at_utc": "2026-12-13T13:03:45.677157+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "resources": {
+      "logical_cpus": 16,
+      "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+      "disk_free_bytes": 641415958528,
+      "total_physical_bytes": 16279846912,
+      "available_physical_bytes": 1056530432,
+      "process_peak_working_set_bytes": 274821120,
+      "process_working_set_bytes": 264716288
+    },
+    "git_revision": "ce38503d992bcf62c6ea1b2aa0ff281e5565738d",
+    "code_sha256": {
+      "experiments\\ai_common.py": "b553ab8f07f67af28a20742c6d9b62b0a8d49a0d51869b962b425b4d82b53b9e",
+      "experiments\\ai_regrade.py": "dca46812794e8cd8e50895f0a9eafbcba532975685b6cadb2417689926d2afb4",
+      "experiments\\ai_runtime.py": "c8f00dca6ed0c94948f2728d5af4e8f9d59d3eb111ad42e2993d9223e245aef7",
+      "experiments\\ai_v2.py": "37c8a6d7fe61e9ad6f646a8eb8ded9e4b3328c143b7b9715920a39b5f9e36c9e",
+      "experiments\\ai_v2_columns.py": "6daaf8e5ad4b9b1444c1cc1672e9a338f1a1b3dc2cc2c2f7ae72b993c377e3fd",
+      "experiments\\ai_v2_metrics.py": "b3691380ec80b57fe0b13e84dd202320abf3e3ef15d7af8e991317fb029645e2",
+      "experiments\\ai_v2_report.py": "16dc03bbeda0dee43ee93142d180f221ba374916ce4857cb7767e46a6e6cde0d",
+      "experiments\\ai_v2_synthetic.py": "09be8f50f34365ba74931836b1a088d24ebc58bae4dffaca64fd8cdecb3c0eac"
+    }
+  },
+  "files": {
+    "pairs.json": "cd013f3e45d66e37740dba3fd8e944be12eff13ea5e32950b2f2f06a0f323796",
+    "queries.json": "685ca7b92b3ae3c1b1bd4c4efbca4c58d3e1bfc6fc2a264629ce99ae48f80f48",
+    "unjudged-packets.json": "0e594c9bafebc03a413a3b0ccf4867f503136a336113bcf4013d2d0e0f99f696"
+  }
+}

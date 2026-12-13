@@ -1,0 +1,1402 @@
+{
+  "e658a6079af97ef94215355f85e71b95": {
+    "label": "relevant",
+    "reason": "Entrambe sono città di provenienza dei club nello stesso campionato ecuadoriano, in anni diversi; Quito e Guayaquil sono esplicite.",
+    "evidence_hash": "39cb284cf1aac0d619e4c243e9f073c9506e3b73c0c3e2f9653ab8ed3a985f5e",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "593c50702026fff12ad0a96d5042e430": {
+    "label": "relevant",
+    "reason": "Atleti di gare di atletica in entrambe le colonne; Jairus Kipchoge Birech è osservato in entrambe.",
+    "evidence_hash": "fa92eb03e827fe0976a1e1d514e461216d9d16e24c405639202e14e909d591f6",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "b8e70db25bd3568ed8cbfc6d09cb04b2": {
+    "label": "relevant",
+    "reason": "Registi cinematografici in entrambe le intestazioni e nei contesti; eventuali varianti dei nomi richiedono disambiguazione.",
+    "evidence_hash": "be22f61f811253839130ff9ff3af3a6fe94fe57749d0e7187e82634a03be91a1",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "2987b83a4ef99418f3102102ddf8acaf": {
+    "label": "relevant",
+    "reason": "Ruolo di regista in produzioni animate; Lauren MacMullan compare in entrambe.",
+    "evidence_hash": "d62d67ec1f2fdae80d8adbcaadc769341151cb5597ed858df893bc8fa8bce528",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "8ac5ac254970cb8211d27fe65d87d6d1": {
+    "label": "not_relevant",
+    "reason": "Nomi di mulini e riferimenti cartografici contro stazioni ferroviarie londinesi: il ruolo dell'entità è incompatibile.",
+    "evidence_hash": "d00ce0c1e6e539fac04e7b3d455c7a9a0b15a317c227fa81c5e7cb35c379d6aa",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "c2a275d557707343538f29bbd07e0098": {
+    "label": "relevant",
+    "reason": "Affiliazioni accademiche e istituzioni universitarie; Princeton University compare in entrambe, con eventuale separazione dei sistemi universitari.",
+    "evidence_hash": "74f6a4b760363982fbf516fb60cd05ddacccc284b553c643febb015eac183f3e",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "a81b88d50284af8b92f345343223b172": {
+    "label": "relevant",
+    "reason": "Luoghi di competizioni in forma città e paese; Berlin, Germany e Rio de Janeiro, Brazil sono espliciti in entrambe.",
+    "evidence_hash": "314a7fa9e71696770a68d8aa3a7314084ffe2c31230fae387ea3a6b5984ad04c",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "26ed6483f8622d2b32ff2d957e4e65cc": {
+    "label": "undetermined",
+    "reason": "Persone decedute e attori sono domini potenzialmente collegabili, ma il campione non dimostra l'identità delle persone comuni.",
+    "evidence_hash": "a82d8f9d3a8d288d4aadd2ddd4c5c45e724ac9c4ee836c5adb3588add47f22eb",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "6a85410eecb1eeb59f089cf44d37bfa1": {
+    "label": "relevant",
+    "reason": "Paesi delle destinazioni e dei locali; United States è esplicito in entrambe. Territori e qualificatori richiedono normalizzazione.",
+    "evidence_hash": "bc3bf0e05c6841b427a8fb4432468164d49a54319100d4f2870b693c8e581806",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "83630749215fead4aa236ec758f7d10e": {
+    "label": "relevant",
+    "reason": "Registi di animazione in entrambe; Lauren MacMullan è esplicita.",
+    "evidence_hash": "f1c468e6cf21c9e56ce888dafe65e374f46452a1319160650631fac4a6de4b23",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "0190c4b29b2143cf7f7704bffbbc4a7a": {
+    "label": "not_relevant",
+    "reason": "Mulini del Wiltshire e stazioni della zona tariffaria londinese sono entità di ruoli diversi, non chiavi equivalenti.",
+    "evidence_hash": "7725dbad2e7d0b4f4cec266f5846caba11449a08ea283d2f38efee65d20cf17c",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "50d2da3bde2c99815e0e574dfdb549b2": {
+    "label": "relevant",
+    "reason": "Comuni del Maine in entrambe: Biddeford e Portland sono espliciti; residenza e città di licenza possono collegarsi attraverso il comune.",
+    "evidence_hash": "8459461a287884bbce70525ff01bbf34f31d272d8cb36f67423cc6f1b366934b",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "3125901c1be1389df26c59fb4f6a6f09": {
+    "label": "undetermined",
+    "reason": "Tom Baker è l'unico nome comune mostrato; senza identificatori o biografia non è possibile confermare che sia la stessa persona.",
+    "evidence_hash": "a998fda40bee40332d2456cbd74f4648a0043bf5faf687d20d04433bf395cca4",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "fdd0dd2380bc581a1fc4ed082e960c40": {
+    "label": "undetermined",
+    "reason": "Swindon Works compare in entrambe, ma come nome in un elenco di mulini e come fabbricante ferroviario: il contesto non risolve l'identità o l'errore di classificazione.",
+    "evidence_hash": "aa18387691e9fb62fc93f41f4619b8c780f4a8c9086d27a78dcee71273a5018f",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "4c62609c833d0c18b88d8150cddf025a": {
+    "label": "relevant",
+    "reason": "Atleti di atletica e record nazionali condividono il ruolo della chiave; i valori composti richiedono separazione delle staffette.",
+    "evidence_hash": "871a6d93934ff7639a1addf45bdd598ab4576efc073179c2c267de9bc07ea433",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "50ba2b56f3cf2deca6e62c3bc00b85de": {
+    "label": "relevant",
+    "reason": "Lauren MacMullan e il ruolo di regista sono espliciti nelle due produzioni animate.",
+    "evidence_hash": "fa6df7b93a390b2af2965473aea19b0f8939a34f178255be5c170e292e73715a",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "768aa712e541e5a34f96923cfe2095c3": {
+    "label": "relevant",
+    "reason": "Città ecuadoriane come sedi di club o aeroporti: Loja compare in entrambe; occorre separare gli alias tra parentesi.",
+    "evidence_hash": "1504cb487202e9d85a95f8e9f8783c690be7a77122604fc8657602ae197c867e",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "42acd0e2a3dc9df17bef7747befca9c2": {
+    "label": "relevant",
+    "reason": "Piloti nello stesso campionato e anno; Elliott Sadler e A. J. Allmendinger sono espliciti in entrambe.",
+    "evidence_hash": "7ba8b66a031a44338358a7f4f030e9905fe14ed94f7e4b60bcddef9752807022",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "3aee62bd2de41cca2f50d42e0c3b8e4d": {
+    "label": "undetermined",
+    "reason": "La candidata mescola partiti nazionali di diversi paesi; le evidenze non identificano il paese dei nomi omonimi rispetto ai partiti ciprioti.",
+    "evidence_hash": "b2e7528ea548b0319432556d0035ce6e974ab3a80e03e1a96ee94d0b2072e83d",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "87c07371a07d0ac6ef7f72fab8e86d56": {
+    "label": "relevant",
+    "reason": "Piloti NASCAR del 2010 in entrambe; Joe Nemechek, Elliott Sadler e Clint Bowyer sono espliciti.",
+    "evidence_hash": "9966246fccf2e108a538ab9fce7ff55e64f1b526ccfb2322fcf453c50f94302c",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "18ac081e742608a91a6528cf87c1263c": {
+    "label": "relevant",
+    "reason": "Persone nel ruolo di atleti di atletica; la disciplina diversa non impedisce un collegamento sull'identità dell'atleta, previa disambiguazione.",
+    "evidence_hash": "dd81f4ef76bd7777452e2b1ad5c7bafff7f19a920f49b428d26252838c04c305",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "9efc8359bc0e4f6a9f364f12d0264889": {
+    "label": "relevant",
+    "reason": "Scuderie della stessa stagione V8; Team Kiwi Racing, Stone Brothers Racing e Perkins Engineering sono esplicite.",
+    "evidence_hash": "22e1cc2533b5df9d6ce915b041b368f9a0be0601a166205de1a09695acdc1df0",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "b2d0c1840d6719adfcab9a21a42352c2": {
+    "label": "not_relevant",
+    "reason": "Nome del mulino e località di carceri non rappresentano lo stesso ruolo o granularità della chiave.",
+    "evidence_hash": "73426d896fd6917159ab3f5699dcb78464db9a8158c20e5d057a1d779e954b9a",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "30473b00ab5c15f2248cfddc01b01290": {
+    "label": "undetermined",
+    "reason": "La sorgente senza header mescola IPA, Coptic, ICAO spelling e Thai; la candidata contiene etichette di righe di un alfabeto. Il ruolo non è determinabile.",
+    "evidence_hash": "2c6edd71665c1089d8c083b36de6cdd1b17b54286a9e95acc3af4439901fd2b2",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "fcfd6286457ad7a63f68e0c96eb9fdc7": {
+    "label": "relevant",
+    "reason": "Calciatori candidati a premi individuali in entrambe; il ruolo è compatibile, con disambiguazione dei nomi abbreviati.",
+    "evidence_hash": "c1784e8bf4726e61cc695e89511af843cccb167358053a537939048449c951f2",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "8ea6f8a8ba1856bc8b415f26a0d3b018": {
+    "label": "relevant",
+    "reason": "Città sedi di tornei e destinazioni aeree; Mumbai è esplicita in entrambe e la granularità urbana è compatibile.",
+    "evidence_hash": "3b88d7fcc517e94f708dfe55293f118fc511391c14dc17d91bb462286d113861",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "3de8273c835cd39896f88d41f9cb3229": {
+    "label": "relevant",
+    "reason": "Registi cinematografici in classifiche e premi; eventuali celle con più registi richiedono separazione dei nomi.",
+    "evidence_hash": "5eca340c204d2ef27fc698653aaa89006fcbe11453a59da113367ed550bfe7a6",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "87094986b5684f36e9ca97d5792d3ace": {
+    "label": "relevant",
+    "reason": "Atleti di atletica in entrambe, con Jacob Araptany esplicito; discipline diverse non cambiano l'identità della persona.",
+    "evidence_hash": "8782fe306d99d7851e9fe5aec657e11b10d22425449803683b5cee636c6db92d",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "175be7eac0c4faecd32dfe44256dbd03": {
+    "label": "relevant",
+    "reason": "Scuole vincitrici e istituzioni sedi di capitoli universitari; è possibile un collegamento istituzionale dopo risoluzione di abbreviazioni e campus.",
+    "evidence_hash": "22a6915e4606904516ab7803716396d3f0d0061aaaa61c6325c9a514317d517d",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "af7056dc22a80c966f81e17f722ed884": {
+    "label": "relevant",
+    "reason": "Nonostante l'header Drivers, i valori candidati sono scuderie V8 come Perkins Engineering e Glenn Seton Racing, presenti nella sorgente.",
+    "evidence_hash": "31f83a27349ca3d0526109d237de0b69974cd89b097812b612b7c4ada008f400",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "6b2a90e0eed6ef45523a49650483ce7f": {
+    "label": "not_relevant",
+    "reason": "Mulini nel Wiltshire e comuni del Québec appartengono a ruoli e contesti geografici incompatibili; nomi uguali non dimostrano un'identità.",
+    "evidence_hash": "71195694240b18633dc1fc972ee5bb2a2bfeb49edc525d5b8b90a9e765b87152",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "bdfa40da7ecd6cbd2469a4e75f1c3d0f": {
+    "label": "relevant",
+    "reason": "Scuderie nello stesso campionato e anno; John Faulkner Racing e McDougall Motorsport sono esplicite in entrambe.",
+    "evidence_hash": "d891f1f58650d22246e7dc0cb62e7730be7cbb429ddac1e1bd7ee31b9eb5507d",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "bfed65e4c1da0dbbb96c719fd24a4d13": {
+    "label": "relevant",
+    "reason": "Sedi di gare espresse come città e paese; Edmonton, Berlin e Sydney sono esplicite in entrambe.",
+    "evidence_hash": "76d0f6b5c768da3a44a31917c127dfdbf6b9073f2a0a8da106dc7a4523e1a870",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "606be2a0b0085731179c18100754fe76": {
+    "label": "undetermined",
+    "reason": "La sorgente priva di header mescola scritture, trascrizioni e nomi; i valori candidati sono traslitterazioni di domini. Le evidenze non stabiliscono un ruolo comune.",
+    "evidence_hash": "092f3372275db5c13303521856f0868414ae2c9ee87a8aac4dadad229f9d545f",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "94b8bc2fadffbf9547ec34c405407136": {
+    "label": "relevant",
+    "reason": "Registi cinematografici nello stesso tipo di classifica; Fritz Lang, Alfred Hitchcock e Ingmar Bergman sono espliciti.",
+    "evidence_hash": "1364c1fc3184aa9115e749fdbda5fcb29d99d464d2f9bd04f83df2d9156f8d12",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "62154ac6145b7539b259d91a8f607e3a": {
+    "label": "relevant",
+    "reason": "Generi cinematografici in entrambe; Comedy, Drama e adventure sono espliciti. Generi composti richiedono normalizzazione.",
+    "evidence_hash": "18ecc3b20934d724a9796d474226226064a7eb5ec5df6c8068d92d894680edcf",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "8cd5d9c3457ac161125eb9d3dbbc920f": {
+    "label": "relevant",
+    "reason": "Stadi e localizzazione di incontri calcistici; Kufstein Arena e Arena Lviv sono espliciti con città e paese.",
+    "evidence_hash": "15c2d5c358232f869e0d9989c3f6cadb2a7e9fefa54c5a728b1975124353f0ed",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "47cb614b8bd1c199c7d7133522947d84": {
+    "label": "relevant",
+    "reason": "Club della lega panamense in stagioni e albo dei secondi classificati; Independiente, Chorrillo e Tauro sono espliciti.",
+    "evidence_hash": "bf52a597fb8145ba29b35161a0eff3ebec729e7da07bdff32b94eed5ca7c2ccb",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "c72bc9b6b73f87629cac04f3c23aefff": {
+    "label": "relevant",
+    "reason": "Atleti di atletica nei due contesti sportivi; il collegamento è sull'identità della persona, previa disambiguazione dei nomi.",
+    "evidence_hash": "4fc6dec3c808a3f24ca94875904cd1695d01ae956cfa07178f1f95071f9259dd",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "e96c83d64865d9c35719cc6198a8c18a": {
+    "label": "relevant",
+    "reason": "Entrambe le colonne identificano stadi con città e paese; alias come Kiev e Kyiv richiedono normalizzazione.",
+    "evidence_hash": "cc6ab39263691aaea20501eab50b51e3741a984f79ff9a1d69e513cf095411a7",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "82884b8f4c21829251d2213feed533af": {
+    "label": "undetermined",
+    "reason": "La candidata è una colonna di lingue, ma la sorgente senza header contiene anche sistemi di trascrizione; Thai da solo non chiarisce il ruolo dell'intera colonna.",
+    "evidence_hash": "bd38f739cec8b7e9d331cf467e9448d74610a7756dbbb91f12a13526cebd108f",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "e18bd46a48597bbe932eddc01c27e7ea": {
+    "label": "relevant",
+    "reason": "Venue di incontri calcistici, con Kufstein Arena, Kufstein, Austria esplicita in entrambe.",
+    "evidence_hash": "bab4a55c0c9056c642f8fdf2382e1cf5bdcaf05c1c2358ba0b1ae2f6e7a5368b",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "dae4a19d832c774ddc108b4eb7be10fa": {
+    "label": "undetermined",
+    "reason": "Thai e altri nomi possono indicare scritture, ma la sorgente mescola IPA e ICAO spelling senza header; compatibilità non dimostrata.",
+    "evidence_hash": "1fce2757c320001f02e9b716e6dd17948109cb02b4fc3a1f066e580aa167476c",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "e423f401b4a387e8bb9c8797ac82c32e": {
+    "label": "not_relevant",
+    "reason": "Nomi di mulini contro stadi domestici di club calcistici: entità e ruoli incompatibili nonostante possibili nomi riutilizzati.",
+    "evidence_hash": "ee02523ad303f29cf99f9be5717f27f03d7a08da38047ed1fc4d4980bd733167",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "3eb10de2fd58cd644ebc6575acdbc85c": {
+    "label": "relevant",
+    "reason": "Registi di film e vincitori della Palma d'oro: stessa classe di persone e ruolo, anche con nomi o collaborazioni da normalizzare.",
+    "evidence_hash": "47b30206b8b38416e2d5329bfa4f7d5c834426ab49e4d40d6d04f19ab9c726bd",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "873dc7ec0f2ed29b958ab1f39a6ca9a8": {
+    "label": "relevant",
+    "reason": "Città e paese delle gare; Seville e Sydney sono esplicite in entrambe.",
+    "evidence_hash": "fd9f798b238f40775eeb8ac2a266b3f14ed5bdcab19577a602bb5a14f462be7a",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "e4a355b567d0c6acd2ba8f25b1df26fa": {
+    "label": "undetermined",
+    "reason": "Lingue delle versioni di Cinderella contro una sorgente senza header con termini misti; non è possibile inferire una chiave linguistica coerente.",
+    "evidence_hash": "cba78284f81de28a30fc477927067ca222fbee802d85dce52f9fb6c84b88b893",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "78349ffbcf0947ce3fccc8bad9d8aa6b": {
+    "label": "not_relevant",
+    "reason": "Nomi di mulini nel Wiltshire contro indirizzi di chiese londinesi: diversa granularità e contesto, la coincidenza di Wood Street non basta.",
+    "evidence_hash": "2d7c1dda5b85628be013d55b608e31dfff1f4cc151d7286ac11ede0960abee9d",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "2339e724073573d612efe86009c71c19": {
+    "label": "relevant",
+    "reason": "Venue di atletica espresse come città e paese; Sydney, Berlin, Rio de Janeiro ed Edmonton sono espliciti in entrambe.",
+    "evidence_hash": "c58f4f28895b832cdb1f0131606246eb244af98bc808276dbd080cd2d08f68a0",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "0f3bdb94119a48e4e4c9b76698f04ba9": {
+    "label": "relevant",
+    "reason": "Registi di animazione con Lauren MacMullan esplicita in entrambe; stesso ruolo di persona.",
+    "evidence_hash": "5da8c623d4832b0bcc13e76e671a20425ead85567f6902dc075af7a4a2a5d7c3",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "9cee9355834df435c72c77c28b93d485": {
+    "label": "relevant",
+    "reason": "Calciatori in premi individuali; Cristiano Ronaldo è esplicito e i ruoli delle chiavi coincidono.",
+    "evidence_hash": "8e0239cccce942ad08b3f5497be96c3ca618a228d34bcb5b31af15a6bd382136",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "cdb17658fc5b4c92407ef9ea19ef1e68": {
+    "label": "relevant",
+    "reason": "Entrambe sono colonne di registi cinematografici; le collaborazioni in celle composte richiedono separazione prima del collegamento.",
+    "evidence_hash": "96f80ca2b33dc1fc91cd2cbb0240ef022ec2269f5517f420c1b22a08e282359e",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "9509c1406bf28978168d310a057a255f": {
+    "label": "relevant",
+    "reason": "Registi di animazione; Lauren MacMullan è presente nei due campioni.",
+    "evidence_hash": "516efc79d9ad1d3497e2fbce27ca94b725b31fe0c96d7fba866d41ea535f34de",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "3b575d8b5a8b703e7d97a88fd6447a25": {
+    "label": "undetermined",
+    "reason": "Persone decedute e leader musicali sono collegabili in principio, ma il campione non mostra una persona comune né identificatori per confermarne l'identità.",
+    "evidence_hash": "7e6725299e8a3cd3ce0acbe06bd298a046e558578d5d5ccc0dfd4b8c68d2bba3",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "804153ebc37fe36c46873274c03b9c32": {
+    "label": "not_relevant",
+    "reason": "Mulini del Wiltshire e destinazioni di una strada neozelandese hanno contesti geografici e ruoli incompatibili; Wood Street è un nome generico.",
+    "evidence_hash": "3126cea1ab8aae4048bff15c1b19ffc4afa4f1a278476e7083736f4b45da521a",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "83aeacb6716bf3574d11d0a69640203a": {
+    "label": "undetermined",
+    "reason": "Lingue madri demografiche contro una colonna senza header con IPA e ICAO spelling: le evidenze non permettono di assegnare un ruolo coerente alla sorgente.",
+    "evidence_hash": "2df553a49ba33957c7857b06e25c982098ac8e01aa0bc8af5993910f626c6b0c",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "b6bf82917d688a24bbbcaacacf8cdad7": {
+    "label": "relevant",
+    "reason": "Lauren MacMullan e il ruolo di regista di animazione sono espliciti in entrambe.",
+    "evidence_hash": "1b4be4fac71f98843f68500b2b91849abae786c370a2dc4c736b1ce78f1527b6",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "e58815be03a9f44932da2b7c078f4645": {
+    "label": "not_relevant",
+    "reason": "Flag di disponibilità IDN con Yes, No e Unknown contro termini linguistici e sistemi di scrittura: ruoli incompatibili.",
+    "evidence_hash": "ca823f343c52e8a7cde5c75807ec913125e3d2c7e51c6904fd51e59df502689d",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "db2c1e9f3c23a368b9d839756ef50770": {
+    "label": "relevant",
+    "reason": "Città rappresentate e destinazioni aeree; Hong Kong è esplicita. Nomi ambigui come Victoria richiedono il paese.",
+    "evidence_hash": "5447b9bff63046bcd8550be8e9dc8007eba3e502637834df3447ce74cee7b9e2",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "17e4b3abc5f91dcf5ac9789200448a46": {
+    "label": "relevant",
+    "reason": "Registi cinematografici e Theo Angelopoulos esplicito in entrambe; stesso ruolo della persona.",
+    "evidence_hash": "64129522163d29bae46ad69c0b4993931e81381f203169803a469c884b922438",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "a6fedcc3a1e37a0959f1462a80fb2285": {
+    "label": "not_relevant",
+    "reason": "Tipi di operazioni di privatizzazione contro termini linguistici: IPA è una collisione di sigle, non una chiave semanticamente compatibile.",
+    "evidence_hash": "c6b8f61ab01e47a8d594c84604b5559f1d5addac84903628439c0ad8ba935ae5",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "01c34dce7003e5f9bcc2f5601e26a1ce": {
+    "label": "relevant",
+    "reason": "Registi di episodi televisivi; Jamie Babbit e Paul Lazarus sono espliciti nei due campioni.",
+    "evidence_hash": "c36c36a7de93ad81d7f6c3a3a3191c0f5248753280e5f80143bdf6470325e8f2",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "8a4f6314587e94155a08fa381fa2406c": {
+    "label": "undetermined",
+    "reason": "Nomi di persone decedute e attori sono compatibili in principio, ma il campione non conferma identità condivise; non si deducono biografie da fonti esterne.",
+    "evidence_hash": "3e88407da09a6d33edb36fbbbda4db16e16f23633cfac9126cbb088724d1c548",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "f070c72e720856ed4b1eeeb4ac36d962": {
+    "label": "undetermined",
+    "reason": "Codici ISO 15924 contro una sorgente senza header che mescola scritture e sistemi di trascrizione; manca la prova del ruolo comune.",
+    "evidence_hash": "ade098257908d7d7c6a2585c75f45524d8ea01cf263c78ee54dcd40c49937458",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "ea8c77c6ed61f29c07b9a287174d4187": {
+    "label": "relevant",
+    "reason": "Entità territoriali e paesi possono essere collegati; vanno separati stati storici e territori immaginari osservati nella candidata.",
+    "evidence_hash": "9e8b17a70d33029f0dd624d3cb86b51770ff948d74109b5ae30a8b4f18e8da2b",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "808a2611ef987450c79c31b3b7f16b3f": {
+    "label": "relevant",
+    "reason": "Città rappresentate e destinazioni aeree; Bangkok è esplicita e la granularità urbana coincide, previa disambiguazione geografica.",
+    "evidence_hash": "1c3ffc4b4a06a20e3f565a32b2a7b6ce071f2e4d726718124408fda3de4bde5f",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "f3bcfe37cd2151af07775b315ab6e7b6": {
+    "label": "relevant",
+    "reason": "Lauren MacMullan e il ruolo di regista di animazione sono espliciti in entrambe.",
+    "evidence_hash": "d1fe3c879d59da4a8144482c22edf5de59942c20d1bc0953ee11a6355f4be1a2",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "3ef9817a468f42cdceae6617c0f9ed55": {
+    "label": "undetermined",
+    "reason": "La candidata contiene scritture Brahmiche ma la sorgente priva di header include anche IPA e ICAO spelling; la compatibilità della chiave non è dimostrata.",
+    "evidence_hash": "d090cd7b017bdf986a7095dcd93f9525269df360bc9a12ae38ef42774e679edb",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "364e20e6dc4494902cfd483c307a70fd": {
+    "label": "relevant",
+    "reason": "Registi cinematografici nello stesso contesto di classifiche, con Ingmar Bergman, Alfred Hitchcock e Howard Hawks espliciti.",
+    "evidence_hash": "5e81e1522d8bcfb02f62701b4eab20d4b2173f545abb7371a0939c9893d4e30f",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  },
+  "d81403f121f00efb8c730eeb291592de": {
+    "label": "relevant",
+    "reason": "Colonne di registi cinematografici; le celle con più registi richiedono separazione delle persone prima del collegamento.",
+    "evidence_hash": "bc50def22f2b9f217870983ec7ae401e34a1d59d7830ddaa0aa7c7c09a81e770",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "session_id": "codex-ablation-primary-20261213",
+      "model": "unknown",
+      "independent": false,
+      "view": "randomized evidence packets without rank, overlap, method or prior labels; same conversation"
+    },
+    "decisions_sha256": "4f0f01e80da98b5e1355624703b0a102dacc5f0cb3a922b01d206fd91c25ea7b"
+  }
+}

@@ -105,3 +105,84 @@ negli ultimi bit. Il ranking del motore è conservato senza correzioni nell'anal
 python -m experiments.synthetic_rich freeze --output <nuova-gold>
 python -m experiments.synthetic_rich run --gold <nuova-gold> --output <nuovi-risultati>
 ```
+
+## Ablation e proprietà operative sul reale (13 dicembre 2026)
+
+Bundle: `results/benchmarks/lexical-ablation-20261213/`; risultati finali in
+`scores-paired/`, proprietà dei join in `operational/`. I risultati precedenti
+sono conservati. Le ablation sono isolate in `experiments.lexical_ablation`:
+nessuna modifica a UI, motore, normalizzazione o indici di produzione.
+
+Tutte le colonne della stessa **tabella** sorgente sono escluse. Le 350 coppie
+precedenti già rispettavano questa regola: zero violazioni. Le 19 coppie della
+stessa **pagina** provengono da tabelle fisicamente distinte e restano incluse.
+Una scansione streaming delle 2.469.387 colonne riconcilia gli 839 df delle query
+e le 2.355.380 colonne non vuote. Per tutte le 35 query ranking base e conteggio
+dei candidati coincidono esattamente con il congelato; manifest, hash e UUID dei
+due indici sono verificati prima e dopo, senza scritture Elasticsearch.
+
+Varianti: overlap + IDF (corrente); overlap senza IDF; solo IDF senza priorità
+all'overlap. A parità completa resta l'ID. Stessi candidati con overlap positivo,
+stesse esclusioni e frequenze. Non sono nuovi fallback del motore.
+
+L'unione dei tre top-10 contiene 420 coppie: 350 giudizi ereditati invariati e
+70 nuove letture primarie (47 rilevanti, 9 non rilevanti, 14 non determinabili).
+Le nuove decisioni sono in `experiments/queries/ablation-primary-20261213.json`,
+legate all'hash delle schede randomizzate senza rango, score o metodo. La lettura
+è nella stessa conversazione e non costituisce un audit indipendente. La gold
+semantica resta provvisoria; le 75 seconde letture precedenti restano pendenti.
+
+### nDCG: formula corretta, ideale comune per confrontare metodi
+
+La nDCG è già `DCG / IDCG`, non si divide nuovamente per una nDCG ideale.
+Il report precedente costruiva IDCG riordinando le sole dieci coppie recuperate:
+un risultato rilevante al primo posto e nove negativi può così ottenere nDCG=1,
+anche se un altro metodo trova altri rilevanti. Per le ablation l'ideale usa lo
+**stesso pool giudicato** per tutti i metodi, mantenendo i guadagni 2/1/0 e i
+denominatori delle altre metriche. Non richiede una recall nota dell'intero DB.
+Resta una misura relativa al pool, che non è dichiarato esaustivo del corpus.
+Giudizi mancanti sono N/A, mai negativi. I guadagni per i non determinabili sono
+la convenzione preesistente, non una certificazione di rilevanza parziale.
+
+Riferimenti: [Järvelin e Kekäläinen, 2002](https://researchportal.tuni.fi/en/publications/cumulated-gain-based-evaluation-of-ir-techniques/)
+e [TREC: pooling e giudizi incompleti](https://trec.nist.gov/pubs/trec33/papers/overview_33.pdf).
+
+| Variante | P@1 | P@10 | MRR@10 | nDCG@10, ideale comune |
+|---|---:|---:|---:|---:|
+| overlap + IDF | 0,9714 | 0,9400 | 0,9857 | 0,9784 |
+| overlap senza IDF | 0,9714 | 0,9171 | 0,9714 | 0,9673 |
+| solo IDF | 0,9714 | 0,9400 | 0,9857 | 0,9784 |
+
+Senza IDF cambiano 187 posizioni e 70 membri dei top-10, su 24 query.
+Il delta P@10 è -2,29 punti percentuali; bootstrap appaiato per provenienza,
+seed 42, 2.000 repliche: intervallo 95% [-6,29; +0,86] punti. Include zero:
+nessuna conclusione di superiorità stabile su questo campione. Solo IDF
+restituisce gli stessi ID nello stesso ordine su tutte le 35 query.
+Il passaggio della nDCG base da 0,9897 a 0,9784 cambia l'ideale di valutazione,
+non il motore o i giudizi delle sue 350 coppie. Nessuna recall o F1 sul reale.
+
+### Compatibilità semantica e join eseguibile sono misure separate
+
+Sul sintetico esistono due gold esplicite. Sul reale la gold conservata è
+semantica: non viene ricopiata in un'etichetta operativa inventata. Le proprietà
+operative sono invece misurate sulle **celle complete** delle 350 coppie base,
+con uguaglianza trim case-sensitive ed esclusione delle righe di header.
+Sono conteggi completi delle colonne selezionate, non stime dal campione esempi.
+
+- 203/350 chiavi candidate non sono uniche; 156/350 join moltiplicano le righe.
+- 151/329 coppie semanticamente rilevanti moltiplicano le righe.
+- Copertura media delle righe dati sorgenti: 53,84%; mediana: 58,58%.
+- Espansione del left join: mediana 1, p95 3,96, massimo 174,57 volte.
+
+La moltiplicazione non rende automaticamente una coppia semanticamente negativa:
+misura un'altra proprietà. Sono evidenze sulle query testuali selezionate,
+non percentuali generalizzabili a tutto il dataset.
+
+Comandi riproducibili, con nuove destinazioni:
+
+```powershell
+python -m experiments.lexical_ablation prepare --campaign <campagna-corrente> --snapshot data/processed/lexical/analisi-full-02 --output <nuovo-pool>
+python -m experiments.lexical_ablation import-decisions --pool <pool> --decisions experiments/queries/ablation-primary-20261213.json --output <annotazioni.json>
+python -m experiments.lexical_ablation score --pool <pool> --annotations <annotazioni.json> --output <nuovi-score>
+python -m experiments.lexical_ablation diagnose --pool <pool> --snapshot data/processed/lexical/analisi-full-02 --output <nuova-diagnostica>
+```
