@@ -33,8 +33,8 @@ La tabella distingue gli strumenti disponibili dalle evidenze ancora da produrre
 | 1 · Input | Raw e hash verificati; branch dedicato; sei Parquet validati su fixture, campione e full recuperato con audit esatto. | Completata; indici separati verificati, generazione non attivata. |
 | 2 · Analisi | Full e deepening rigenerati: 20 grafici, aggregati e indici verificati. | Completata per il perimetro richiesto. |
 | 3 · Backend iniziale | Diagnosi dei due percorsi, contratto proposto e confronti di adozione. | Completata come progetto; nessuna campagna home prevista. |
-| 4 · Query e schede | Screening full di 600 colonne, 10 pilot/50 finali, 1.200 coppie e schede cieche congelate. | Completata; giudizi e misure successive appartengono alla milestone 5. |
-| 5 · Valutazione | Protocollo semantico v2, top-10, mini test sintetico e 50 giudizi reali; strumenti e misure separate. | 50 giudizi pilot e 500 finali, seconda lettura cieca e report di efficacia finale. |
+| 4 · Query e schede | Screening originario archiviato. Correnti 8 pilot/50 finali, top-10; revisione senza sostituzioni automatiche. | Due nuove query da scegliere con almeno 7 record validi e meno del 50% di distinti numerici. |
+| 5 · Valutazione | Protocollo semantico v2, top-10, mini test sintetico e 30 giudizi reali; strumenti e misure separate. | 50 giudizi pilot e 500 finali, seconda lettura cieca e report di efficacia finale. |
 
 ## Matrice requisito → evidenza corrente
 
@@ -76,16 +76,16 @@ rubrica diversa e non vanno inviati al giudice.
 
 ```powershell
 $mentorSnapshot = 'data/processed/lexical/analisi-full-02'
-$mentorV2 = 'results/benchmarks/raw/ai-chat/v2-20261213'
+$mentorV2 = 'results/benchmarks/raw/ai-chat/v2-20261213-r02'
 $mentorEvaluation = "$mentorV2/evaluation"
 $mentorPilotResponses = "$mentorV2/responses-pilot"
 ```
 
 La valutazione v2 è già preparata. In `$mentorV2/handoff/`:
 
-- `pilot-remaining-packets.zip`: 50 coppie ancora da giudicare; i primi 50
+- `pilot-remaining-packets.zip`: 50 coppie ancora da giudicare; i 30
   giudizi mini sono già copiati in `responses-pilot/`, senza modificarli.
-- `audit-mini-packets.zip`: 31 coppie da rileggere in un'altra chat cieca.
+- `audit-mini-packets.zip`: 11 coppie da rileggere in un'altra chat cieca.
 - `final-packets.zip`: 500 coppie, dopo il pilot.
 - `response-template.json`, istruzioni e manifest con hash.
 
@@ -93,24 +93,24 @@ Una scheda alla volta, un JSON originale per risposta. Non inviare ranking,
 report o giudizi già assegnati. Registrare sessioni diverse per le riletture.
 Non copiare template vuoti nelle directory delle risposte.
 
-Per derivare nuovamente pacchetti equivalenti scegliere un output nuovo:
-
-```powershell
-.\.venv\Scripts\python.exe -m experiments.ai_v2 prepare results/benchmarks/raw/ai-chat/campaign-full-20261212 --output results/benchmarks/raw/ai-chat/v2-reproduction/evaluation
-```
+La revisione corrente conserva tre query giudicate e due posti da completare.
+Per le nuove selezioni la CLI `experiments.ai_campaign prepare` applica per default
+la policy documentata: almeno 7 record validi e meno del 50% di distinti numerici.
+Non rigenerare il benchmark dagli archivi precedenti: le query esistenti mantenute,
+compresa Party, restano congelate; le nuove sorgenti devono rispettare la policy.
 
 ## 4. Importare e rileggere i giudizi
 
 Aggiungere soltanto i 50 nuovi giudizi pilot a `responses-pilot/`, che contiene
-già i cinque JSON originali del mini test. Quindi usare output nuovi:
+già i JSON dei 30 giudizi mantenuti del mini test. Quindi usare output nuovi:
 
 ```powershell
 .\.venv\Scripts\python.exe -m experiments.ai_v2 score $mentorEvaluation $mentorPilotResponses --split pilot --output "$mentorV2/pilot-score-r02"
 .\.venv\Scripts\python.exe -m experiments.ai_v2 audit $mentorEvaluation $mentorPilotResponses --split pilot --output "$mentorV2/audit-pilot"
 ```
 
-L'audit pilot completo si può generare solo dopo tutti i 100 giudizi primari.
-Le 31 risposte alla rilettura mini sono riutilizzabili nell'audit pilot se i
+L'audit pilot completo si può generare solo dopo tutti gli 80 giudizi primari attualmente selezionati.
+Le 11 risposte alla rilettura mini sono riutilizzabili nell'audit pilot se i
 pair_id restano fra quelli assegnati: conservare i JSON originali e completare
 le coppie ulteriori, evitando duplicati. Inviare solo le nuove schede ancora
 senza seconda lettura, senza giudizi precedenti.
@@ -137,8 +137,8 @@ matrici di accordo e riferimenti ai giudizi originali, senza richiedere nuove in
 
 ## 5. Due mini test e misura separata
 
-Già eseguiti: [sintetico](../results/evaluations/semantic-v2-20261213/synthetic.md)
-e [reale](../results/evaluations/semantic-v2-20261213/mini-real.md).
+Già eseguiti: [sintetico](../results/evaluations/semantic-v2-20261213-r02/synthetic.md)
+e [reale](../results/evaluations/semantic-v2-20261213-r02/mini-real.md).
 Per riprodurre il sintetico, congelare prima tutti i giudizi e usare output nuovi:
 
 ```powershell
@@ -146,10 +146,10 @@ Per riprodurre il sintetico, congelare prima tutti i giudizi e usare output nuov
 .\.venv\Scripts\python.exe -m experiments.ai_v2_synthetic run --gold results/benchmarks/raw/ai-chat/v2-reproduction/synthetic-gold --output results/benchmarks/raw/ai-chat/v2-reproduction/synthetic-report
 ```
 
-I 50 giudizi reali sono risposte originali dell'assistente: per riprodurre il
+I 30 giudizi reali mantenuti sono risposte originali dell'assistente: per riprodurre il
 calcolo si importano quei JSON; una nuova inferenza non è necessariamente identica.
 
-La [vista delle colonne e dei giudizi](../results/benchmarks/raw/ai-chat/v2-20261213/presentation-mini/index.html)
+La [vista delle colonne e dei giudizi](../results/benchmarks/raw/ai-chat/v2-20261213-r02/presentation-mini/index.html)
 affianca ogni query ai dieci risultati ordinati. Mostra header, gli stessi record
 delle schede e motivazioni originali, comprese quelle dei rifiuti e dei casi non
 determinabili. Nessuna nuova valutazione. Per rigenerarla usare un output nuovo:
@@ -167,13 +167,15 @@ e i relativi manifest restano immutati.
 .\.venv\Scripts\python.exe -m experiments.ai_v2 measure $mentorEvaluation --snapshot $mentorSnapshot --split final --url http://127.0.0.1:9220 --output "$mentorV2/efficiency-final-r02"
 ```
 
-Un warm-up escluso, cinque ripetizioni pilot e venti finali; richieste top-10,
+La revisione riusa le misure già raccolte limitandole alle 58 query mantenute:
+40 ripetizioni pilot e 1.000 finali, 58 warm-up esclusi, nessuna nuova ricerca.
+Per future misure: un warm-up escluso, cinque ripetizioni pilot e venti finali; richieste top-10,
 posting complete, configurazione e indice congelati. Nessuna scansione Brute
 Force del corpus full. p50 mediana; p95 nearest rank. Cache non controllata,
 seriale, nessuna prova di carico concorrente. Gli errori e i denominatori
 sono conservati; gli snapshot risorse non misurano il picco del container ES.
 
-[Report e figure](../results/evaluations/semantic-v2-20261213/README.md).
+[Report e figure](../results/evaluations/semantic-v2-20261213-r02/README.md).
 Per rigenerare il report con gli stessi input, scegliere un output nuovo:
 
 ```powershell

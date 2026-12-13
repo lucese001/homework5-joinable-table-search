@@ -143,7 +143,10 @@ def prepare(snapshot, backend, output, config=None, index_identity=None, validat
         raise ValueError('Frozen protocol requires seed 42, minimum 20 candidates and top-20')
     if cfg['pilot_queries'] + cfg['final_queries'] > cfg['screening_limit']:
         raise ValueError('Screening limit is smaller than requested query count')
-    candidates = snapshot.source_pool(cfg['screening_limit'], cfg['seed'])
+    # Legacy API calls without a policy replay historical campaigns; the CLI enables
+    # the current source policy explicitly and records it in configuration/checkpoints.
+    candidates = (snapshot.source_pool(cfg['screening_limit'], cfg['seed'], policy=cfg['source_policy'])
+                  if cfg.get('source_policy') else snapshot.source_pool(cfg['screening_limit'], cfg['seed']))
     cache=None
     if checkpoint:
         path=Path(checkpoint).resolve()
@@ -154,7 +157,8 @@ def prepare(snapshot, backend, output, config=None, index_identity=None, validat
             'snapshot_sha256':snapshot.identity,'config':cfg,'index_identity':index_identity,
             'frame_sha256':fingerprint(candidates),'code_sha256':{
                 p.name:sha(p) for p in (Path(__file__),Path(__file__).with_name('ai_common.py'),
-                                      Path(__file__).with_name('ai_source_pool.py'))}})
+                                      Path(__file__).with_name('ai_source_pool.py'),
+                                      Path(__file__).with_name('ai_source_policy.py'))}})
         if len(cache.records)>len(candidates):
             raise ValueError('Checkpoint exceeds screening frame')
         print(f'Screening frame ready: {len(candidates)} sources; resume {len(cache.records)}',flush=True)
@@ -398,8 +402,9 @@ def main():
                                   batch_size=options['batch_size'],timeout=options['query_timeout_seconds'])
         check = lambda: verify_role(client, snapshot.manifest, 'exact', identity)
         if args.action == 'prepare':
+            from experiments.ai_source_policy import DEFAULT_POLICY
             prepare(snapshot, backend, args.output, {'screening_limit': args.screening_limit,
-                    'backend_options':options}, identity, check, checkpoint=args.screening_checkpoint)
+                    'backend_options':options,'source_policy':DEFAULT_POLICY}, identity, check, checkpoint=args.screening_checkpoint)
         else:
             if saved['index_identity'] != identity:
                 raise ValueError('Index identity differs from frozen campaign')

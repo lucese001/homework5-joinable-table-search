@@ -1,0 +1,54 @@
+{
+  "created_at_utc": "2026-12-13T02:55:27.124387+00:00",
+  "status": "revised selection; two pilot slots pending",
+  "evaluation_id": "f955b3c0aacf2bd0647a3d90e2b1fc104bff52518060cd7afd307d95b7de618d",
+  "generation": "analisi-full-02",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "withdrawn_source_count": 2,
+  "withdrawn_sources_absent_from_active_reports_and_packets": true,
+  "prior_artifacts": "preserved outside active paths in ignored local archive",
+  "retained_query_counts": {
+    "pilot": 8,
+    "final": 50,
+    "mini": 3
+  },
+  "retained_top10_pairs": 580,
+  "target_query_counts": {
+    "pilot": 10,
+    "final": 50
+  },
+  "unfilled_query_slots": 2,
+  "mini_judgments": {
+    "pairs": 30,
+    "relevant": 13,
+    "not_relevant": 11,
+    "undetermined": 6,
+    "blind_reread_pairs": 11
+  },
+  "retained_judgments_and_rankings_unchanged": true,
+  "party_retained": true,
+  "future_source_policy": {
+    "version": "text-sources-v1",
+    "minimum_valid_records": 7,
+    "numeric_fraction_exclusive_limit": 0.5,
+    "numeric_population": "all normalized distinct values"
+  },
+  "policy_applies_retroactively": false,
+  "observations_reused": {
+    "pilot_repetitions": 40,
+    "final_repetitions": 1000,
+    "warmups_excluded": 58,
+    "errors": 0,
+    "new_searches_executed": 0
+  },
+  "offline_tests": {
+    "passed": 315,
+    "integration_deselected": 6,
+    "junit_sha256": "dde3fa0a8eccf63ebac4f068d20501362cfd0a1bd3b4a7f8a84fe4755af821c6"
+  },
+  "public_report_manifest_sha256": "ba74540714aaf6f327cdf1368ac4c422378c802f164e6a0bdc26f8a2a68f9376",
+  "evaluation_manifest_sha256": "48a755ed5d4e077dadca66448a5d95e6aca90b927564355124d805b22a9ec853",
+  "presentation_manifest_sha256": "e2d3fac54199072520db8ba6033292ebc60fc560cf7a9fb970f9464bb8364fc4",
+  "handoff_manifest_sha256": "80422772bec96534c07756cf179fe4f184d2d1c1122f66f918084c1f7f9de087",
+  "protected_paths_unchanged": true
+}

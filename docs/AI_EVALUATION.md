@@ -5,25 +5,41 @@ Protocollo approvato il **13 dicembre 2026**: 10 query pilot, 50 finali,
 espliciti. Brute Force controlla overlap e ordinamento nelle prove tecniche:
 non certifica la rilevanza semantica.
 
-[Due mini report, misure e stato](../results/evaluations/semantic-v2-20261213/README.md)
+[Due mini report, misure e stato](../results/evaluations/semantic-v2-20261213-r02/README.md)
 · [Comandi](ANALYSIS_EVALUATION.md#3-query-congelate-e-consegna).
 
-[Vista delle colonne e dei 50 giudizi](../results/benchmarks/raw/ai-chat/v2-20261213/presentation-mini/index.html):
+[Vista delle colonne e dei 30 giudizi](../results/benchmarks/raw/ai-chat/v2-20261213-r02/presentation-mini/index.html):
 colonna query affiancata alla top-10, con header, record originali delle schede,
 valutazioni e motivazioni. La vista è un file HTML locale autonomo; le colonne
 con più di 12 record validi mostrano il campione usato nel giudizio.
 
 ## Popolazione e immutabilità
 
-La campagna v1 della milestone 4 resta immutata, inclusi i 1.200 accoppiamenti
-e il top-20. La v2 ne deriva il top-10: **100 coppie pilot e 500 finali**,
-con gli stessi ID di coppia ed evidenze, nuova rubrica e nuovo `evaluation_id`.
-Il manifest registra hash del manifest v1, snapshot, indice e protocollo.
-Nessuna conversione automatica dei giudizi v1, neppure a parità di ID.
+La selezione originaria rimane soltanto nell'archivio locale ignorato da Git.
+La revisione corrente conserva **8 pilot e 50 finali**: **80 coppie pilot e
+500 finali** nel top-10. Il mini test corrente comprende **3 query e 30 coppie**.
+Due posti query restano da completare per tornare all'obiettivo 10 pilot/50 finali;
+nessuna sostituzione è stata selezionata automaticamente. Query rimaste, ranking,
+ID di coppia, evidenze e giudizi conservano gli stessi contenuti, con nuova
+identità di valutazione e manifest. Le query ritirate non entrano negli output correnti.
+
+**Nuove sorgenti:** almeno **7 record validi non header**, esclusi null e vuoti;
+il conteggio include le ripetizioni, non è la cardinalità dei distinti. Escludere
+colonne con **almeno il 50% dei distinti normalizzati numerici**, calcolato
+sulla colonna completa e non sugli esempi. Il filtro precede la scelta di una
+colonna per tabella; i costi posting continuano a usare tutte le appartenenze
+del corpus. La CLI di preparazione applica queste regole per default e le congela.
+Le chiamate API v1 senza policy restano soltanto per riprodurre gli archivi.
+
+Le sorgenti già mantenute non sono filtrate retroattivamente: **Party resta**,
+con i suoi pochi record, come richiesto. Questo non introduce eccezioni alle
+regole per le prossime selezioni. Cambia la popolazione valutata, non il motore:
+i nuovi numeri non costituiscono un miglioramento rispetto ai report ritirati.
 
 Le query provengono esclusivamente da `analisi-full-02` e dal relativo indice
-fisico verificato. Screening di 600 colonne, 445 eleggibili: almeno **20
-candidati esterni distinti e overlap positivo**, contati su posting complete.
+fisico verificato. Lo screening originario, precedente alla nuova policy,
+aveva 600 colonne e 445 eleggibili. La soglia resta almeno **20 candidati
+esterni distinti e overlap positivo**, contati su posting complete.
 Esclusa tutta la tabella sorgente; una query per tabella; provenienze separate
 fra pilot e finale. Stratificazione originale per cardinalità 1–5 / 6–20 / ≥21
 e costo posting 1–100 / 101–10.000 / ≥10.001. Nessuna selezione dipende dai giudizi.
@@ -82,12 +98,13 @@ contro attesi numerici indipendenti. La soglia corpus ≥20 non si applica alla
 fixture. Recall solo qui: tutti i rilevanti fra le 15 colonne esterne; zero
 positivi significa N/A. I non determinabili sono verificati in fixture separate.
 
-**Reale:** cinque pilot selezionate con seed 42 e rotazione fra strati,
-top-10 completo: 50 coppie. Valutatore: assistente in questa conversazione,
-autore del protocollo, senza fonti esterne. Giudizi salvati prima di associarli
-al ranking. Non è una validazione indipendente del giudice. Le 50 annotazioni
-sono riutilizzabili nel pilot solo se la rubrica resta invariata. Una modifica
-richiede nuova valutazione e nuovi giudizi, preservando gli originali.
+**Reale corrente:** tre query già valutate, top-10 completo: 30 coppie.
+Sono i giudizi rimasti dopo la revisione richiesta; nessuna nuova etichetta.
+Valutatore: assistente in questa conversazione, autore del protocollo, senza
+fonti esterne. Gli originali sono stati salvati prima dell'associazione al
+ranking. Le risposte derivate mantengono giudizi e motivazioni e registrano
+l'hash della risposta precedente. Non è una validazione indipendente del giudice.
+Una modifica della rubrica richiede nuovi giudizi, preservando gli originali.
 
 ## Metriche
 
@@ -133,25 +150,30 @@ venti finali, esecuzione seriale, cache non controllata. Errori, richieste,
 candidati, posting, tempi per fase e risorse conservati. p50 mediana; p95
 nearest rank. Errori e tempo del giudice separati dalle latenze riuscite.
 
-La v2 verifica ranking e contatori contro la campagna congelata, senza
+Le osservazioni correnti sono le ripetizioni già raccolte, filtrate sulle 58 query
+mantenute: 40 ripetizioni pilot e 1.000 finali, 58 warm-up esclusi, zero errori.
+Non sono state rieseguite ricerche. La v2 verifica ranking e contatori contro la campagna congelata, senza
 scansione Brute Force del full. Le risorse sono snapshot di processo/sistema,
 non misure campionate del picco del container Elasticsearch. L'effetto
 operativo del join è fuori da questa valutazione semantica.
 
 ## Campagna full congelata · 12 dicembre 2026
 
-Archivio originale: `results/benchmarks/raw/ai-chat/campaign-full-20261212/`.
-Il relativo `handoff-full-20261212/` usa la rubrica **v1**: conservarlo,
-**non usarlo per i nuovi giudizi**. [Report milestone 4](../results/validation/ai-milestone4-summary-20261212.json).
+La selezione e gli output precedenti sono stati rimossi dai percorsi correnti.
+Gli originali rimangono esclusivamente nell'archivio locale
+`results/benchmarks/raw/ai-chat/archive/`, senza essere usati nei riepiloghi nuovi.
+Il report della milestone 4 descrive lo screening originario, non la selezione
+corrente revisionata. Nessun raw, Parquet o indice è stato modificato.
 
-Campagna corrente: `results/benchmarks/raw/ai-chat/v2-20261213/evaluation/`.
-Consegna: `results/benchmarks/raw/ai-chat/v2-20261213/handoff/`:
+Campagna corrente: `results/benchmarks/raw/ai-chat/v2-20261213-r02/evaluation/`.
+Consegna: `results/benchmarks/raw/ai-chat/v2-20261213-r02/handoff/`:
 
 - `pilot-remaining-packets.zip`: 50 coppie pilot ancora da annotare.
-- `audit-mini-packets.zip`: 31 coppie per la rilettura cieca del mini test.
-- `final-packets.zip`: 500 coppie finali, dopo il pilot.
+- `audit-mini-packets.zip`: 11 coppie per la rilettura cieca del mini test.
+- `final-packets.zip`: 500 coppie finali, dopo il completamento del pilot.
 - `response-template.json`, `ISTRUZIONI.md` e manifest con hash.
 
 Schede, JSON originali e misure dettagliate sono locali, ignorati da Git.
 Una scheda alla volta, un JSON originale per risposta. Non inviare report,
-ranking o giudizi già assegnati al valutatore.
+ranking o giudizi già assegnati al valutatore. Le due nuove query da selezionare
+non sono comprese nei pacchetti correnti.

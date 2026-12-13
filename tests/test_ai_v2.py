@@ -18,8 +18,11 @@ def campaign(root, pilots=5):
         hits = []
         for j in range(20):
             pid = f'p-{i}-{j:02}'
-            content = {'source': {'header': 'City', 'examples': [{'text': 'Rome'}]},
-                       'candidate': {'header': 'Municipality', 'examples': [{'text': 'Rome'}]}}
+            examples = [{'text':'Rome','row_index':0,'truncated':False}]
+            content = {'source': {'header': 'City', 'examples': examples, 'column_id':f'q{i}',
+                                  'table_id':f't{i}','valid_data_cells':1},
+                       'candidate': {'header': 'Municipality', 'examples': examples, 'column_id':pid,
+                                     'table_id':'t-'+pid,'valid_data_cells':1}}
             pairs[pid] = content | {'evidence_hash': fingerprint(content)}
             hits.append({'column_id': pid, 'table_id': 't-'+pid, 'pair_id': pid, 'overlap': 1})
         queries.append({'query_id': f'{split}-{i:03}', 'split': split, 'column_id': f'q{i}',
