@@ -186,3 +186,30 @@ python -m experiments.lexical_ablation import-decisions --pool <pool> --decision
 python -m experiments.lexical_ablation score --pool <pool> --annotations <annotazioni.json> --output <nuovi-score>
 python -m experiments.lexical_ablation diagnose --pool <pool> --snapshot data/processed/lexical/analisi-full-02 --output <nuova-diagnostica>
 ```
+
+## Controllo degli header a contributo zero
+
+Esperimento `results/benchmarks/header-zero-20261213/`, eseguito con
+`experiments.header_overlap_ablation`. Gli header restano visibili al giudice;
+le coincidenze fra nomi di colonna non ricevono punteggio. Nessun nuovo giudizio
+AI: si conserva la gold e l'ideale nDCG del pool comune già congelato.
+
+Le 35 query sono ricostruite dalle celle originali delle colonne sorgenti,
+escludendo le 35 celle marcate `is_header`. I distinti risultano identici a
+quelli già usati: la pipeline corrente esclude gli header prima di costruire
+le colonne di ricerca. Il nome della colonna non è una feature del ranking.
+Le 193 coppie base con header non vuoti uguali non ricevono punti per quel
+nome. Se un testo appare anche in una vera cella dati, la sua presenza nei
+dati rimane valida: non si applica una blacklist globale delle parole degli header.
+
+Scansione completa di 2.469.387 colonne, frequenze riconciliate per tutti gli
+839 termini delle query; manifest, hash e identità dei due indici verificati.
+Ranking, overlap, somma IDF e conteggi dei candidati coincidono per 35/35 query.
+P@1=0,971429; P@5=0,965714; P@10=0,940000; MRR@10=0,985714;
+nDCG@10 con ideale comune=0,978417. Tutti i delta sono zero.
+È un controllo di esclusione già attiva, non un miglioramento o peggioramento
+del motore. Non corregge header classificati erroneamente dal raw come dati.
+
+```powershell
+python -m experiments.header_overlap_ablation --pool results/benchmarks/lexical-ablation-20261213/pool --scores results/benchmarks/lexical-ablation-20261213/scores-paired --snapshot data/processed/lexical/analisi-full-02 --output <nuovo-report>
+```

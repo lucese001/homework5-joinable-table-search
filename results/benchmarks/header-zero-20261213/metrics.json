@@ -1,0 +1,84 @@
+{
+  "experiment": "source-header-contribution-zero",
+  "queries": 35,
+  "headers_visible_to_judge": true,
+  "new_judgments": 0,
+  "judgment_policy": "fixed original qrels; no source or candidate evidence redacted",
+  "header_definition": "cells marked is_header; header/header metadata similarity has no ranking feature",
+  "matching_rule": "whole distinct data values; trim case-sensitive; header cells never contribute",
+  "source_queries_changed": 0,
+  "source_header_cells_excluded": 35,
+  "identical_rankings": 35,
+  "identical_candidate_counts": 35,
+  "baseline_pairs_with_same_nonempty_header_label": 193,
+  "header_metadata_score_contribution": 0,
+  "baseline": {
+    "1": {
+      "precision": 0.9714285714285714,
+      "success": 0.9714285714285714,
+      "mrr": 0.9714285714285714,
+      "ndcg": 0.9714285714285714
+    },
+    "5": {
+      "precision": 0.9657142857142856,
+      "success": 1.0,
+      "mrr": 0.9857142857142858,
+      "ndcg": 0.9796524158310959
+    },
+    "10": {
+      "precision": 0.94,
+      "success": 1.0,
+      "mrr": 0.9857142857142858,
+      "ndcg": 0.978416638798123
+    }
+  },
+  "header_zero": {
+    "1": {
+      "precision": 0.9714285714285714,
+      "success": 0.9714285714285714,
+      "mrr": 0.9714285714285714,
+      "ndcg": 0.9714285714285714
+    },
+    "5": {
+      "precision": 0.9657142857142856,
+      "success": 1.0,
+      "mrr": 0.9857142857142858,
+      "ndcg": 0.9796524158310959
+    },
+    "10": {
+      "precision": 0.94,
+      "success": 1.0,
+      "mrr": 0.9857142857142858,
+      "ndcg": 0.978416638798123
+    }
+  },
+  "delta": {
+    "1": {
+      "precision": 0.0,
+      "success": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "5": {
+      "precision": 0.0,
+      "success": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "10": {
+      "precision": 0.0,
+      "success": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    }
+  },
+  "ndcg_ideal": "same previously judged union pool; linear gains 2/1/0, unchanged",
+  "scan": {
+    "columns_scanned": 2469387,
+    "nonempty_columns": 2355380,
+    "query_terms": 839,
+    "all_query_df_reconciled": true,
+    "seconds": 49.375
+  },
+  "limits": "35 selected exploratory real queries; original AI judgments provisional; no corpus recall. Header classification errors in the raw are not inferred or repaired."
+}

@@ -1,0 +1,101 @@
+{
+  "kind": "source-header-overlap-ablation",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "parent_pool_sha256": "c92a74989a5a52fc99d4802f0fbf52f8b20d8e9c39c935e6b2a89ebaf7343562",
+  "parent_scores_sha256": "3b47b55e98d71b7af1eb4a6c31f78e8f1fc72ae495685329246fb41ced84a186",
+  "fixed_qrels_sha256": "5f07c102b1741726a370841303c54e5e9d36f7681f3a789738811db9f8848d1c",
+  "index_identities": {
+    "exact": {
+      "index": "mentor-lexical-analisi-full-02-exact",
+      "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+      "posting_probes": [
+        {
+          "value_excerpt": "! -attention-",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "! 0021 230",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "\"(Sittin' On) The Dock of the Bay\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"7/11\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"(Love Is Like A) Heat Wave\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "\"(Sweet Sweet Baby) Since You've Been Gone\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "Turnout",
+          "encoded_as_digest": false,
+          "df": 341216
+        },
+        {
+          "value_excerpt": "Majority",
+          "encoded_as_digest": false,
+          "df": 233152
+        }
+      ],
+      "bulk_calls": 2356,
+      "retries": 0,
+      "documents": 2355380,
+      "store_bytes": 734795204,
+      "seconds": 558.8862653999968
+    },
+    "catalog": {
+      "index": "mentor-lexical-analisi-full-02-catalog",
+      "uuid": "5G8ggZYgTGGljjFSld1KPQ",
+      "bulk_calls": 551,
+      "retries": 0,
+      "documents": 550271,
+      "store_bytes": 68936215,
+      "seconds": 96.58772659999886
+    }
+  },
+  "production_changes": false,
+  "environment": {
+    "created_at_utc": "2026-12-13T14:33:39.500471+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "resources": {
+      "logical_cpus": 16,
+      "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+      "disk_free_bytes": 638183849984,
+      "total_physical_bytes": 16279846912,
+      "available_physical_bytes": 1213493248,
+      "process_peak_working_set_bytes": 295141376,
+      "process_working_set_bytes": 281845760
+    },
+    "git_revision": "c65261acecfb8e39db4449761b552a41178fa9a6",
+    "code_sha256": {
+      "experiments\\ai_common.py": "b553ab8f07f67af28a20742c6d9b62b0a8d49a0d51869b962b425b4d82b53b9e",
+      "experiments\\ai_regrade.py": "dca46812794e8cd8e50895f0a9eafbcba532975685b6cadb2417689926d2afb4",
+      "experiments\\ai_runtime.py": "c8f00dca6ed0c94948f2728d5af4e8f9d59d3eb111ad42e2993d9223e245aef7",
+      "experiments\\ai_v2.py": "37c8a6d7fe61e9ad6f646a8eb8ded9e4b3328c143b7b9715920a39b5f9e36c9e",
+      "experiments\\ai_v2_columns.py": "6daaf8e5ad4b9b1444c1cc1672e9a338f1a1b3dc2cc2c2f7ae72b993c377e3fd",
+      "experiments\\ai_v2_metrics.py": "b3691380ec80b57fe0b13e84dd202320abf3e3ef15d7af8e991317fb029645e2",
+      "experiments\\ai_v2_report.py": "16dc03bbeda0dee43ee93142d180f221ba374916ce4857cb7767e46a6e6cde0d",
+      "experiments\\ai_v2_synthetic.py": "09be8f50f34365ba74931836b1a088d24ebc58bae4dffaca64fd8cdecb3c0eac"
+    }
+  },
+  "files": {
+    "metrics.json": "5bb2a2ca85607dc70a010d24188a02ee99448cdc0df935e6c50ffcadcbf2f88f",
+    "per-query.json": "13f45f273bf3f7971dd0e6198ba5b5c1d16c392c8afe83abdc444789bdaf923d",
+    "report.md": "2dac080086dd3c6ba3113b4a33ebf6b8ba3b2b0ccf597dcccad11e0a92a5d04c",
+    "source-header-audit.json": "a08ef7b747130903ef97afb51978a04bdffe3c11e381fc883e53720886fcaf05"
+  }
+}

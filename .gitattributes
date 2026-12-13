@@ -12,5 +12,6 @@ results/evaluations/**/*.svg -whitespace
 # Frozen experiment hashes must survive Windows checkouts byte-for-byte.
 results/benchmarks/synthetic-rich-*/** -text
 results/benchmarks/lexical-ablation-*/** -text
+results/benchmarks/header-zero-*/** -text
 experiments/queries/ablation-primary-*.json -text
 results/presentations/** -text

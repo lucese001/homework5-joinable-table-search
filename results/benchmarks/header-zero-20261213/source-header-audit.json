@@ -1,0 +1,525 @@
+[
+  {
+    "query_id": "pilot-002",
+    "column_id": "mentor:5a70e0a5c868a712fd7a63ce:0",
+    "source_header_visible_to_judge": "Party",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Party"
+    ],
+    "original_distinct": 2,
+    "data_only_distinct": 2,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "0a3c44832e880bd2b436dfe9d29ff464dfd1af5435b4f0b84f5ece45e06333d9"
+  },
+  {
+    "query_id": "pilot-003",
+    "column_id": "mentor:5a708ac1c868a712fd72ac0d:4",
+    "source_header_visible_to_judge": null,
+    "header_cells_excluded": 0,
+    "header_texts": [],
+    "original_distinct": 4,
+    "data_only_distinct": 4,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "58b9d221d0aa483eb92d56ce52c6584e488315de85aae6919429b677434eed85"
+  },
+  {
+    "query_id": "pilot-004",
+    "column_id": "mentor:5a70bad3c868a712fd771db9:1",
+    "source_header_visible_to_judge": "Name of mill and grid reference",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Name of mill and grid reference"
+    ],
+    "original_distinct": 40,
+    "data_only_distinct": 40,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "570af014f1a56b79e188d54fa2dcde48770925a0b411693adce8086eb8122630"
+  },
+  {
+    "query_id": "replace-004",
+    "column_id": "mentor:5a70b1c1c868a712fd766c53:0",
+    "source_header_visible_to_judge": "Venue",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Venue"
+    ],
+    "original_distinct": 19,
+    "data_only_distinct": 19,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "fa8f470112f30ffdb739386f9af6bbb2e235e4ef852c4c8400b67a9e1bf19e24"
+  },
+  {
+    "query_id": "text-002",
+    "column_id": "mentor:5a70d68cc868a712fd798f69:1",
+    "source_header_visible_to_judge": "National party",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "National party"
+    ],
+    "original_distinct": 7,
+    "data_only_distinct": 7,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "7572044f5f5bbd1fbcb5d407b272ef8c3c2ab6de95d98780ea752a012e014370"
+  },
+  {
+    "query_id": "text-003",
+    "column_id": "mentor:5a709ddfc868a712fd7484e4:1",
+    "source_header_visible_to_judge": "Country",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Country"
+    ],
+    "original_distinct": 51,
+    "data_only_distinct": 51,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "f523b43d9043e6b5a452b79f149e93875b6195cf095a63896e733c7e24bfc617"
+  },
+  {
+    "query_id": "text-004",
+    "column_id": "mentor:5a709a83c868a712fd7435e0:2",
+    "source_header_visible_to_judge": "Award",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Award"
+    ],
+    "original_distinct": 15,
+    "data_only_distinct": 15,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "dd64d48bdd58aa02897a4d075cc32a93d86fb27478bb21306201ea1da9b2f97f"
+  },
+  {
+    "query_id": "text-005",
+    "column_id": "mentor:5a70a849c868a712fd75869f:2",
+    "source_header_visible_to_judge": "Director",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Director"
+    ],
+    "original_distinct": 8,
+    "data_only_distinct": 8,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "ee0356c37438c4e4ede03a2578f079900222e540983133943789471888e4842a"
+  },
+  {
+    "query_id": "text-006",
+    "column_id": "mentor:5a708e1fc868a712fd72e3b8:1",
+    "source_header_visible_to_judge": "City of license",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "City of license"
+    ],
+    "original_distinct": 10,
+    "data_only_distinct": 10,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "13d6f26b929b9600cf91e5739d9d1c0a2af4e6d5b7d312efdc86a2939e2e489b"
+  },
+  {
+    "query_id": "text-007",
+    "column_id": "mentor:5a70d410c868a712fd7953f1:2",
+    "source_header_visible_to_judge": "Winner",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Winner"
+    ],
+    "original_distinct": 199,
+    "data_only_distinct": 199,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "98f77fc59b1923bc0d79b5ad1abc481984fc2656f6915e08f2e4222edfb8dd10"
+  },
+  {
+    "query_id": "text-008",
+    "column_id": "mentor:5a70dbe9c868a712fd79f134:1",
+    "source_header_visible_to_judge": "Venue",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Venue"
+    ],
+    "original_distinct": 7,
+    "data_only_distinct": 7,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "515c65e1a35c89204e7363fcae9b49de348cbd0aab0a9a79dfd52dcc72b5ac70"
+  },
+  {
+    "query_id": "text-009",
+    "column_id": "mentor:5a70e8dfc868a712fd7b2fb0:1",
+    "source_header_visible_to_judge": "Team",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Team"
+    ],
+    "original_distinct": 24,
+    "data_only_distinct": 24,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "43277abaf3273842669dc99066da1d4fa925a824d0e1776aa9f004ab3ded327e"
+  },
+  {
+    "query_id": "text-010",
+    "column_id": "mentor:5a70c854c868a712fd783ebb:1",
+    "source_header_visible_to_judge": "Event | Event",
+    "header_cells_excluded": 2,
+    "header_texts": [
+      "Event"
+    ],
+    "original_distinct": 7,
+    "data_only_distinct": 7,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "53cf5d597cad47c3bf93ad36ae9c41c650fd7b5363f747c3cdded7358be93da4"
+  },
+  {
+    "query_id": "text-011",
+    "column_id": "mentor:5a70ce62c868a712fd78e387:0",
+    "source_header_visible_to_judge": "Name",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Name"
+    ],
+    "original_distinct": 25,
+    "data_only_distinct": 25,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "2982386b33d02adfdc1fc3438ba936f2aff7829781dba1965e048c1068b34d20"
+  },
+  {
+    "query_id": "text-012",
+    "column_id": "mentor:5a708a8ec868a712fd72a8ba:1",
+    "source_header_visible_to_judge": "Director",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Director"
+    ],
+    "original_distinct": 9,
+    "data_only_distinct": 9,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "75132acdc23c53c02a0b7a0d3fbd04f183304ce6ff32e1b60bdc509ef04bc9de"
+  },
+  {
+    "query_id": "text-013",
+    "column_id": "mentor:5a70e0b9c868a712fd7a65f3:0",
+    "source_header_visible_to_judge": "Team",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Team"
+    ],
+    "original_distinct": 10,
+    "data_only_distinct": 10,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "6f4c4f80daa9e5918e1b6922ca7390a944dd4fa4c5d9d908f5594a9e82f5112f"
+  },
+  {
+    "query_id": "text-014",
+    "column_id": "mentor:5a70d75cc868a712fd79a4e6:1",
+    "source_header_visible_to_judge": "City",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "City"
+    ],
+    "original_distinct": 16,
+    "data_only_distinct": 16,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "823ddbfa4ec80da32075a70eb6214cd4021af0f7c75e068ffb6765c94e5f96a8"
+  },
+  {
+    "query_id": "text-015",
+    "column_id": "mentor:5a70b202c868a712fd7672d4:0",
+    "source_header_visible_to_judge": "Name",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Name"
+    ],
+    "original_distinct": 10,
+    "data_only_distinct": 10,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "2cadcb2830e55ec3742827c36e096bcbd7168f4b07e5f6ee44f469e0423b2441"
+  },
+  {
+    "query_id": "text-016",
+    "column_id": "mentor:5a70e22ac868a712fd7a892b:0",
+    "source_header_visible_to_judge": "Name",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Name"
+    ],
+    "original_distinct": 35,
+    "data_only_distinct": 35,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "facaf8410e7aa0d837917f48a0ad44ba64fa878f813298107c6d1a65a122efcc"
+  },
+  {
+    "query_id": "replace-020",
+    "column_id": "mentor:5a70bda3c868a712fd7757eb:0",
+    "source_header_visible_to_judge": "Player",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Player"
+    ],
+    "original_distinct": 10,
+    "data_only_distinct": 10,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "44cb82919dac1655009a5e5193467e64798ce6afa6d2328ebec5a8677bf16ddc"
+  },
+  {
+    "query_id": "text-018",
+    "column_id": "mentor:5a708cd4c868a712fd72cb18:0",
+    "source_header_visible_to_judge": "Name",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Name"
+    ],
+    "original_distinct": 48,
+    "data_only_distinct": 48,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "77f1cb5fbffc73546b3b990391dad48fc7a625786c66b1510e05429a4610600c"
+  },
+  {
+    "query_id": "text-019",
+    "column_id": "mentor:5a7099c9c868a712fd741ff1:1",
+    "source_header_visible_to_judge": "Affiliation",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Affiliation"
+    ],
+    "original_distinct": 15,
+    "data_only_distinct": 15,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "2524f3d5fd7426eba6d7fb6f3cafb5a4f692fc04e09df266f42b704d98d6121c"
+  },
+  {
+    "query_id": "text-020",
+    "column_id": "mentor:5a70b0d9c868a712fd76580f:1",
+    "source_header_visible_to_judge": "Director",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Director"
+    ],
+    "original_distinct": 21,
+    "data_only_distinct": 21,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "b852c90a6f9f163693c8f26a2db68dadc96eab380541d1205729f0b39713a2ec"
+  },
+  {
+    "query_id": "text-021",
+    "column_id": "mentor:5a70a347c868a712fd7517f3:1",
+    "source_header_visible_to_judge": "Genre",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Genre"
+    ],
+    "original_distinct": 12,
+    "data_only_distinct": 12,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "9e04116006229029cf52970fb1eb3ae269db076ca23b94628e016b22e0d18dc6"
+  },
+  {
+    "query_id": "text-022",
+    "column_id": "mentor:5a70afd4c868a712fd7641b9:0",
+    "source_header_visible_to_judge": "County",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "County"
+    ],
+    "original_distinct": 58,
+    "data_only_distinct": 58,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "035ec7dcf65130c4883a1e2eb187983048c21b91e44a84a2dba8033610f8117b"
+  },
+  {
+    "query_id": "replace-026",
+    "column_id": "mentor:5a70948ac868a712fd73797b:0",
+    "source_header_visible_to_judge": "Country",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Country"
+    ],
+    "original_distinct": 35,
+    "data_only_distinct": 35,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "43eb7950f1d2def879ab803d5a45bcced6993bf2ec415fb4b3587aa8d52c6954"
+  },
+  {
+    "query_id": "text-024",
+    "column_id": "mentor:5a70c35dc868a712fd77d703:1",
+    "source_header_visible_to_judge": "Host city",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Host city"
+    ],
+    "original_distinct": 23,
+    "data_only_distinct": 23,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "247414eb6ebbbb9fc3dff9a912ef0b0be37b4204ba31f001bb1193151a368a5e"
+  },
+  {
+    "query_id": "text-025",
+    "column_id": "mentor:5a70cbb0c868a712fd789043:0",
+    "source_header_visible_to_judge": "Athlete",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Athlete"
+    ],
+    "original_distinct": 10,
+    "data_only_distinct": 10,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "53f6c52bb054f63e4bf73a8c67634e249c21a6de94efa863a5de84b29320e5cf"
+  },
+  {
+    "query_id": "text-026",
+    "column_id": "mentor:5a70d561c868a712fd797579:1",
+    "source_header_visible_to_judge": "Home city",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Home city"
+    ],
+    "original_distinct": 8,
+    "data_only_distinct": 8,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "65451ebccaf99f7f768996e69a14f4dd6935c00f2f0fcc30364476686aad7b42"
+  },
+  {
+    "query_id": "text-027",
+    "column_id": "mentor:5a70c187c868a712fd77af31:1",
+    "source_header_visible_to_judge": "Directed by",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Directed by"
+    ],
+    "original_distinct": 11,
+    "data_only_distinct": 11,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "d14f42c99da4d41b730ccdf895d5708e8bd4927941cf635ea9312ab429577946"
+  },
+  {
+    "query_id": "extra-031",
+    "column_id": "mentor:5a70c21cc868a712fd77bbe9:0",
+    "source_header_visible_to_judge": "Driver",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Driver"
+    ],
+    "original_distinct": 46,
+    "data_only_distinct": 46,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "e2d13add264ded6d184a08e53ae5d839cd38f90fd5e8a3e33fa48d37d5ef0dfb"
+  },
+  {
+    "query_id": "extra-032",
+    "column_id": "mentor:5a70c29fc868a712fd77c994:1",
+    "source_header_visible_to_judge": "Champions",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Champions"
+    ],
+    "original_distinct": 6,
+    "data_only_distinct": 6,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "353837dfd3332bac50db24f55f9464266ba6ba339fdc93252a37f22e0695890f"
+  },
+  {
+    "query_id": "extra-033",
+    "column_id": "mentor:5a708dbcc868a712fd72dbe8:0",
+    "source_header_visible_to_judge": "Ceremony",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Ceremony"
+    ],
+    "original_distinct": 6,
+    "data_only_distinct": 6,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "1a238e81f49404f820c410436ac6c0c43f810ad2357b2aa50d0c32d7e5849f98"
+  },
+  {
+    "query_id": "extra-034",
+    "column_id": "mentor:5a70a681c868a712fd756464:1",
+    "source_header_visible_to_judge": "Winning School",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Winning School"
+    ],
+    "original_distinct": 30,
+    "data_only_distinct": 30,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "317f1c12c68c458fbef36ff744dce9e64d2574cc9efbcf0f8588dd5a8f8605f9"
+  },
+  {
+    "query_id": "extra-035",
+    "column_id": "mentor:5a70c086c868a712fd779833:1",
+    "source_header_visible_to_judge": "Represented City",
+    "header_cells_excluded": 1,
+    "header_texts": [
+      "Represented City"
+    ],
+    "original_distinct": 21,
+    "data_only_distinct": 21,
+    "query_values_changed": false,
+    "removed_values": [],
+    "data_values_also_used_in_header_cells": [],
+    "source_values_sha256": "b136332affb77515db2976cdcb376e62140b8ab52b75f5553071207eca62061e"
+  }
+]

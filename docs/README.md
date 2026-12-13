@@ -9,6 +9,8 @@ La [diagnostica operativa](../results/benchmarks/lexical-ablation-20261213/opera
 separa copertura e moltiplicazione delle righe dalla rilevanza semantica.
 [PowerPoint dei risultati, 12 slide](../results/presentations/dataset-evaluation-20261213/dataset-evaluation.pptx)
 con [note e fonti](../results/presentations/dataset-evaluation-20261213/speaker-notes.md).
+[Controllo header a contributo zero](../results/benchmarks/header-zero-20261213/report.md):
+header visibili al giudice, esclusi dall'overlap; 35 ranking invariati.
 
 - [Analisi del dataset: 20 grafici e aggregati](../results/analysis/analisi-full-02-20261211-r03/index.html).
 - [Metriche e colonne delle 35 query](../results/benchmarks/raw/ai-chat/query5-regraded-35-20261213/presentation/index.html#metriche).
