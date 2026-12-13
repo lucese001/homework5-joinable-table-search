@@ -1,5 +1,8 @@
 # Valutazione corrente: ripartenza per la prossima chat
 
+Ultimo campione: [10 colonne casuali, candidati e giudizi](../results/benchmarks/random-queries-20261213/scores/report.md)
+([metriche JSON](../results/benchmarks/random-queries-20261213/scores/metrics.json)).
+
 Ultima ablation: [colonna sorgente incompleta](../results/benchmarks/incomplete-source-20261213/scores/report.md)
 ([metriche JSON](../results/benchmarks/incomplete-source-20261213/scores/metrics.json),
 [dettaglio delle 385 ricerche](../results/benchmarks/incomplete-source-20261213/scores/per-run.json)).
@@ -246,3 +249,68 @@ python -m experiments.incomplete_source score --pool results/benchmarks/incomple
 
 L'importazione richiede l'hash identico del pacchetto di evidenze: se cambia,
 le decisioni devono essere nuovamente verificate, non riassociate per posizione.
+
+## Dieci colonne casuali complete
+
+Sorteggio uniforme senza rimpiazzo fra le **2.355.380 colonne non vuote**,
+con `random.Random(42).sample` sulle posizioni nell'ordine fisico del Parquet
+congelato. Nessun filtro sul tipo, sull'header, sulla cardinalità o sul numero
+di candidati; nessuna sostituzione dopo aver osservato i risultati. La popolazione
+è di colonne, non di tabelle: le tabelle larghe hanno più unità campionabili.
+Le sorgenti sono complete; questa prova cambia le query, non il motore o la
+percentuale di valori osservati. Non è un confronto appaiato con le precedenti 35.
+
+Ranking corrente, frequenze globali e intera tabella sorgente esclusa. Una
+scansione streaming completa riconcilia tutti i **69 df** con lo snapshot.
+Le 10 ricerche restituiscono **91 coppie**, tutte giudicate da schede senza
+rango o score: 64 rilevanti, 16 non rilevanti, 11 non determinabili. Giudizi AI
+primari nella stessa conversazione; nessun audit indipendente completato.
+
+| P@1 | P@5 | P@10 | Success@10 | MRR@10 | nDCG@10 locale |
+|---:|---:|---:|---:|---:|---:|
+| 0,80 | 0,72 | 0,64 | 0,80 | 0,80 | 0,8984 |
+
+La query hockey restituisce un solo candidato, rilevante: P@10 è **0,10**,
+non 1. Rimane nella macro media con denominatore 10. Gli 11 non determinabili
+non sono giudizi mancanti: valgono zero per precisione e MRR, uno per nDCG.
+In questo campione l'IDCG riordina soltanto la top-10 della singola query;
+non è l'ideale del corpus né quello del pool ampliato della precedente ablation.
+Per la query `random-09`, tutta non determinabile, nDCG=1 mentre P@10=0;
+anche la top-10 con un solo risultato rilevante ha nDCG=1. Questi esempi
+mostrano perché l'nDCG locale va letto insieme a precisione e completezza.
+
+La rubrica resta quella esistente, con compatibilità dopo disambiguazione
+o completamento. Le due colonne Year ottengono P@10=1 come chiave temporale
+alla granularità anno, anche se musica, baseball e freccette non identificano
+lo stesso evento. È un limite interpretativo della rubrica permissiva, non
+una prova di utilità per il bisogno informativo della specifica pagina.
+Cambiare questa convenzione richiederebbe concordare e rivalutare il metodo.
+
+Altri casi osservati:
+
+- `random-07`, posizioni US R&B: P@10=0. I numeri coincidono con uscite stradali,
+  altre graduatorie o classifiche musicali diverse; non sono una chiave condivisa.
+- `random-04/05`, candidati elettorali: alcune corrispondenze vengono soltanto
+  da `Total votes`, `Invalid or blank votes` e `Democratic hold`, giudicate
+  non rilevanti quando non supportano anche persone compatibili.
+- `random-08`, partiti malesi: il partito BN sostiene il giudizio positivo,
+  ma otto dei nove valori distinti condivisi sono riepiloghi o residui HTML.
+  L'overlap elevato non misura la pulizia delle chiavi né garantisce un join utile.
+- `random-09`, etichette Final 9/Final 10 senza header: non determinabili senza
+  programma, stagione o episodio; tutte le top-10 provengono dalla stessa altra
+  pagina, in tabelle distinte. L'esclusione della tabella non esclude la pagina.
+
+Dieci colonne sono un campione piccolo: non si dichiara una prestazione
+rappresentativa del corpus. Nessuna recall reale o latenza per query è misurata.
+Codice: `experiments/random_queries.py`; query e valori completi in
+`results/benchmarks/random-queries-20261213/pool/queries.json`, evidenze e
+provenienza in `pairs.json`, motivazioni e metriche nei file `scores/`.
+
+```powershell
+python -m experiments.random_queries prepare --snapshot data/processed/lexical/analisi-full-02 --output results/benchmarks/random-queries-nuovo/pool --size 10 --seed 42
+python -m experiments.random_queries import-decisions --pool results/benchmarks/random-queries-nuovo/pool --decisions experiments/queries/random-queries-primary-20261213.json --output results/benchmarks/random-queries-nuovo/annotations.json
+python -m experiments.random_queries score --pool results/benchmarks/random-queries-nuovo/pool --annotations results/benchmarks/random-queries-nuovo/annotations.json --output results/benchmarks/random-queries-nuovo/scores
+```
+
+Le decisioni possono essere reimportate soltanto se l'hash del pacchetto resta
+identico. Usare nuove destinazioni; nessun bundle precedente viene sovrascritto.

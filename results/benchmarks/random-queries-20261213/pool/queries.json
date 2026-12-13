@@ -1,0 +1,841 @@
+[
+  {
+    "table_id": "5a709d8ec868a712fd747d53",
+    "column_id": "mentor:5a709d8ec868a712fd747d53:2",
+    "values": [
+      "\"Dancing Lasha Tumbai\"",
+      "\"Molitva\"",
+      "\"Unsubstantial Blues\""
+    ],
+    "sampled_nonempty_position": 466956,
+    "query_id": "random-01",
+    "article_group": "article:eurovision song contest 2007",
+    "hits": [
+      {
+        "column_id": "mentor:5a7096c0c868a712fd73d708:3",
+        "table_id": "5a7096c0c868a712fd73d708",
+        "overlap": 1,
+        "information": 13.573600342558652,
+        "pair_id": "75f381454c409e25980ec6249b2746a0"
+      },
+      {
+        "column_id": "mentor:5a70d7e5c868a712fd79b26c:3",
+        "table_id": "5a70d7e5c868a712fd79b26c",
+        "overlap": 1,
+        "information": 13.573600342558652,
+        "pair_id": "929b903f391a8008c12f75df13ee2eab"
+      },
+      {
+        "column_id": "mentor:5a7096bbc868a712fd73d65c:3",
+        "table_id": "5a7096bbc868a712fd73d65c",
+        "overlap": 1,
+        "information": 13.062774718792662,
+        "pair_id": "63ae56dd91d3d4269fa914ce7ab061b4"
+      },
+      {
+        "column_id": "mentor:5a709d8ec868a712fd747d51:3",
+        "table_id": "5a709d8ec868a712fd747d51",
+        "overlap": 1,
+        "information": 13.062774718792662,
+        "pair_id": "013fcb55ef88262e8db192c91bccb9ab"
+      },
+      {
+        "column_id": "mentor:5a709d8ec868a712fd747d52:3",
+        "table_id": "5a709d8ec868a712fd747d52",
+        "overlap": 1,
+        "information": 13.062774718792662,
+        "pair_id": "3f4d8e10effc710083177a66648371b2"
+      },
+      {
+        "column_id": "mentor:5a70ba6cc868a712fd7713df:2",
+        "table_id": "5a70ba6cc868a712fd7713df",
+        "overlap": 1,
+        "information": 13.062774718792662,
+        "pair_id": "dfbee09ce70c90093de16ff8e77b0fcc"
+      },
+      {
+        "column_id": "mentor:5a709d15c868a712fd7474c7:2",
+        "table_id": "5a709d15c868a712fd7474c7",
+        "overlap": 1,
+        "information": 12.880453161998707,
+        "pair_id": "8e723c5adadcbe4d424f67875ad25987"
+      },
+      {
+        "column_id": "mentor:5a709d15c868a712fd7474c8:1",
+        "table_id": "5a709d15c868a712fd7474c8",
+        "overlap": 1,
+        "information": 12.880453161998707,
+        "pair_id": "fcf85edd0b0d297c63ff5ff03e739b17"
+      },
+      {
+        "column_id": "mentor:5a709d8ec868a712fd747d54:1",
+        "table_id": "5a709d8ec868a712fd747d54",
+        "overlap": 1,
+        "information": 12.880453161998707,
+        "pair_id": "1e85695b942c98272533fbc02f1e8479"
+      },
+      {
+        "column_id": "mentor:5a70b394c868a712fd7696e0:1",
+        "table_id": "5a70b394c868a712fd7696e0",
+        "overlap": 1,
+        "information": 12.880453161998707,
+        "pair_id": "94033617f080e5299332ea6d1746008e"
+      }
+    ],
+    "candidate_count": 11,
+    "expected_logical_postings": 14
+  },
+  {
+    "table_id": "5a709067c868a712fd731265",
+    "column_id": "mentor:5a709067c868a712fd731265:0",
+    "values": [
+      "2002",
+      "2003",
+      "2004",
+      "2007"
+    ],
+    "sampled_nonempty_position": 104902,
+    "query_id": "random-02",
+    "article_group": "article:meg white",
+    "hits": [
+      {
+        "column_id": "mentor:5a708a7bc868a712fd72a766:0",
+        "table_id": "5a708a7bc868a712fd72a766",
+        "overlap": 4,
+        "information": 21.960816076647887,
+        "pair_id": "22ac7eb4534045bf191c4857e206f4ff"
+      },
+      {
+        "column_id": "mentor:5a708a7bc868a712fd72a767:0",
+        "table_id": "5a708a7bc868a712fd72a767",
+        "overlap": 4,
+        "information": 21.960816076647887,
+        "pair_id": "57c303dc06d827592613c84eb6eaf041"
+      },
+      {
+        "column_id": "mentor:5a708a7cc868a712fd72a768:0",
+        "table_id": "5a708a7cc868a712fd72a768",
+        "overlap": 4,
+        "information": 21.960816076647887,
+        "pair_id": "f7d57351cdd0aa49b74f5fc2431bf696"
+      },
+      {
+        "column_id": "mentor:5a708a7cc868a712fd72a76a:0",
+        "table_id": "5a708a7cc868a712fd72a76a",
+        "overlap": 4,
+        "information": 21.960816076647887,
+        "pair_id": "39e6d97673307401cbe48525e8411fc0"
+      },
+      {
+        "column_id": "mentor:5a708a7cc868a712fd72a76b:0",
+        "table_id": "5a708a7cc868a712fd72a76b",
+        "overlap": 4,
+        "information": 21.960816076647887,
+        "pair_id": "60bd3fcaf43c85f6eac01b4de07010b2"
+      },
+      {
+        "column_id": "mentor:5a708a7cc868a712fd72a76c:0",
+        "table_id": "5a708a7cc868a712fd72a76c",
+        "overlap": 4,
+        "information": 21.960816076647887,
+        "pair_id": "b95e5c629e4fa06605faaf6d0c15ed7d"
+      },
+      {
+        "column_id": "mentor:5a708a7cc868a712fd72a76f:0",
+        "table_id": "5a708a7cc868a712fd72a76f",
+        "overlap": 4,
+        "information": 21.960816076647887,
+        "pair_id": "ba62331104ddb7240b219d9740044611"
+      },
+      {
+        "column_id": "mentor:5a708a7ec868a712fd72a79a:0",
+        "table_id": "5a708a7ec868a712fd72a79a",
+        "overlap": 4,
+        "information": 21.960816076647887,
+        "pair_id": "3c7c43e29b97b7f5225bbbf713cbf74c"
+      },
+      {
+        "column_id": "mentor:5a708a81c868a712fd72a7d9:0",
+        "table_id": "5a708a81c868a712fd72a7d9",
+        "overlap": 4,
+        "information": 21.960816076647887,
+        "pair_id": "2afa86ea4710d07d44dce7bdb0b5b86c"
+      },
+      {
+        "column_id": "mentor:5a708a81c868a712fd72a7e0:0",
+        "table_id": "5a708a81c868a712fd72a7e0",
+        "overlap": 4,
+        "information": 21.960816076647887,
+        "pair_id": "6a495ef8dd6bc2e31e53b734b9b39524"
+      }
+    ],
+    "candidate_count": 17290,
+    "expected_logical_postings": 39121
+  },
+  {
+    "table_id": "5a70ba25c868a712fd770ea7",
+    "column_id": "mentor:5a70ba25c868a712fd770ea7:2",
+    "values": [
+      "Cuddington",
+      "Dinton (with Ford and Upton)",
+      "Great Hampden",
+      "Great Kimble",
+      "Haddenham",
+      "Hartwell",
+      "Little Hampden",
+      "Little Kimble",
+      "Stone"
+    ],
+    "sampled_nonempty_position": 1153556,
+    "query_id": "random-03",
+    "article_group": "article:aylesbury hundred",
+    "hits": [
+      {
+        "column_id": "mentor:5a70b537c868a712fd76b82b:0",
+        "table_id": "5a70b537c868a712fd76b82b",
+        "overlap": 4,
+        "information": 47.224527241776045,
+        "pair_id": "320213d599b17afb474e69d6a166ca20"
+      },
+      {
+        "column_id": "mentor:5a708f7dc868a712fd72fe48:0",
+        "table_id": "5a708f7dc868a712fd72fe48",
+        "overlap": 2,
+        "information": 26.571836540213745,
+        "pair_id": "eeb47e9195876cd2bd913f91214f81b3"
+      },
+      {
+        "column_id": "mentor:5a70aa03c868a712fd75b11c:0",
+        "table_id": "5a70aa03c868a712fd75b11c",
+        "overlap": 2,
+        "information": 26.571836540213745,
+        "pair_id": "3afaddc5a6cc1f12ba195c046e9585e8"
+      },
+      {
+        "column_id": "mentor:5a708f7dc868a712fd72fe49:0",
+        "table_id": "5a708f7dc868a712fd72fe49",
+        "overlap": 2,
+        "information": 24.50814335550205,
+        "pair_id": "b1aecf85c2a8bed7f754fb28852d6cc9"
+      },
+      {
+        "column_id": "mentor:5a70aa2bc868a712fd75b3d9:0",
+        "table_id": "5a70aa2bc868a712fd75b3d9",
+        "overlap": 1,
+        "information": 13.979065450666818,
+        "pair_id": "e54f3c5a965bc392ace122c2e67b3b39"
+      },
+      {
+        "column_id": "mentor:5a70973ec868a712fd73e35e:0",
+        "table_id": "5a70973ec868a712fd73e35e",
+        "overlap": 1,
+        "information": 13.573600342558652,
+        "pair_id": "7bc42fab8e3f6671cfcc96ae4b37932f"
+      },
+      {
+        "column_id": "mentor:5a70aa2bc868a712fd75b3db:0",
+        "table_id": "5a70aa2bc868a712fd75b3db",
+        "overlap": 1,
+        "information": 13.573600342558652,
+        "pair_id": "e044c43742e308b9233a6be0dfa5a008"
+      },
+      {
+        "column_id": "mentor:5a7097d5c868a712fd73f413:2",
+        "table_id": "5a7097d5c868a712fd73f413",
+        "overlap": 1,
+        "information": 13.285918270106873,
+        "pair_id": "046f3ab1bf3e1311be61b00901354907"
+      },
+      {
+        "column_id": "mentor:5a70ac08c868a712fd75e044:1",
+        "table_id": "5a70ac08c868a712fd75e044",
+        "overlap": 1,
+        "information": 13.285918270106873,
+        "pair_id": "12593535c5815fd0861cb9acc2c9b9b1"
+      },
+      {
+        "column_id": "mentor:5a708f7dc868a712fd72fe45:0",
+        "table_id": "5a708f7dc868a712fd72fe45",
+        "overlap": 1,
+        "information": 12.880453161998707,
+        "pair_id": "5d925cfbce4efbbadda82b96ca7a7c77"
+      }
+    ],
+    "candidate_count": 156,
+    "expected_logical_postings": 171
+  },
+  {
+    "table_id": "5a70b395c868a712fd769716",
+    "column_id": "mentor:5a70b395c868a712fd769716:1",
+    "values": [
+      "Democratic hold",
+      "Invalid or blank votes",
+      "Jonathan Leonard",
+      "Kevin C. Murphy",
+      "Kevin Murray",
+      "Tamara Taleebah",
+      "Total votes"
+    ],
+    "sampled_nonempty_position": 1027150,
+    "query_id": "random-04",
+    "article_group": "article:california state assembly election, 1994",
+    "hits": [
+      {
+        "column_id": "mentor:5a70afe3c868a712fd76432d:1",
+        "table_id": "5a70afe3c868a712fd76432d",
+        "overlap": 4,
+        "information": 28.166604663459744,
+        "pair_id": "0314f7b55804b186f0c6e86504a6d57b"
+      },
+      {
+        "column_id": "mentor:5a70afe8c868a712fd7643c8:1",
+        "table_id": "5a70afe8c868a712fd7643c8",
+        "overlap": 4,
+        "information": 28.166604663459744,
+        "pair_id": "a5271f0d2373d3112b77d6291eb5972c"
+      },
+      {
+        "column_id": "mentor:5a70b380c868a712fd769492:1",
+        "table_id": "5a70b380c868a712fd769492",
+        "overlap": 4,
+        "information": 28.166604663459744,
+        "pair_id": "725fc021ef7191ad9893d765572cfc2a"
+      },
+      {
+        "column_id": "mentor:5a70b381c868a712fd769501:1",
+        "table_id": "5a70b381c868a712fd769501",
+        "overlap": 4,
+        "information": 28.166604663459744,
+        "pair_id": "5916b51c4baf7629dc2b70ec574856a9"
+      },
+      {
+        "column_id": "mentor:5a70b396c868a712fd769772:1",
+        "table_id": "5a70b396c868a712fd769772",
+        "overlap": 4,
+        "information": 28.166604663459744,
+        "pair_id": "c50546b3bf14fb5247c4ee1fa291dbb1"
+      },
+      {
+        "column_id": "mentor:5a70b396c868a712fd769773:1",
+        "table_id": "5a70b396c868a712fd769773",
+        "overlap": 4,
+        "information": 28.166604663459744,
+        "pair_id": "82fb2c369f7d5d3946dabbc0bce036a9"
+      },
+      {
+        "column_id": "mentor:5a70b394c868a712fd7696d3:1",
+        "table_id": "5a70b394c868a712fd7696d3",
+        "overlap": 4,
+        "information": 27.41283286108336,
+        "pair_id": "de14f9d567682836eef60ff1031d949c"
+      },
+      {
+        "column_id": "mentor:5a708d34c868a712fd72d1e1:0",
+        "table_id": "5a708d34c868a712fd72d1e1",
+        "overlap": 3,
+        "information": 15.573833573912813,
+        "pair_id": "6e17587bda7a6f71d1db9ca74c1e6286"
+      },
+      {
+        "column_id": "mentor:5a708d34c868a712fd72d1e1:1",
+        "table_id": "5a708d34c868a712fd72d1e1",
+        "overlap": 3,
+        "information": 15.573833573912813,
+        "pair_id": "3ececfc497232ac82f1cb29f1e9bd985"
+      },
+      {
+        "column_id": "mentor:5a708e21c868a712fd72e3ed:0",
+        "table_id": "5a708e21c868a712fd72e3ed",
+        "overlap": 3,
+        "information": 15.573833573912813,
+        "pair_id": "8e9b258bc8762d3809239fe736062630"
+      }
+    ],
+    "candidate_count": 40297,
+    "expected_logical_postings": 53522
+  },
+  {
+    "table_id": "5a70afe8c868a712fd7643c1",
+    "column_id": "mentor:5a70afe8c868a712fd7643c1:1",
+    "values": [
+      "Bob Hertzberg (incumbent)",
+      "Democratic hold",
+      "Invalid or blank votes",
+      "Kelley L. Ross",
+      "Kyle Hammans",
+      "Total votes"
+    ],
+    "sampled_nonempty_position": 936213,
+    "query_id": "random-05",
+    "article_group": "article:california state assembly election, 2000",
+    "hits": [
+      {
+        "column_id": "mentor:5a70b380c868a712fd76948b:1",
+        "table_id": "5a70b380c868a712fd76948b",
+        "overlap": 5,
+        "information": 42.02788707847017,
+        "pair_id": "6bba31ec55b16078cc54b968177f7b93"
+      },
+      {
+        "column_id": "mentor:5a70ac2ec868a712fd75e4ae:1",
+        "table_id": "5a70ac2ec868a712fd75e4ae",
+        "overlap": 4,
+        "information": 28.048821627803356,
+        "pair_id": "22b4d6beac68316fe9b5947758ce6cbc"
+      },
+      {
+        "column_id": "mentor:5a70b381c868a712fd7694fa:1",
+        "table_id": "5a70b381c868a712fd7694fa",
+        "overlap": 4,
+        "information": 28.048821627803356,
+        "pair_id": "f9bedea81ac811a660487724686c44a7"
+      },
+      {
+        "column_id": "mentor:5a70b395c868a712fd76970f:1",
+        "table_id": "5a70b395c868a712fd76970f",
+        "overlap": 4,
+        "information": 28.048821627803356,
+        "pair_id": "cde3f62da5e99e1862264b8cb6ac79f0"
+      },
+      {
+        "column_id": "mentor:5a709fdac868a712fd74bb68:1",
+        "table_id": "5a709fdac868a712fd74bb68",
+        "overlap": 3,
+        "information": 21.571390635019952,
+        "pair_id": "707ce65788c10115dc22c78dbc6f2b2f"
+      },
+      {
+        "column_id": "mentor:5a709fdac868a712fd74bb69:1",
+        "table_id": "5a709fdac868a712fd74bb69",
+        "overlap": 3,
+        "information": 21.571390635019952,
+        "pair_id": "9e7301483509f3b9d1150c222942dc57"
+      },
+      {
+        "column_id": "mentor:5a709fdac868a712fd74bb6a:1",
+        "table_id": "5a709fdac868a712fd74bb6a",
+        "overlap": 3,
+        "information": 21.571390635019952,
+        "pair_id": "e780dc0e6bcfcd5492f5ec48e004dc74"
+      },
+      {
+        "column_id": "mentor:5a70ac35c868a712fd75e59d:1",
+        "table_id": "5a70ac35c868a712fd75e59d",
+        "overlap": 3,
+        "information": 21.571390635019952,
+        "pair_id": "1cb4694abf32045818f4e13afda3089e"
+      },
+      {
+        "column_id": "mentor:5a708d34c868a712fd72d1e1:0",
+        "table_id": "5a708d34c868a712fd72d1e1",
+        "overlap": 3,
+        "information": 15.573833573912813,
+        "pair_id": "61d3214cb88447232378d5eacb1046e7"
+      },
+      {
+        "column_id": "mentor:5a708d34c868a712fd72d1e1:1",
+        "table_id": "5a708d34c868a712fd72d1e1",
+        "overlap": 3,
+        "information": 15.573833573912813,
+        "pair_id": "ce42cb0ee0eb2f9fc73aaf0cbc6ae3c6"
+      }
+    ],
+    "candidate_count": 40281,
+    "expected_logical_postings": 53507
+  },
+  {
+    "table_id": "5a70a229c868a712fd74f77e",
+    "column_id": "mentor:5a70a229c868a712fd74f77e:1",
+    "values": [
+      "2009",
+      "2010",
+      "2011",
+      "2013",
+      "2014",
+      "2015",
+      "2016"
+    ],
+    "sampled_nonempty_position": 585264,
+    "query_id": "random-06",
+    "article_group": "article:pdc world darts championship",
+    "hits": [
+      {
+        "column_id": "mentor:5a708a7bc868a712fd72a766:0",
+        "table_id": "5a708a7bc868a712fd72a766",
+        "overlap": 7,
+        "information": 36.9424123925228,
+        "pair_id": "7fe4d8c01c03d0dfd7f404b1bc1a34ca"
+      },
+      {
+        "column_id": "mentor:5a708a7bc868a712fd72a767:0",
+        "table_id": "5a708a7bc868a712fd72a767",
+        "overlap": 7,
+        "information": 36.9424123925228,
+        "pair_id": "278d0c5ebefac43ac95ed9a68e780559"
+      },
+      {
+        "column_id": "mentor:5a708a7cc868a712fd72a768:0",
+        "table_id": "5a708a7cc868a712fd72a768",
+        "overlap": 7,
+        "information": 36.9424123925228,
+        "pair_id": "aa4d16f6505214309df6667d616c6281"
+      },
+      {
+        "column_id": "mentor:5a708a7cc868a712fd72a76a:0",
+        "table_id": "5a708a7cc868a712fd72a76a",
+        "overlap": 7,
+        "information": 36.9424123925228,
+        "pair_id": "0a0ea8386b046a9644e037076394eaf6"
+      },
+      {
+        "column_id": "mentor:5a708a9ec868a712fd72a9de:0",
+        "table_id": "5a708a9ec868a712fd72a9de",
+        "overlap": 7,
+        "information": 36.9424123925228,
+        "pair_id": "edec5dced9b7501ae6bf4635341e860d"
+      },
+      {
+        "column_id": "mentor:5a708aaac868a712fd72aa83:0",
+        "table_id": "5a708aaac868a712fd72aa83",
+        "overlap": 7,
+        "information": 36.9424123925228,
+        "pair_id": "f9846ffc9787cda5c4bd41d1fd743932"
+      },
+      {
+        "column_id": "mentor:5a708abcc868a712fd72abb4:0",
+        "table_id": "5a708abcc868a712fd72abb4",
+        "overlap": 7,
+        "information": 36.9424123925228,
+        "pair_id": "781d803a6ca37d0983ffea9d0ee30f1a"
+      },
+      {
+        "column_id": "mentor:5a708ad5c868a712fd72ad0c:0",
+        "table_id": "5a708ad5c868a712fd72ad0c",
+        "overlap": 7,
+        "information": 36.9424123925228,
+        "pair_id": "12213c54c2505df092b6ed73674b834b"
+      },
+      {
+        "column_id": "mentor:5a708adec868a712fd72adde:0",
+        "table_id": "5a708adec868a712fd72adde",
+        "overlap": 7,
+        "information": 36.9424123925228,
+        "pair_id": "e987de98115d6d1a86ced0ecb0342f83"
+      },
+      {
+        "column_id": "mentor:5a708ae2c868a712fd72ae19:0",
+        "table_id": "5a708ae2c868a712fd72ae19",
+        "overlap": 7,
+        "information": 36.9424123925228,
+        "pair_id": "5f41c9eb168a96f3799b1e294f217577"
+      }
+    ],
+    "candidate_count": 24421,
+    "expected_logical_postings": 85151
+  },
+  {
+    "table_id": "5a709bd9c868a712fd745990",
+    "column_id": "mentor:5a709bd9c868a712fd745990:2",
+    "values": [
+      "25",
+      "59",
+      "7",
+      "8",
+      "—"
+    ],
+    "sampled_nonempty_position": 429895,
+    "query_id": "random-07",
+    "article_group": "article:the jones girls",
+    "hits": [
+      {
+        "column_id": "mentor:5a708d1bc868a712fd72d069:4",
+        "table_id": "5a708d1bc868a712fd72d069",
+        "overlap": 5,
+        "information": 24.079006207229224,
+        "pair_id": "eade5de6155b5c2e81123180468d8f8d"
+      },
+      {
+        "column_id": "mentor:5a7099b3c868a712fd741d87:1",
+        "table_id": "5a7099b3c868a712fd741d87",
+        "overlap": 5,
+        "information": 24.079006207229224,
+        "pair_id": "601d3ca7fdd172283a766685abf74210"
+      },
+      {
+        "column_id": "mentor:5a709cadc868a712fd746b2d:3",
+        "table_id": "5a709cadc868a712fd746b2d",
+        "overlap": 5,
+        "information": 24.079006207229224,
+        "pair_id": "1a763eb242e4a403578f65e9ec35ca4d"
+      },
+      {
+        "column_id": "mentor:5a709f86c868a712fd74b076:0",
+        "table_id": "5a709f86c868a712fd74b076",
+        "overlap": 5,
+        "information": 24.079006207229224,
+        "pair_id": "fb307083ddfdd04e32c8864c378899b1"
+      },
+      {
+        "column_id": "mentor:5a709f9ec868a712fd74b324:2",
+        "table_id": "5a709f9ec868a712fd74b324",
+        "overlap": 5,
+        "information": 24.079006207229224,
+        "pair_id": "ecfa3c8606d88551f19fcf667cea27a5"
+      },
+      {
+        "column_id": "mentor:5a70a009c868a712fd74c1da:4",
+        "table_id": "5a70a009c868a712fd74c1da",
+        "overlap": 5,
+        "information": 24.079006207229224,
+        "pair_id": "08688c90b6e361cd3666537f992ee9a9"
+      },
+      {
+        "column_id": "mentor:5a70aacfc868a712fd75c2de:1",
+        "table_id": "5a70aacfc868a712fd75c2de",
+        "overlap": 5,
+        "information": 24.079006207229224,
+        "pair_id": "1e3b6f6b2cd294fd552a7aa5c27e4ed0"
+      },
+      {
+        "column_id": "mentor:5a70af15c868a712fd763045:8",
+        "table_id": "5a70af15c868a712fd763045",
+        "overlap": 5,
+        "information": 24.079006207229224,
+        "pair_id": "b535138783f9676bb345f3c10627ac4c"
+      },
+      {
+        "column_id": "mentor:5a70afd9c868a712fd764225:2",
+        "table_id": "5a70afd9c868a712fd764225",
+        "overlap": 5,
+        "information": 24.079006207229224,
+        "pair_id": "a119ca48af90905e52c48d09fe1869fe"
+      },
+      {
+        "column_id": "mentor:5a70afd9c868a712fd764225:4",
+        "table_id": "5a70afd9c868a712fd764225",
+        "overlap": 5,
+        "information": 24.079006207229224,
+        "pair_id": "99c358603fba5fa7b90f6ac629c22281"
+      }
+    ],
+    "candidate_count": 112575,
+    "expected_logical_postings": 148708
+  },
+  {
+    "table_id": "5a70ebacc868a712fd7b77bd",
+    "column_id": "mentor:5a70ebacc868a712fd7b77bd:0",
+    "values": [
+      "BN",
+      "BN hold",
+      "Majority",
+      "Registered electors",
+      "Total rejected ballots",
+      "Total valid votes",
+      "Turnout",
+      "Unreturned ballots",
+      "style=\"width: 180px; text-align:left;\""
+    ],
+    "sampled_nonempty_position": 2287433,
+    "query_id": "random-08",
+    "article_group": "article:alor gajah (federal constituency)",
+    "hits": [
+      {
+        "column_id": "mentor:5a70eb45c868a712fd7b6968:0",
+        "table_id": "5a70eb45c868a712fd7b6968",
+        "overlap": 9,
+        "information": 46.99857163122324,
+        "pair_id": "efa63a3f5b06589d24db84a0ecd466d0"
+      },
+      {
+        "column_id": "mentor:5a70eb45c868a712fd7b6973:0",
+        "table_id": "5a70eb45c868a712fd7b6973",
+        "overlap": 9,
+        "information": 46.99857163122324,
+        "pair_id": "cc374982a8440cbc923e574446f06c78"
+      },
+      {
+        "column_id": "mentor:5a70eb48c868a712fd7b69cf:0",
+        "table_id": "5a70eb48c868a712fd7b69cf",
+        "overlap": 9,
+        "information": 46.99857163122324,
+        "pair_id": "52006cada5eca3180ddc47b07f0cbd93"
+      },
+      {
+        "column_id": "mentor:5a70eb50c868a712fd7b6b28:0",
+        "table_id": "5a70eb50c868a712fd7b6b28",
+        "overlap": 9,
+        "information": 46.99857163122324,
+        "pair_id": "95cb26e8de73411c951979f3fdd64a46"
+      },
+      {
+        "column_id": "mentor:5a70eb50c868a712fd7b6b3e:0",
+        "table_id": "5a70eb50c868a712fd7b6b3e",
+        "overlap": 9,
+        "information": 46.99857163122324,
+        "pair_id": "b1e89f109707fd54407a9133a37caa94"
+      },
+      {
+        "column_id": "mentor:5a70eb5ac868a712fd7b6be6:0",
+        "table_id": "5a70eb5ac868a712fd7b6be6",
+        "overlap": 9,
+        "information": 46.99857163122324,
+        "pair_id": "35ee3ce9a9192a8b1e20560e14bce001"
+      },
+      {
+        "column_id": "mentor:5a70eb5bc868a712fd7b6bf6:0",
+        "table_id": "5a70eb5bc868a712fd7b6bf6",
+        "overlap": 9,
+        "information": 46.99857163122324,
+        "pair_id": "e47f337f3f34590ec2f480ce971e131c"
+      },
+      {
+        "column_id": "mentor:5a70eb5bc868a712fd7b6c11:0",
+        "table_id": "5a70eb5bc868a712fd7b6c11",
+        "overlap": 9,
+        "information": 46.99857163122324,
+        "pair_id": "c67f327cb9fca409bbf5d44386812ee8"
+      },
+      {
+        "column_id": "mentor:5a70eb5bc868a712fd7b6c12:0",
+        "table_id": "5a70eb5bc868a712fd7b6c12",
+        "overlap": 9,
+        "information": 46.99857163122324,
+        "pair_id": "62a0245ca13826a58bd63d1588e5d36a"
+      },
+      {
+        "column_id": "mentor:5a70eb5bc868a712fd7b6c1d:0",
+        "table_id": "5a70eb5bc868a712fd7b6c1d",
+        "overlap": 9,
+        "information": 46.99857163122324,
+        "pair_id": "5e6ef8ba927475ddd397e8979207f5f9"
+      }
+    ],
+    "candidate_count": 361799,
+    "expected_logical_postings": 642315
+  },
+  {
+    "table_id": "5a70997cc868a712fd741808",
+    "column_id": "mentor:5a70997cc868a712fd741808:132",
+    "values": [
+      "Final 10",
+      "Final 11",
+      "Final 12",
+      "Final 13",
+      "Final 14",
+      "Final 4",
+      "Final 6",
+      "Final 7",
+      "Final 8",
+      "Final 9",
+      "Finalists",
+      "Wild Card Week"
+    ],
+    "sampled_nonempty_position": 364647,
+    "query_id": "random-09",
+    "article_group": "article:c. j. muere",
+    "hits": [
+      {
+        "column_id": "mentor:5a70a25cc868a712fd74fc84:200",
+        "table_id": "5a70a25cc868a712fd74fc84",
+        "overlap": 9,
+        "information": 74.59425036162523,
+        "pair_id": "4bb87ce9daf8899bb6df38be427cf5a7"
+      },
+      {
+        "column_id": "mentor:5a70a25cc868a712fd74fc84:201",
+        "table_id": "5a70a25cc868a712fd74fc84",
+        "overlap": 9,
+        "information": 74.59425036162523,
+        "pair_id": "ec8f42285ece799a98c6c6017ba9255d"
+      },
+      {
+        "column_id": "mentor:5a70a25cc868a712fd74fc84:202",
+        "table_id": "5a70a25cc868a712fd74fc84",
+        "overlap": 9,
+        "information": 74.59425036162523,
+        "pair_id": "60e42f69441bd865c5eb18609d90bd76"
+      },
+      {
+        "column_id": "mentor:5a70a25cc868a712fd74fc84:203",
+        "table_id": "5a70a25cc868a712fd74fc84",
+        "overlap": 9,
+        "information": 74.59425036162523,
+        "pair_id": "545d34175e5b2755fa298b54c1f08874"
+      },
+      {
+        "column_id": "mentor:5a70a25cc868a712fd74fc84:204",
+        "table_id": "5a70a25cc868a712fd74fc84",
+        "overlap": 9,
+        "information": 74.59425036162523,
+        "pair_id": "da0b075d3cc4bfa3d8d51c019e8df032"
+      },
+      {
+        "column_id": "mentor:5a70a25cc868a712fd74fc84:205",
+        "table_id": "5a70a25cc868a712fd74fc84",
+        "overlap": 9,
+        "information": 74.59425036162523,
+        "pair_id": "79a358e8eb727aba055d66e614654f05"
+      },
+      {
+        "column_id": "mentor:5a70a25cc868a712fd74fc84:206",
+        "table_id": "5a70a25cc868a712fd74fc84",
+        "overlap": 9,
+        "information": 74.59425036162523,
+        "pair_id": "7f1fcb9fbabdbba43685bf2afe9315bc"
+      },
+      {
+        "column_id": "mentor:5a70a25cc868a712fd74fc84:207",
+        "table_id": "5a70a25cc868a712fd74fc84",
+        "overlap": 9,
+        "information": 74.59425036162523,
+        "pair_id": "d682ae036d777faa94af7e5be3592b70"
+      },
+      {
+        "column_id": "mentor:5a70a25cc868a712fd74fc84:208",
+        "table_id": "5a70a25cc868a712fd74fc84",
+        "overlap": 9,
+        "information": 74.59425036162523,
+        "pair_id": "9edad4d461ef8e960de0a9ab38e64080"
+      },
+      {
+        "column_id": "mentor:5a70a25cc868a712fd74fc84:209",
+        "table_id": "5a70a25cc868a712fd74fc84",
+        "overlap": 9,
+        "information": 74.59425036162523,
+        "pair_id": "6dfbf142b6774d4e1a9ab26af5cfffcb"
+      }
+    ],
+    "candidate_count": 612,
+    "expected_logical_postings": 6012
+  },
+  {
+    "table_id": "5a70d551c868a712fd79744e",
+    "column_id": "mentor:5a70d551c868a712fd79744e:0",
+    "values": [
+      "23x15px Bødker, MikkelMikkel Bødker",
+      "23x15px Dronia, PawelPawel Dronia",
+      "23x15px Eller, LarsLars Eller",
+      "23x15px Huse, MartinMartin Huse",
+      "23x15px Johansen, ErikErik Johansen",
+      "23x15px Kristiansen, TommyTommy Kristiansen",
+      "23x15px Martinsen, AndreasAndreas Martinsen",
+      "23x15px Storm, FrederikFrederik Storm",
+      "23x15px Szewczyk, MaciejMaciej Szewczyk",
+      "23x15px Terao, HiromichiHiromichi Terao"
+    ],
+    "sampled_nonempty_position": 1769668,
+    "query_id": "random-10",
+    "article_group": "article:2007 iihf world u18 championship division i",
+    "hits": [
+      {
+        "column_id": "mentor:5a70d546c868a712fd797390:0",
+        "table_id": "5a70d546c868a712fd797390",
+        "overlap": 2,
+        "information": 27.958130901333636,
+        "pair_id": "bc788a6369f3babd4b7ab832d283f0c2"
+      }
+    ],
+    "candidate_count": 1,
+    "expected_logical_postings": 12
+  }
+]

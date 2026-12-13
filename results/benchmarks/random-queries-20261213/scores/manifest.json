@@ -1,0 +1,38 @@
+{
+  "kind": "uniform-random-real-query-scores",
+  "pool_manifest_sha256": "d87fd238855f2f0eeccdb11e62722478177f9c639f0c0667d818dfcc337e77e5",
+  "annotations_sha256": "62690b4ef89ff24ac294513b6c22f63f8c587f599e230ba83186ade771a13966",
+  "implementation_sha256": "451383fca29abb4abb0040bdb44a3199bb05f31f6f9768a6ef60162a1257c0dc",
+  "environment": {
+    "created_at_utc": "2026-12-13T15:21:54.655731+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "resources": {
+      "logical_cpus": 16,
+      "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+      "disk_free_bytes": 638294630400,
+      "total_physical_bytes": 16279846912,
+      "available_physical_bytes": 1301352448,
+      "process_peak_working_set_bytes": 89657344,
+      "process_working_set_bytes": 88743936
+    },
+    "git_revision": "9ad1b993d82f9dafa3747716c2139ae565764c49",
+    "code_sha256": {
+      "experiments\\ai_common.py": "b553ab8f07f67af28a20742c6d9b62b0a8d49a0d51869b962b425b4d82b53b9e",
+      "experiments\\ai_regrade.py": "dca46812794e8cd8e50895f0a9eafbcba532975685b6cadb2417689926d2afb4",
+      "experiments\\ai_runtime.py": "c8f00dca6ed0c94948f2728d5af4e8f9d59d3eb111ad42e2993d9223e245aef7",
+      "experiments\\ai_v2.py": "37c8a6d7fe61e9ad6f646a8eb8ded9e4b3328c143b7b9715920a39b5f9e36c9e",
+      "experiments\\ai_v2_columns.py": "6daaf8e5ad4b9b1444c1cc1672e9a338f1a1b3dc2cc2c2f7ae72b993c377e3fd",
+      "experiments\\ai_v2_metrics.py": "b3691380ec80b57fe0b13e84dd202320abf3e3ef15d7af8e991317fb029645e2",
+      "experiments\\ai_v2_report.py": "16dc03bbeda0dee43ee93142d180f221ba374916ce4857cb7767e46a6e6cde0d",
+      "experiments\\ai_v2_synthetic.py": "09be8f50f34365ba74931836b1a088d24ebc58bae4dffaca64fd8cdecb3c0eac"
+    }
+  },
+  "files": {
+    "annotations-original.json": "62690b4ef89ff24ac294513b6c22f63f8c587f599e230ba83186ade771a13966",
+    "metrics.json": "5b345f4a43c79a944107aa9184ac8254c5fee77f6f7dd02c902f74cab7a1f82c",
+    "per-query.json": "5ed6630f95a914b537737f5d914565726594098225ee7cd09f99093b7febd234",
+    "qrels.json": "b99b3aaf70ada4000ffaca785a6fda81172ccb4aad1a2b382ec6d28bc7787a03",
+    "report.md": "58b45b305bd4ab91ad43f69ce8aeea19695121f5fd6d9078b005bc524eba35bc"
+  }
+}

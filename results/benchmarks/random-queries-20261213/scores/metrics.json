@@ -1,0 +1,36 @@
+{
+  "status": "complete_primary_provisional_audit",
+  "queries": 10,
+  "population": 2355380,
+  "seed": 42,
+  "judged_pairs": 91,
+  "missing_labels": 0,
+  "labels": {
+    "relevant": 64,
+    "not_relevant": 16,
+    "undetermined": 11
+  },
+  "macro": {
+    "1": {
+      "precision": 0.8,
+      "success": 0.8,
+      "mrr": 0.8,
+      "ndcg": 0.9
+    },
+    "5": {
+      "precision": 0.72,
+      "success": 0.8,
+      "mrr": 0.8,
+      "ndcg": 0.9
+    },
+    "10": {
+      "precision": 0.64,
+      "success": 0.8,
+      "mrr": 0.8,
+      "ndcg": 0.8984218486919098
+    }
+  },
+  "short_result_lists": 1,
+  "ndcg_ideal": "within each retrieved top-10 only; not corpus ideal or comparable to other campaign pools",
+  "limits": "Ten uniform nonempty columns, small exploratory sample. Primary same-conversation AI judgments, no independent audit. Conditional semantic compatibility, not executable joins. No corpus recall or query latency."
+}

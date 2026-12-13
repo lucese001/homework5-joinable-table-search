@@ -13,6 +13,8 @@ results/evaluations/**/*.svg -whitespace
 results/benchmarks/synthetic-rich-*/** -text
 results/benchmarks/lexical-ablation-*/** -text
 results/benchmarks/incomplete-source-*/** -text
+results/benchmarks/random-queries-*/** -text
 experiments/queries/ablation-primary-*.json -text
 experiments/queries/incomplete-source-primary-*.json -text
+experiments/queries/random-queries-primary-*.json -text
 results/presentations/** -text

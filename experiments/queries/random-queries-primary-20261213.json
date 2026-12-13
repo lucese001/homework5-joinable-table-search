@@ -1,0 +1,467 @@
+{
+  "packet_sha256": "286483dfe2e88bded17b527115f7147a00d0d8bef394654ad7f04c3ae58c762a",
+  "judge": {
+    "type": "AI primary evidence review",
+    "session_date": "2026-12-13",
+    "independent": false,
+    "rank_and_score_hidden_in_packet": true,
+    "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+  },
+  "decisions": [
+    [
+      0,
+      "relevant",
+      "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (United_States_House_of_Representatives_elections_in_California,_2004)."
+    ],
+    [
+      1,
+      "relevant",
+      "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Beovizija)."
+    ],
+    [
+      2,
+      "relevant",
+      "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Satok_(state_constituency))."
+    ],
+    [
+      3,
+      "relevant",
+      "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (American_League_Championship_Series)."
+    ],
+    [
+      4,
+      "relevant",
+      "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (National_League_Division_Series)."
+    ],
+    [
+      5,
+      "not_relevant",
+      "La sorgente elenca Kelley L. Ross, Bob Hertzberg e Kyle Hammans; il candidato contiene Mark Pryor e Rebekah Kennedy. Le sole stringhe condivise visibili sono riepiloghi elettorali; non forniscono una persona comune per il join. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (Mark_Pryor)."
+    ],
+    [
+      6,
+      "relevant",
+      "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Beovizija)."
+    ],
+    [
+      7,
+      "not_relevant",
+      "Il candidato identifica stazioni ferroviarie precedenti e segnaposto Terminus/Line and station closed, la sorgente insediamenti o parrocchie. Little Kimble come stazione non e il villaggio stesso: il nome condiviso richiederebbe una relazione stazione-localita, non una chiave di identita comune. Sorgente: Stone (Aylesbury_Hundred); candidato: Preceding station | Preceding station (Aylesbury_railway_station)."
+    ],
+    [
+      8,
+      "relevant",
+      "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Indera_Kayangan_(state_constituency))."
+    ],
+    [
+      9,
+      "relevant",
+      "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (Major_League_Baseball_Rookie_of_the_Year_Award)."
+    ],
+    [
+      10,
+      "relevant",
+      "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Eurovision_Song_Contest_2007)."
+    ],
+    [
+      11,
+      "relevant",
+      "Entrambe le colonne identificano giocatori dei mondiali IIHF Under-18 Division I in edizioni vicine. Lars Eller e Maciej Szewczyk sono espliciti in entrambe; normalizzare prefissi 23x15px e duplicazioni cognome/nome prima del collegamento per persona. Sorgente: Player (2007_IIHF_World_U18_Championship_Division_I); candidato: Player (2006_IIHF_World_U18_Championship_Division_I)."
+    ],
+    [
+      12,
+      "undetermined",
+      "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie)."
+    ],
+    [
+      13,
+      "undetermined",
+      "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie)."
+    ],
+    [
+      14,
+      "relevant",
+      "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Chuping_(state_constituency))."
+    ],
+    [
+      15,
+      "relevant",
+      "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: None (List_of_United_Kingdom_locations:_Litn-Liz)."
+    ],
+    [
+      16,
+      "relevant",
+      "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (United_States_House_of_Representatives_elections_in_California,_2002)."
+    ],
+    [
+      17,
+      "not_relevant",
+      "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Old exit (Interstate_75_in_Georgia)."
+    ],
+    [
+      18,
+      "relevant",
+      "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: None (List_of_United_Kingdom_locations:_Gr-Gred)."
+    ],
+    [
+      19,
+      "relevant",
+      "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: Location (List_of_windmills_in_Buckinghamshire)."
+    ],
+    [
+      20,
+      "relevant",
+      "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (American_League_Division_Series)."
+    ],
+    [
+      21,
+      "relevant",
+      "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Titi_Tinggi_(state_constituency))."
+    ],
+    [
+      22,
+      "not_relevant",
+      "La sorgente contiene persone candidate, il candidato partiti (Green, Democratic). I riepiloghi elettorali condivisi non hanno il ruolo di chiave personale e non rendono compatibili i due domini. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Party (Mark_Pryor)."
+    ],
+    [
+      23,
+      "undetermined",
+      "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie)."
+    ],
+    [
+      24,
+      "relevant",
+      "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California's_28th_congressional_district)."
+    ],
+    [
+      25,
+      "relevant",
+      "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California's_28th_congressional_district)."
+    ],
+    [
+      26,
+      "relevant",
+      "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Season (Biathlon_World_Championships)."
+    ],
+    [
+      27,
+      "relevant",
+      "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_1998)."
+    ],
+    [
+      28,
+      "undetermined",
+      "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie)."
+    ],
+    [
+      29,
+      "relevant",
+      "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Eurovision_Song_Contest_2007)."
+    ],
+    [
+      30,
+      "not_relevant",
+      "Il candidato contiene Mark Pryor e Rebekah Kennedy, mentre la sorgente elenca Kevin Murray, Jonathan Leonard e altri candidati californiani. Le sole stringhe condivise visibili sono riepiloghi elettorali come Total votes e Democratic hold, non identita di candidati comuni. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (Mark_Pryor)."
+    ],
+    [
+      31,
+      "relevant",
+      "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California_State_Assembly_election,_1996)."
+    ],
+    [
+      32,
+      "not_relevant",
+      "Il candidato e una colonna di partiti (Democratic, Republican, Green), la sorgente una colonna di persone candidate. Le coincidenze Total votes, Invalid or blank votes e Democratic hold sono righe di riepilogo e non identificano la stessa entita. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Party (Pat_Brown)."
+    ],
+    [
+      33,
+      "relevant",
+      "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: Strip Parish (Strip_parish)."
+    ],
+    [
+      34,
+      "not_relevant",
+      "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Fixed-broadband subscriptions | Rank (List_of_countries_by_number_of_broadband_Internet_subscriptions)."
+    ],
+    [
+      35,
+      "relevant",
+      "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_1996)."
+    ],
+    [
+      36,
+      "relevant",
+      "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (National_League_Division_Series)."
+    ],
+    [
+      37,
+      "relevant",
+      "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California_State_Assembly_election,_1994)."
+    ],
+    [
+      38,
+      "undetermined",
+      "Il candidato riguarda la selezione jugoslava del 1992, mentre la sorgente contiene tre canzoni Eurovision 2007. Il campione non stabilisce che una stringa omonima identifichi la stessa composizione: servono interprete e anno dell opera, non il solo titolo generico. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Yugoslavia_in_the_Eurovision_Song_Contest_1992)."
+    ],
+    [
+      39,
+      "relevant",
+      "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_1992)."
+    ],
+    [
+      40,
+      "relevant",
+      "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Season (Biathlon_World_Championships)."
+    ],
+    [
+      41,
+      "relevant",
+      "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: Settlement (List_of_places_in_Buckinghamshire)."
+    ],
+    [
+      42,
+      "relevant",
+      "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Padungan_(state_constituency))."
+    ],
+    [
+      43,
+      "not_relevant",
+      "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: None (List_of_Prime_Ministers_of_Thailand)."
+    ],
+    [
+      44,
+      "relevant",
+      "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (American_League_Championship_Series)."
+    ],
+    [
+      45,
+      "undetermined",
+      "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie)."
+    ],
+    [
+      46,
+      "relevant",
+      "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: Settlement (List_of_places_in_Buckinghamshire)."
+    ],
+    [
+      47,
+      "relevant",
+      "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California_State_Assembly_election,_1998)."
+    ],
+    [
+      48,
+      "relevant",
+      "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Hulu_Langat_(federal_constituency))."
+    ],
+    [
+      49,
+      "undetermined",
+      "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie)."
+    ],
+    [
+      50,
+      "relevant",
+      "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: None (List_of_United_Kingdom_locations:_Litn-Liz)."
+    ],
+    [
+      51,
+      "relevant",
+      "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (Major_League_Baseball_Most_Valuable_Player_Award)."
+    ],
+    [
+      52,
+      "relevant",
+      "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (American_League_Division_Series)."
+    ],
+    [
+      53,
+      "not_relevant",
+      "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Regular Season | GB (List_of_Boston_Red_Sox_seasons)."
+    ],
+    [
+      54,
+      "relevant",
+      "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (Major_League_Baseball_Rookie_of_the_Year_Award)."
+    ],
+    [
+      55,
+      "relevant",
+      "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_1992)."
+    ],
+    [
+      56,
+      "relevant",
+      "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (Man_Booker_Prize)."
+    ],
+    [
+      57,
+      "relevant",
+      "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (Miami_Marlins)."
+    ],
+    [
+      58,
+      "relevant",
+      "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Barbara_Dex_Award)."
+    ],
+    [
+      59,
+      "not_relevant",
+      "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Chart positions | NL (Van_Morrison_discography)."
+    ],
+    [
+      60,
+      "not_relevant",
+      "Il candidato e una colonna di partiti (Democratic, Republican, Green), la sorgente una colonna di persone candidate. Le coincidenze Total votes, Invalid or blank votes e Democratic hold sono righe di riepilogo e non identificano la stessa entita. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Party (Mark_Pryor)."
+    ],
+    [
+      61,
+      "not_relevant",
+      "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: # (Foreign_relations_of_Montenegro)."
+    ],
+    [
+      62,
+      "relevant",
+      "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Season | Season (Philadelphia_Phillies)."
+    ],
+    [
+      63,
+      "undetermined",
+      "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie)."
+    ],
+    [
+      64,
+      "relevant",
+      "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (New_York_Giants)."
+    ],
+    [
+      65,
+      "relevant",
+      "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (Houston_Texans)."
+    ],
+    [
+      66,
+      "relevant",
+      "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_2002)."
+    ],
+    [
+      67,
+      "relevant",
+      "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Eurovision_Song_Contest_2007)."
+    ],
+    [
+      68,
+      "relevant",
+      "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: nearby settlement (Grim's_Ditch_(Chilterns))."
+    ],
+    [
+      69,
+      "relevant",
+      "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_2000)."
+    ],
+    [
+      70,
+      "relevant",
+      "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Senate_election,_1998)."
+    ],
+    [
+      71,
+      "relevant",
+      "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Title (Hungary_in_the_Eurovision_Song_Contest)."
+    ],
+    [
+      72,
+      "relevant",
+      "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Pagoh_(federal_constituency))."
+    ],
+    [
+      73,
+      "not_relevant",
+      "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Peak chart positions | US (Marvin_Gaye_discography)."
+    ],
+    [
+      74,
+      "relevant",
+      "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year | Year | Year | Year | Year (Port_Adelaide_Football_Club)."
+    ],
+    [
+      75,
+      "relevant",
+      "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (Kentucky_Derby)."
+    ],
+    [
+      76,
+      "relevant",
+      "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Marcel_Bezençon_Awards)."
+    ],
+    [
+      77,
+      "relevant",
+      "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (National_League_Championship_Series)."
+    ],
+    [
+      78,
+      "not_relevant",
+      "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: World Resources Institute | # (List_of_countries_by_length_of_coastline)."
+    ],
+    [
+      79,
+      "relevant",
+      "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Bintong_(state_constituency))."
+    ],
+    [
+      80,
+      "relevant",
+      "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Title (Ukraine_in_the_Eurovision_Song_Contest)."
+    ],
+    [
+      81,
+      "relevant",
+      "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Bagan_Datok_(federal_constituency))."
+    ],
+    [
+      82,
+      "not_relevant",
+      "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Peak chart positions | GER (Rod_Stewart_discography)."
+    ],
+    [
+      83,
+      "relevant",
+      "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California's_28th_congressional_district)."
+    ],
+    [
+      84,
+      "relevant",
+      "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (National_League_Championship_Series)."
+    ],
+    [
+      85,
+      "undetermined",
+      "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie)."
+    ],
+    [
+      86,
+      "relevant",
+      "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: Settlement (List_of_places_in_Buckinghamshire)."
+    ],
+    [
+      87,
+      "undetermined",
+      "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie)."
+    ],
+    [
+      88,
+      "not_relevant",
+      "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Fixed-broadband subscriptions | Rank (List_of_countries_by_number_of_broadband_Internet_subscriptions)."
+    ],
+    [
+      89,
+      "relevant",
+      "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Satok_(state_constituency))."
+    ],
+    [
+      90,
+      "undetermined",
+      "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie)."
+    ]
+  ]
+}

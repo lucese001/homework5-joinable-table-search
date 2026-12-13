@@ -1,0 +1,356 @@
+[
+  {
+    "query_id": "random-01",
+    "column_id": "mentor:5a709d8ec868a712fd747d53:2",
+    "table_id": "5a709d8ec868a712fd747d53",
+    "article_group": "article:eurovision song contest 2007",
+    "candidate_count": 11,
+    "sampled_nonempty_position": 466956,
+    "header": "Song",
+    "context": "Eurovision_Song_Contest_2007",
+    "distinct_values": 3,
+    "returned": 10,
+    "label_counts": {
+      "relevant": 9,
+      "undetermined": 1
+    },
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "10": {
+        "precision": 0.9,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "random-02",
+    "column_id": "mentor:5a709067c868a712fd731265:0",
+    "table_id": "5a709067c868a712fd731265",
+    "article_group": "article:meg white",
+    "candidate_count": 17290,
+    "sampled_nonempty_position": 104902,
+    "header": "Year",
+    "context": "Meg_White",
+    "distinct_values": 4,
+    "returned": 10,
+    "label_counts": {
+      "relevant": 10
+    },
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "random-03",
+    "column_id": "mentor:5a70ba25c868a712fd770ea7:2",
+    "table_id": "5a70ba25c868a712fd770ea7",
+    "article_group": "article:aylesbury hundred",
+    "candidate_count": 156,
+    "sampled_nonempty_position": 1153556,
+    "header": "Stone",
+    "context": "Aylesbury_Hundred",
+    "distinct_values": 9,
+    "returned": 10,
+    "label_counts": {
+      "relevant": 9,
+      "not_relevant": 1
+    },
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "10": {
+        "precision": 0.9,
+        "mrr": 1.0,
+        "ndcg": 0.9842184869190973,
+        "success": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "random-04",
+    "column_id": "mentor:5a70b395c868a712fd769716:1",
+    "table_id": "5a70b395c868a712fd769716",
+    "article_group": "article:california state assembly election, 1994",
+    "candidate_count": 40297,
+    "sampled_nonempty_position": 1027150,
+    "header": "Candidate",
+    "context": "California_State_Assembly_election,_1994",
+    "distinct_values": 7,
+    "returned": 10,
+    "label_counts": {
+      "relevant": 7,
+      "not_relevant": 3
+    },
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "10": {
+        "precision": 0.7,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "random-05",
+    "column_id": "mentor:5a70afe8c868a712fd7643c1:1",
+    "table_id": "5a70afe8c868a712fd7643c1",
+    "article_group": "article:california state assembly election, 2000",
+    "candidate_count": 40281,
+    "sampled_nonempty_position": 936213,
+    "header": "Candidate",
+    "context": "California_State_Assembly_election,_2000",
+    "distinct_values": 6,
+    "returned": 10,
+    "label_counts": {
+      "relevant": 8,
+      "not_relevant": 2
+    },
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "10": {
+        "precision": 0.8,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "random-06",
+    "column_id": "mentor:5a70a229c868a712fd74f77e:1",
+    "table_id": "5a70a229c868a712fd74f77e",
+    "article_group": "article:pdc world darts championship",
+    "candidate_count": 24421,
+    "sampled_nonempty_position": 585264,
+    "header": "Year",
+    "context": "PDC_World_Darts_Championship",
+    "distinct_values": 7,
+    "returned": 10,
+    "label_counts": {
+      "relevant": 10
+    },
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "random-07",
+    "column_id": "mentor:5a709bd9c868a712fd745990:2",
+    "table_id": "5a709bd9c868a712fd745990",
+    "article_group": "article:the jones girls",
+    "candidate_count": 112575,
+    "sampled_nonempty_position": 429895,
+    "header": "Peak chart positions | US R&B",
+    "context": "The_Jones_Girls",
+    "distinct_values": 5,
+    "returned": 10,
+    "label_counts": {
+      "not_relevant": 10
+    },
+    "metrics": {
+      "1": {
+        "precision": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "success": 0.0
+      },
+      "5": {
+        "precision": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "success": 0.0
+      },
+      "10": {
+        "precision": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "success": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "random-08",
+    "column_id": "mentor:5a70ebacc868a712fd7b77bd:0",
+    "table_id": "5a70ebacc868a712fd7b77bd",
+    "article_group": "article:alor gajah (federal constituency)",
+    "candidate_count": 361799,
+    "sampled_nonempty_position": 2287433,
+    "header": "Party",
+    "context": "Alor_Gajah_(federal_constituency)",
+    "distinct_values": 9,
+    "returned": 10,
+    "label_counts": {
+      "relevant": 10
+    },
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "5": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "10": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "random-09",
+    "column_id": "mentor:5a70997cc868a712fd741808:132",
+    "table_id": "5a70997cc868a712fd741808",
+    "article_group": "article:c. j. muere",
+    "candidate_count": 612,
+    "sampled_nonempty_position": 364647,
+    "header": null,
+    "context": "C._J._Muere",
+    "distinct_values": 12,
+    "returned": 10,
+    "label_counts": {
+      "undetermined": 10
+    },
+    "metrics": {
+      "1": {
+        "precision": 0.0,
+        "mrr": 0.0,
+        "ndcg": 1.0,
+        "success": 0.0
+      },
+      "5": {
+        "precision": 0.0,
+        "mrr": 0.0,
+        "ndcg": 1.0,
+        "success": 0.0
+      },
+      "10": {
+        "precision": 0.0,
+        "mrr": 0.0,
+        "ndcg": 1.0,
+        "success": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "random-10",
+    "column_id": "mentor:5a70d551c868a712fd79744e:0",
+    "table_id": "5a70d551c868a712fd79744e",
+    "article_group": "article:2007 iihf world u18 championship division i",
+    "candidate_count": 1,
+    "sampled_nonempty_position": 1769668,
+    "header": "Player",
+    "context": "2007_IIHF_World_U18_Championship_Division_I",
+    "distinct_values": 10,
+    "returned": 1,
+    "label_counts": {
+      "relevant": 1
+    },
+    "metrics": {
+      "1": {
+        "precision": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "5": {
+        "precision": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      },
+      "10": {
+        "precision": 0.1,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "success": 1.0
+      }
+    }
+  }
+]

@@ -34,6 +34,8 @@ Log: `data/processed/lexical/logs/`.
 
 ## Artefatti conservati
 
+- Ultimo campione reale: [10 colonne casuali e relativi candidati](../results/benchmarks/random-queries-20261213/scores/report.md)
+  e [metriche](../results/benchmarks/random-queries-20261213/scores/metrics.json).
 - Ultima ablation reale: [sorgente incompleta, report](../results/benchmarks/incomplete-source-20261213/scores/report.md)
   e [metriche](../results/benchmarks/incomplete-source-20261213/scores/metrics.json).
 

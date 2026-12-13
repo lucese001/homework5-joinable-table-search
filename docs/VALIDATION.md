@@ -1,6 +1,15 @@
 # Verifiche correnti
 
-Ultima verifica: **91 test offline superati**, un'integrazione esclusa.
+Campione casuale: **92 test offline superati**, un'integrazione esclusa.
+Fixture indipendente per sorteggio riproducibile, senza rimpiazzo, tra colonne
+non vuote, comprese quelle numeriche a cardinalità uno; errore sulla popolazione
+incoerente. Nel reale: 10 sorgenti, 91 coppie, 69 df riconciliati su tutte le
+2.469.387 colonne; identità fisica e immutabilità dei due indici verificate
+in sola lettura prima e dopo. Tutti i giudizi presenti, esclusa la tabella
+sorgente, hash dei nuovi bundle e dei risultati precedenti preservati.
+Riepilogo: `results/validation/random-queries-20261213.json`.
+
+Verifica della sorgente incompleta: **91 test offline superati**, un'integrazione esclusa.
 L'ablation con sorgente incompleta è separata dai test Elasticsearch distruttivi:
 385 ricerche tramite scansione streaming completa, 839 df riconciliati,
 35 baseline identiche e nessun candidato dalla tabella sorgente. Manifest,

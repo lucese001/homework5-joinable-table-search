@@ -1,0 +1,1913 @@
+{
+  "1cb4694abf32045818f4e13afda3089e": {
+    "label": "relevant",
+    "reason": "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (United_States_House_of_Representatives_elections_in_California,_2004).",
+    "evidence_hash": "a6931fb7b9983cccb01e9e938b50bac2068ed748666192244e01c9e3cbc16e35",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "fcf85edd0b0d297c63ff5ff03e739b17": {
+    "label": "relevant",
+    "reason": "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Beovizija).",
+    "evidence_hash": "e4ca7a0a10b85ef6d8ee64405ff52b5c010e216bf3932e550ac05ea283807061",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "c67f327cb9fca409bbf5d44386812ee8": {
+    "label": "relevant",
+    "reason": "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Satok_(state_constituency)).",
+    "evidence_hash": "57e4649bc80727e43ab86140d01bef060a7a6ce8e334c5147ab09dc500ad8515",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "57c303dc06d827592613c84eb6eaf041": {
+    "label": "relevant",
+    "reason": "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (American_League_Championship_Series).",
+    "evidence_hash": "071d23ab6720beb8001ab512f459a2c9bfdb5664b3e734fc4a942bef652792b2",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "0a0ea8386b046a9644e037076394eaf6": {
+    "label": "relevant",
+    "reason": "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (National_League_Division_Series).",
+    "evidence_hash": "2e6511f381e708ba64cbc35f98d3de34f413bdfe6087396e9dd12bd980a53658",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "ce42cb0ee0eb2f9fc73aaf0cbc6ae3c6": {
+    "label": "not_relevant",
+    "reason": "La sorgente elenca Kelley L. Ross, Bob Hertzberg e Kyle Hammans; il candidato contiene Mark Pryor e Rebekah Kennedy. Le sole stringhe condivise visibili sono riepiloghi elettorali; non forniscono una persona comune per il join. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (Mark_Pryor).",
+    "evidence_hash": "b9d9cda8c51bfe5c6018ed7dbe30e67fce7af9a21f268907cc9bb4075e2f540d",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "8e723c5adadcbe4d424f67875ad25987": {
+    "label": "relevant",
+    "reason": "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Beovizija).",
+    "evidence_hash": "e9292b9ae7b7e36fb1ad965a8cc2c993176a5322ff85c7e37043d63369328ac8",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "7bc42fab8e3f6671cfcc96ae4b37932f": {
+    "label": "not_relevant",
+    "reason": "Il candidato identifica stazioni ferroviarie precedenti e segnaposto Terminus/Line and station closed, la sorgente insediamenti o parrocchie. Little Kimble come stazione non e il villaggio stesso: il nome condiviso richiederebbe una relazione stazione-localita, non una chiave di identita comune. Sorgente: Stone (Aylesbury_Hundred); candidato: Preceding station | Preceding station (Aylesbury_railway_station).",
+    "evidence_hash": "c825987f773de033150902079f2d5ce1af635d007d9687ec9506402220cb94a1",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "35ee3ce9a9192a8b1e20560e14bce001": {
+    "label": "relevant",
+    "reason": "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Indera_Kayangan_(state_constituency)).",
+    "evidence_hash": "fc1b8d4e23b7da5f26f4453bd0b046c0998afd75339fa46699be432cee01d3f1",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "b95e5c629e4fa06605faaf6d0c15ed7d": {
+    "label": "relevant",
+    "reason": "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (Major_League_Baseball_Rookie_of_the_Year_Award).",
+    "evidence_hash": "4237894b70a0757d8481d1e3cf77145b18fa0ecb6090caeb24c745547e001a62",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "3f4d8e10effc710083177a66648371b2": {
+    "label": "relevant",
+    "reason": "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Eurovision_Song_Contest_2007).",
+    "evidence_hash": "7c80cdcfa5504363c63c014e5bf6085eb87c862daf27bed5eda4d02a67e25c27",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "bc788a6369f3babd4b7ab832d283f0c2": {
+    "label": "relevant",
+    "reason": "Entrambe le colonne identificano giocatori dei mondiali IIHF Under-18 Division I in edizioni vicine. Lars Eller e Maciej Szewczyk sono espliciti in entrambe; normalizzare prefissi 23x15px e duplicazioni cognome/nome prima del collegamento per persona. Sorgente: Player (2007_IIHF_World_U18_Championship_Division_I); candidato: Player (2006_IIHF_World_U18_Championship_Division_I).",
+    "evidence_hash": "296950916b0e311565c58eb713b1927eef943acde737451362320653e40e4296",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "60e42f69441bd865c5eb18609d90bd76": {
+    "label": "undetermined",
+    "reason": "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie).",
+    "evidence_hash": "24a5987c4242c6b9ef58a5659dfcb1f279bbed8ea8701605babeb0f34ed7d315",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "da0b075d3cc4bfa3d8d51c019e8df032": {
+    "label": "undetermined",
+    "reason": "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie).",
+    "evidence_hash": "416da08b7d0f5703894d03db7950230f5636d57bff673b477449f9fa45786f65",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "b1e89f109707fd54407a9133a37caa94": {
+    "label": "relevant",
+    "reason": "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Chuping_(state_constituency)).",
+    "evidence_hash": "2816485be98c969574746eb994eafba2a7b0da27e4ebabe32c9a852f0f66257f",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "e044c43742e308b9233a6be0dfa5a008": {
+    "label": "relevant",
+    "reason": "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: None (List_of_United_Kingdom_locations:_Litn-Liz).",
+    "evidence_hash": "41e4f650ca097d1f000f4773c4f000d4c50af4b3153067c9b2bd6fc141617b2c",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "22b4d6beac68316fe9b5947758ce6cbc": {
+    "label": "relevant",
+    "reason": "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (United_States_House_of_Representatives_elections_in_California,_2002).",
+    "evidence_hash": "5ce07b89e8e7ccb6d72cd3655097768722c6dda4c15e80fe5cd1613d0881af13",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "ecfa3c8606d88551f19fcf667cea27a5": {
+    "label": "not_relevant",
+    "reason": "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Old exit (Interstate_75_in_Georgia).",
+    "evidence_hash": "cc5e8da6971d6b3a345507260355e823167d8fbec7be0706dce0b57b1199e81c",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "3afaddc5a6cc1f12ba195c046e9585e8": {
+    "label": "relevant",
+    "reason": "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: None (List_of_United_Kingdom_locations:_Gr-Gred).",
+    "evidence_hash": "06a87d0f2273400cbac04d84097e5ee55b1ac5ff6b236e922ad8e878afa529c8",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "320213d599b17afb474e69d6a166ca20": {
+    "label": "relevant",
+    "reason": "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: Location (List_of_windmills_in_Buckinghamshire).",
+    "evidence_hash": "0c2f0cf9b8a918f629c7db82270c948e32e4bc4b692c734ddbf1bdc1215d47c5",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "f7d57351cdd0aa49b74f5fc2431bf696": {
+    "label": "relevant",
+    "reason": "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (American_League_Division_Series).",
+    "evidence_hash": "3a0d80ac5e8ca4b91fbcab540aaea8398b27a0defa47b0add4608707d18f7d93",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "95cb26e8de73411c951979f3fdd64a46": {
+    "label": "relevant",
+    "reason": "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Titi_Tinggi_(state_constituency)).",
+    "evidence_hash": "cce0d36abf472b4242cd7ddd95fbce5bd29b8faf96853342f62ccd6b558e6ad8",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "61d3214cb88447232378d5eacb1046e7": {
+    "label": "not_relevant",
+    "reason": "La sorgente contiene persone candidate, il candidato partiti (Green, Democratic). I riepiloghi elettorali condivisi non hanno il ruolo di chiave personale e non rendono compatibili i due domini. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Party (Mark_Pryor).",
+    "evidence_hash": "f9ef038bf2fee7eed3e70fa82a7fbe30751162c5a3a44ad6cf25f447fd42786b",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "ec8f42285ece799a98c6c6017ba9255d": {
+    "label": "undetermined",
+    "reason": "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie).",
+    "evidence_hash": "8c5cf55978c6003b08f13809099faec3ea1e558182ac94115f65603ff7728ba0",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "e780dc0e6bcfcd5492f5ec48e004dc74": {
+    "label": "relevant",
+    "reason": "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California's_28th_congressional_district).",
+    "evidence_hash": "201833d9543b85ec79bae42bbafce269619e8c43f8224f27fb8a47b3ce54700a",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "9e7301483509f3b9d1150c222942dc57": {
+    "label": "relevant",
+    "reason": "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California's_28th_congressional_district).",
+    "evidence_hash": "aeda08c0d955b85e60160001c6fab827d8f6ce4b67668cfd8c5e2443217ae999",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "2afa86ea4710d07d44dce7bdb0b5b86c": {
+    "label": "relevant",
+    "reason": "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Season (Biathlon_World_Championships).",
+    "evidence_hash": "3dd27c6f6a99ed076cf5669560733a323dccc01e99ad15228ded3f8b50db3fc8",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "725fc021ef7191ad9893d765572cfc2a": {
+    "label": "relevant",
+    "reason": "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_1998).",
+    "evidence_hash": "e44997d9495f0b2fe8425b1292ab94f743d0cdb8111f9b4b110bbd43f900618e",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "7f1fcb9fbabdbba43685bf2afe9315bc": {
+    "label": "undetermined",
+    "reason": "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie).",
+    "evidence_hash": "4feeee8918ede2ae3a1e188eeef2a31c62405ac18beadf723aead89dbf3ecdb4",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "013fcb55ef88262e8db192c91bccb9ab": {
+    "label": "relevant",
+    "reason": "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Eurovision_Song_Contest_2007).",
+    "evidence_hash": "a0d804c3a007f4215e3a21768f3f6a5fc6b3f5c07aebcbabb441ffeb919716c4",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "3ececfc497232ac82f1cb29f1e9bd985": {
+    "label": "not_relevant",
+    "reason": "Il candidato contiene Mark Pryor e Rebekah Kennedy, mentre la sorgente elenca Kevin Murray, Jonathan Leonard e altri candidati californiani. Le sole stringhe condivise visibili sono riepiloghi elettorali come Total votes e Democratic hold, non identita di candidati comuni. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (Mark_Pryor).",
+    "evidence_hash": "f2c0ce6356dbab810bb75466ad077eb9cf7efda6dbadb429d0cc3b031fb1c684",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "f9bedea81ac811a660487724686c44a7": {
+    "label": "relevant",
+    "reason": "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California_State_Assembly_election,_1996).",
+    "evidence_hash": "d3b018c0d6db26967aba9b4829a7d1336eb4195002196488a387c668a79e2582",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "8e9b258bc8762d3809239fe736062630": {
+    "label": "not_relevant",
+    "reason": "Il candidato e una colonna di partiti (Democratic, Republican, Green), la sorgente una colonna di persone candidate. Le coincidenze Total votes, Invalid or blank votes e Democratic hold sono righe di riepilogo e non identificano la stessa entita. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Party (Pat_Brown).",
+    "evidence_hash": "fd91d42212c069a1b1ce8114aa9e16e4a26e4ede25fa159c046992fb12a5a66d",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "12593535c5815fd0861cb9acc2c9b9b1": {
+    "label": "relevant",
+    "reason": "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: Strip Parish (Strip_parish).",
+    "evidence_hash": "40619d91270dc203a6045cdebb646271429a33acecf1651107bc1a2cc8130fc6",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "a119ca48af90905e52c48d09fe1869fe": {
+    "label": "not_relevant",
+    "reason": "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Fixed-broadband subscriptions | Rank (List_of_countries_by_number_of_broadband_Internet_subscriptions).",
+    "evidence_hash": "ff4e5b99bcf00251834a859cb1367070009f87fc45e8ab4994dac51a3913a607",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "5916b51c4baf7629dc2b70ec574856a9": {
+    "label": "relevant",
+    "reason": "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_1996).",
+    "evidence_hash": "5a900a8a577b10c82fc09a88e143364b25b016c32e242e932f14c931ec8a8808",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "39e6d97673307401cbe48525e8411fc0": {
+    "label": "relevant",
+    "reason": "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (National_League_Division_Series).",
+    "evidence_hash": "b596df97564ee97a4e2be062a2b49d304e89d160b3d890cc85da0bb8488368c3",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "cde3f62da5e99e1862264b8cb6ac79f0": {
+    "label": "relevant",
+    "reason": "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California_State_Assembly_election,_1994).",
+    "evidence_hash": "4362e5bf258f924c954596b3ace6dadd2c74f3886aa6ee72834d139dca25dbb1",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "94033617f080e5299332ea6d1746008e": {
+    "label": "undetermined",
+    "reason": "Il candidato riguarda la selezione jugoslava del 1992, mentre la sorgente contiene tre canzoni Eurovision 2007. Il campione non stabilisce che una stringa omonima identifichi la stessa composizione: servono interprete e anno dell opera, non il solo titolo generico. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Yugoslavia_in_the_Eurovision_Song_Contest_1992).",
+    "evidence_hash": "c42823a4d762e51d03eab71643f8e4ba879756c362fe11a00a182861a5454fd0",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "c50546b3bf14fb5247c4ee1fa291dbb1": {
+    "label": "relevant",
+    "reason": "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_1992).",
+    "evidence_hash": "f1cd19613031355d7e853b824682ab17a7d15417b6ef2b6aec2ff1ecae9746d2",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "6a495ef8dd6bc2e31e53b734b9b39524": {
+    "label": "relevant",
+    "reason": "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Season (Biathlon_World_Championships).",
+    "evidence_hash": "0601bd6a832008ba69de1dee9d14ff57116450a1816fba4f5bf6336aa81debf4",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "b1aecf85c2a8bed7f754fb28852d6cc9": {
+    "label": "relevant",
+    "reason": "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: Settlement (List_of_places_in_Buckinghamshire).",
+    "evidence_hash": "58394f075cfb10851c6022bc09c063b37385ecc354f5567eb9d8660389af2f1c",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "5e6ef8ba927475ddd397e8979207f5f9": {
+    "label": "relevant",
+    "reason": "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Padungan_(state_constituency)).",
+    "evidence_hash": "d3340c15844d8fc221084a09e08ad890fad803798b16c9f71bd13db36c35a947",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "eade5de6155b5c2e81123180468d8f8d": {
+    "label": "not_relevant",
+    "reason": "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: None (List_of_Prime_Ministers_of_Thailand).",
+    "evidence_hash": "ee3ab1ade91e5a4ed1fdb5d92e8cc4defd8e2cca0eb730b2ce5140424e78e714",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "278d0c5ebefac43ac95ed9a68e780559": {
+    "label": "relevant",
+    "reason": "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (American_League_Championship_Series).",
+    "evidence_hash": "bce6b91f07df627d366badf9c89bc3fc29becd600914397b99c5e0bb1969c296",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "79a358e8eb727aba055d66e614654f05": {
+    "label": "undetermined",
+    "reason": "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie).",
+    "evidence_hash": "9642b40fe3fcfcd09946cbbf4b042d66ba1eaf5683a87b15b1e4c2506e55cf15",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "5d925cfbce4efbbadda82b96ca7a7c77": {
+    "label": "relevant",
+    "reason": "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: Settlement (List_of_places_in_Buckinghamshire).",
+    "evidence_hash": "3bd1984c3d8c32e09718dbf2ba969730da4447b82e7afa50da42748ba2217e5f",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "6bba31ec55b16078cc54b968177f7b93": {
+    "label": "relevant",
+    "reason": "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California_State_Assembly_election,_1998).",
+    "evidence_hash": "bfacd5319de47a2f0d8b4ac602bb03145f778e484a4fae3b1fb64d15ec16bfe2",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "52006cada5eca3180ddc47b07f0cbd93": {
+    "label": "relevant",
+    "reason": "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Hulu_Langat_(federal_constituency)).",
+    "evidence_hash": "c35e578a6e4a1eaff963b4d48fca77d9f7befe4f9442949b8bce1b707f9e83ae",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "d682ae036d777faa94af7e5be3592b70": {
+    "label": "undetermined",
+    "reason": "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie).",
+    "evidence_hash": "6b66be7ae7f31f7cc5f07e4bc3a1ba58e9dd37d1d811eb63c68806de7af001b9",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "e54f3c5a965bc392ace122c2e67b3b39": {
+    "label": "relevant",
+    "reason": "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: None (List_of_United_Kingdom_locations:_Litn-Liz).",
+    "evidence_hash": "378360ba0f8cbd3d4a2a4f9e2db315a4c24951ac5cc9bd9a8c8a06301d3e998b",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "ba62331104ddb7240b219d9740044611": {
+    "label": "relevant",
+    "reason": "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (Major_League_Baseball_Most_Valuable_Player_Award).",
+    "evidence_hash": "17525f657c4c106eafad5c30bd3b59f44a0579917eaa5175b67f005e45d03acc",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "aa4d16f6505214309df6667d616c6281": {
+    "label": "relevant",
+    "reason": "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (American_League_Division_Series).",
+    "evidence_hash": "d177c6d9c7c3ded1a017121e6ea7facafe43164c4dd13667d0c586b61fe335bd",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "b535138783f9676bb345f3c10627ac4c": {
+    "label": "not_relevant",
+    "reason": "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Regular Season | GB (List_of_Boston_Red_Sox_seasons).",
+    "evidence_hash": "eed2505b5509409b90d8bb8d30c7f22f1957e42c39aac45e6ef11af9bebf59f0",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "60bd3fcaf43c85f6eac01b4de07010b2": {
+    "label": "relevant",
+    "reason": "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (Major_League_Baseball_Rookie_of_the_Year_Award).",
+    "evidence_hash": "b2294d7658327f1078f02dbe703b7732a2e9edfdb2fd355bb70194755f7ded55",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "82fb2c369f7d5d3946dabbc0bce036a9": {
+    "label": "relevant",
+    "reason": "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_1992).",
+    "evidence_hash": "00b4a05d802e032f78270184aa3b4f4f331b79fc3664729aebc621393d9afa90",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "3c7c43e29b97b7f5225bbbf713cbf74c": {
+    "label": "relevant",
+    "reason": "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (Man_Booker_Prize).",
+    "evidence_hash": "a077a11dc1156861b361a91df3e27c2807aa4c0a56b603ce9a0e0119a060595d",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "edec5dced9b7501ae6bf4635341e860d": {
+    "label": "relevant",
+    "reason": "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (Miami_Marlins).",
+    "evidence_hash": "08eecfb8b9198ad2e1321b9858562bf966963fec8ac29dac5b0fe5c1a60e9cdd",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "929b903f391a8008c12f75df13ee2eab": {
+    "label": "relevant",
+    "reason": "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Barbara_Dex_Award).",
+    "evidence_hash": "bdecd6fd80e79ff7a6c6b7e41472dad0686007e6605b4b821d61b97e06affcb3",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "1e3b6f6b2cd294fd552a7aa5c27e4ed0": {
+    "label": "not_relevant",
+    "reason": "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Chart positions | NL (Van_Morrison_discography).",
+    "evidence_hash": "357c0b0697992867103cb5bc1af618e0e65acf9a5693ff6ae7cceee474e65ead",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "6e17587bda7a6f71d1db9ca74c1e6286": {
+    "label": "not_relevant",
+    "reason": "Il candidato e una colonna di partiti (Democratic, Republican, Green), la sorgente una colonna di persone candidate. Le coincidenze Total votes, Invalid or blank votes e Democratic hold sono righe di riepilogo e non identificano la stessa entita. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Party (Mark_Pryor).",
+    "evidence_hash": "8eebb7e8052da9f9866531e09a301477f099bb693e38928c43fd33c9f74e8ec4",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "fb307083ddfdd04e32c8864c378899b1": {
+    "label": "not_relevant",
+    "reason": "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: # (Foreign_relations_of_Montenegro).",
+    "evidence_hash": "2270c638119ed4ea3acb76834a0c56915e780d2a9eeaacd04c318889b290301c",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "e987de98115d6d1a86ced0ecb0342f83": {
+    "label": "relevant",
+    "reason": "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Season | Season (Philadelphia_Phillies).",
+    "evidence_hash": "3c31aab6a8d1d4b2744d34fefdc99b31cec3683c5bb857f1740d09584f6af74f",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "545d34175e5b2755fa298b54c1f08874": {
+    "label": "undetermined",
+    "reason": "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie).",
+    "evidence_hash": "f8a8ab59c99f22016ebe7a82aec58064664cb35383de1201a767d1b9c9e6274b",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "12213c54c2505df092b6ed73674b834b": {
+    "label": "relevant",
+    "reason": "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (New_York_Giants).",
+    "evidence_hash": "2c9b6a6e5d6098c4f164361539c7644e97ce05b7553beb8fc80e0b6040c2c84a",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "f9846ffc9787cda5c4bd41d1fd743932": {
+    "label": "relevant",
+    "reason": "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (Houston_Texans).",
+    "evidence_hash": "70f0aad77c6534e82f1adaa9327a576bd259600846e0c0c1fa6f5fd2a201fe20",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "0314f7b55804b186f0c6e86504a6d57b": {
+    "label": "relevant",
+    "reason": "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_2002).",
+    "evidence_hash": "e135f631914a3456204f90a16ef887a9ab8d687e507cd62dd79ae0ec65f09025",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "1e85695b942c98272533fbc02f1e8479": {
+    "label": "relevant",
+    "reason": "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Eurovision_Song_Contest_2007).",
+    "evidence_hash": "83443032719fbe42c67028b7df83e83bff8fedfb84da0ece69687b1c5284bc41",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "046f3ab1bf3e1311be61b00901354907": {
+    "label": "relevant",
+    "reason": "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: nearby settlement (Grim's_Ditch_(Chilterns)).",
+    "evidence_hash": "89a821738d39810d832af81124efad004d5547546fb396dda2bae8460aa8d07f",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "a5271f0d2373d3112b77d6291eb5972c": {
+    "label": "relevant",
+    "reason": "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Assembly_election,_2000).",
+    "evidence_hash": "aa5b9ffe28dd9b7c9a5681835285bf5bee75c2e64cb22204686e398c003671e8",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "de14f9d567682836eef60ff1031d949c": {
+    "label": "relevant",
+    "reason": "I campioni contengono candidati elettorali californiani, con Jonathan Leonard o Kevin Murray coerenti con la sorgente. Collegamento per persona sensato tra elezioni, dopo rimozione di incumbent e filtraggio di Total votes, Invalid or blank votes e Democratic hold. Queste righe di riepilogo non sono persone. Sorgente: Candidate (California_State_Assembly_election,_1994); candidato: Candidate (California_State_Senate_election,_1998).",
+    "evidence_hash": "305961bfb2e73a7fe0e6d2e5541b7731ed8d344082e4a88fa70f333cce3e2b3b",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "63ae56dd91d3d4269fa914ce7ab061b4": {
+    "label": "relevant",
+    "reason": "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Title (Hungary_in_the_Eurovision_Song_Contest).",
+    "evidence_hash": "299d28eb1c6c133b53ea3f2f291449e81cd9d6350063eec41a40ba8fcf30f12f",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "efa63a3f5b06589d24db84a0ecd466d0": {
+    "label": "relevant",
+    "reason": "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Pagoh_(federal_constituency)).",
+    "evidence_hash": "7273218636c1400f4a7cdb38cf82d63a5739c5c4741db4003bf17dcd0976cd9d",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "601d3ca7fdd172283a766685abf74210": {
+    "label": "not_relevant",
+    "reason": "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Peak chart positions | US (Marvin_Gaye_discography).",
+    "evidence_hash": "91f48d4d0b321e6642cd3dd49a48bdbd2e422de3d2d5cdbd25815dfcf9f172b4",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "5f41c9eb168a96f3799b1e294f217577": {
+    "label": "relevant",
+    "reason": "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year | Year | Year | Year | Year (Port_Adelaide_Football_Club).",
+    "evidence_hash": "7254b189eb702c1cc725e24c2b55c9f536080a99a086f4ce11aa3804f39cc4a9",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "781d803a6ca37d0983ffea9d0ee30f1a": {
+    "label": "relevant",
+    "reason": "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (Kentucky_Derby).",
+    "evidence_hash": "8066e629993e94be4955a4bf0f7f2cd17f9191dcf26be2bcf8c55b36f5e650d2",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "dfbee09ce70c90093de16ff8e77b0fcc": {
+    "label": "relevant",
+    "reason": "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Song (Marcel_Bezençon_Awards).",
+    "evidence_hash": "7278b274edee494ae08a628fa6abc691cfd0b84fe42b1d8129e371e6078f2811",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "22ac7eb4534045bf191c4857e206f4ff": {
+    "label": "relevant",
+    "reason": "I valori a quattro cifre e gli header Year/Season denotano anni delle pubblicazioni o eventi. E sensato un allineamento alla dimensione temporale anno, anche tra musica, premi e sport, secondo la rubrica di compatibilita condizionata. Completare il periodo per stagioni e rimuovere note: non identifica lo stesso evento, album o premio e non implica utilita specifica per Meg White. Sorgente: Year (Meg_White); candidato: Year (National_League_Championship_Series).",
+    "evidence_hash": "625fc1ec48678730b95eb0c5c4478b06168e7d221040130cc2a5cdfea2ab2b21",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "1a763eb242e4a403578f65e9ec35ca4d": {
+    "label": "not_relevant",
+    "reason": "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: World Resources Institute | # (List_of_countries_by_length_of_coastline).",
+    "evidence_hash": "deabb8cdd88db500e95f5572abe9001a577b969a8edcfa980b8ae6d8d7847057",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "e47f337f3f34590ec2f480ce971e131c": {
+    "label": "relevant",
+    "reason": "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Bintong_(state_constituency)).",
+    "evidence_hash": "1e30f708489c5e94244deffbccad39ec87b184f31d98a6502718581095447268",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "75f381454c409e25980ec6249b2746a0": {
+    "label": "relevant",
+    "reason": "I valori sono titoli di canzoni nel circuito Eurovision o nella selezione serba, compatibili con Molitva, Unsubstantial Blues e Dancing Lasha Tumbai della sorgente Eurovision 2007. Normalizzare virgolette, titoli originali/traslitterati e note; filtrare Did not participate e completare con interprete/edizione per titoli omonimi. Sorgente: Song (Eurovision_Song_Contest_2007); candidato: Title (Ukraine_in_the_Eurovision_Song_Contest).",
+    "evidence_hash": "f31e1d932cee6ae1994738ecc1d50dd773e5b907e5b6e0180d6be802374a8eed",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "cc374982a8440cbc923e574446f06c78": {
+    "label": "relevant",
+    "reason": "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Bagan_Datok_(federal_constituency)).",
+    "evidence_hash": "dc27b9d9978495eab27050b3a79513b2c0b6e8307c2c4b5072af68440c413adb",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "08688c90b6e361cd3666537f992ee9a9": {
+    "label": "not_relevant",
+    "reason": "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Peak chart positions | GER (Rod_Stewart_discography).",
+    "evidence_hash": "25f4dc7ecd00103306ae48877dba74391ecb22cf5fcc055ce2d274128890aab9",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "707ce65788c10115dc22c78dbc6f2b2f": {
+    "label": "relevant",
+    "reason": "I campioni contengono Kelley L. Ross o Bob Hertzberg nello stesso contesto elettorale californiano della sorgente. Collegamento per persona sensato dopo normalizzazione di incumbent e abbreviazioni, escludendo riepiloghi come Total votes e Democratic hold. Sorgente: Candidate (California_State_Assembly_election,_2000); candidato: Candidate (California's_28th_congressional_district).",
+    "evidence_hash": "cc67b8e405ff31918e9436f25429416f81dd5be81f790148e60456cb1c663b29",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "7fe4d8c01c03d0dfd7f404b1bc1a34ca": {
+    "label": "relevant",
+    "reason": "I valori sono anni/edizioni annuali di eventi sportivi. Secondo la rubrica corrente e sensato allinearli alla dimensione temporale anno, completando i periodi delle stagioni dove necessario. Un anno condiviso non identifica lo stesso torneo o atleta e non garantisce utilita specifica per il campionato di freccette. Sorgente: Year (PDC_World_Darts_Championship); candidato: Year (National_League_Championship_Series).",
+    "evidence_hash": "8d66bf84ec220c9ceb87c9e089d605123c18417b722cdbce81c0beea110ec9de",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "4bb87ce9daf8899bb6df38be427cf5a7": {
+    "label": "undetermined",
+    "reason": "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie).",
+    "evidence_hash": "9b7bf2b140d071d878302df64c6c6c1eb7e1dba828f17cbfe81e6edaa3381c9c",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "eeb47e9195876cd2bd913f91214f81b3": {
+    "label": "relevant",
+    "reason": "La sorgente contiene insediamenti o parrocchie del Buckinghamshire; il candidato identifica luoghi, ubicazioni o parrocchie compatibili. Great Kimble, Little Kimble, Great Hampden e altri toponimi sono coerenti nel contesto geografico. Normalizzare varianti, separare aggregati di localita e completare la chiave geografica per omonimi; filtrare Location come header residuo. Sorgente: Stone (Aylesbury_Hundred); candidato: Settlement (List_of_places_in_Buckinghamshire).",
+    "evidence_hash": "a3998187d41fc5c9449a24d8d014d800a5f8a9b1f89d0ed82de5e1997f29ae95",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "6dfbf142b6774d4e1a9ab26af5cfffcb": {
+    "label": "undetermined",
+    "reason": "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie).",
+    "evidence_hash": "2482b040e12ca15a24e3e51a7dda1bde0405c4a4c610345a17c698bd0bc60fcc",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "99c358603fba5fa7b90f6ac629c22281": {
+    "label": "not_relevant",
+    "reason": "La sorgente e la posizione nella classifica musicale US R&B. Il candidato ha un altro sistema di riferimento: uscite autostradali, graduatorie nazionali, indici di persone/paesi, games behind sportivi oppure classifiche musicali di altri paesi o chart. Numeri uguali e il trattino non identificano la stessa posizione nella stessa classifica; non identificano neppure la stessa canzone. Sorgente: Peak chart positions | US R&B (The_Jones_Girls); candidato: Fixed-broadband subscriptions | Rank (List_of_countries_by_number_of_broadband_Internet_subscriptions).",
+    "evidence_hash": "f48259628bf0d2c53a2e5690e742e6068f429eafb04ca52e3e834212c3eec7b6",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "62a0245ca13826a58bd63d1588e5d36a": {
+    "label": "relevant",
+    "reason": "Le colonne Party in collegi malesi contengono BN, la stessa sigla di organizzazione politica nel contesto nazionale coerente. Collegamento per partito sensato sul sottoinsieme reale di partiti. Le altre stringhe condivise (Turnout, Majority, BN hold, Total valid votes e style HTML) sono riepiloghi o residui e vanno escluse come chiavi; il giudizio non le considera entita politiche. Sorgente: Party (Alor_Gajah_(federal_constituency)); candidato: Party (Satok_(state_constituency)).",
+    "evidence_hash": "fad9f9fc6c3c2012ca4d2f9ef672399c2b2b514cefd30a1e44e2ce3b9578a8c8",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  },
+  "9edad4d461ef8e960de0a9ab38e64080": {
+    "label": "undetermined",
+    "reason": "Le colonne senza header contengono etichette generiche di fasi (Final 9, Final 10, Finalists) nelle pagine di C. J. Muere e Chuck Allie. Il pacchetto non specifica programma, edizione, stagione o episodio: non posso stabilire che le etichette identifichino la stessa fase del medesimo evento. Somiglianza del formato e numeri finali non bastano. Sorgente: None (C._J._Muere); candidato: None (Chuck_Allie).",
+    "evidence_hash": "46d04fa3824c49b837ade7a78c9e40d259096873f4f6679a7f8ef847f3cde856",
+    "evidence_refs": [
+      "source.header",
+      "source.context",
+      "source.examples",
+      "candidate.header",
+      "candidate.context",
+      "candidate.examples"
+    ],
+    "judge": {
+      "type": "AI primary evidence review",
+      "session_date": "2026-12-13",
+      "independent": false,
+      "rank_and_score_hidden_in_packet": true,
+      "context": "Same conversation; not independent audit. All 91 new pairs explicitly reviewed before computing metrics. Existing conditional-compatibility rubric; calendar-year compatibility does not identify events, boilerplate alone is not relevance."
+    },
+    "decisions_sha256": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5"
+  }
+}

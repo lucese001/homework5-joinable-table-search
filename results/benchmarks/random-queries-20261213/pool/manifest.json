@@ -1,0 +1,126 @@
+{
+  "kind": "uniform-random-real-query-pool",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "implementation_sha256": "451383fca29abb4abb0040bdb44a3199bb05f31f6f9768a6ef60162a1257c0dc",
+  "index_identities": {
+    "exact": {
+      "index": "mentor-lexical-analisi-full-02-exact",
+      "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+      "posting_probes": [
+        {
+          "value_excerpt": "! -attention-",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "! 0021 230",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "\"(Sittin' On) The Dock of the Bay\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"7/11\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"(Love Is Like A) Heat Wave\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "\"(Sweet Sweet Baby) Since You've Been Gone\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "Turnout",
+          "encoded_as_digest": false,
+          "df": 341216
+        },
+        {
+          "value_excerpt": "Majority",
+          "encoded_as_digest": false,
+          "df": 233152
+        }
+      ],
+      "bulk_calls": 2356,
+      "retries": 0,
+      "documents": 2355380,
+      "store_bytes": 734795204,
+      "seconds": 558.8862653999968
+    },
+    "catalog": {
+      "index": "mentor-lexical-analisi-full-02-catalog",
+      "uuid": "5G8ggZYgTGGljjFSld1KPQ",
+      "bulk_calls": 551,
+      "retries": 0,
+      "documents": 550271,
+      "store_bytes": 68936215,
+      "seconds": 96.58772659999886
+    }
+  },
+  "seed": 42,
+  "sample_size": 10,
+  "population": 2355380,
+  "positions_zero_based": [
+    466956,
+    104902,
+    1153556,
+    1027150,
+    936213,
+    585264,
+    429895,
+    2287433,
+    364647,
+    1769668
+  ],
+  "sampling": "Python Random(seed).sample of nonempty-column positions in frozen Parquet order, without replacement; no type, cardinality or candidate-count filters; complete source values",
+  "same_table_excluded": true,
+  "same_page_excluded": false,
+  "ranking": "overlap descending, shared-distinct sum(log(N/df)) descending, ID ascending",
+  "scan": {
+    "columns_scanned": 2469387,
+    "nonempty_columns": 2355380,
+    "query_terms": 69,
+    "all_df_reconciled": true,
+    "streaming_seconds": 68.5,
+    "timing_note": "One combined diagnostic scan, not per-condition latency."
+  },
+  "ndcg_ideal": "within each retrieved top-10 only; not corpus ideal or comparable to other campaign pools",
+  "environment": {
+    "created_at_utc": "2026-12-13T15:15:48.057598+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "resources": {
+      "logical_cpus": 16,
+      "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+      "disk_free_bytes": 638293741568,
+      "total_physical_bytes": 16279846912,
+      "available_physical_bytes": 1066741760,
+      "process_peak_working_set_bytes": 285855744,
+      "process_working_set_bytes": 259301376
+    },
+    "git_revision": "9ad1b993d82f9dafa3747716c2139ae565764c49",
+    "code_sha256": {
+      "experiments\\ai_common.py": "b553ab8f07f67af28a20742c6d9b62b0a8d49a0d51869b962b425b4d82b53b9e",
+      "experiments\\ai_regrade.py": "dca46812794e8cd8e50895f0a9eafbcba532975685b6cadb2417689926d2afb4",
+      "experiments\\ai_runtime.py": "c8f00dca6ed0c94948f2728d5af4e8f9d59d3eb111ad42e2993d9223e245aef7",
+      "experiments\\ai_v2.py": "37c8a6d7fe61e9ad6f646a8eb8ded9e4b3328c143b7b9715920a39b5f9e36c9e",
+      "experiments\\ai_v2_columns.py": "6daaf8e5ad4b9b1444c1cc1672e9a338f1a1b3dc2cc2c2f7ae72b993c377e3fd",
+      "experiments\\ai_v2_metrics.py": "b3691380ec80b57fe0b13e84dd202320abf3e3ef15d7af8e991317fb029645e2",
+      "experiments\\ai_v2_report.py": "16dc03bbeda0dee43ee93142d180f221ba374916ce4857cb7767e46a6e6cde0d",
+      "experiments\\ai_v2_synthetic.py": "09be8f50f34365ba74931836b1a088d24ebc58bae4dffaca64fd8cdecb3c0eac"
+    }
+  },
+  "files": {
+    "pairs.json": "d93f57be63917822be76204fceda7ed43f7643baee6429152e4016cd909de7fb",
+    "queries.json": "cd223861750cb680598c96382a6d44b4a00ffafcc1220c287fc61afa608b9e15",
+    "sources.json": "2f942c64e76e7233487e460aade973cec9c709e6c228a1d31a7689bfa42ed567",
+    "unjudged-packets.json": "286483dfe2e88bded17b527115f7147a00d0d8bef394654ad7f04c3ae58c762a"
+  }
+}

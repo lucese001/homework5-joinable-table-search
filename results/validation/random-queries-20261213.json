@@ -1,0 +1,118 @@
+{
+  "branch": "analysis/tables-ai-20261211",
+  "kind": "uniform-random-real-query-validation",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "sampling": {
+    "seed": 42,
+    "sample_size": 10,
+    "population": 2355380,
+    "positions_zero_based": [
+      466956,
+      104902,
+      1153556,
+      1027150,
+      936213,
+      585264,
+      429895,
+      2287433,
+      364647,
+      1769668
+    ],
+    "sampling": "Python Random(seed).sample of nonempty-column positions in frozen Parquet order, without replacement; no type, cardinality or candidate-count filters; complete source values"
+  },
+  "scan": {
+    "columns_scanned": 2469387,
+    "nonempty_columns": 2355380,
+    "query_terms": 69,
+    "all_df_reconciled": true,
+    "streaming_seconds": 68.5,
+    "timing_note": "One combined diagnostic scan, not per-condition latency."
+  },
+  "index_identities": {
+    "exact": {
+      "index": "mentor-lexical-analisi-full-02-exact",
+      "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+      "posting_probes": [
+        {
+          "value_excerpt": "! -attention-",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "! 0021 230",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "\"(Sittin' On) The Dock of the Bay\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"7/11\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"(Love Is Like A) Heat Wave\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "\"(Sweet Sweet Baby) Since You've Been Gone\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "Turnout",
+          "encoded_as_digest": false,
+          "df": 341216
+        },
+        {
+          "value_excerpt": "Majority",
+          "encoded_as_digest": false,
+          "df": 233152
+        }
+      ],
+      "bulk_calls": 2356,
+      "retries": 0,
+      "documents": 2355380,
+      "store_bytes": 734795204,
+      "seconds": 558.8862653999968
+    },
+    "catalog": {
+      "index": "mentor-lexical-analisi-full-02-catalog",
+      "uuid": "5G8ggZYgTGGljjFSld1KPQ",
+      "bulk_calls": 551,
+      "retries": 0,
+      "documents": 550271,
+      "store_bytes": 68936215,
+      "seconds": 96.58772659999886
+    }
+  },
+  "live_checks": "Physical identities and immutable write block checked read-only before and after preparation; no index mutations",
+  "queries": 10,
+  "judged_pairs": 91,
+  "missing_labels": 0,
+  "same_table_hits": 0,
+  "short_top_tens": 1,
+  "labels": {
+    "relevant": 64,
+    "not_relevant": 16,
+    "undetermined": 11
+  },
+  "independent_audit": "pending; same-conversation AI primary evidence judgments",
+  "offline_tests": {
+    "passed": 92,
+    "integration_deselected": 1,
+    "warning": "Existing Starlette httpx TestClient deprecation"
+  },
+  "hash_checks": {
+    "pool_manifest": "d87fd238855f2f0eeccdb11e62722478177f9c639f0c0667d818dfcc337e77e5",
+    "scores_manifest": "f2c589ba26a85a733a088d26964fec8375bfab2f360a0eb79b4254b15c7a51af",
+    "decisions": "9876847a09089b21170598eb68bcd8d145b63b3c9662adea89b552b2e5e0f0a5",
+    "original_metrics_preserved": "ec745d158511c14c86c65be8007ee840adbc503eb36ef0a2d7cabd01b4faa356",
+    "previous_incomplete_source_and_lexical_ablation_bundles": "all checked"
+  },
+  "production_source_and_ui": "unchanged"
+}

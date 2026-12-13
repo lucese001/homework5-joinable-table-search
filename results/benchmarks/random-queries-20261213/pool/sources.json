@@ -1,0 +1,645 @@
+{
+  "random-01": {
+    "column_id": "mentor:5a709d8ec868a712fd747d53:2",
+    "table_id": "5a709d8ec868a712fd747d53",
+    "header": "Song",
+    "source": "http://dbpedia.org/resource/Eurovision_Song_Contest_2007?dbpv=2016-10&nif=table&ref=4.1_2",
+    "context": "Eurovision_Song_Contest_2007",
+    "row_count": 4,
+    "valid_data_cells": 3,
+    "distinct_count": 3,
+    "examples": [
+      {
+        "row_index": 1,
+        "text": "\"Molitva\"",
+        "original_characters": 9,
+        "truncated": false
+      },
+      {
+        "row_index": 2,
+        "text": "\"Unsubstantial Blues\"",
+        "original_characters": 21,
+        "truncated": false
+      },
+      {
+        "row_index": 3,
+        "text": "\"Dancing Lasha Tumbai\"",
+        "original_characters": 22,
+        "truncated": false
+      }
+    ],
+    "example_selection": "SHA256(seed,column_id,row_index); independent of candidate overlap",
+    "observed_forms": {
+      "text": 3
+    },
+    "observed_forms_population": "normalized distinct strings",
+    "measurement": "complete column; examples sampled; no inferred semantic type"
+  },
+  "random-02": {
+    "column_id": "mentor:5a709067c868a712fd731265:0",
+    "table_id": "5a709067c868a712fd731265",
+    "header": "Year",
+    "source": "http://dbpedia.org/resource/Meg_White?dbpv=2016-10&nif=table&ref=5.6_2",
+    "context": "Meg_White",
+    "row_count": 7,
+    "valid_data_cells": 6,
+    "distinct_count": 4,
+    "examples": [
+      {
+        "row_index": 3,
+        "text": "2003",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 2,
+        "text": "2002",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 1,
+        "text": "2002",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 4,
+        "text": "2003",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 6,
+        "text": "2007",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 5,
+        "text": "2004",
+        "original_characters": 4,
+        "truncated": false
+      }
+    ],
+    "example_selection": "SHA256(seed,column_id,row_index); independent of candidate overlap",
+    "observed_forms": {
+      "numeric": 4
+    },
+    "observed_forms_population": "normalized distinct strings",
+    "measurement": "complete column; examples sampled; no inferred semantic type"
+  },
+  "random-03": {
+    "column_id": "mentor:5a70ba25c868a712fd770ea7:2",
+    "table_id": "5a70ba25c868a712fd770ea7",
+    "header": "Stone",
+    "source": "http://dbpedia.org/resource/Aylesbury_Hundred?dbpv=2016-10&nif=table&ref=2_2",
+    "context": "Aylesbury_Hundred",
+    "row_count": 14,
+    "valid_data_cells": 9,
+    "distinct_count": 9,
+    "examples": [
+      {
+        "row_index": 8,
+        "text": "Little Kimble",
+        "original_characters": 13,
+        "truncated": false
+      },
+      {
+        "row_index": 9,
+        "text": "Stone",
+        "original_characters": 5,
+        "truncated": false
+      },
+      {
+        "row_index": 6,
+        "text": "Hartwell",
+        "original_characters": 8,
+        "truncated": false
+      },
+      {
+        "row_index": 2,
+        "text": "Dinton (with Ford and Upton)",
+        "original_characters": 28,
+        "truncated": false
+      },
+      {
+        "row_index": 3,
+        "text": "Haddenham",
+        "original_characters": 9,
+        "truncated": false
+      },
+      {
+        "row_index": 4,
+        "text": "Great Hampden",
+        "original_characters": 13,
+        "truncated": false
+      },
+      {
+        "row_index": 7,
+        "text": "Great Kimble",
+        "original_characters": 12,
+        "truncated": false
+      },
+      {
+        "row_index": 5,
+        "text": "Little Hampden",
+        "original_characters": 14,
+        "truncated": false
+      },
+      {
+        "row_index": 1,
+        "text": "Cuddington",
+        "original_characters": 10,
+        "truncated": false
+      }
+    ],
+    "example_selection": "SHA256(seed,column_id,row_index); independent of candidate overlap",
+    "observed_forms": {
+      "text": 9
+    },
+    "observed_forms_population": "normalized distinct strings",
+    "measurement": "complete column; examples sampled; no inferred semantic type"
+  },
+  "random-04": {
+    "column_id": "mentor:5a70b395c868a712fd769716:1",
+    "table_id": "5a70b395c868a712fd769716",
+    "header": "Candidate",
+    "source": "http://dbpedia.org/resource/California_State_Assembly_election,_1994?dbpv=2016-10&nif=table&ref=2.47_2",
+    "context": "California_State_Assembly_election,_1994",
+    "row_count": 8,
+    "valid_data_cells": 7,
+    "distinct_count": 7,
+    "examples": [
+      {
+        "row_index": 1,
+        "text": "Kevin Murray",
+        "original_characters": 12,
+        "truncated": false
+      },
+      {
+        "row_index": 5,
+        "text": "Invalid or blank votes",
+        "original_characters": 22,
+        "truncated": false
+      },
+      {
+        "row_index": 2,
+        "text": "Jonathan Leonard",
+        "original_characters": 16,
+        "truncated": false
+      },
+      {
+        "row_index": 6,
+        "text": "Total votes",
+        "original_characters": 11,
+        "truncated": false
+      },
+      {
+        "row_index": 3,
+        "text": "Tamara Taleebah",
+        "original_characters": 15,
+        "truncated": false
+      },
+      {
+        "row_index": 4,
+        "text": "Kevin C. Murphy",
+        "original_characters": 15,
+        "truncated": false
+      },
+      {
+        "row_index": 7,
+        "text": "Democratic hold",
+        "original_characters": 15,
+        "truncated": false
+      }
+    ],
+    "example_selection": "SHA256(seed,column_id,row_index); independent of candidate overlap",
+    "observed_forms": {
+      "text": 7
+    },
+    "observed_forms_population": "normalized distinct strings",
+    "measurement": "complete column; examples sampled; no inferred semantic type"
+  },
+  "random-05": {
+    "column_id": "mentor:5a70afe8c868a712fd7643c1:1",
+    "table_id": "5a70afe8c868a712fd7643c1",
+    "header": "Candidate",
+    "source": "http://dbpedia.org/resource/California_State_Assembly_election,_2000?dbpv=2016-10&nif=table&ref=2.40_2",
+    "context": "California_State_Assembly_election,_2000",
+    "row_count": 7,
+    "valid_data_cells": 6,
+    "distinct_count": 6,
+    "examples": [
+      {
+        "row_index": 6,
+        "text": "Democratic hold",
+        "original_characters": 15,
+        "truncated": false
+      },
+      {
+        "row_index": 5,
+        "text": "Total votes",
+        "original_characters": 11,
+        "truncated": false
+      },
+      {
+        "row_index": 2,
+        "text": "Kyle Hammans",
+        "original_characters": 12,
+        "truncated": false
+      },
+      {
+        "row_index": 4,
+        "text": "Invalid or blank votes",
+        "original_characters": 22,
+        "truncated": false
+      },
+      {
+        "row_index": 3,
+        "text": "Kelley L. Ross",
+        "original_characters": 14,
+        "truncated": false
+      },
+      {
+        "row_index": 1,
+        "text": "Bob Hertzberg (incumbent)",
+        "original_characters": 25,
+        "truncated": false
+      }
+    ],
+    "example_selection": "SHA256(seed,column_id,row_index); independent of candidate overlap",
+    "observed_forms": {
+      "text": 6
+    },
+    "observed_forms_population": "normalized distinct strings",
+    "measurement": "complete column; examples sampled; no inferred semantic type"
+  },
+  "random-06": {
+    "column_id": "mentor:5a70a229c868a712fd74f77e:1",
+    "table_id": "5a70a229c868a712fd74f77e",
+    "header": "Year",
+    "source": "http://dbpedia.org/resource/PDC_World_Darts_Championship?dbpv=2016-10&nif=table&ref=4.2_2",
+    "context": "PDC_World_Darts_Championship",
+    "row_count": 10,
+    "valid_data_cells": 9,
+    "distinct_count": 7,
+    "examples": [
+      {
+        "row_index": 8,
+        "text": "2015",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 6,
+        "text": "2014",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 5,
+        "text": "2013",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 7,
+        "text": "2014",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 3,
+        "text": "2011",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 1,
+        "text": "2009",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 4,
+        "text": "2013",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 9,
+        "text": "2016",
+        "original_characters": 4,
+        "truncated": false
+      },
+      {
+        "row_index": 2,
+        "text": "2010",
+        "original_characters": 4,
+        "truncated": false
+      }
+    ],
+    "example_selection": "SHA256(seed,column_id,row_index); independent of candidate overlap",
+    "observed_forms": {
+      "numeric": 7
+    },
+    "observed_forms_population": "normalized distinct strings",
+    "measurement": "complete column; examples sampled; no inferred semantic type"
+  },
+  "random-07": {
+    "column_id": "mentor:5a709bd9c868a712fd745990:2",
+    "table_id": "5a709bd9c868a712fd745990",
+    "header": "Peak chart positions | US R&B",
+    "source": "http://dbpedia.org/resource/The_Jones_Girls?dbpv=2016-10&nif=table&ref=2.1_2",
+    "context": "The_Jones_Girls",
+    "row_count": 8,
+    "valid_data_cells": 6,
+    "distinct_count": 5,
+    "examples": [
+      {
+        "row_index": 5,
+        "text": "59",
+        "original_characters": 2,
+        "truncated": false
+      },
+      {
+        "row_index": 7,
+        "text": "—",
+        "original_characters": 1,
+        "truncated": false
+      },
+      {
+        "row_index": 6,
+        "text": "—",
+        "original_characters": 1,
+        "truncated": false
+      },
+      {
+        "row_index": 3,
+        "text": "7",
+        "original_characters": 1,
+        "truncated": false
+      },
+      {
+        "row_index": 4,
+        "text": "25",
+        "original_characters": 2,
+        "truncated": false
+      },
+      {
+        "row_index": 2,
+        "text": "8",
+        "original_characters": 1,
+        "truncated": false
+      }
+    ],
+    "example_selection": "SHA256(seed,column_id,row_index); independent of candidate overlap",
+    "observed_forms": {
+      "numeric": 4,
+      "text": 1
+    },
+    "observed_forms_population": "normalized distinct strings",
+    "measurement": "complete column; examples sampled; no inferred semantic type"
+  },
+  "random-08": {
+    "column_id": "mentor:5a70ebacc868a712fd7b77bd:0",
+    "table_id": "5a70ebacc868a712fd7b77bd",
+    "header": "Party",
+    "source": "http://dbpedia.org/resource/Alor_Gajah_(federal_constituency)?dbpv=2016-10&nif=table&ref=2_10",
+    "context": "Alor_Gajah_(federal_constituency)",
+    "row_count": 10,
+    "valid_data_cells": 9,
+    "distinct_count": 9,
+    "examples": [
+      {
+        "row_index": 6,
+        "text": "Turnout",
+        "original_characters": 7,
+        "truncated": false
+      },
+      {
+        "row_index": 9,
+        "text": "BN hold",
+        "original_characters": 7,
+        "truncated": false
+      },
+      {
+        "row_index": 1,
+        "text": "BN",
+        "original_characters": 2,
+        "truncated": false
+      },
+      {
+        "row_index": 2,
+        "text": "style=\"width: 180px; text-align:left;\"",
+        "original_characters": 38,
+        "truncated": false
+      },
+      {
+        "row_index": 5,
+        "text": "Unreturned ballots",
+        "original_characters": 18,
+        "truncated": false
+      },
+      {
+        "row_index": 7,
+        "text": "Registered electors",
+        "original_characters": 19,
+        "truncated": false
+      },
+      {
+        "row_index": 3,
+        "text": "Total valid votes",
+        "original_characters": 17,
+        "truncated": false
+      },
+      {
+        "row_index": 4,
+        "text": "Total rejected ballots",
+        "original_characters": 22,
+        "truncated": false
+      },
+      {
+        "row_index": 8,
+        "text": "Majority",
+        "original_characters": 8,
+        "truncated": false
+      }
+    ],
+    "example_selection": "SHA256(seed,column_id,row_index); independent of candidate overlap",
+    "observed_forms": {
+      "text": 9
+    },
+    "observed_forms_population": "normalized distinct strings",
+    "measurement": "complete column; examples sampled; no inferred semantic type"
+  },
+  "random-09": {
+    "column_id": "mentor:5a70997cc868a712fd741808:132",
+    "table_id": "5a70997cc868a712fd741808",
+    "header": null,
+    "source": "http://dbpedia.org/resource/C._J._Muere?dbpv=2016-10&nif=table&ref=1.1_2",
+    "context": "C._J._Muere",
+    "row_count": 16,
+    "valid_data_cells": 16,
+    "distinct_count": 12,
+    "examples": [
+      {
+        "row_index": 9,
+        "text": "Final 9",
+        "original_characters": 7,
+        "truncated": false
+      },
+      {
+        "row_index": 15,
+        "text": "Final 4",
+        "original_characters": 7,
+        "truncated": false
+      },
+      {
+        "row_index": 2,
+        "text": "Final 14",
+        "original_characters": 8,
+        "truncated": false
+      },
+      {
+        "row_index": 5,
+        "text": "Final 11",
+        "original_characters": 8,
+        "truncated": false
+      },
+      {
+        "row_index": 7,
+        "text": "Final 10",
+        "original_characters": 8,
+        "truncated": false
+      },
+      {
+        "row_index": 3,
+        "text": "Final 13",
+        "original_characters": 8,
+        "truncated": false
+      },
+      {
+        "row_index": 10,
+        "text": "Final 8",
+        "original_characters": 7,
+        "truncated": false
+      },
+      {
+        "row_index": 0,
+        "text": "Finalists",
+        "original_characters": 9,
+        "truncated": false
+      },
+      {
+        "row_index": 13,
+        "text": "Wild Card Week",
+        "original_characters": 14,
+        "truncated": false
+      },
+      {
+        "row_index": 12,
+        "text": "Final 6",
+        "original_characters": 7,
+        "truncated": false
+      },
+      {
+        "row_index": 6,
+        "text": "Final 10",
+        "original_characters": 8,
+        "truncated": false
+      },
+      {
+        "row_index": 8,
+        "text": "Final 10",
+        "original_characters": 8,
+        "truncated": false
+      }
+    ],
+    "example_selection": "SHA256(seed,column_id,row_index); independent of candidate overlap",
+    "observed_forms": {
+      "text": 12
+    },
+    "observed_forms_population": "normalized distinct strings",
+    "measurement": "complete column; examples sampled; no inferred semantic type"
+  },
+  "random-10": {
+    "column_id": "mentor:5a70d551c868a712fd79744e:0",
+    "table_id": "5a70d551c868a712fd79744e",
+    "header": "Player",
+    "source": "http://dbpedia.org/resource/2007_IIHF_World_U18_Championship_Division_I?dbpv=2016-10&nif=table&ref=2.3_2",
+    "context": "2007_IIHF_World_U18_Championship_Division_I",
+    "row_count": 11,
+    "valid_data_cells": 10,
+    "distinct_count": 10,
+    "examples": [
+      {
+        "row_index": 8,
+        "text": "23x15px Martinsen, AndreasAndreas Martinsen",
+        "original_characters": 43,
+        "truncated": false
+      },
+      {
+        "row_index": 10,
+        "text": "23x15px Storm, FrederikFrederik Storm",
+        "original_characters": 37,
+        "truncated": false
+      },
+      {
+        "row_index": 3,
+        "text": "23x15px Kristiansen, TommyTommy Kristiansen",
+        "original_characters": 43,
+        "truncated": false
+      },
+      {
+        "row_index": 1,
+        "text": "23x15px Bødker, MikkelMikkel Bødker",
+        "original_characters": 35,
+        "truncated": false
+      },
+      {
+        "row_index": 2,
+        "text": "23x15px Eller, LarsLars Eller",
+        "original_characters": 29,
+        "truncated": false
+      },
+      {
+        "row_index": 9,
+        "text": "23x15px Terao, HiromichiHiromichi Terao",
+        "original_characters": 39,
+        "truncated": false
+      },
+      {
+        "row_index": 4,
+        "text": "23x15px Huse, MartinMartin Huse",
+        "original_characters": 31,
+        "truncated": false
+      },
+      {
+        "row_index": 6,
+        "text": "23x15px Johansen, ErikErik Johansen",
+        "original_characters": 35,
+        "truncated": false
+      },
+      {
+        "row_index": 5,
+        "text": "23x15px Dronia, PawelPawel Dronia",
+        "original_characters": 33,
+        "truncated": false
+      },
+      {
+        "row_index": 7,
+        "text": "23x15px Szewczyk, MaciejMaciej Szewczyk",
+        "original_characters": 39,
+        "truncated": false
+      }
+    ],
+    "example_selection": "SHA256(seed,column_id,row_index); independent of candidate overlap",
+    "observed_forms": {
+      "text": 10
+    },
+    "observed_forms_population": "normalized distinct strings",
+    "measurement": "complete column; examples sampled; no inferred semantic type"
+  }
+}
