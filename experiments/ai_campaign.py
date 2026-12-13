@@ -45,7 +45,7 @@ RUBRIC_HASH = fingerprint(RUBRIC)
 LABELS = {'direct', 'conditional', 'no_match', 'uncertain'}
 
 
-def observed_search(backend, values, excluded):
+def observed_search(backend, values, excluded, k=20):
     """Observe raw transport candidates outside the unchanged lexical implementation."""
     trace = {'raw_posting_ids': None, 'raw_digest_candidates': None}
     class RawSession:
@@ -73,7 +73,7 @@ def observed_search(backend, values, excluded):
                                           session.deadline, session.batch_size)
                 else:
                     yield session
-    result = search(Backend(), values, 20, excluded_ids=excluded)
+    result = search(Backend(), values, k, excluded_ids=excluded)
     return result, trace
 
 

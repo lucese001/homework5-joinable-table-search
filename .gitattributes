@@ -5,3 +5,6 @@ docs/archive/CODEX_V2.md -text
 
 # Keep generated analysis artifacts byte-identical to their SHA-256 manifests.
 results/analysis/** -text
+results/evaluations/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Matplotlib SVG paths contain intentional line-ending separators; preserve their hashes.
+results/evaluations/**/*.svg -whitespace

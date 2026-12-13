@@ -25,13 +25,15 @@ Full e deepening sono stati rigenerati da zero dai nuovi Parquet e indici:
 [20 grafici, aggregati e manifest nella cartella unica](../results/analysis/analisi-full-02-20261211-r03/index.html).
 Le descrittive coprono tutto il corpus; i quattro probe di valori sono diagnostici.
 
-Verifica corrente: **295 test offline superati**, più **1 integrazione lessicale
+Verifica corrente: **311 test offline superati**, più **1 integrazione lessicale
 superata** su Elasticsearch (eseguita separatamente);
 Python 3.12.10 nell’ambiente temporaneo `mentor-analysis-20261211`.
 Milestone 4 completata: **10 query pilot, 50 finali e 1.200 coppie** congelate
 sul full. [Schede per l’altra chat](AI_EVALUATION.md#campagna-full-congelata--12-dicembre-2026)
 · [Report](../results/validation/ai-milestone4-summary-20261212.json).
-Restano i giudizi AI e la valutazione della milestone 5 della [roadmap](ROADMAP.md). La precedente verifica
+Milestone 5: protocollo semantico v2, top-10; [due mini report e misure](../results/evaluations/semantic-v2-20261213/README.md).
+Annotate 50 coppie reali; restano 50 giudizi pilot, 500 finali e le riletture cieche.
+La precedente verifica
 del 9 dicembre (248 test) resta nel [verbale storico](../results/validation/v2-only-summary.json).
 
 ## 1. Ambiente

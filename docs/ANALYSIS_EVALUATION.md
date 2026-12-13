@@ -34,7 +34,7 @@ La tabella distingue gli strumenti disponibili dalle evidenze ancora da produrre
 | 2 · Analisi | Full e deepening rigenerati: 20 grafici, aggregati e indici verificati. | Completata per il perimetro richiesto. |
 | 3 · Backend iniziale | Diagnosi dei due percorsi, contratto proposto e confronti di adozione. | Completata come progetto; nessuna campagna home prevista. |
 | 4 · Query e schede | Screening full di 600 colonne, 10 pilot/50 finali, 1.200 coppie e schede cieche congelate. | Completata; giudizi e misure successive appartengono alla milestone 5. |
-| 5 · Valutazione | Metriche, audit, misure e grafici; fixture offline. | Giudizi dell'altra chat, audit ed esecuzioni sul corpus. |
+| 5 · Valutazione | Protocollo semantico v2, top-10, mini test sintetico e 50 giudizi reali; strumenti e misure separate. | 50 giudizi pilot e 500 finali, seconda lettura cieca e report di efficacia finale. |
 
 ## Matrice requisito → evidenza corrente
 
@@ -47,7 +47,7 @@ La tabella distingue gli strumenti disponibili dalle evidenze ancora da produrre
 | Indici | I01 e index_statistics.json | UUID, documenti, campi ignorati e store dei due indici correnti. |
 | Provenienza | D08, D10 | Copertura, articoli e link del corpus corrente; risoluzione offline. |
 | Posting osservate | index_statistics.json | Quattro valori diagnostici; letture complete, una passata, cache non controllata. |
-| Latenza delle query e utilità del join | Da produrre dopo gli esperimenti | Servono query congelate e coppie confermate; nessuna stima sostitutiva. |
+| Latenza top-10 | Report v2 della milestone 5 | Richieste seriali, cache non controllata; utilità operativa del join fuori da questa valutazione. |
 
 ## Metodi e riconciliazioni
 
@@ -70,73 +70,113 @@ misurato e le posting osservate.
 
 ## 3. Query congelate e consegna
 
-La campagna full è già congelata; non rigenerarla sulla stessa destinazione.
-I parametri di trasporto e i checkpoint della preparazione sono descritti nel
-[protocollo](AI_EVALUATION.md). Per proseguire:
+La campagna v1 della milestone 4 resta immutata. Per i nuovi giudizi usare
+soltanto il **protocollo semantico v2, top-10**. I vecchi ZIP top-20 hanno una
+rubrica diversa e non vanno inviati al giudice.
 
 ```powershell
 $mentorSnapshot = 'data/processed/lexical/analisi-full-02'
-$mentorCampaign = 'results/benchmarks/raw/ai-chat/campaign-full-20261212'
-$mentorHandoff = 'results/benchmarks/raw/ai-chat/handoff-full-20261212'
+$mentorV2 = 'results/benchmarks/raw/ai-chat/v2-20261213'
+$mentorEvaluation = "$mentorV2/evaluation"
+$mentorPilotResponses = "$mentorV2/responses-pilot"
 ```
 
-Inviare le schede di `pilot-packets.zip` per prime, una per volta. Conservare
-ogni JSON originale in una directory di risposte separata. Dopo il pilot
-usare `final-packets.zip` con la procedura congelata; non usare il finale
-per cambiare la rubrica. Nessun giudizio è già presente nei pacchetti.
+La valutazione v2 è già preparata. In `$mentorV2/handoff/`:
 
-[Esito della milestone 4](../results/validation/ai-milestone4-summary-20261212.json).
+- `pilot-remaining-packets.zip`: 50 coppie ancora da giudicare; i primi 50
+  giudizi mini sono già copiati in `responses-pilot/`, senza modificarli.
+- `audit-mini-packets.zip`: 31 coppie da rileggere in un'altra chat cieca.
+- `final-packets.zip`: 500 coppie, dopo il pilot.
+- `response-template.json`, istruzioni e manifest con hash.
+
+Una scheda alla volta, un JSON originale per risposta. Non inviare ranking,
+report o giudizi già assegnati. Registrare sessioni diverse per le riletture.
+Non copiare template vuoti nelle directory delle risposte.
+
+Per derivare nuovamente pacchetti equivalenti scegliere un output nuovo:
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.ai_v2 prepare results/benchmarks/raw/ai-chat/campaign-full-20261212 --output results/benchmarks/raw/ai-chat/v2-reproduction/evaluation
+```
 
 ## 4. Importare e rileggere i giudizi
 
-```powershell
-$mentorResponses = 'results/benchmarks/raw/ai-chat/responses-pilot'
-.\.venv\Scripts\python.exe -m experiments.ai_metrics score $mentorCampaign $mentorResponses --split pilot --output results/benchmarks/raw/ai-chat/score-pilot-provisional
-.\.venv\Scripts\python.exe -m experiments.ai_metrics audit $mentorCampaign $mentorResponses --split pilot --output results/benchmarks/raw/ai-chat/audit-pilot
-```
-
-Inviare i pacchetti dell'audit a un'altra chat senza i giudizi precedenti. Poi:
+Aggiungere soltanto i 50 nuovi giudizi pilot a `responses-pilot/`, che contiene
+già i cinque JSON originali del mini test. Quindi usare output nuovi:
 
 ```powershell
-.\.venv\Scripts\python.exe -m experiments.ai_metrics score $mentorCampaign $mentorResponses --split pilot --audit results/benchmarks/raw/ai-chat/audit-pilot --audit-responses results/benchmarks/raw/ai-chat/responses-audit-pilot --output results/benchmarks/raw/ai-chat/score-pilot-reviewed
+.\.venv\Scripts\python.exe -m experiments.ai_v2 score $mentorEvaluation $mentorPilotResponses --split pilot --output "$mentorV2/pilot-score-r02"
+.\.venv\Scripts\python.exe -m experiments.ai_v2 audit $mentorEvaluation $mentorPilotResponses --split pilot --output "$mentorV2/audit-pilot"
 ```
 
-Usare directory nuove e `--split final` per le 50 finali. `--adjudications`
-accetta decisioni sui soli disaccordi. Un import parziale produce ID pendenti
-e limiti delle metriche senza dichiarare la campagna conclusa. L'audit richiede
-prima tutti i giudizi primari della fase.
-
-## 5. Misurare costo e join, poi produrre i grafici
+L'audit pilot completo si può generare solo dopo tutti i 100 giudizi primari.
+Le 31 risposte alla rilettura mini sono riutilizzabili nell'audit pilot se i
+pair_id restano fra quelli assegnati: conservare i JSON originali e completare
+le coppie ulteriori, evitando duplicati. Inviare solo le nuove schede ancora
+senza seconda lettura, senza giudizi precedenti.
 
 ```powershell
-.\.venv\Scripts\python.exe -m experiments.ai_campaign measure $mentorSnapshot --campaign $mentorCampaign --split pilot --url http://127.0.0.1:9220 --output results/benchmarks/raw/ai-chat/timing-pilot
-.\.venv\Scripts\python.exe -m analysis.statistics.plot_ai_campaign $mentorCampaign --measurement results/benchmarks/raw/ai-chat/timing-pilot --output results/figures/ai-chat-timing-pilot
+.\.venv\Scripts\python.exe -m experiments.ai_v2 score $mentorEvaluation $mentorPilotResponses --split pilot --audit "$mentorV2/audit-pilot" --audit-responses "$mentorV2/responses-audit-pilot" --output "$mentorV2/pilot-reviewed"
 ```
 
-Default: un warm-up, 5 ripetizioni pilot e 20 finali. Si conservano errori e
-contatori per ripetizione e si verifica l'oracolo fuori dal tempo di ricerca.
-Non si dichiara cache fredda né una prova di carico concorrente.
+Per il finale usare `--split final` e `responses-final/`. `--adjudications`
+accetta solo decisioni sui disaccordi, preservando entrambe le letture.
+La v2 rifiuta JSON v1 e conversioni automatiche di etichette. Gli assenti
+sono distinti dai non determinabili; un report incompleto resta provvisorio.
 
-Per il join preparare un JSON con `snapshot_sha256` uguale a quello registrato
-nella campagna e `pairs`, array `[{"pair_id":"...","keys":[[0,0]]}]`.
-Gli indici sono fisici. Per confrontare singola e composta inserire la stessa
-coppia anche con `"keys":[[0,0],[1,1]]`, dopo aver confermato entrambe le chiavi:
+Dopo aver prodotto gli score pilot e finali con le rispettive riletture,
+pubblicare il report di efficacia completo con output nuovo:
 
 ```powershell
-.\.venv\Scripts\python.exe -m experiments.ai_join $mentorSnapshot $mentorCampaign confirmed-keys.json --output results/benchmarks/raw/ai-chat/joins-01
-.\.venv\Scripts\python.exe -m analysis.statistics.plot_ai_campaign $mentorCampaign --joins results/benchmarks/raw/ai-chat/joins-01 --output results/figures/ai-chat-joins-01
+.\.venv\Scripts\python.exe -m experiments.ai_v2_report effectiveness $mentorEvaluation --pilot-score "$mentorV2/pilot-reviewed" --final-score "$mentorV2/final-reviewed" --output results/evaluations/semantic-v2-reviewed
 ```
 
-I comandi rifiutano di sovrascrivere output esistenti o scrivere sugli input.
-Dati di campagna, schede e risposte rimangono nel percorso locale già escluso
-da Git `results/benchmarks/raw/`.
+Il report può essere generato anche da score parziali, ma rimane esplicitamente
+provvisorio. Pubblica metriche per query e strato, intervalli bootstrap finali,
+matrici di accordo e riferimenti ai giudizi originali, senza richiedere nuove inferenze.
+
+## 5. Due mini test e misura separata
+
+Già eseguiti: [sintetico](../results/evaluations/semantic-v2-20261213/synthetic.md)
+e [reale](../results/evaluations/semantic-v2-20261213/mini-real.md).
+Per riprodurre il sintetico, congelare prima tutti i giudizi e usare output nuovi:
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.ai_v2_synthetic freeze --output results/benchmarks/raw/ai-chat/v2-reproduction/synthetic-gold
+.\.venv\Scripts\python.exe -m experiments.ai_v2_synthetic run --gold results/benchmarks/raw/ai-chat/v2-reproduction/synthetic-gold --output results/benchmarks/raw/ai-chat/v2-reproduction/synthetic-report
+```
+
+I 50 giudizi reali sono risposte originali dell'assistente: per riprodurre il
+calcolo si importano quei JSON; una nuova inferenza non è necessariamente identica.
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.ai_v2 measure $mentorEvaluation --snapshot $mentorSnapshot --split pilot --url http://127.0.0.1:9220 --output "$mentorV2/efficiency-pilot-r02"
+.\.venv\Scripts\python.exe -m experiments.ai_v2 measure $mentorEvaluation --snapshot $mentorSnapshot --split final --url http://127.0.0.1:9220 --output "$mentorV2/efficiency-final-r02"
+```
+
+Un warm-up escluso, cinque ripetizioni pilot e venti finali; richieste top-10,
+posting complete, configurazione e indice congelati. Nessuna scansione Brute
+Force del corpus full. p50 mediana; p95 nearest rank. Cache non controllata,
+seriale, nessuna prova di carico concorrente. Gli errori e i denominatori
+sono conservati; gli snapshot risorse non misurano il picco del container ES.
+
+[Report e figure](../results/evaluations/semantic-v2-20261213/README.md).
+Per rigenerare il report con gli stessi input, scegliere un output nuovo:
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.ai_v2_report build --evaluation $mentorEvaluation --synthetic-gold "$mentorV2/synthetic-gold" --synthetic-report "$mentorV2/synthetic-report" --mini-score "$mentorV2/mini-score" --timing-pilot "$mentorV2/efficiency-pilot" --timing-final "$mentorV2/efficiency-final" --output results/evaluations/semantic-v2-reproduction
+```
+
+Gli strumenti rifiutano sovrascritture e output sugli input. Dati, schede,
+risposte e misure dettagliate restano locali in `results/benchmarks/raw/`,
+ignorato da Git. Nessuna recall, F1 o nDCG reale; effetto del join fuori perimetro.
 
 ## Verifiche
 
-I nuovi test si eseguono anche nello ZIP senza `.git`:
+I test v2 mirati si eseguono anche nello ZIP senza `.git`:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_ai_workflow.py -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_ai_v2.py -v
 ```
 
 In un checkout Git completo eseguire anche i test offline ordinari della

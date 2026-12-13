@@ -1,7 +1,7 @@
 # Roadmap · analisi Tables e valutazione AI
 
-Aggiornamento: 12 dicembre 2026. Milestone 1–4 completate nel perimetro corrente;
-restano i giudizi esterni e la valutazione della milestone 5.
+Aggiornamento: 13 dicembre 2026. Milestone 1–4 completate nel perimetro corrente;
+milestone 5 con protocollo v2 e due mini test eseguiti. Restano giudizi esterni e audit.
 
 **Analisi statistica completata:** rigenerate da zero tutte le statistiche full e deepening,
 compresi G01–G07, in `results/analysis/analisi-full-02-20261211-r03/`.
@@ -96,19 +96,33 @@ di provenienza condiviso fra pilot e finale. Schede cieche e ZIP separati pronti
 [Esito e hash](../results/validation/ai-milestone4-summary-20261212.json) ·
 [Consegna all’altra chat](AI_EVALUATION.md#campagna-full-congelata--12-dicembre-2026).
 
-## 5. Valutazione e pubblicazione
+## 5. Rilevanza semantica e pubblicazione · protocollo v2
 
-- [x] Implementare metriche, audit, misure e grafici sperimentali.
-- [ ] Importare i giudizi dall'altra chat e rileggere almeno il 20% delle coppie
-  per query, oltre agli incerti, conservando originali e disaccordi.
-- [ ] Verificare ranking con Brute Force; misurare P@1/5/10, Success, MRR,
-  nDCG e recall nel pool, copertura e limiti degli incerti.
-- [ ] Misurare latenze, posting, richieste, candidati, errori e risorse;
-  calcolare l'effetto del join solo su chiavi esplicitamente confermate.
+- [x] Introdurre `relevant`, `not_relevant`, `undetermined`, con motivazioni
+  ed evidenze; distinguere rilevanza semantica e correttezza dell'overlap.
+- [x] Derivare top-10: **100 coppie pilot e 500 finali**, preservando campagna
+  v1, query, ID, evidenze e top-20 originali. Nuova rubrica e nuova identità v2.
+- [x] Eseguire il mini test sintetico: 16 tabelle, quattro query, 60 giudizi
+  binari completi congelati prima della ricerca; attesi manuali e Brute Force.
+  Recall soltanto qui, con denominatore esaustivo.
+- [x] Valutare cinque pilot × top-10: **50 giudizi originali dell'assistente**,
+  prima dell'associazione al ranking; 13 rilevanti, 11 non rilevanti, 26 non determinabili.
+- [x] Implementare P@1/5/10, Success@1/5/10, MRR@10, completezza e limiti
+  semantici; bootstrap finale distinto. Nessuna recall, F1 o nDCG sul corpus reale.
+- [x] Completare misure top-10 seriali: un warm-up, 5 ripetizioni pilot e 20
+  finali, posting complete e parità col congelato, senza Brute Force sul full.
+  Esito: **1.050 ripetizioni riuscite**, 60 warm-up esclusi, zero errori.
+- [ ] Importare i **50 giudizi pilot e 500 finali** ancora attesi dall'altra chat.
+- [ ] Seconda lettura cieca di due coppie per query più tutti i non determinabili;
+  conservare originali e disaccordi. Il mini audit comprende già 31 coppie.
+- [ ] Pubblicare l'efficacia finale dopo giudizi e audit completi; eventuali
+  disaccordi restano non determinabili fino a decisione esplicita.
 
-Completamento: report riproducibili, con conclusioni limitate alle query con
-almeno 20 candidati e con distinzione fra prove offline, Elasticsearch e full.
-[Protocollo AI](AI_EVALUATION.md).
+[Due mini report e stato](../results/evaluations/semantic-v2-20261213/README.md)
+· [Protocollo e consegna corrente](AI_EVALUATION.md). Nessuna soglia minima
+di precisione: una valutazione verificabile può concludersi con risultati
+negativi o incertezza residua. Il giudice AI è una ground truth operativa,
+non una verifica indipendente. L'effetto operativo del join è fuori perimetro.
 
 ## Vincoli e verifiche già eseguite
 
@@ -117,12 +131,13 @@ UI, motore lessicale e componenti estranei per il merge dei due fork. Dati e
 artefatti pesanti restano fuori da Git. Nessun lavoro su BiColumns.
 
 29 test mirati superati su fixture; strumenti verificati anche sul caso 10+50.
-Suite offline finale nel checkout Git: **295 superati, 6 integrazioni deselezionate**,
+Suite offline del 13 dicembre nel checkout Git: **311 superati, 6 integrazioni deselezionate**,
 inclusi audit e costi partizionati, attesi indipendenti ed equivalenza degli aggregati.
 Una prova di integrazione lessicale separata è passata su Elasticsearch.
 La verifica pre-build precedente ne contava 285.
 [Verifica pre-build](../results/validation/analysis-prebuild-summary-20261211.json)
 · [Verifica campione](../results/validation/analysis-sample-summary-20261211.json).
-Le query e le schede pilot/finali sono congelate. Restano i giudizi dell’altra
-chat e le misure della milestone 5; nessuna etichetta è stata inventata.
+Le query sono congelate; i nuovi giudizi seguono il protocollo semantico v2.
+Restano le annotazioni esterne e la seconda lettura cieca; il mini test reale
+ha 50 giudizi espliciti dell'assistente, separati dalle etichette della fixture.
 [Validazione della nuova analisi](../results/analysis/analisi-full-02-20261211-r03/validation.json).

@@ -1,0 +1,41 @@
+{
+  "kind": "semantic-relevance-public-report",
+  "evaluation_id": "3c6a15aeec2acd76321ffcbd8b6d986eedebdfe0beca1a34c21bfaad202649d3",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "environment": {
+    "created_at_utc": "2026-12-13T02:06:24.961634+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "resources": {
+      "logical_cpus": 16,
+      "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+      "disk_free_bytes": 642458775552,
+      "total_physical_bytes": 16279846912,
+      "available_physical_bytes": 1017630720,
+      "process_peak_working_set_bytes": 140791808,
+      "process_working_set_bytes": 139886592
+    },
+    "git_revision": "8e666cb0997be4df15c969a04bbc510b0594a68a",
+    "code_sha256": {
+      "experiments\\ai_campaign.py": "6709c553b4e5e3e90d0c8ff83ae4dd3c08ffa6c5f88b3e1fb2c30848df8ba18c",
+      "experiments\\ai_common.py": "1a05ccd8e8257469f0132ebba24dcee746c1fd3ab1261b534961409d5e8c7755",
+      "experiments\\ai_join.py": "412de1aeaeb4d895d37516c3827ab7026e9552666bcc6e83fdaadbaa237c80aa",
+      "experiments\\ai_metrics.py": "57ded8bdea97f105f73e6b1609cabde3ba47146037ef3e82f057c12bb5f9557f",
+      "experiments\\ai_source_pool.py": "09f1b76722dde9fef5dd3a53fcc59b2fa239f0e8795df0b9a4a11849ff19f1e6",
+      "experiments\\ai_v2.py": "d93c4d6cd523b21831fcccec48a807d7741b8e8d0bce6e08db71b546ba59b693",
+      "experiments\\ai_v2_metrics.py": "d2cb59bc664c2aa67a63899c3b056b9433bc172f5941e1b8d6a33b1b53a18f8e",
+      "experiments\\ai_v2_report.py": "3046ca4945cc59e1837cafcbeaf65eaa2e8f6b244e575058f488ae1af8f7a059",
+      "experiments\\ai_v2_synthetic.py": "0f4be73b0a82da0a494f1fbb5c4f2cffc98aa9a49ce8ed8ec3207dad16621095"
+    }
+  },
+  "files": {
+    "mini-precision.png": "2a54e291220542295dd3c794952c254b89ee8bcb9f6187b671b5dda182c9e1c3",
+    "mini-precision.svg": "68b7932751b2f1054a35676fe46b7872a14b495b83ac9962dfb849b512788275",
+    "mini-real.md": "d35ebfe69d5515e81352bb2c37d054e354eb0a638a8e3dc9ce12a670f20f0c18",
+    "postings-latency.png": "45e96ac2fe022df49e85250394d462cb096a1928f8f4444bd7e17f1534951e87",
+    "postings-latency.svg": "bd67b1f749fa2315057b87a04018179280d3e76391139dd0365ebbf78d65ffa3",
+    "README.md": "07777fde124ad77b26b828f52e88ff3d6f452185af6b7960febe010a5c86010b",
+    "summary.json": "3d4fcbc5395d165c8b733a212b14ae1330e3e4498bac3317264fc8f14c0f6024",
+    "synthetic.md": "ed9a09c724d9029ac35bb3acdec8203d6c52d28cd74bbae9d122aaf7734bf5b5"
+  }
+}

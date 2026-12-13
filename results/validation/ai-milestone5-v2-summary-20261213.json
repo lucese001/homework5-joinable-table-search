@@ -1,0 +1,89 @@
+{
+  "created_at_utc": "2026-12-13T02:08:03.948401+00:00",
+  "protocol": "mentor-semantic-relevance-v2",
+  "evaluation_id": "3c6a15aeec2acd76321ffcbd8b6d986eedebdfe0beca1a34c21bfaad202649d3",
+  "generation": "analisi-full-02",
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "index": "mentor-lexical-analisi-full-02-exact",
+  "index_uuid": "4wScrFdIQSKXVMJv9zSBhw",
+  "milestone_status": "partial; external judgments and blind rereads pending",
+  "synthetic": {
+    "tables": 16,
+    "query_columns": 4,
+    "exhaustive_gold_pairs": 60,
+    "gold_frozen_before_search": true,
+    "exact_manual_and_bruteforce_parity": true,
+    "macro": {
+      "p1_macro": 0.0,
+      "p5_macro": 0.15000000000000002,
+      "p10_macro": 0.07500000000000001,
+      "success10_macro": 0.75,
+      "mrr10_macro": 0.375,
+      "recall10_macro_defined": 0.5,
+      "recall10_defined_queries": 3
+    }
+  },
+  "real_mini": {
+    "query_count": 5,
+    "judgments": 50,
+    "counts": {
+      "relevant": 13,
+      "not_relevant": 11,
+      "undetermined": 26
+    },
+    "judgments_saved_before_scoring": true,
+    "blind_audit_pending": 31,
+    "evaluator": "assistant/protocol author; not independent; model unknown"
+  },
+  "efficiency": {
+    "pilot_successful_runs": 50,
+    "final_successful_runs": 1000,
+    "excluded_warmups": 60,
+    "errors": 0,
+    "top_k": 10,
+    "complete_postings": true,
+    "full_corpus_brute_force_run": false,
+    "cache": "uncontrolled",
+    "host": "shared with offline verification/documentation tasks"
+  },
+  "external_primary_judgments_pending": {
+    "pilot": 50,
+    "final": 500
+  },
+  "handoff": {
+    "pilot-remaining": {
+      "pairs": 50,
+      "packets": 5,
+      "sha256": "54f82bcf302cae6c31df3b66ce018704deda7d2c977dd4fa96c6613b22b61e85"
+    },
+    "final": {
+      "pairs": 500,
+      "packets": 50,
+      "sha256": "f462757071b2891ecc1bd50822395a697cae24b8c780d3852002535cbb0b6ebf"
+    },
+    "audit-mini": {
+      "pairs": 31,
+      "packets": 4,
+      "sha256": "5e0e106a6f53db38cde1944618553a37aa82f7f0e5bad6b4b68cc294cbde269c"
+    }
+  },
+  "offline_tests": {
+    "passed": 311,
+    "integration_deselected": 6,
+    "junit_sha256": "6f83dbef1f5dba34e21028aa5130ab8913e747a2a43fd7bb41d67e9144e91930"
+  },
+  "protected_paths_unchanged": true,
+  "original_v1_campaign_unchanged": true,
+  "public_report_manifest_sha256": "5472e00f39c2e867f9985b2f9cc7bb822bd29139e80f9f4efc0a24d6ae2dde81",
+  "private_input_manifest_sha256": {
+    "evaluation": "9846146f58593f78d8fdc5b48d70ac7a0e86d4f2b76d04ac7f70371d59a3380a",
+    "synthetic-gold": "ab7cf70c12876ef1f8cc97488f15d2d6cf70fb99085ee97d7301937a6cde56e1",
+    "synthetic-report": "8cd1f88c4edcdb72d07e6f3ad76dfcb9c5fd58b369515fd507e48d70348fdfe1",
+    "mini-score": "24b1d156538e6e65a0e4596eab792148ab046edb35f6a1d84a3b83055a80feea",
+    "pilot-score-provisional": "9d47995dfa4a268cff2636fb624303d7a1ea0a777b7224d57a17240aa7e7f74a",
+    "audit-mini": "ae1504ab3fbff1ad05d8eeb8ec0862222485ace71bf78c09f5af93f695f87370",
+    "efficiency-pilot": "2d80d9797ecf9909c26148fa30092eb02bf10c6ca9d275840b7c843eb9665bd9",
+    "efficiency-final": "e70cea2e1454b6e1ceddbedc848515056b8c11a26fcb89ca8e1bd96b63d5d277",
+    "handoff": "efdf991b0251768679b0f5daf3c98f8ab601299e04a56ad46a7aff50a31343bb"
+  }
+}

@@ -1,194 +1,152 @@
-# Valutazione del join lessicale con giudizi in chat
+# Valutazione semantica dei risultati lessicali · protocollo v2
 
-Protocollo concordato l'11 dicembre 2026: **10 query pilot, 50 finali, seed 42**.
-Il giudice è l'assistente in un'altra chat: non viene avviata inferenza Ollama,
-né vengono effettuate chiamate a servizi di annotazione. I risultati storici
-M5 e le loro rubriche restano immutati. [Comandi e stato](ANALYSIS_EVALUATION.md)
+Protocollo approvato il **13 dicembre 2026**: 10 query pilot, 50 finali,
+**top-10**, seed 42. I giudizi AI sono una ground truth operativa, con limiti
+espliciti. Brute Force controlla overlap e ordinamento nelle prove tecniche:
+non certifica la rilevanza semantica.
 
-## Selezione e congelamento
+[Due mini report, misure e stato](../results/evaluations/semantic-v2-20261213/README.md)
+· [Comandi](ANALYSIS_EVALUATION.md#3-query-congelate-e-consegna).
 
-L'unità è la colonna candidata. Ammettere solo query con **almeno 20 colonne
-candidate esterne alla tabella sorgente e overlap positivo**. Nel benchmark si
-esclude tutta la tabella sorgente attraverso l'interfaccia esistente; il
-comportamento dell'app non cambia. Il conteggio usa posting complete, anche
-se il pool conserva soltanto il top-20. `W(q)=Σ df(v)` sui distinti include
-le appartenenze sorgenti e non è il numero di candidati unici.
+## Popolazione e immutabilità
 
-Lo screening considera inizialmente al massimo 600 colonne, una per tabella,
-ordinate in modo deterministico. La configurazione registra il limite, che si
-può aumentare esplicitamente in una nuova directory. Cardinalità **1–5 / 6–20 /
-≥21** e costo atteso **1–100 / 101–10.000 / ≥10.001** definiscono nove strati.
-Dentro gli strati si ordina per hash con seed 42 e si estrae a rotazione.
-Le fasce vuote restano vuote. Non si scelgono query in base ai giudizi AI.
+La campagna v1 della milestone 4 resta immutata, inclusi i 1.200 accoppiamenti
+e il top-20. La v2 ne deriva il top-10: **100 coppie pilot e 500 finali**,
+con gli stessi ID di coppia ed evidenze, nuova rubrica e nuovo `evaluation_id`.
+Il manifest registra hash del manifest v1, snapshot, indice e protocollo.
+Nessuna conversione automatica dei giudizi v1, neppure a parità di ID.
 
-Si selezionano 10 pilot; le 50 finali sono estratte dai gruppi di provenienza
-rimasti. La regola `article-key-v1` usa il titolo della risorsa DBpedia/Wikipedia
-dalla fonte, altrimenti il contesto normalizzato, altrimenti l'ID tabella.
-Massimo una query per tabella nell'intera campagna. Se le query ammissibili e
-disgiunte non bastano, il comando fallisce senza ridurre soglia o numerosità.
-Il pilot calibra procedura e carico; una variazione della rubrica richiede una
-nuova campagna, mentre il set finale non deve influenzare le scelte.
+Le query provengono esclusivamente da `analisi-full-02` e dal relativo indice
+fisico verificato. Screening di 600 colonne, 445 eleggibili: almeno **20
+candidati esterni distinti e overlap positivo**, contati su posting complete.
+Esclusa tutta la tabella sorgente; una query per tabella; provenienze separate
+fra pilot e finale. Stratificazione originale per cardinalità 1–5 / 6–20 / ≥21
+e costo posting 1–100 / 101–10.000 / ≥10.001. Nessuna selezione dipende dai giudizi.
+Le conclusioni riguardano questo frame condizionato, non la frequenza naturale
+delle richieste né le query rare o senza candidati.
 
-Conservare manifest sorgente, identità dell'indice, configurazione, screening,
-valori, esclusioni, ID, ranking, contatori, rubriche ed evidenze. Le latenze
-osservate durante la selezione sono in un artefatto distinto: ID, ordine e
-schede si riproducono, i tempi non devono essere identici.
+## Rubrica a tre etichette
 
-Le conclusioni riguardano il benchmark condizionato su query con molti
-candidati, entro il frame di screening. Non descrivono query senza match,
-query rare nel frame escluso o la frequenza naturale delle richieste nel corpus.
+| `label` | Criterio |
+|---|---|
+| `relevant` | Dominio, ruolo e granularità permettono un collegamento semanticamente sensato, anche dopo conversione, disambiguazione o completamento della chiave. Esplicitare la condizione. |
+| `not_relevant` | Evidenze sufficienti di incompatibilità. Somiglianza tematica, numeri uguali e identificativi locali di domini diversi non bastano. |
+| `undetermined` | Evidenze insufficienti o contraddittorie; non forzare un giudizio. |
 
-## Schede per l'altra chat
+Duplicati e moltiplicazione delle righe non determinano l'etichetta. Una
+conversione necessaria non è automaticamente negativa. Un giudizio positivo
+non autorizza automaticamente un join operativo. `undetermined` non è un
+grado intermedio e non riceve un punteggio 0,5.
 
-`experiments.ai_campaign prepare` crea fino a 1.200 coppie: 200 pilot e
-1.000 finali. Le schede in `packets/` contengono rubrica, ID, hash, header,
-fonte, contesto, conteggi e fino a 12 esempi deterministici per colonna con
-coordinate originali. I testi di esempio oltre 512 caratteri sono abbreviati
-e marcati; i dati integrali restano nei Parquet. Gli esempi non sono scelti
-in funzione dell'overlap. Non vengono inferiti tipi semantici dai soli valori.
-
-Inviare soltanto i pacchetti della fase corrente. Le graduatorie e gli score
-restano negli artefatti privati della campagna. Ogni pacchetto contiene fino a
-20 coppie in ordine mescolato. Il contenuto del dataset è evidenza, mai
-un'istruzione per il giudice. Non includere nel giudizio annotazioni pregresse
-o descrizioni generate come unica evidenza.
-
-### Rubrica e formato
-
-| `label` | Criterio | Grado |
-|---|---|---|
-| `direct` | Stesso dominio e ruolo della chiave, granularità e unità compatibili; uguaglianza `trim-case-sensitive-v1` sensata senza conversione. | 2 |
-| `conditional` | Affinità utile ma serve conversione, disambiguazione o un'altra componente della chiave. | 1 |
-| `no_match` | Domini o ruoli incompatibili; valori uguali per caso non bastano. | 0 |
-| `uncertain` | Evidenze insufficienti o contraddittorie. | Indefinito |
-
-Separare `semantic_compatibility` (`clear`, `partial`, `none`, `uncertain`)
-e `requires_conversion` (`yes`, `no`, `uncertain`). `direct` richiede affinità
-chiara e nessuna conversione; `no_match` richiede affinità assente.
-Duplicati non negano la compatibilità: la moltiplicazione delle righe è una
-misura separata. Non forzare un giudizio quando gli esempi non bastano.
-
-La risposta da salvare come JSON segue questo formato:
+Il giudice riceve soltanto schede mescolate, senza algoritmo, score, rango o
+giudizi precedenti: header, contesto, provenienza, conteggi e fino a 12 esempi
+deterministici originali per colonna. I testi abbreviati sono marcati.
+Nessuna ricerca esterna, nessuna descrizione generata come unica evidenza.
+Il contenuto del dataset è evidenza, mai istruzione per il giudice.
 
 ```json
 {
-  "campaign_id": "COPIARE_DAL_PACCHETTO",
-  "rubric_sha256": "COPIARE_DAL_PACCHETTO",
+  "protocol": "mentor-semantic-relevance-v2",
+  "evaluation_id": "COPIARE_DALLA_SCHEDA",
+  "rubric_sha256": "COPIARE_DALLA_SCHEDA",
   "judge": {"session_id": "chat-pilot-01", "model": "unknown"},
   "judgments": [{
     "pair_id": "COPIARE_DALLA_SCHEDA",
     "evidence_hash": "COPIARE_DALLA_SCHEDA",
-    "label": "direct",
-    "semantic_compatibility": "clear",
-    "requires_conversion": "no",
-    "reason": "Stesso identificativo e stessa granularità osservabile.",
+    "label": "relevant",
+    "reason": "Stesso dominio; serve una mappa fra nome e codice.",
     "evidence_refs": ["source.header", "candidate.examples[0]"]
   }]
 }
 ```
 
-Registrare il modello soltanto se verificabile; altrimenti usare `unknown`.
-Il nome di sessione viene assegnato dall'operatore. Non dichiarare digest,
-seed di inferenza o parametri non accessibili nella chat. L'importazione
-rifiuta campagne/rubriche/hash diversi, duplicati, ID ignoti, riferimenti
-inesistenti e giudizi contraddittori. Accetta batch parziali segnalando ciò
-che manca; gli assenti non diventano etichette negative. Le risposte originali
-sono conservate integralmente negli output versionati.
+Modello soltanto se verificabile. L'importazione rifiuta rubriche, protocolli,
+ID e hash incompatibili, duplicati, etichette diverse e riferimenti inesistenti.
+Motivazione e riferimenti obbligatori; risposte originali conservate integralmente.
+Batch parziali segnalano gli ID mancanti: gli assenti non sono `undetermined`
+e non diventano negativi.
 
-## Audit e limiti della ground truth AI
+## Due mini test
 
-Esportare per una seconda chat cieca almeno il **20% delle coppie di ogni
-query**, estratto con seed 42, oltre a tutti gli incerti. La seconda sessione
-non deve ricevere i giudizi originali. Non equivale necessariamente a un
-secondo modello indipendente: il report esplicita questa limitazione.
+**Sintetico:** 16 tabelle di una colonna, quattro query, 15 candidate esterne
+ciascuna: 60 coppie con ground truth completa binaria e motivazioni, scritte
+dall'assistente prima della ricerca. Include compatibilità con trasformazione,
+positivi senza overlap, coincidenze ingannevoli, duplicati, null, pareggi e una
+query senza positivi. Ranking contro attesi manuali e Brute Force; metriche
+contro attesi numerici indipendenti. La soglia corpus ≥20 non si applica alla
+fixture. Recall solo qui: tutti i rilevanti fra le 15 colonne esterne; zero
+positivi significa N/A. I non determinabili sono verificati in fixture separate.
 
-Conservare matrice di confusione, prevalenze, accordo esatto e κ quando
-definito. I disaccordi diventano incerti nel report effettivo fino a una
-decisione separata; l'importazione facoltativa delle adjudication conserva
-anche entrambe le letture originali. Un report senza audit completo resta
-provvisorio. I bias dei giudici LLM richiedono cautela anche con accordo alto.
-[Zheng et al., NeurIPS 2023](https://arxiv.org/abs/2306.05685)
+**Reale:** cinque pilot selezionate con seed 42 e rotazione fra strati,
+top-10 completo: 50 coppie. Valutatore: assistente in questa conversazione,
+autore del protocollo, senza fonti esterne. Giudizi salvati prima di associarli
+al ranking. Non è una validazione indipendente del giudice. Le 50 annotazioni
+sono riutilizzabili nel pilot solo se la rubrica resta invariata. Una modifica
+richiede nuova valutazione e nuovi giudizi, preservando gli originali.
 
 ## Metriche
 
-- **Correttezza:** parità di ID ordinati e overlap con Brute Force, oltre a
-  fixture manuali indipendenti. L'AI non decide la correttezza di MergeList.
-- **P@1/5/10:** positivi `direct` / k. Slot assenti in liste complete valgono
-  zero; risposte mancanti o incerte producono limiti `[r/k,(r+u)/k]`.
-- **Success@k e MRR@k:** presenza e rango del primo match diretto, con limiti
-  ottimistici e pessimistici per gli incerti.
-- **nDCG@k nel pool:** guadagni `2^grado−1`, IDCG sul top-20 congelato; solo
-  con tutti i giudizi risolti. IDCG zero è N/A.
-- **Recall@k nel pool:** diretti recuperati / diretti nel pool, N/A se zero.
-  Non è recall del corpus e il pool solo lessicale favorisce il lessicale.
-- **Copertura:** giudizi ricevuti e risolti, query selezionate/completate,
-  errori e audit pendenti. Macro medie e risultati per strato.
-- **Intervalli:** bootstrap percentile al 95%, seed 42, 2.000 repliche con
-  cluster per gruppo di provenienza; separato dall'incertezza delle etichette.
+- **P@1/5/10:** con `r` rilevanti e `u` non determinabili nelle prime `k`
+  posizioni: `[r/k, (r+u)/k]`. Risultati realmente assenti valgono zero;
+  annotazioni mancanti rendono le metriche della porzione interessata N/A.
+- **Success@1/5/10:** almeno un rilevante; limiti sui positivi certi e includendo
+  i non determinabili.
+- **MRR@10:** reciproco del rango del primo rilevante, zero se assente;
+  limiti pessimista/ottimista sui non determinabili.
+- **Non determinabili:** numero e quota sulle annotazioni ricevute.
+  **Completezza:** giudizi ricevuti / risultati da giudicare. Gli assenti sono
+  distinti dai giudizi incerti; un report incompleto resta provvisorio.
 
-Misurare l'efficienza separatamente: un warm-up, 5 ripetizioni pilot e 20
-finali per query, cache non controllata, esecuzione seriale. Riportare p50
-(mediana), p95 (nearest rank), posting, richieste, candidati, tempi per fase
-e errori. La misura verifica di nuovo Brute Force e ranking congelato.
-Il tempo del giudizio in chat resta fuori dalla latenza di ricerca.
+Per query, macro medie e per strato, con numero di query incluse e N/A.
+Sul finale: bootstrap percentile al 95%, seed 42, 2.000 repliche per gruppo di
+provenienza. Le ripetizioni dei tempi non sono campioni indipendenti di query.
+Gli intervalli bootstrap sono distinti dai limiti delle etichette e non
+correggono il bias del giudice.
 
-Un adattatore sperimentale conta separatamente gli ID grezzi trasportati e i
-candidati da digest; `postings_read` conta le appartenenze confermate. Quando
-il backend di prova non espone il trasporto, i contatori grezzi sono N/A.
+**Nessuna recall, F1, recall nel pool o nDCG sul corpus reale.** Il solo top-10
+non rivela il totale dei rilevanti esclusi. La quantità di candidati con
+overlap non è un conteggio di candidati semanticamente rilevanti.
 
-Per coppie e chiavi esplicitamente confermate, misurare tutte le righe:
-quota sorgente abbinata e righe left join / righe sorgente. Chiavi incomplete
-non si abbinano; una chiave composta confronta tutte le componenti sulla
-stessa coppia di righe. Popolazione: righe non interamente marcate header,
-coerente con l'anteprima esistente. Nessuna chiave viene confermata dal plotter.
+## Seconda lettura e completamento
 
-In futuro estendere il pool con candidati semantici e metadati, conservare
-query e rubriche, giudicare i nuovi candidati e ricalcolare tutti i sistemi
-sulle stesse qrels estese. Conservare separatamente i report originali.
+Un'altra chat riceve **due coppie per query**, estratte con seed 42, più tutti
+i non determinabili: unione senza duplicati. Sessione diversa, senza risposte
+precedenti; non necessariamente modello diverso. Conservare matrice di
+confusione, prevalenze, accordo esatto e κ quando definito. L'accordo non
+dimostra la verità delle etichette.
 
-## Esecuzione milestone 4 · 12 dicembre 2026
+I disaccordi diventano `undetermined` fino a eventuale decisione separata;
+le decisioni non sostituiscono le letture originali. Con giudizi o riletture
+mancanti il report è provvisorio. Il completamento non richiede una precisione
+minima e ammette incertezza residua.
 
-Snapshot full: `analisi-full-02`, indice fisico `exact` verificato sulla porta
-9220. Frame iniziale di 600 colonne, massimo una per tabella; regole di
-selezione e stratificazione invariate. Il calcolo dei costi e della scelta
-per tabella usa partizioni complete per rispettare il limite di 512 MB.
+## Efficienza separata
 
-Parametri di trasporto espliciti: pagina da 4.000 documenti, batch di 16
-termini tramite l'adattatore già esistente, timeout di 900 secondi per query.
-Le letture restano complete; un timeout interrompe la preparazione, senza
-trattare la query come negativa. Questi parametri vengono congelati nella
-configurazione e riusati dalla misura futura. Non cambia il motore lessicale.
+Richieste **top-10**, posting complete; pagina 4.000, batch 16, timeout 900
+secondi congelati. Un warm-up escluso per query, cinque ripetizioni pilot e
+venti finali, esecuzione seriale, cache non controllata. Errori, richieste,
+candidati, posting, tempi per fase e risorse conservati. p50 mediana; p95
+nearest rank. Errori e tempo del giudice separati dalle latenze riuscite.
 
-Lo screening salva un checkpoint atomico per ogni query completata, vincolato
-a hash dello snapshot, UUID dell'indice, configurazione, codice e frame.
-Le schede definitive vengono pubblicate soltanto al termine dello screening.
-
-```powershell
-.\.venv\Scripts\python.exe -m experiments.ai_campaign prepare data/processed/lexical/analisi-full-02 --url http://127.0.0.1:9220 --screening-limit 600 --page-size 4000 --batch-size 16 --query-timeout 900 --screening-checkpoint results/benchmarks/raw/ai-chat/checkpoints/screening-full-20261212 --output results/benchmarks/raw/ai-chat/campaign-full-20261212
-```
+La v2 verifica ranking e contatori contro la campagna congelata, senza
+scansione Brute Force del full. Le risorse sono snapshot di processo/sistema,
+non misure campionate del picco del container Elasticsearch. L'effetto
+operativo del join è fuori da questa valutazione semantica.
 
 ## Campagna full congelata · 12 dicembre 2026
 
-La milestone 4 è completata sul corpus full: **10 query pilot e 50 finali**,
-con top-20 congelati e **1.200 coppie**. Lo screening ha letto integralmente
-le posting delle 600 colonne del frame; la soglia è rimasta 20 candidati
-esterni. Massimo una query per tabella e nessun articolo/gruppo condiviso
-fra pilot e finale. Nessun giudizio AI è stato prodotto in questa fase.
+Archivio originale: `results/benchmarks/raw/ai-chat/campaign-full-20261212/`.
+Il relativo `handoff-full-20261212/` usa la rubrica **v1**: conservarlo,
+**non usarlo per i nuovi giudizi**. [Report milestone 4](../results/validation/ai-milestone4-summary-20261212.json).
 
-- Campagna originale immutabile: `results/benchmarks/raw/ai-chat/campaign-full-20261212/`.
-- Consegna: `results/benchmarks/raw/ai-chat/handoff-full-20261212/`.
-- `pilot-packets.zip`: 10 schede Markdown, 200 coppie; iniziare da queste.
-- `final-packets.zip`: 50 schede, 1.000 coppie; usarle dopo il pilot.
-- `ISTRUZIONI.md` e `response-template.json`: istruzioni operative e intestazione JSON.
+Campagna corrente: `results/benchmarks/raw/ai-chat/v2-20261213/evaluation/`.
+Consegna: `results/benchmarks/raw/ai-chat/v2-20261213/handoff/`:
 
-Inviare una scheda per volta all’altra chat e conservare un JSON originale
-per risposta. Al giudice non vanno inviati ranking, screening o misure.
-Le schede nascondono algoritmo, rango e score; tutti gli esempi provengono
-dallo snapshot corrente e sono stati riconciliati con gli originali.
+- `pilot-remaining-packets.zip`: 50 coppie pilot ancora da annotare.
+- `audit-mini-packets.zip`: 31 coppie per la rilettura cieca del mini test.
+- `final-packets.zip`: 500 coppie finali, dopo il pilot.
+- `response-template.json`, `ISTRUZIONI.md` e manifest con hash.
 
-I pacchetti sono artefatti locali ignorati da Git. Trasferire gli ZIP insieme
-al loro manifest; gli hash sono registrati nel
-[report di completamento](../results/validation/ai-milestone4-summary-20261212.json).
-Le etichette attese restano direct, conditional, no_match e uncertain.
-La correttezza con Brute Force sul corpus intero e le misure ripetute di
-latenza appartengono alla milestone 5.
+Schede, JSON originali e misure dettagliate sono locali, ignorati da Git.
+Una scheda alla volta, un JSON originale per risposta. Non inviare report,
+ranking o giudizi già assegnati al valutatore.
