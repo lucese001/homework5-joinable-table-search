@@ -92,6 +92,51 @@ def test_generation_snapshot_and_composite_join(tmp_path, lexical_raw):
         assert client.get("/home", params={"q": "city"}).status_code == 503
 
 
+def test_data_viewport_compacts_only_full_header_rows(tmp_path):
+    source = tmp_path / "tables.jsonl"
+    mixed = raw_table("mixed", [["Place", "Population"], ["Name", "People"], ["Name", "10"],
+                               [None, None], ["Section", "Total"], ["Group", "20"], ["Rome", "30"]])
+    for cell in mixed["cells"]:
+        row, column = (cell["Coordinates"][axis] for axis in ("row", "column"))
+        cell["isHeader"] = row in (0, 1, 4) or (row == 5 and column == 0)
+    mixed["cells"] = [cell for cell in mixed["cells"] if cell["Coordinates"]["row"] != 3]
+    plain = raw_table("plain", [["Rome"], ["Milan"]])
+    plain["cells"][0]["isHeader"] = False
+    header_only = raw_table("header-only", [["Place", "Population"]])
+    source.write_text("\n".join(map(json.dumps, (mixed, plain, header_only))), encoding="utf-8")
+    root = tmp_path / "generations"
+    build(source, root, "fixture")
+    write_json(root / "active.json", {"generation": "fixture"})
+    with TestClient(create_app(root, client=object())) as client:
+        params = {"snapshot": "fixture", "table_id": "mixed", "column_indexes": "1,0"}
+        raw = client.get("/viewport", params=params | {"row_limit": 2}).json()
+        assert [cell["row_index"] for cell in raw["cells"]] == [0, 0, 1, 1]
+        assert all(cell["is_header"] for cell in raw["cells"])
+
+        page = client.get("/viewport", params=params | {"data_rows": "true", "row_limit": 2}).json()
+        assert page["table"]["row_count"] == 7 and page["table"]["data_row_count"] == 4
+        assert [column["column_index"] for column in page["columns"]] == [1, 0]
+        assert (page["row_offset"], page["row_stop"], page["row_indexes"]) == (0, 2, [2, 3])
+        assert [(cell["row_index"], cell["text"], cell["is_header"]) for cell in page["cells"]] == [
+            (2, "Name", False), (2, "10", False)]
+
+        params |= {"data_rows": "true", "row_offset": 1, "row_limit": 3, "column_indexes": "0"}
+        page = client.get("/viewport", params=params).json()
+        assert (page["row_offset"], page["row_stop"], page["row_indexes"]) == (1, 4, [3, 5, 6])
+        assert [(cell["row_index"], cell["text"], cell["is_header"]) for cell in page["cells"]] == [
+            (5, "Group", True), (6, "Rome", False)]
+        past_end = client.get("/viewport", params=params | {"row_offset": 6}).json()
+        assert (past_end["row_offset"], past_end["row_stop"], past_end["row_indexes"], past_end["cells"]) == (4, 4, [], [])
+
+        params |= {"row_offset": 0}
+        plain_page = client.get("/viewport", params=params | {"table_id": "plain"}).json()
+        assert plain_page["row_indexes"] == [0, 1]
+        assert plain_page["cells"][0]["text"] == "Rome"
+        empty_page = client.get("/viewport", params=params | {"table_id": "header-only"}).json()
+        assert empty_page["row_indexes"] == [] and empty_page["table"]["data_row_count"] == 0
+        assert empty_page["columns"][0]["header"] == "Place"
+
+
 def test_web_proxy_searches_and_local_preview_contract(tmp_path, monkeypatch):
     source = Path("data/synthetic/join_demo.jsonl")
     build(source, tmp_path, "join-demo")
@@ -104,13 +149,17 @@ def test_web_proxy_searches_and_local_preview_contract(tmp_path, monkeypatch):
             "pairs": [[0, 0]], "attributes": [2]}
     with TestClient(web.app()) as client:
         assert client.get("/stato").status_code == 200
+        assert client.get("/cluster").status_code == 200
+        sample = client.get("/api/clusters", params={"snapshot": "join-demo", "view": "kg"})
+        assert sample.status_code == 503 and sample.json()["code"] == "missing"
         columns = client.post("/api/exact", json={"snapshot": "join-demo", "column_id": "mentor:join-demo-source:0"})
         assert columns.status_code == 503 and columns.json()["code"] == "missing"
         tables = client.post("/api/matches", json={"snapshot": "join-demo", "selections": [
             {"table_id": "join-demo-source", "columns": ["mentor:join-demo-source:0"]},
         ]})
         assert tables.status_code == 503 and tables.json()["code"] == "missing"
-        assert client.post("/api/preview", json=plan).status_code == 404
+        preview = client.post("/api/preview", json=plan)
+        assert preview.status_code == 200 and preview.json()["measurement"] == "complete"
 
     with TestClient(backend) as client:
         single = client.post("/preview", json=plan).json()

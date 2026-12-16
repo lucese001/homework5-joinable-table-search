@@ -81,19 +81,20 @@ def display_cards(items):
 def display_table(snapshot, oid, key):
     detail = request("table", snapshot=snapshot, table_id=oid, column_limit=1)["table"]
     st.text(detail["label"])
-    st.caption(f"{detail['row_count']} righe · {detail['column_count']} colonne")
+    st.caption(f"{detail['data_row_count']} righe · {detail['column_count']} colonne")
     positions = st.columns(2)
-    row = int(positions[0].number_input("Prima riga", 1, max(1, detail["row_count"]), 1, key=key+"-row")) - 1
+    row = int(positions[0].number_input("Prima riga", 1, max(1, detail["data_row_count"]), 1, key=key+"-row")) - 1
     column = int(positions[1].number_input("Prima colonna", 1, max(1, detail["column_count"]), 1,
                                           key=key+"-col")) - 1
-    viewport = request("viewport", snapshot=snapshot, table_id=oid, row_offset=row, column_offset=column)
+    viewport = request("viewport", snapshot=snapshot, table_id=oid, row_offset=row, column_offset=column, data_rows="true")
     labels = {col["column_index"]: column_label(col) for col in viewport["columns"]}
-    rows = {index: {label: None for label in labels.values()} for index in range(row, viewport["row_stop"])}
+    rows = {index: {label: None for label in labels.values()} for index in viewport["row_indexes"]}
     for cell in viewport["cells"]:
         text = cell["text"]
         rows[cell["row_index"]][labels[cell["column_index"]]] = text
     if rows:
-        st.dataframe(pd.DataFrame.from_dict({index + 1: values for index, values in rows.items()}, orient="index"))
+        positions = dict(enumerate(rows.values(), start=viewport["row_offset"] + 1))
+        st.dataframe(pd.DataFrame.from_dict(positions, orient="index"))
     return detail, viewport["columns"]
 
 

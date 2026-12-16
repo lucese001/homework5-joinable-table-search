@@ -68,7 +68,8 @@ Avviare **Mentor · Avvia progetto e apri Explorer** da VS Code, oppure eseguire
 
 - **Home.** Cerca nei metadati o seleziona una colonna da una tabella proposta. **Ordine testuale** e **Con grafo** confrontano gli ordini della stessa ricerca. Tieni premuto Ctrl (Cmd su Mac) per aggiungere colonne di altre tabelle. L'angolo della griglia seleziona la tabella intera.
 - **Risultati.** **Trova colonne per un join** mostra il top-k esatto di una sola colonna. **Cerca tabelle per corrispondenze** ordina le tabelle per copertura media della selezione, fino a 32 colonne con dati. Apri **Colonne abbinate** per vedere coppie ed esempi.
-- **Stato.** Controlla prerequisiti e azioni di ripristino per catalogo, ricerca testuale, ricerca esatta e grafo. **Aggiorna stato** ripete le verifiche di disponibilità.
+- **Cluster.** Esplora le comunità del grafo e i gruppi di tabelle per affinità semantica. I controlli in alto a destra regolano lo zoom e aprono la mappa a schermo intero. Seleziona un’isola e scorri l’elenco della scheda per raggiungere tutte le sue tabelle. Su desktop puoi spostare la scheda dalla barra del titolo e regolarne le dimensioni dall’angolo inferiore sinistro. Su telefono, la maniglia superiore regola l’altezza. In **Embedding**, scegli una tabella per vedere le sue colonne nella mappa.
+- **Stato.** Apri direttamente <http://127.0.0.1:8503/stato> per controllare prerequisiti, azioni di ripristino e copertura del clustering per Grafo dei metadati ed Embedding. **Aggiorna stato** ripete le verifiche di disponibilità.
 - **Grafo.** Apri un esempio dal menu, cerca una tabella o usa l'icona grafo su una scheda. Con **Grafo a schermo intero**, fai clic su una tabella per aggiungere i collegamenti alla mappa o su un articolo per aggiungere le sue tabelle. `Esc` torna alla pagina del grafo.
 - **Espandi tabella.** L'icona di espansione apre una vista a schermo intero di sola lettura. Scorri in orizzontale e verticale. Trascina il bordo destro di un'intestazione per adattare la colonna al testo. Con la maniglia a fuoco puoi usare anche le frecce. Usa **Chiudi** o `Esc` per tornare alla pagina.
 
@@ -82,6 +83,61 @@ Aprire <http://127.0.0.1:8502>. Compare **Table Explorer**, con **Cerca tabelle*
 
 
 Codespaces/devcontainer usa Python 3.12 e avvia lo stesso Explorer sulla porta 8502. Il corpus e il servizio del PC non diventano disponibili nel cloud: occorre trasferirli/configurarli separatamente; senza artefatti compare un avviso. La configurazione non attesta un'installazione Linux riuscita.
+
+### Generare il campione Cluster
+
+Con il KG e l’archivio locale degli embedding della generazione attiva, eseguire dalla root:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.clustering.build mentor-full-02
+```
+
+Cambiare il nome se si usa un’altra generazione. Usare `--view kg` o `--view embedding` per ricostruire una sola mappa, `--embedding-work-dir` se i frammenti Parquet e il checkpoint degli embedding si trovano su un altro volume. La build legge gli artefatti esistenti in locale e pubblica il campione sotto `data/processed/clusters/<generazione>/`, con un report per vista. Ricaricare **Cluster** dopo la pubblicazione.
+
+### Generare e attivare le mappe Cluster full
+
+Eseguire i comandi seguenti dalla root del repository, ciascuno in un terminale PowerShell distinto.
+
+```powershell
+.\scripts\clustering\Build-FullKg.ps1 -Generation mentor-full-02
+.\scripts\clustering\Build-FullEmbedding.ps1 -Generation mentor-full-02
+```
+
+Il KG considera tutte le tabelle del catalogo. La vista semantica usa gli embedding pubblicati e riporta tabelle assegnate, pendenti ed escluse. Entrambi leggono gli artefatti locali e scrivono candidati con report per fase in `data/processed/clusters/<generazione>/full/`. Usare `-PilotSize 50000` su entrambi i comandi per misurare un campione deterministico in `pilot-50000/`. Lo script semantico accetta anche `-EmbeddingWorkDir` per indicare un archivio su un altro volume. Se una build si interrompe, rilanciare il suo comando.
+
+Su `mentor-full-02` il pilot in parallelo ha richiesto 34,89 secondi per il KG e 48,89 secondi per gli embedding, con picchi RSS rispettivamente di circa 262 e 535 MiB. La fase semantica di scansione ha già letto l’intero archivio. Il tempo della build full cresce anche con l’estrazione delle relazioni, le anteprime delle colonne e le scritture SQLite.
+
+La build full verificata del KG ha richiesto 3 minuti e 59 secondi. Quella semantica ha richiesto 12 minuti e 54 secondi al rilancio, di cui 10 minuti e 27 secondi per scrivere le anteprime e pubblicare il candidato. Per ripetere entrambe sullo stesso PC, riservare indicativamente 13–17 minuti in parallelo. I tempi dipendono soprattutto dalla lettura e scrittura degli artefatti locali.
+
+Dopo aver controllato i due report, passare gli ID stampati dai comandi all’attivazione congiunta.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.clustering.activate mentor-full-02 --kg-build <id-kg> --embedding-build <id-embedding>
+```
+
+L’attivazione verifica entrambi i candidati prima di aggiornare la selezione dell’Explorer. Ricaricare **Cluster** e verificare la copertura in **Stato**. Il comando seguente ripristina il campione.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.clustering.activate mentor-full-02 --sample
+```
+
+### Preparare i sottocluster Embedding
+
+Con una mappa Embedding full attiva, avviare lo script dalla root del repository.
+
+```powershell
+.\scripts\clustering\Build-EmbeddingSubclusters.ps1 -Generation mentor-full-02
+```
+
+La build prova da 2 a 8 sottocluster per gruppo e valuta separazione, stabilità tra due addestramenti e dimensione minima dei figli. Salva il report per gruppo in `data/processed/clusters/<generazione>/full/` e attiva la gerarchia dopo aver verificato la copertura e l'identità della mappa padre. Usare `-EmbeddingWorkDir` per un archivio su un altro volume.
+
+Su `mentor-full-02` la build ha impiegato circa 1 minuto e 47 secondi e ha prodotto 64 sottocluster in 18 dei 24 gruppi, per 387.509 tabelle.
+
+Nella vista **Embedding**, il clic su un gruppo suddiviso apre la mappa dei figli. **Tutte le tabelle** apre l’elenco del gruppo padre. Per tornare alla navigazione a un livello, eseguire il comando seguente e ricaricare la pagina.
+
+```powershell
+.\scripts\clustering\Build-EmbeddingSubclusters.ps1 -Generation mentor-full-02 -Disable
+```
 
 ## 4. Verifiche offline
 
@@ -126,6 +182,38 @@ Ripetere con `qwen3:4b-instruct-2507-q4_K_M` e un altro output. Per riprodurre l
 Il comando di prova lavora soltanto sulla fixture se `mentor_input` punta a quella cartella. Per i futuri artefatti finali, avviare dal proprio PC con le credenziali SSH immesse dal collega e attendere che il worker abbia iniziato a scrivere il log prima di disconnettersi. Il giorno dopo si può rilanciare lo stesso comando per leggere lo stato o riprendere la run.
 
 A fine lavoro, `selection.json` elenca le candidate, `profiles.parquet` contiene le descrizioni validate e `report.json` distingue descritte, saltate per copertura e pendenti. Le pendenti producono un codice di uscita diverso da zero. Usare un output nuovo per il formato `mentor-ollama-profile-v2`. [Protocollo di validazione](VALIDATION.md#pilot-ollama-e-budget)
+
+## 6. Generare gli embedding e attivare la ricerca semantica
+
+Usa Python 3.12 con le dipendenze in `requirements.txt`, lo snapshot lessicale attivo e i corrispondenti `profiles.parquet` e `report.json` in `data/processed/semantic/<generazione>/`. Il comando legge il catalogo SQLite dello snapshot. Il raw JSON serve alla pipeline lessicale. Avvia l’istanza Elasticsearch 8.19 dell’Explorer, sulla porta 9220 nella configurazione VS Code.
+
+Dalla root del checkout, esegui il controllo di copertura, costo e spazio stimati.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.semantic.embeddings --elastic-url http://127.0.0.1:9220 --dry-run
+```
+
+Il controllo su `mentor-full-02` ha contato **106.982.193 token**, **541.945 tabelle** e **2.301.650 colonne**, per una stima Batch di **$6,95** alla tariffa di **$0,065 per milione di token** al netto di imposte. Ci sono 7.501 tabelle escluse per copertura e 825 pendenti. [Modello OpenAI](https://developers.openai.com/api/docs/models/text-embedding-3-large) · [Batch API](https://developers.openai.com/api/docs/guides/batch)
+
+Inserisci `OPENAI_API_KEY` nel `.env` della root. Una variabile d’ambiente omonima ha precedenza. Usa un progetto OpenAI con credito e quota Batch. Dopo il preflight il comando genera, archivia, indicizza e pubblica gli embedding.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.semantic.embeddings --elastic-url http://127.0.0.1:9220
+```
+
+- Il tetto locale predefinito è **$8,50** prima di imposte. `--budget-usd` imposta un altro tetto. `--queue-tokens` controlla i token contemporaneamente in coda, con un default di 15 milioni. Una finestra Batch può durare fino a 24 ore e la generazione può richiedere più finestre.
+- Il preflight controlla le riserve disco su host e cluster. Sul full stima **3,7 GiB per piano e archivio** e **15,4 GiB per indici e margine di indicizzazione**, più 1 GiB di riserva locale se condividono il volume. Usa `--work-dir 'D:\Mentor\embeddings-full-02'` se hai un altro volume per l’archivio. Se hai spostato il disco dati di Docker Desktop, specifica la sua directory con `--elastic-storage-dir`. Il volume Elasticsearch deve avere spazio anche sopra la propria soglia di allocazione. La pubblicazione e lo stato restano nella directory semantica della generazione.
+- Per interrompere, usa Ctrl+C. I job già accettati continuano in OpenAI. Ripeti il comando **con la stessa directory di lavoro, generazione, URL Elastic e progetto OpenAI** per scaricare i job conclusi e continuare. I risultati Batch remoti sono richiesti con scadenza a 30 giorni. I frammenti locali archiviati restano disponibili. In caso di timeout durante l’invio, il comando cerca il job per file e metadati. Se il progetto conferma che l’invio non è stato accettato, aggiungi il `--retry-unconfirmed` e l’ID riportato nel messaggio.
+- Conserva insieme `plan/`, `fragments/` e `checkpoint.sqlite` dalla directory di lavoro, a generazione ferma. Per ricostruire gli indici dal solo archivio, usa lo stesso comando con `--index-only`. Elasticsearch pubblica una nuova coppia di indici dopo la verifica.
+- Usa una nuova `--work-dir` se parti da un export di profili aggiornato per lo stesso snapshot.
+
+Se la generazione attiva ha già un manifest `embeddings.json` compatibile e gli indici pubblicati, configura `OPENAI_API_KEY` per usare gli embedding esistenti dalla Home. Per **Ibrida** e **Semantica**, l’API OpenAI riceve il solo testo della query e genera un vettore da 256 dimensioni alla tariffa sincrona. Le ricerche da tabella o colonna usano i vettori salvati.
+
+Nella Home, scrivi il nome o l’argomento che cerchi e scegli **6**, **12** o **25** nel menu **Risultati**. La ricerca parte in modalità **Ibrida**, che combina parole e significato. Sopra l’elenco, **Lessicale** cerca per parole nel catalogo e **Semantica** cerca per affinità con lo stesso testo tra le tabelle con embedding. Se la ricerca per significato è indisponibile, la modalità Ibrida mostra i risultati lessicali e un avviso.
+
+Per scegliere la modalità già dal campo di ricerca, aggiungi il tag come parola separata. Per esempio, `/semantic elezioni comunali` cerca per significato e `elezioni comunali /lexical` cerca per parole. Il tag viene rimosso dal testo prima della ricerca. Se usi entrambi i tag, vale l’ultimo.
+
+Dalla scheda di una tabella, **Esplora tabelle simili** usa la tabella come sorgente. Per verificare una proposta di join, seleziona una colonna, scegli **Trova colonne per significato**, verifica i valori condivisi e conferma la coppia con gli attributi da aggiungere. Le ricerche esatte si avviano dalla selezione delle colonne. **Stato** mostra la copertura, il lavoro archiviato, i batch attivi e la disponibilità della ricerca.
 
 ## 7. Avviare la pipeline lessicale e l’Explorer via HTTP
 

@@ -19,7 +19,6 @@ export function node(tag, attrs = {}, ...children) {
 const icons = {
   logo: '<rect x="3" y="4" width="13" height="13" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V8M3 9h13M8 9v8"/>',
   search: '<circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/>',
-  filters: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="17" r="2"/>',
   home: '<path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/>',
   results: '<path d="M9 6h11M9 12h11M9 18h11M4 6h1m-1 6h1m-1 6h1"/>',
   graph: '<path d="m7 11 8-5M7 13l8 5m3-10v8"/><circle cx="5" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/>',
@@ -53,7 +52,7 @@ export const seconds = new Intl.NumberFormat('it-IT', {minimumFractionDigits: 2,
 export const percent = new Intl.NumberFormat('it-IT', {style: 'percent', maximumFractionDigits: 1});
 export const title = table => (table?.label || table?.table_id || '').replaceAll('_', ' ');
 export const header = column => column.header || `Colonna ${column.column_index + 1}`;
-export const dimensions = table => `${number.format(table.row_count)} righe · ${number.format(table.column_count)} colonne`;
+export const dimensions = table => `${number.format(table.data_row_count ?? table.row_count)} righe · ${number.format(table.column_count)} colonne`;
 
 export async function api(endpoint, {params, body, signal} = {}) {
   const query = params ? `?${new URLSearchParams(params)}` : '';

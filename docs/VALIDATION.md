@@ -51,6 +51,20 @@ Registrare tempi, memoria, scarti e copertura dei profili. Controllare le corris
 
 ## Contributo della semantica e del grafo
 
+### Generazione e indici semantici
+
+La suite offline usa un provider Batch simulato. Copre la risposta fuori ordine, un timeout dopo l’accettazione, il recupero del batch remoto alla ripresa, l’archiviazione di una risposta parziale, il reinvio dei soli mancanti, il blocco prima dell’upload se il budget è insufficiente e il rifiuto di un frammento alterato. La fixture verifica i riferimenti di tabella e colonna e i segnali del ranking.
+
+L’integrazione usa indici temporanei su Elasticsearch 8.19 e vettori controllati. Impostare `MENTOR_SEMANTIC_TEST_URL` su un’istanza di prova ed eseguire il comando seguente.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_semantic_embeddings.py -m integration --tb=short
+```
+
+La prova copre ricostruzione da archivio, ricerca lessicale, semantica da testo e ibrida con encoder simulato, esplorazione per tabella e join per significato con zero valori condivisi. La fixture verifica l’ordine dei risultati, la deduplicazione e il ripiego su Lessicale quando l’encoder è indisponibile. Sullo snapshot attivo `mentor-full-02`, la query «risultati elettorali per comune» ha restituito sei tabelle in ciascuna modalità usando gli embedding pubblicati e, per Ibrida e Semantica, un embedding OpenAI della query. È una verifica operativa. La valutazione della pertinenza sul full richiede i giudizi del protocollo.
+
+Per calibrare lo spazio, una prova su Elasticsearch 8.19.0 ha usato le prime 4.096 tabelle descritte di `mentor-full-02` ordinate per SHA-256 della stringa `42:<table_id>`, con 17.159 colonne. I vettori float32 unitari sono stati simulati con seed 42. Il piano e i vettori Parquet occupavano complessivamente 23,0 MB. Dopo refresh e flush, gli indici primari occupavano 88,8 MB. Il preflight del full usa un margine per la crescita e le fusioni dei segmenti.
+
 ### Pilot del KG sul catalogo lessicale
 
 Il campione uniforme Mentor da 200 tabelle, seed 42, ha SHA-256
@@ -194,3 +208,14 @@ del derivato registra spazio e tempo di preparazione. Includere tabelle larghe,
 intestazioni generiche, valori ripetuti e colonne temporali. L’adozione del
 derivato come default richiede un miglioramento di almeno uno dei due output,
 assenza di aumento degli errori fattuali e rispetto del budget concordato.
+
+## Campione Cluster di Explorer
+
+Su `mentor-full-02`, il pilot parte dalle prime 4.096 tabelle ordinate per SHA-256 di `42:<table_id>`. Per il KG aggiunge fino a tre vicini per seme scegliendo gli articoli risolti e le tabelle di destinazione in ordine deterministico. Per Embedding usa le tabelle del campione con un vettore pubblicato. Il report locale conserva gli ID, l’identità delle sorgenti e la distribuzione completa delle dimensioni.
+
+| Vista | Copertura del pilot | Gruppi | Build locale | Picco memoria del processo | Panoramica JSON |
+| --- | --- | --- | --- | --- | --- |
+| Grafo dei metadati | 9.470 tabelle, 92 isolate | 188, da 2 a 1.012 tabelle | 8,33 s | 213 MiB | 18,7 kB |
+| Embedding | 4.037 tabelle, 59 senza vettore di tabella, 16.944 colonne proiettate | 16, da 70 a 396 tabelle | 10,38 s | 581 MiB | 3,8 kB |
+
+Due build consecutive con lo stesso input hanno prodotto gli stessi digest SQLite. Sul sottoinsieme deterministico di 1.024 vettori, la silhouette coseno è stata 0,0913 con `k = 16`, 0,0906 con `k = 24` e 0,0903 con `k = 32`. La separazione è debole e i gruppi si prestano all’esplorazione. L’esecuzione locale su Windows e Python 3.12 ha usato quattro thread. Le misure si riferiscono al campione e la silhouette è una misura interna sugli embedding.

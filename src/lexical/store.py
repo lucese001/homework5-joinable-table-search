@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from contextlib import closing
+from itertools import islice
 from threading import RLock
 
 import pyarrow as pa
@@ -66,6 +67,26 @@ class Store:
         return self.sql("""SELECT * FROM columns WHERE table_id = ? AND distinct_count > 0
                          ORDER BY column_index LIMIT ?""", (oid, limit))
 
+    def data_row_count(self, table):
+        headers = self.sql("SELECT count(*) AS n FROM header_rows WHERE table_id = ?", (table["table_id"],))
+        return table["row_count"] - headers[0]["n"]
+
+    def data_window(self, table, offset, limit, columns):
+        oid = table["table_id"]
+        headers = [row["row_index"] for row in self.sql(
+            "SELECT row_index FROM header_rows WHERE table_id = ? ORDER BY row_index", (oid,))]
+        count = table["row_count"] - len(headers)
+        offset = min(offset, count)
+        start = offset
+        for header in headers:
+            if header > start:
+                break
+            start += 1
+        excluded = set(headers)
+        indexes = list(islice((row for row in range(start, table["row_count"]) if row not in excluded), limit))
+        cells = self.cells(oid, indexes[0], indexes[-1] + 1, columns, row_indexes=indexes) if indexes else []
+        return offset, count, indexes, cells
+
     def projected_headers(self, oid, indexes):
         marks = ",".join("?" for _ in indexes)
         rows = self.sql(f"""SELECT column_index, column_id, header, distinct_count FROM columns
@@ -124,22 +145,31 @@ class Store:
                         matching.append(row["column_id"])
         return matching
 
-    def cells(self, oid, start, stop, columns):
+    def cells(self, oid, start, stop, columns, *, row_indexes=None):
         if not columns or start >= stop:
             return []
         blocks = sorted({column // COLUMN_BLOCK for column in columns})
         placeholders = ",".join("?" for _ in blocks)
+        row_clause = "row_block BETWEEN ? AND ?"
+        row_blocks = (start // ROW_BLOCK, (stop - 1) // ROW_BLOCK)
+        if row_indexes is not None:
+            row_blocks = sorted({row // ROW_BLOCK for row in row_indexes})
+            row_clause = f"row_block IN ({','.join('?' for _ in row_blocks)})"
         groups = self.sql(f"""SELECT DISTINCT row_group FROM cell_groups WHERE table_id = ?
-                          AND column_block IN ({placeholders}) AND row_block BETWEEN ? AND ?
-                          ORDER BY row_group""", (oid, *blocks, start // ROW_BLOCK, (stop - 1) // ROW_BLOCK))
+                          AND column_block IN ({placeholders}) AND {row_clause}
+                          ORDER BY row_group""", (oid, *blocks, *row_blocks))
         result = []
-        wanted = pa.array(columns, type=pa.int64())
+        wanted_columns = pa.array(columns, type=pa.int64())
+        wanted_rows = pa.array(row_indexes, type=pa.int64()) if row_indexes is not None else None
         for group in groups:
             block = self.read_group("cells.parquet", group["row_group"],
                                     ["table_id", "column_index", "row_index", "text", "is_header", "text_status"])
             mask = pc.equal(block["table_id"], oid)
-            mask = pc.and_(mask, pc.is_in(block["column_index"], value_set=wanted))
-            mask = pc.and_(mask, pc.and_(pc.greater_equal(block["row_index"], start), pc.less(block["row_index"], stop)))
+            mask = pc.and_(mask, pc.is_in(block["column_index"], value_set=wanted_columns))
+            rows = block["row_index"]
+            row_mask = (pc.is_in(rows, value_set=wanted_rows) if wanted_rows is not None
+                        else pc.and_(pc.greater_equal(rows, start), pc.less(rows, stop)))
+            mask = pc.and_(mask, row_mask)
             result.extend(block.filter(mask).drop(["table_id"]).to_pylist())
         return sorted(result, key=lambda cell: (cell["row_index"], cell["column_index"]))
 

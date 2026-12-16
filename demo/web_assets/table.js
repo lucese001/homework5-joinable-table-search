@@ -38,18 +38,17 @@ export function tableViewport({groups, snapshot, mode = 'read', label = 'Tabella
   const sections = groups.map(group => {
     const first = columnCount;
     columnCount += group.columns?.length ?? group.table.column_count;
-    return {...group, first, stop: columnCount};
+    return {...group, first, stop: columnCount, rows: group.table.data_row_count ?? group.table.row_count};
   });
-  const rows = Math.max(0, ...sections.map(group => group.table.row_count));
   const grouped = sections.some(section => section.columns);
   const heading = HEAD + (grouped ? GROUP : 0);
   const tiles = new Map();
   const pending = new Set();
   const headers = sections.map(section => new Map((section.columns ?? section.table.columns ?? [])
     .map((col, index) => [section.columns ? index : col.column_index, col])));
-  const surface = node('div', {class: 'table-surface', style: {height: `${heading + rows * ROW}px`}});
+  const surface = node('div', {class: 'table-surface'});
   const grid = node('div', {class: `table-viewport ${mode}${resizable ? ' resizable' : ''}`, role: 'grid', tabindex: '0', 'aria-label': label,
-    'aria-readonly': mode === 'select' ? undefined : 'true', 'aria-rowcount': rows + 1, 'aria-colcount': columnCount + 1,
+    'aria-readonly': mode === 'select' ? undefined : 'true', 'aria-colcount': columnCount + 1,
     style: {'--row-height': `${ROW}px`, '--head-height': `${HEAD}px`}}, surface);
   let frame = 0;
   let visible = false;
@@ -132,13 +131,15 @@ export function tableViewport({groups, snapshot, mode = 'read', label = 'Tabella
     const projection = section.columns?.slice(column, column + TILE_COLUMNS);
     pending.add(key);
     scheduled(() => api('viewport', {params: {snapshot, table_id: section.table.table_id,
-      row_offset: row, row_limit: TILE_ROWS, column_offset: projection ? 0 : column, column_limit: TILE_COLUMNS,
+      row_offset: row, row_limit: TILE_ROWS, data_rows: true, column_offset: projection ? 0 : column, column_limit: TILE_COLUMNS,
       ...(projection ? {column_indexes: projection.map(col => col.column_index).join(',')} : {}),
       ...(resizable ? {full_text: true} : {}),
     }}), () => grid.isConnected && visible).then(data => {
       if (!data) return;
       if (tiles.size >= MAX_TILES) tiles.delete(tiles.keys().next().value);
-      tiles.set(key, new Map(data.cells.map(cell => [`${cell.row_index}/${cell.column_index}`, cell])));
+      const positions = new Map(data.row_indexes.map((index, i) => [index, data.row_offset + i]));
+      tiles.set(key, new Map(data.cells.map(cell => [`${positions.get(cell.row_index)}/${cell.column_index}`, cell])));
+      section.rows = data.table.data_row_count;
       data.columns.forEach((col, index) => headers[sectionIndex].set(column + index, col));
       drawSoon();
     }).catch(problem => {
@@ -161,6 +162,9 @@ export function tableViewport({groups, snapshot, mode = 'read', label = 'Tabella
       dragWidth(currentScroll + edgeScroll);
     }
     layoutColumns(columnWidth);
+    const rows = Math.max(0, ...sections.map(section => section.rows));
+    grid.setAttribute('aria-rowcount', rows + 1);
+    surface.style.height = `${heading + rows * ROW}px`;
     surface.style.width = `${GUTTER + offsetAt(columnCount)}px`;
     if (edgeScroll) grid.scrollLeft = currentScroll + edgeScroll;
     if (revealColumn !== null) {
@@ -228,7 +232,7 @@ export function tableViewport({groups, snapshot, mode = 'read', label = 'Tabella
         }
         if (resizable && col) headingCell.append(resizeHandle(x, width, text));
         headerRow.append(headingCell);
-        for (let y = y0; y < Math.min(y1, section.table.row_count); y++) {
+        for (let y = y0; y < Math.min(y1, section.rows); y++) {
           const rowBlock = Math.floor(y / TILE_ROWS) * TILE_ROWS;
           const tile = tiles.get(`${sectionIndex}/${rowBlock}/${columnBlock}`);
           if (fetch && !tile) load(section, sectionIndex, rowBlock, columnBlock);
@@ -238,7 +242,7 @@ export function tableViewport({groups, snapshot, mode = 'read', label = 'Tabella
             class: `cell${state}${data?.is_header ? ' original-header' : ''}${tile && value == null ? ' missing' : ''}`,
             'data-column': colKey, title: value, style: position}, value ?? (tile ? '—' : '')));
         }
-        if (fetch && !rows && !col) load(section, sectionIndex, 0, columnBlock);
+        if (fetch && !section.rows && !col) load(section, sectionIndex, 0, columnBlock);
       }
     }
     surface.replaceChildren(top, ...body);

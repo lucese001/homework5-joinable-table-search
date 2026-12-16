@@ -20,6 +20,12 @@ __pycache__/
 /data/processed/*
 !/data/processed/.gitkeep
 !/data/processed/README.md
+!/data/processed/semantic/
+/data/processed/semantic/*
+!/data/processed/semantic/mentor-full-02/
+/data/processed/semantic/mentor-full-02/*
+!/data/processed/semantic/mentor-full-02/profiles.parquet
+!/data/processed/semantic/mentor-full-02/report.json
 /results/statistics/*
 !/results/statistics/.gitkeep
 !/results/statistics/discovery-prefix.json

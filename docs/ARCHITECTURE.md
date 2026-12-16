@@ -21,7 +21,9 @@ Il launcher Windows usa Python 3.12 e Docker Compose oppure un Elasticsearch 8.1
 3. Validare artefatti, indici e grafo prima di attivare una build del sito. Cambiare atomicamente il riferimento alla generazione attiva a verifiche concluse. Ripristinare una generazione conservata dopo aver verificato hash e identità degli indici. Le generazioni interrotte restano disponibili per la diagnosi.
 4. Avviare backend ed Explorer web, controllarne versione, configurazione e disponibilità. Mostrare URL e stato. All'avvio ordinario verificare manifest, presenza e identità degli artefatti. Ricalcolare gli hash dei file grandi e riconciliare il contenuto durante la build o una verifica esplicita.
 
-Il backend espone in `/status` gli stati e i dettagli di ripristino. La pagina **Stato** presenta catalogo, ricerca testuale, ricerca esatta e grafo, con prerequisito e azione correttiva. La UI segnala un'interruzione di connessione all'API con un messaggio dedicato. Il launcher riporta la fase fallita e un'indicazione di ripristino.
+Il backend espone in `/status` gli stati e i dettagli di ripristino. La pagina **Stato** presenta catalogo, ricerca testuale, ricerca esatta e grafo, con prerequisito e azione correttiva. Il campo `clustering` riporta per ogni vista l'ambito attivo (`sample` o `full`) e i conteggi di copertura. Nel campione KG include l'espansione dai semi. Nel full semantico include le tabelle pendenti ed escluse riportate dalla pubblicazione degli embedding. I candidati full risiedono in database immutabili separati. La selezione delle due viste cambia con la sostituzione atomica di un solo puntatore per snapshot. La UI segnala un'interruzione di connessione all'API con un messaggio dedicato. Il launcher riporta la fase fallita e un'indicazione di ripristino.
+
+La gerarchia Embedding aggiunge un database immutabile collegato alla build full padre. La pubblicazione usa il medesimo puntatore e lock di attivazione. `clusters/detail` espone i figli del gruppo e accetta un identificativo del figlio insieme alla revisione della gerarchia. Il dettaglio colonne continua a leggere il database padre.
 
 ## Dati e identità
 
@@ -89,10 +91,10 @@ Registrare hash di input e Parquet, versioni di schema, normalizzazione, mapping
 
 | Servizio | Ingresso | Risultato e responsabilità |
 |---|---|---|
-| Catalogo ibrido | Richiesta testuale | ID di tabelle ordinati, punteggi e segnali di pertinenza. Elasticsearch combina segnali lessicali e rappresentazioni semantiche calcolate in locale su titoli, intestazioni e descrizioni disponibili. Le citazioni dei metadati derivano dalle tabelle reali. |
+| Catalogo ibrido | Richiesta testuale e snapshot | Tabelle ordinate con segnali BM25 e vettoriali. L’API codifica la query con OpenAI e fonde le due graduatorie di Elasticsearch. |
 | Join esatto | Snapshot, ID della tabella e della colonna, k | ID di colonne diverse dalla colonna interrogata, overlap positivo, denominatore della copertura ed esempi. MergeList legge le posting complete e incrementa una volta per valore distinto condiviso. Ordina per overlap decrescente e ID in caso di parità. k limita solo il risultato finale. |
-| Join semantico | ID della tabella e della colonna | Coppie di colonne candidate, segnali semantici ispezionabili ed evidenza distinta sui match effettivi. La compatibilità suggerita resta una decisione da confermare nell'interfaccia. |
-| Esplorazione semantica | ID della tabella e della colonna | Tabelle ordinate con colonne affini, evidenze di contenuto e relazioni di provenienza. Il recupero ammette candidati senza overlap. |
+| Join semantico | Snapshot e ID della colonna sorgente | Coppie candidate con posizione lessicale, coseno approssimato e verifica dei valori distinti su richiesta. L’anteprima usa la coppia confermata e gli attributi selezionati. |
+| Esplorazione semantica | Snapshot e ID della tabella o della colonna sorgente | Tabelle ordinate per affinità con la sorgente. Ogni tabella proposta da una colonna è rappresentata dalla colonna più alta nel ranking. Il recupero ammette candidati senza overlap. |
 
 Il punteggio di navigazione del catalogo resta separato da quello di join. La ricerca esatta usa Elasticsearch per le posting logiche con query esatte paginate in una vista coerente. Verifica l'identità di indice e artefatti. Retry e cursori preservano completezza e unicità. Brute Force resta un oracolo indipendente. Le eventuali viste aggregate per tabella dichiarano il proprio ordinamento separatamente. [Manifest dell'indice](../results/benchmarks/mentor-m3-full-v1-index.json)
 
@@ -116,9 +118,13 @@ Il manifest di selezione congela il full oppure il campione rappresentativo dime
 
 ### Encoder e recupero ibrido
 
-Il generatore e l'encoder sono modelli separati. Il pilot confronta un checkpoint Qwen generativo piccolo e uno più capace ammesso dal budget del server. Per gli embedding il riferimento iniziale è Qwen3-Embedding-0.6B. Confrontare il 4B solo se le risorse lo consentono. Scegliere la configurazione meno costosa che soddisfa i criteri di fedeltà e recupero fissati sul pilot. [Qwen3 Embedding](https://arxiv.org/abs/2506.05176)
+Il generatore Ollama produce i profili. L’encoder OpenAI `text-embedding-3-large` produce vettori da 256 dimensioni. La rappresentazione versionata usa descrizione, titolo e intestazioni per la tabella e, per la colonna, intestazione reale, etichetta, tipo e contesto. Le richieste Batch usano sequenze di token già contate localmente. Gli ID del catalogo, la provenienza e gli hash del profilo e dell’input sono conservati nei documenti locali.
 
-Elasticsearch indicizza profili ed embedding di tabelle e colonne in indici separati con ID riferiti allo snapshot. La home interroga l'indice delle tabelle. La ricerca da colonna usa il profilo della colonna e il contesto della tabella. Entrambe fondono liste lessicali e vettoriali limitate con *Reciprocal Rank Fusion* (RRF). Il ranking online usa encoding della query, lookup indicizzati e combinazione di punteggi. La UI mostra i profili e le evidenze recuperati. Per la progettazione delle rappresentazioni di colonna si vedano [DeepJoin](https://www.vldb.org/pvldb/vol16/p2458-dong.pdf) e [WarpGate](https://www.vldb.org/cidrdb/papers/2023/p75-cong.pdf).
+SQLite registra i batch inviati e il loro stato. Ogni batch concluso, anche parzialmente, produce un frammento Parquet con vettori float32, ID e checksum. La pipeline può completare l’importazione di un frammento già scaricato dopo un riavvio. I due indici Elasticsearch sono fisici, versionati e separati per tabelle e colonne. La pubblicazione collega entrambi allo snapshot lessicale, all’encoder e all’export dei profili dopo verifica di conteggi, mapping e UUID e blocco in scrittura. [Procedura operativa](README.md#6-generare-gli-embedding-e-attivare-la-ricerca-semantica)
+
+La Home invia `GET /home` con `mode=hybrid` per una nuova query testuale. Il tag Lessicale usa `mode=catalog&kg=false` sul catalogo e il tag Semantica usa `mode=semantic` sull’indice vettoriale delle tabelle. Il default HTTP resta `catalog` per le chiamate senza modalità. Le due modalità che cercano per significato codificano la query con il modello e le dimensioni della pubblicazione attiva. In Ibrida, il backend fonde con RRF fino a `max(50, 4 × limit)` candidati per graduatoria, anche se alcune tabelle hanno solo evidenza lessicale. Il limite si applica al risultato fuso. In Semantica, il recupero usa il solo ranking kNN. La risposta indica la copertura vettoriale e, in caso di ripiego dalla modalità Ibrida, restituisce `effective_mode=catalog` e la causa in `fallback`.
+
+La Home codifica la query con lo stesso modello. L’esplorazione a partire da una tabella o colonna usa il vettore indicizzato della sorgente. L’API fonde shortlist BM25 e coseno approssimato su `int8_hnsw` con *Reciprocal Rank Fusion* (RRF, costante 60 e parità risolta per ID). L’overlap viene misurato sui distinti locali per la coppia scelta. I conteggi dell’anteprima derivano dalle righe e dichiarano se la scansione è completa o campionata. [DeepJoin](https://www.vldb.org/pvldb/vol16/p2458-dong.pdf) · [WarpGate](https://www.vldb.org/cidrdb/papers/2023/p75-cong.pdf)
 
 ## Grafo delle fonti e ranking
 
@@ -178,8 +184,12 @@ la richiesta porta uno snapshot superato o se la generazione cambia prima della 
 `GET /home` con `stats=true` restituisce
 il totale esatto dei risultati testuali e i millisecondi di elaborazione. `GET /viewport`
 accetta intervalli di righe e colonne oppure un elenco ordinato `column_indexes` di
-posizioni fisiche. La vista a schermo intero usa `full_text=true` per ricevere il testo
-integrale delle celle nella finestra. `GET /graph` apre l'intorno uscente di una tabella e
+posizioni fisiche. Le griglie dell’Explorer usano `data_rows=true` per numerare il corpo
+senza le righe composte interamente da intestazioni. In questa modalità, offset e limite
+si riferiscono alle righe visualizzate, `row_indexes` le associa alle coordinate originali
+e `data_row_count` ne indica il numero. Le righe miste o sparse conservano celle e posizioni.
+La vista a schermo intero usa `full_text=true` per ricevere il testo integrale delle celle
+nella finestra. `GET /graph` apre l'intorno uscente di una tabella e
 `GET /graph/article` sfoglia le tabelle dell'articolo. Entrambe le letture del grafo
 verificano l'identità di `metadata-kg.sqlite` e limitano il numero di nodi restituiti.
 
@@ -194,12 +204,20 @@ dati per ricerca. `/exact` mantiene il contratto JOIN-1 per il ranking per colon
 complete sulle righe e restituisce perimetro e limiti di scansione. Se la parte candidata
 è incompleta, un match osservato singolo o nullo su una chiave completa resta indeterminato.
 
-La [UI Explorer](../demo/web.py) serve Home, Risultati, Knowledge Graph e Stato.
+La [UI Explorer](../demo/web.py) serve Home, Risultati, Knowledge Graph e Cluster. La pagina diagnostica resta accessibile direttamente su `/stato`.
 Le schede di ricerca per colonna mostrano overlap ed esempi. Quelle di ricerca per tabella
 mostrano copertura media, abbinamenti ed evidenze consultabili. Il proxy del sito inoltra
 `POST /exact` e `POST /matches`. Il componente tabella riusa `/viewport`
 per le schede, la proiezione della query e la vista a schermo intero.
 La baseline V2 resta accessibile per i confronti. [Avvio e ripristino](README.md#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
+
+### Campione Cluster
+
+La build pubblica due database SQLite immutabili, uno per versione di ciascuna vista, con un puntatore atomico per vista. Verifica gli input prima di attivare il puntatore. Il manifesto collega ogni database allo snapshot lessicale e al digest della sorgente. La vista semantica usa i frammenti locali già archiviati, con controllo di identità e integrità tramite il checkpoint Batch. La consultazione legge gli artefatti locali e verifica lo snapshot, la versione dell’artefatto e, per la mappa semantica, il digest della pubblicazione degli embedding.
+
+`GET /clusters` restituisce copertura, prima mappa e una pagina dell’indice. Il parametro facoltativo `limit` controlla la lunghezza della pagina da 1 a 30. `GET /clusters/detail` aggiunge descrizione, termini, tabelle rappresentative e membri paginati. La scheda legge i membri in blocchi e li aggiunge alla stessa lista scorrevole. `GET /clusters/table` restituisce le colonne di una tabella del cluster semantico, con coordinate locali assenti se manca il vettore. Le pagine successive e le richieste di dettaglio includono l’identificatore della build osservata.
+
+Leiden usa un grafo eterogeneo, con archi pesati verso articoli di origine, destinazioni risolte e intestazioni condivise. Il peso di un’intestazione decresce con il suo grado nel KG. MiniBatch K-Means usa i vettori di tabella normalizzati, con assegnazione ai centroidi secondo la similarità coseno. La proiezione PCA serve alla mappa degli embedding e al dettaglio locale delle colonne. Canvas gestisce il disegno e la fisica. La scheda overlay usa i dati descrittivi e comunica le azioni al controller della pagina.
 
 ### Derivato per le descrizioni Ollama
 
