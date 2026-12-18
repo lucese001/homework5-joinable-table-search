@@ -7,11 +7,12 @@ ENGINES = ("lexical", "semantic", "hybrid")
 
 
 def screen_query(sources: Mapping[str, Sequence[str]]) -> dict:
-    """Require 10 results per engine and 430 distinct candidate column IDs.
+    """Require explicit engine rankings and 430 distinct candidate column IDs.
 
     Callers must supply ordered, complete-for-the-declared-depth retrievals from
     one snapshot, with empty columns and the entire source table excluded.
-    Auxiliary sources may include KG, clusters and subclusters. No relevance
+    Empty/short rankings are valid; missing keys are not empty rankings.
+    Auxiliary sources may include KG, clusters, subclusters and the residual. No relevance
     labels are accepted. Counts reflect observed lists, not unseen corpus size.
     """
     if any(not isinstance(oid, str) or not oid.strip()
@@ -19,8 +20,10 @@ def screen_query(sources: Mapping[str, Sequence[str]]) -> dict:
         raise ValueError("Candidate column IDs must be non-empty strings")
     counts = {name: len(set(rows)) for name, rows in sources.items()}
     union = set().union(*(set(rows) for rows in sources.values()))
-    reasons = [f"insufficient_engine_results:{engine}"
-               for engine in ENGINES if counts.get(engine, 0) < 10]
+    reasons = [f"missing_engine_ranking:{engine}"
+               for engine in ENGINES if engine not in sources]
+    reasons.extend(f"engine_depth_exceeded:{engine}" for engine in ENGINES
+                   if len(sources.get(engine, ())) > 500)
     # A ranking with duplicate IDs is invalid even if its unique count is high.
     reasons.extend(f"duplicate_ranking_ids:{engine}" for engine in ENGINES
                    if len(sources.get(engine, ())) != counts.get(engine, 0))

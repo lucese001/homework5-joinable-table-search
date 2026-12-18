@@ -5,6 +5,11 @@ Preparato come ultimo artefatto del setup del 18 dicembre 2026, dopo disegno,
 roadmap e controllo di screening. Presenta il lavoro matematico e il metodo;
 gli esempi sono illustrativi. La nuova campagna non è stata eseguita.
 
+Il deck conserva il disegno iniziale del setup, precedente alla scelta di Terra
+e agli ultimi cambiamenti di campionamento. Il riferimento corrente è la
+roadmap con `config/evaluation.json`. Aggiornare le slide dopo report e ablation
+come previsto da M10; questo checkpoint M1a non rigenera la presentazione.
+
 Per rigenerarlo dalla root, con `python-pptx` disponibile nell'ambiente:
 
 ```powershell

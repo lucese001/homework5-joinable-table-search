@@ -1,0 +1,136 @@
+{
+  "version": "evaluation-local-inventory-v1",
+  "stage": "M1a",
+  "generation": "mentor-full-02",
+  "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+  "inventory_source_sha256": "265b1ea42c321fd928d985707c5868d723081146e3b2962c869d4d66cef95199",
+  "config_sha256": "b6700968156fa6a82700e47015cb8b38bfc5e7b5805a543487dd75c6da4b0954",
+  "code_commit": "4aebb0c474c825fabff7f89438656d9b7f86209a",
+  "status": "metadata_checks_passed",
+  "m1_complete": false,
+  "coverage": {
+    "lexical": {
+      "columns": 2469387,
+      "unique_column_ids": 2469387,
+      "nonempty_columns": 2355380,
+      "distinct_memberships": 25174440,
+      "overlong_memberships": 0,
+      "max_value_utf8_bytes": 12705,
+      "invariant_failures": 0,
+      "input_lines": 550271,
+      "accepted_tables": 550271,
+      "rejected_tables": 0,
+      "cells": 43452478,
+      "vocabulary": 9357185
+    },
+    "semantic": {
+      "catalog_columns": 2469387,
+      "catalog_tables": 550271,
+      "pending_tables": 825,
+      "profiled_tables": 541945,
+      "skipped_tables": 7501,
+      "vectors": {
+        "columns": 2301650,
+        "tables": 541945
+      }
+    },
+    "graph": {
+      "tables": 550271
+    },
+    "clusters_kg": {
+      "clusters": 1364,
+      "members": 548165,
+      "tables": 0,
+      "declared_coverage": {
+        "scope": "full",
+        "seeds": 550271,
+        "considered": 550271,
+        "assigned": 548165,
+        "isolated": 2106,
+        "missing_vectors": 0,
+        "total": 1364
+      }
+    },
+    "clusters_embedding": {
+      "clusters": 24,
+      "members": 541945,
+      "tables": 541945,
+      "declared_coverage": {
+        "scope": "full",
+        "seeds": 550271,
+        "considered": 541945,
+        "assigned": 541945,
+        "isolated": 0,
+        "missing_vectors": 8326,
+        "total": 24,
+        "pending_tables": 825,
+        "skipped_tables": 7501
+      }
+    },
+    "hierarchy": {
+      "parents": 24,
+      "children": 64,
+      "members": 387509
+    }
+  },
+  "limitations": [
+    "No Elasticsearch availability, UUID, mapping or live document verification.",
+    "No full checksums of lexical data, graph, cluster or hierarchy databases.",
+    "No embedding fragment checksum, schema or vector-ID reconciliation.",
+    "Parquet footer counts do not prove every cell or column ID is correct.",
+    "No SQLite integrity_check or exhaustive cluster/hierarchy membership reconciliation.",
+    "No query selection, model requests, rebuild or activation."
+  ],
+  "passed_checks": [
+    "lexical.id_version",
+    "lexical.catalog.parquet.rows",
+    "lexical.columns.parquet.rows",
+    "lexical.cells.parquet.rows",
+    "lexical.frequencies.parquet.rows",
+    "lookup.tables",
+    "lookup.columns",
+    "lookup.nonempty_columns",
+    "lookup.orphan_column_found",
+    "lookup.table_column_count_mismatch",
+    "indexes.generation",
+    "indexes.snapshot",
+    "indexes.catalog.declared_documents",
+    "indexes.catalog.identity_present",
+    "indexes.exact.declared_documents",
+    "indexes.exact.identity_present",
+    "semantic.generation",
+    "semantic.snapshot",
+    "semantic.profiles.sha256",
+    "semantic.report.sha256",
+    "semantic.catalog_tables",
+    "semantic.catalog_columns",
+    "semantic.coverage_partition",
+    "semantic.published_tables",
+    "semantic.tables.identity_present",
+    "semantic.columns.identity_present",
+    "graph.snapshot",
+    "graph.tables",
+    "clusters.scope",
+    "clusters.kg.generation",
+    "clusters.kg.snapshot",
+    "clusters.kg.selection_identity",
+    "clusters.kg.source_stamp",
+    "clusters.kg.members",
+    "clusters.kg.groups",
+    "clusters.kg.catalog_partition",
+    "clusters.embedding.generation",
+    "clusters.embedding.snapshot",
+    "clusters.embedding.selection_identity",
+    "clusters.embedding.publication",
+    "clusters.embedding.source_stamp",
+    "clusters.embedding.members",
+    "clusters.embedding.groups",
+    "clusters.embedding.catalog_partition",
+    "clusters.embedding.member_table_counts",
+    "clusters.embedding.vector_tables",
+    "hierarchy.parent",
+    "hierarchy.snapshot",
+    "hierarchy.publication"
+  ],
+  "failed_checks": 0
+}

@@ -9,19 +9,19 @@ Compagno della [roadmap](ROADMAP.md) e del [disegno operativo](EVALUATION_DESIGN
 Siano $Q=20$ le query di test scelte manualmente dal gruppo e congelate, di cui 2 numeriche. Non sono un campione probabilistico del corpus. Per ogni query $q$ definiamo:
 
 - $\Omega_q$: tutte le colonne ammissibili del corpus (non vuote, esclusa la tabella sorgente).
-- $H_{0q}$: unione deduplicata dei top-30 disponibili dei tre motori, ciascuno con almeno 10 risultati.
-- $H_{1q}$: ulteriori candidate selezionate dalle fonti lessicale, semantica, KG e cluster, escluse quelle già nell’intera unione $H_{0q}$. Un rank >30 in un motore non basta se la candidata è top-30 in un altro. **DA DECIDERE**: regola di costruzione della lista da cui estrarre, quote, soglie, campionamento e deduplicazione delle fonti. La scelta deve precedere il test definitivo.
+- $H_{0q}$: unione deduplicata dei top-30 disponibili dei tre motori, ammettendo ranking corti o vuoti.
+- $H_{1q}$: espansione esterna a tutta $H_{0q}$, target $400-|H_{0q}|$. Quote obiettivo 75% motori ai rank 31–500, 20% grafo/cluster esterni all’unione dei top-500, 5% residuo esterno a entrambi. Strati di appartenenza disgiunti, colonne estratte uniformemente senza reinserimento; regole complete nel disegno operativo.
 - $U_q$: unione deduplicata delle candidate valide delle fonti abilitate dopo le esclusioni; screening obbligatorio $|U_q|\ge430$. Non sommare le lunghezze delle liste. Questa soglia non è la dimensione del pool annotato e non garantisce rilevanza.
-- $C_q=H_{0q}\cup H_{1q}$: pool di valutazione, target $|C_q|=400$. Tutte le coppie del pool sono giudicate automaticamente da GPT Sol tramite Batch API.
+- $C_q=H_{0q}\cup H_{1q}$: pool di valutazione, target $|C_q|=400$. Tutte le coppie del pool sono giudicate automaticamente da GPT Terra tramite Batch API.
 - $A_{eqk}$: top-k del motore $e$ per la query $q$, con $A_{eqk}\subseteq C_q$ per i k valutati.
 
-L'unità statistica $i=(q,\text{candidate\_column\_id})$ è una coppia query–colonna, non una tabella. Il pool globale $C$ è l'unione disgiunta delle coppie dei diversi $C_q$, con $M=|C|\simeq8000$. I pool, i ranking e le query vengono fissati prima dell'audit. Le eventuali estrazioni casuali per costruire $H_1$ non costituiscono un livello di inferenza: condizioniamo ai pool effettivamente ottenuti.
+L'unità statistica $i=(q,\text{candidate\_column\_id})$ è una coppia query–colonna, non una tabella. Il pool globale $C$ è l'unione disgiunta delle coppie dei diversi $C_q$, con $M=|C|\simeq8000$. I pool, i ranking e le query vengono fissati prima dell'audit. Le eventuali estrazioni casuali per costruire $H_1$ non costituiscono un livello di inferenza: condizioniamo ai pool effettivamente ottenuti. Per lo strato di costruzione $h$ registriamo $N_h,n_h,\pi_h=n_h/N_h$. Il residuo è ignoto per rilevanza ma identificabile e contabile. Le $\pi_h$ descrivono l'estrazione del pool: non pesano le metriche e non si moltiplicano per le $\rho_i$ dell'audit. Fonti diverse possono cambiare l'ampiezza degli IC, non la procedura condizionale con quattro IC ipergeometrici e Bonferroni.
 
 Per ogni $i\in C$:
 
 $$Y_i\in\{0,1\}\quad\text{vera rilevanza secondo la rubrica umana},$$
 
-$$f_i\in\{0,1\}\quad\text{predizione congelata di GPT Sol}.$$
+$$f_i\in\{0,1\}\quad\text{predizione congelata di GPT Terra}.$$
 
 Gli umani sono assunti corretti rispetto alla rubrica. Le etichette $Y_i$ sono fisse ma sconosciute salvo nelle coppie auditate (di seguito, audit). L'LLM può commettere errori sistematici: non serve assumerlo corretto, calibrato o indipendente tra coppie. Il pilot non fa parte delle stime di test.
 
@@ -41,7 +41,7 @@ La pooled recall (candidate-set recall) usa $R_q$ o $R$, non il numero di rileva
 | Selezione delle 20 query | Condizioniamo alle query fissate; nessuna generalizzazione inferenziale |
 | Errori del giudice automatico | Unica fonte di incertezza quantificata dai CI, mediante campionamento umano |
 
-Non ci sono due fasi di HT. L'annotazione automatica è un censimento del pool ($\pi_i=1$ nel vecchio formalismo), non un censimento umano né del corpus.
+Non ci sono due fasi di HT nell'inferenza scelta. Condizionatamente a $C$, ogni coppia del pool riceve una predizione automatica con probabilità 1: questo censimento è distinto dalle $\pi_h$ usate prima per costruire il pool. Non è un censimento umano né del corpus.
 
 ## 2. Disegno campionario umano: quattro gruppi
 
@@ -268,11 +268,11 @@ La funzione si riusa per qualunque motore, query e k. Non chiamarla con pesi neg
 
 ## 6. Precision, pooled Recall e F1
 
-Per il confronto principale $k=10$, $Qk=200$ posizioni per motore. Tutte sono presenti nel pool. Usiamo quantità aggregate:
+Per il confronto principale $k=10$, $Qk=200$ posizioni per motore. Le posizioni possono essere mancanti: contribuiscono zero senza creare coppie fittizie. Il denominatore resta $Qk$; i risultati effettivi sono presenti nel pool. Usiamo quantità aggregate:
 
 $$P_{e,k}=\frac{T_{ek}}{Qk},\qquad Recall_{e,k}^{pool}=\frac{T_{ek}}{R},\qquad F1_{e,k}^{micro}=\frac{2T_{ek}}{Qk+R}.$$
 
-La precision aggregata coincide con la macro-media delle precision per query perché tutte hanno k risultati. Recall micro non è la media delle recall individuali; F1 micro non è la media degli F1 individuali. Questo è il target concordato per ridurre l'instabilità di rapporti per query con audit scarso.
+La precision aggregata coincide con la macro-media delle precision per query perché ogni query ha denominatore fisso k anche con posizioni mancanti. Recall micro non è la media delle recall individuali; F1 micro non è la media degli F1 individuali. Questo è il target concordato per ridurre l'instabilità di rapporti per query con audit scarso.
 
 ### 6.1 Stime puntuali
 
@@ -336,7 +336,7 @@ $$\boxed{CI_{NDCG,eqk}=\left[\frac{L_D}{U_I},\min(1,\frac{U_D}{L_I})\right].}$$
 
 $$\boxed{CI_{NDCG,ek}^{macro}=\left[Q^{-1}\sum_q l_{eqk},\ Q^{-1}\sum_q u_{eqk}\right].}$$
 
-Tutti i limiti derivano dallo stesso evento $E$. L'IC macro può essere ampio perché l'audit è globale e i conteggi veri per query non sono direttamente vincolati in modo stretto. Non usare un denominatore ideale unico per l'intero DCG aggregato: sarebbe una metrica diversa. Non presumere automaticamente che tutte le query abbiano almeno 10 rilevanti solo perché tutti i motori restituiscono 10 candidate.
+Tutti i limiti derivano dallo stesso evento $E$. L'IC macro può essere ampio perché l'audit è globale e i conteggi veri per query non sono direttamente vincolati in modo stretto. Non usare un denominatore ideale unico per l'intero DCG aggregato: sarebbe una metrica diversa. Non presumere che una query abbia almeno 10 rilevanti dal numero di candidate restituite; i ranking possono anche essere corti o vuoti.
 
 ## 8. Limiti e dimensionamento del pool
 
@@ -346,13 +346,13 @@ $$1-0.05^{1/125}\simeq2.37\%.$$
 
 Moltiplicato per 6.860 candidate, equivale a circa 162–163 falsi negativi possibili. Il vero IC ufficiale ipergeometrico con Bonferroni bilaterale dell'esempio è più ampio: [0,270]. Non confondere questo limite con il FNR $P(f=0\mid Y=1)$: si riferisce invece a $P(Y=1\mid f=0)$ nel gruppo considerato.
 
-Non abbiamo stimato i rilevanti esterni al pool, né la variabilità fra nuove query, né gli errori umani. Le categorie delle query sono quote progettuali manuali, non strati probabilistici: non applicare pesi di popolazione. Le 2 query numeriche servono a documentare casi limite, senza garantire una conclusione negativa sul modello. Il filtro di ammissibilità (almeno 10 risultati per tutti i motori) limita la popolazione del benchmark e può attenuare gli svantaggi dei motori che restituiscono meno risultati. Non estendere i CI ad altre query o versioni degli indici. Se i risultati sono incerti, riportare IC ampi e non ricorrere a ipotesi post hoc.
+Non abbiamo stimato i rilevanti esterni al pool, né la variabilità fra nuove query, né gli errori umani. Le categorie delle query sono quote progettuali manuali, non strati probabilistici: non applicare pesi di popolazione. Le 2 query numeriche servono a documentare casi limite, senza garantire una conclusione negativa sul modello. I ranking di 0–9 risultati sono ammessi e le posizioni mancanti contribuiscono zero; errori tecnici non sono liste vuote. La scelta manuale e il pool finito limitano comunque il target al benchmark. Non estendere i CI ad altre query o versioni degli indici. Se i risultati sono incerti, riportare IC ampi e non ricorrere a ipotesi post hoc.
 
 ## 9. Implementazione statistica minima e controlli
 
 Sequenza obbligatoria:
 
-1. Congelare query, pool, ranking e output binari Sol.
+1. Congelare query, pool, ranking e output binari Terra; fissare prima dei giudizi anche le 6 query e la regola dell'ablation finale sul contesto.
 2. Costruire G1–G4, fissare numerosità e estrarre l'audit casuale; salvare $M_g,m_g,\rho_i$.
 3. Acquisire etichette umane cieche. Calcolare $x_g$, stimatore HT/PPI del totale e somme pesate dei motori.
 4. Calcolare fino a quattro IC ipergeometrici con Bonferroni.
@@ -364,6 +364,10 @@ Per etichette umane irrisolte, non eliminarle né codificarle come 0. Risolvere 
 Controlli unitari: gruppi disgiunti ed esaustivi, quote positive, campioni senza reinserimento, censimento (tutte le stime e limiti coincidono col vero valore), predizione perfetta, zero successi, tutti successi, piccoli gruppi, domini top-k sovrapposti, IDCG noto/non noto, assenza di rilevanti. Su popolazioni sintetiche piccole confrontare `weighted_bounds` con enumerazione delle possibili etichette non osservate. È facoltativo simulare 1.000 audit su una gold completa per verificare bias e copertura: non è richiesto Monte Carlo per costruire gli IC reali.
 
 Per confronti tra motori sulle stesse query usare le stesse etichette e lo stesso audit. Un intervallo conservativo per la differenza di due metriche con limiti simultanei è $[L_A-U_B,U_A-L_B]$. Non interpretare automaticamente sovrapposizione di IC marginali come test di significatività. Non sono richiesti ulteriori test statistici.
+
+### Ablation sul contesto testuale
+
+Ricalcolare i ranking delle due configurazioni sulle stesse 400 candidate delle 6 query prescelte, senza cambiare $Y_i$, $f_i$, gruppi o probabilità di audit. I nuovi indicatori top-k e pesi DCG si trattano con lo stimatore generico e `weighted_bounds`. Le regole dei ranking e la scelta delle query non devono dipendere dalle etichette umane: l'esecuzione può avvenire dopo l'audit, la scelta non è adattiva ai voti. I limiti sono conseguenze dello stesso evento simultaneo, quindi non richiedono un secondo audit o ulteriori IC ipergeometrici. Non isolano il contesto già incorporato negli embedding e non valgono per risultati esterni al pool.
 
 ## 10. Riferimenti scientifici
 

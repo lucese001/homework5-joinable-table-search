@@ -44,9 +44,11 @@ Registrare tempi, memoria, scarti e copertura dei profili. Controllare le corris
 
 ## Nuovo benchmark di join: riferimento operativo
 
-La campagna lessicale/semantica/ibrida segue la [roadmap](ROADMAP.md), il [diagramma](EVALUATION_FLOW.md), il [disegno binario](EVALUATION_DESIGN.md) e l’[allegato matematico](02_allegato_matematico_v2_1.md). Prima del pilot confrontare numero e dimensioni dei cluster e dei sottocluster, con criteri fissati senza etichette di test. Le query sono manuali (20 test, di cui 2 numeriche; 6 pilot disgiunte). Ogni query deve avere almeno 10 risultati per motore e almeno 430 candidate valide distinte nell’unione delle fonti; il pool annotato ne contiene 400. H0 unisce i top-30 e H1 è esterno a tutta questa unione.
+La campagna lessicale/semantica/ibrida segue la [roadmap](ROADMAP.md), il [diagramma](EVALUATION_FLOW.md), il [disegno binario](EVALUATION_DESIGN.md) e l’[allegato matematico](02_allegato_matematico_v2_1.md). Prima del pilot confrontare numero e dimensioni dei cluster e dei sottocluster, con criteri fissati senza etichette di test. Le query sono manuali (20 test, di cui 2 numeriche; 6 pilot disgiunte). Sono ammessi ranking corti o vuoti con contributo zero nelle posizioni mancanti; ogni query deve avere almeno 430 candidate valide distinte nell’unione delle fonti; il pool annotato ne contiene 400. H0 unisce i top-30 e H1 è esterno a tutta questa unione: top-500, strati disgiunti e quote motori/ausiliarie/residuo 75/20/5. Unico giudice gpt-6.1-terra low, pilot 0/10 few-shot entro 2 USD, UI prima dei giudizi umani e ablation finale del contesto testuale a vettori invariati.
 
 La rubrica di questo benchmark è binaria, l’audit è probabilistico sui quattro gruppi globali e le stime usano HT/PPI con IC ipergeometrici simultanei. Le procedure graduate storiche sotto non sostituiscono questo disegno e non vanno mescolate con la nuova baseline. La correttezza esatta contro Brute Force resta una verifica separata. Il setup documentale non attesta esecuzioni full o giudizi già acquisiti.
+
+Il [checkpoint M1a del 18 dicembre](EVALUATION_M1A_20261218.md) attesta 49 controlli locali di metadati su `mentor-full-02`, dopo 16 test sintetici mirati. Non attesta hash completi, archivio embedding o operatività degli indici Elasticsearch; questi restano M1b.
 
 ## Campagna storica di efficacia sul corpus Mentor
 

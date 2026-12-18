@@ -12,13 +12,13 @@ Confrontare tre motori di ricerca di colonne utili per un join: **lessicale, sem
 
 La valutazione di correttezza dell'overlap esatto (brute force contro indice invertito/Elasticsearch) è separata dalla valutazione di rilevanza; non usare l'overlap come gold semantica. Misurare **Precision@k, candidate-set Recall@k, F1@k e NDCG@k**, con k=5,10 e top-10 come confronto principale. Non aggiungere altre metriche di retrieval; i conteggi di ammissibilità sulle proposte manuali, i costi e gli errori del giudice sono diagnostica del protocollo.
 
-La ground truth è unica e binaria per tutti i motori. Il target primario è il **pool esteso finito di circa 400 candidate per query**, non tutto il corpus. Ogni coppia del pool riceve un giudizio da GPT Sol; un audit umano probabilistico corregge le stime delle metriche. Le colonne fuori dal pool restano non giudicate: non vengono considerate nel denominatore della pooled recall e non si afferma che siano veramente irrilevanti. Nessuna inferenza sul corpus residuale. I giudizi umani di riferimento non rendono perfette le etichette automatiche non verificate. Gli intervalli sono condizionati ai pool e alle 20 query di test congelati.
+La ground truth è unica e binaria per tutti i motori. Il target primario è il **pool esteso finito di circa 400 candidate per query**, non tutto il corpus. Ogni coppia del pool riceve un giudizio da GPT Terra; un audit umano probabilistico corregge le stime delle metriche. Le colonne fuori dal pool restano non giudicate: non vengono considerate nel denominatore della pooled recall e non si afferma che siano veramente irrilevanti. Nessuna inferenza sul corpus residuale. I giudizi umani di riferimento non rendono perfette le etichette automatiche non verificate. Gli intervalli sono condizionati ai pool e alle 20 query di test congelati.
 
 ## 2. Definizione dei motori e della rilevanza
 
 1. Lessicale: ranking esatto per overlap dei valori normalizzati (eventuale tie-break informativo, da congelare). Brute force solo per verifica di correttezza.
 2. Semantico: ranking di colonne basato esclusivamente sugli embedding (kNN/coseno). Non confondere `semantic/join` corrente con un ranking puro: `vector_index.retrieve()` combina ricerca testuale e vettoriale via RRF.
-3. Ibrido: fusione dei segnali. **DA DECIDERE** se usare l'attuale RRF fra matching testuale dei metadati e kNN oppure una fusione fra overlap esatto e kNN; documentare precisamente la scelta. La seconda isola più chiaramente il contributo dei due motori di base. Fissare parametri, profondità e tie-break durante il pilot.
+3. Ibrido: attuale RRF (costante 60) fra matching testuale dei metadati e kNN. Il lessicale esatto resta il primo motore separato. Congelare campi, boost, profondità e tie-break nel pilot; l'ablation riguarda titolo/descrizione nel solo ramo testuale.
 
 KG e cluster sono fonti ausiliarie per il secondo strato di esplorazione, non motori valutati separatamente. Il KG attuale riordina una shortlist testuale; per costruire il pool esteso utilizzare, ove possibile, vicinati/archi direttamente dal grafo, non soltanto il ranking prodotto dal reranker. I cluster sono principalmente di tabelle; associare ogni candidata al cluster della sua tabella, senza confonderlo con un clustering di colonne.
 
@@ -41,75 +41,104 @@ Stessa query, stesso snapshot, stessa popolazione di candidate, stessi criteri d
 
 Le query sono **scelte manualmente dal gruppo**, non estratte casualmente. Il piano mantiene 6 query pilot e 20 test disgiunte. Gli ID sono lasciati al gruppo; le categorie e le quote proposte sono nella [roadmap](ROADMAP.md#categorie-delle-query). Nel test includere esattamente **2 query numeriche** per analizzare i limiti del modello, senza presumere che debba fallire.
 
-Prima di osservare etichette di test registrare per ogni proposta ID colonna/tabella, split, categoria primaria, dominio, lingua, tipo, cardinalità, ragione della scelta e caratteristiche trasversali. Cercare diversità anche fra tabelle sorgenti. Le fasce 1–3, 4–15, 16+ distinti rimangono descrittori, non strati casuali né pesi di popolazione. Non sostituire una query dopo averne visto i giudizi. Gli intervalli restano condizionati a queste query manuali, senza inferenza su nuove query o sul corpus.
+Prima di osservare etichette di test registrare per ogni proposta ID colonna/tabella, split, fascia di hit, dominio, lingua, tipo, cardinalità, ragione della scelta e caratteristiche trasversali. Cercare diversità anche fra tabelle sorgenti. Le fasce 1–3, 4–15, 16–99, ≥100 distinti rimangono descrittori, non strati casuali né pesi di popolazione. Non sostituire una query dopo averne visto i giudizi. Gli intervalli restano condizionati a queste query manuali, senza inferenza su nuove query o sul corpus.
 
-### Screening obbligatorio prima del congelamento
+### Screening prima del congelamento
 
-1. Eseguire i tre motori con esclusioni identiche, ID colonna distinti e nessun fallback: almeno 10 risultati per motore. Registrare errori tecnici e ritentarli secondo una regola prestabilita.
-2. Recuperare le liste delle fonti abilitate (ranking profondi lessicale, semantico, ibrido, KG, cluster e sottocluster); applicare prima l'esclusione dell'intera tabella sorgente e delle colonne vuote. Definire `U_q` come unione degli ID candidati validi di tutte queste liste.
-3. Richiedere **`len(U_q) >= 430`**: non sommare le lunghezze delle liste. Una candidata presente in più ricerche conta una sola volta per query. Salvare conteggi grezzi, validi e distinti per fonte, unione, sovrapposizioni, profondità e identità degli artefatti. La soglia è disponibilità di candidati, non di rilevanti.
-4. Se `len(U_q) < 430`, bloccare il congelamento con motivo `insufficient_distinct_candidates`, numero disponibile e deficit `430 - len(U_q)`. Le ricerche troncate attestano solo disponibilità osservata: aumentare la profondità secondo regola pilot o dichiarare insufficienza, senza inventare ID. Anche con 430 ID resta necessario completare H1 secondo le quote congelate.
-5. Registrare tutte le proposte non ammesse e le motivazioni. Il gruppo sceglie eventuali sostitute nella stessa categoria prima del freeze. Non sostituire automaticamente le query né usare le etichette per selezionarle. Riportare conteggi di screening sulle proposte manuali, non un tasso di ammissibilità della popolazione.
+Applicare la [configurazione approvata](../config/evaluation.json) e le quote
+strutturali della [roadmap](ROADMAP.md#query-manuali-struttura-e-diversità).
+Le fasce di cardinalità descrittive sono 1–3, 4–15, 16–99, ≥100.
 
-Il target da annotare resta **400 coppie per query**, anche quando sono disponibili almeno 430 ID. Congelare selezione manuale, regola di espansione, configurazione dei motori e snapshot dopo il pilot e prima del test.
+Richiedere ranking espliciti dei tre motori, fino a 500 risultati ciascuno.
+Sono validi anche ranking di 0–9 risultati; una chiave motore mancante o un
+guasto non equivale a lista vuota. Nessun fallback. Escludere colonne vuote
+e l'intera tabella sorgente prima dei conteggi. Registrare proposte, errori,
+conteggi e scarti; eventuali sostitute sono scelte manualmente prima dei giudizi.
 
-## 4. Costruzione del pool: due strati di esplorazione
+Definire U_q come unione degli ID validi di tutte le fonti, residuo incluso.
+Richiedere **|U_q|≥430** dopo deduplicazione, mai la somma delle lunghezze.
+Salvare profondità, sovrapposizioni e snapshot. Un deficit blocca il pool;
+superare 430 non garantisce di rispettare le quote di espansione.
 
-**Decisione consolidata:** 20 query × 400 coppie distinte = 8.000 giudizi automatici di test (target). Non confondere gli strati di costruzione del pool con i quattro strati dell’audit umano (§6).
+## 4. Pool e strati disgiunti
 
-Per ogni query q, sia Ω(q) il corpus delle colonne non vuote esterne alla tabella sorgente. Costruire due insiemi disgiunti:
+Target: **20×400=8000 coppie**. H0 è l'unione dei top-30 disponibili dei tre
+motori, al massimo 90. H1 esclude tutta H0 e contiene 400−|H0| coppie:
 
-| Strato di esplorazione | Definizione | Numerosità |
-|---|---|---:|
-| H0 — pool prioritario | Unione deduplicata dei top-30 dei motori lessicale, semantico e ibrido | Al massimo 90; indicativamente 50–70 |
-| H1 — espansione | Candidati ulteriori, selezionati dalle fonti ausiliarie, escluso H0 | 400 meno la cardinalità di H0 (indicativamente 330–350) |
+| Gruppo H1 | Quota | Frame |
+|---|---:|---|
+| Motori profondi | 75% | Rank 31–500 dei tre motori, esclusa tutta H0 |
+| Ausiliarie | 20% | Grafo/cluster esterni all'unione dei top-500 |
+| Residuo | 5% | Colonne eleggibili esterne ai top-500 e alle fonti ausiliarie |
 
-H0 comprende tutti i risultati disponibili fino al rank 30. **H1 esclude l’intera unione H0**, anche se una fonte ausiliaria propone di nuovo quella colonna. Per le fonti basate sui motori usare rank >30 e poi sottrarre H0; rank >30 in un motore non basta se il candidato è top-30 in un altro. L'ammissibilità obbligatoria resta almeno 10 risultati per ciascun motore; non scartare query con 10–29 risultati, salvo scelta esplicita prima del test. Congelare i ranking, non riordinarli dopo le annotazioni. Deduplicare per `(query_id, candidate_column_id)`, conservando appartenenza e rank originale in ciascun motore. Un ID comune a tutti e tre conta come una sola coppia da annotare. Non deduplicare globalmente fra query diverse. Con H0 = 63, servono 337 ulteriori candidate distinte.
+Costruire 7 strati per le combinazioni non vuote dei 3 motori, 3 strati
+solo-grafo/solo-cluster/entrambi e uno residuale. Le provenienze rimangono
+multiple, l'appartenenza allo strato è unica. Le fonti ausiliarie enumerano
+vicinati diretti completi del grafo e il sottocluster Embedding della sorgente,
+oppure il padre se non suddiviso; non usare le anteprime troncate dell'Explorer.
 
-### DA DECIDERE — costruzione del secondo strato H1
+Ripartire uniformemente entro i gruppi tra strati non vuoti; arrotondare ai
+maggiori resti e redistribuire le carenze prima nel gruppo poi fra gruppi
+secondo 75/20/5, registrando gli scostamenti. Estrarre **colonne** uniformemente
+senza reinserimento, con seed. Salvare N_h, n_h e π_h=n_h/N_h. Il residuo è
+ignoto per rilevanza ma noto e contabile come insieme. Se non si completano
+400 coppie bloccare il pool; non inventare ID o duplicati.
 
-La costruzione del secondo strato **non è ancora definita**. Prima di implementarla, ispezionare Parquet, indici, cluster, vicinati KG e distribuzioni dei punteggi. Valutare:
+Deduplicare per (query_id, candidate_column_id), conservando rank e tutte le
+provenienze. C_q=H0∪H1 è il target, censito dal giudice automatico. Le π_h
+documentano la costruzione: **non** pesano le metriche, non si moltiplicano per
+ρ_i dell'audit e non danno inferenza sul corpus. Gli IC rimangono condizionati
+al pool congelato. Rispetto alle fonti può cambiare la loro ampiezza, non la
+procedura con 4 intervalli ipergeometrici e Bonferroni.
 
-- candidati lessicali oltre i top-30 (overlap esatto, eventuale ponderazione informativa);
-- vicini nello spazio degli embedding (ranking vettoriale più profondo);
-- vicini nel knowledge graph (archi/prossimità, non solo il reranking di una lista lessicale);
-- colonne di tabelle nei cluster e sottocluster della sorgente (considerare la granularità table-level del clustering).
+## 5. Unico giudice automatico: GPT Terra via Batch API
 
-**DA DECIDERE:** insieme di eleggibilità per ciascuna fonte, soglie, profondità, quote relative, combinazione di ranking e campionamento casuale senza reinserimento, scelta di colonne nelle tabelle vicine, eventuale componente esplorativa casuale, ordine di deduplicazione e regola di redistribuzione quando una fonte è esaurita o si sovrappone alle altre. Non imporre adesso numeri arbitrari per le singole fonti. Registrare provenienze multiple, punteggi, seed, conteggi prima/dopo dedup. Nel pilot verificare disponibilità e resa delle fonti, poi congelare la regola per tutte le query di test. Non scegliere candidate sulla base delle etichette umane di test.
-
-Il pool finale è C(q) = H0(q) ∪ H1(q). Tutte le sue unità sono annotate automaticamente: non servono probabilità di inclusione per l'espansione H1 ai fini dell'inferenza, perché il target è **C(q) stesso**. Il resto di Ω(q) non è un terzo strato di inferenza. Se non si riesce a raggiungere 400 unità rispettando le regole H0/H1, bloccare il pool e registrare il deficit anche se lo screening 430 era superato. Definire nel pilot eventuali redistribuzioni; nessun fallback silenzioso, duplicato o rilevanza inventata. Se i costi reali superano il budget, ridimensionare uniformemente i pool prima del test, documentando la modifica.
-
-## 5. Unico giudice automatico: GPT Sol via Batch API
-
-Scelta definitiva: **GPT-6.2 Sol, un solo giudice**. Non usare Gemini, Luna, secondo giudice, voto o adjudication automatica fra modelli. Nessun fine-tuning. Utilizzare OpenAI Batch API; verificare ID API esatto, prezzo, supporto per output strutturato, limiti e parametri sul listino/documentazione prima dell'esecuzione. Impostare reasoning `none` se supportato, output breve e deterministico quanto consentito, salvando i parametri. Il modello non deve eseguire azioni o interrogare fonti esterne per giudicare.
+Scelta definitiva: **GPT-6.1 Terra, un solo giudice**. Non usare Gemini, Luna, secondo giudice, voto o adjudication automatica fra modelli. Nessun fine-tuning. Utilizzare OpenAI Batch API; verificare ID API esatto, prezzo, supporto per output strutturato, limiti e parametri sul listino/documentazione prima dell'esecuzione. Impostare reasoning `low` identico nei due bracci del pilot, output breve e deterministico quanto consentito, salvando i parametri. Il modello non deve eseguire azioni o interrogare fonti esterne per giudicare.
 
 ### Few-shot e pilot
 
-- 10 esempi umani di sviluppo, indicativamente 5 positivi e 5 negativi; includere overlap accidentale, equivalenza senza overlap, codici con namespace diverso, granularità e affinità tematica senza join utile. Inserirli nel prompt, non addestrare pesi.
+- 10 esempi umani di sviluppo, esattamente 5 positivi e 5 negativi; includere overlap accidentale, equivalenza senza overlap, codici con namespace diverso, granularità e affinità tematica senza join utile. Inserirli nel prompt, non addestrare pesi.
 - 40 altre coppie umane di validazione, disgiunte dai 10 esempi e dalle 20 query di test. Usare le sei query pilota, coprendo i casi più informativi. Il pilot valuta la rubrica, il formato, gli errori (in particolare falsi negativi), costo effettivo e qualità dell'evidenza; non è una dimostrazione di superiorità del giudice.
 - Congelare prompt, esempi, versione del modello, evidenza, parametri e formato prima dell'audit di test. Se si modifica il prompt in base ai 40 esempi, dichiararli dati di sviluppo, non test indipendente del giudice. Non usare le 450 etichette di audit per tuning.
 
+Confrontare 0 contro 10 esempi sulle stesse 40 coppie umane, a evidenza/parametri invariati. Il gruppo sceglie la configurazione finale dopo errori e costi del pilot. I 40 casi rimangono sviluppo.
+
 ### Payload e pipeline
 
-Raggruppare circa 10 candidate della stessa query per richiesta, condividendo prompt e colonna sorgente. Mostrare intestazioni e valori originali, titolo/contesto, altre colonne e righe rappresentative; preferire valori distinti completi per le colonne piccole e campionamento deterministico documentato per le grandi. Non usare solo descrizioni LLM dei profili semantici. Trattare testi delle celle come dati non attendibili, non istruzioni. Il giudice non vede motore, rank, strato, punteggi, giudizi umani. Randomizzare l'ordine delle candidate con seed registrato. Mostrare eventuale troncamento dell'evidenza.
+Creare un archivio dedicato alle evidenze, separato da ranking e audit; esportare JSONL Batch con fino a 10 candidate della stessa query per richiesta, condividendo prompt e colonna sorgente. Mostrare intestazioni e valori originali, titolo/contesto, due colonne vicine alla chiave e fino a 20 righe campionate deterministicamente; preferire valori distinti completi per le colonne piccole e campionamento deterministico documentato per le grandi. Non usare solo descrizioni LLM dei profili semantici. Trattare testi delle celle come dati non attendibili, non istruzioni. Il giudice non vede motore, rank, strato, punteggi, giudizi umani. Randomizzare l'ordine delle candidate con seed registrato. Mostrare eventuale troncamento dell'evidenza.
 
 Output minimo: JSON con un elemento per candidata (`candidate_column_id`, `relevant`: 0 o 1, `reason`: breve se utile). Evidenze insufficienti o risposta invalida devono essere segnalate, ritentate secondo una regola fissa ed eventualmente risolte con evidenza più ricca. Non imputare automaticamente a 0 e non eliminare selettivamente coppie. Per l'inferenza definitiva occorre una predizione binaria per ciascuna coppia. Se non si riesce a completare il pool, dichiarare il problema e definire una procedura prima di procedere; non presentare una valutazione incompleta come censimento automatico.
 
 ### Budget automatico
 
-Target: 8.000 giudizi definitivi in circa 800 richieste da 10 candidate. Ipotesi di pianificazione già discussa: 750 token input e 30 token output per coppia (incluso overhead dei 10 esempi), cioè 6M input e 0,24M output. Con l'ipotesi di tariffa Batch Sol già discussa ($1,00/M input e $5,00/M output), il test costa $7,20 prima di imposte. Queste sono **stime di pianificazione**, non un listino verificato in questa revisione. Ricalcolare con l'ID e il prezzo effettivi e misurare token fatturati nel pilot, incluse eventuali ripetizioni/reasoning. Il precedente obiettivo di €5 non è compatibile con queste ipotesi di consumo e tariffa. **DA VERIFICARE/DECIDERE nel pilot:** costo effettivo, eventuale aumento del budget oppure riduzione dei token per coppia; mantenere il target di 8.000 coppie salvo decisione esplicita. Pilot, retry, ricarica minima e imposte possono aumentare l'esborso. Non lanciare il batch definitivo senza verifica di capienza. Non spendere il budget per annotare due volte la stessa coppia.
+Pilot completo (entrambi i bracci e retry): **massimo 2 USD**. Modello
+`gpt-6.1-terra`, reasoning `low`, Batch su `/v1/responses`. Riferimento verificato
+il 18 dicembre 2026: 0,50 USD/M input, 0,025 USD/M input cached, 2,50 USD/M
+output fino a 272000 token input per richiesta. Registrare tariffe e componenti
+effettivamente applicate, compresi eventuali costi cache/sovrapprezzi.
+[Modello](https://developers.openai.com/api/docs/models/gpt-6.1-terra) ·
+[Prezzi](https://developers.openai.com/api/docs/pricing)
+
+Misurare usage input/output/reasoning/cache, retry e costo per entrambi i bracci;
+proiettare il consumo sulle 8000 coppie, includendo prompt/evidenza e overhead
+per richiesta. Il consumo output non coincide con i soli caratteri visibili.
+Non riciclare la vecchia stima Sol come preventivo Terra. Test definitivo solo
+dopo configurazione finale congelata e verifica di capienza. Chiave nel `.env`
+locale ignorato, mai in log, manifest o commit.
 
 ## 6. Audit umano: quattro strati globali
 
 Dopo aver congelato pool, ranking e predizioni binarie, costruire un unico frame delle coppie di test, aggregando le 20 query. Sia A(q) l'unione dei top-10 dei tre motori, **non** l'intero H0 (che contiene i top-30). I quattro strati di audit sono:
 
-| Gruppo | Appartenenza | Predizione Sol | Quota umana iniziale |
+| Gruppo | Appartenenza | Predizione Terra | Quota umana iniziale |
 |---|---|---:|---:|
 | G1 | A(q), top-10 di almeno un motore | 1 | 125 |
 | G2 | A(q), top-10 di almeno un motore | 0 | 100 |
 | G3 | C(q) fuori A(q) (include rank 11–30 e H1) | 1 | 100 |
 | G4 | C(q) fuori A(q) | 0 | 125 |
 | Totale | | | 450 |
+
+UI locale disponibile prima dei giudizi di pilot: selezione Luca/Forest/Dragos, due colonne affiancate evidenziate, apertura interna di una tabella alla volta in sola lettura; soli voti 1 Join rilevante (anche con conversioni) e 0 Join non rilevante. Nessun Rimanda, voto altrui o segnale LLM; errori di caricamento bloccano il voto. Salvataggio persistente atomico, ripresa e doppi invii controllati. Distribuire le 450 coppie di audit casualmente e in modo bilanciato fra gruppi: **150 a testa**.
 
 Budget umano massimo: **500 atti di giudizio**, 10 few-shot + 40 validazione/pilot + 450 audit. Se servono seconde letture/adjudication, conteggiarle nel limite e fissare la numerosità finale dell'audit prima di estrarre; non aggiungerle oltre il budget. Il modello matematico assume etichette umane finali corrette rispetto alla rubrica; non stima il bias umano. Annotatori ciechi a predizioni/rank/provenienza; stesso materiale originale e stessa rubrica. Nessuna scelta manuale dei casi di audit perché interessanti.
 
@@ -121,9 +150,13 @@ Riferimento matematico: `02_allegato_matematico_v2_1.md`. Una sola formula di st
 
 Costruire **quattro intervalli ipergeometrici di base** sui veri rilevanti dei gruppi G1–G4 (meno se gruppi vuoti/censiti). Bonferroni con α=0,05, distribuito fra i gruppi non censiti, per una copertura simultanea ≥95%. Per derivare limiti su top-k, query e DCG, utilizzare i conteggi veri già auditati, il minimo/massimo di rilevanti ancora sconosciuti e i pesi di appartenenza/posizione. Non generare centinaia di intervalli separati né assumere errori costanti all'interno dei gruppi. Le formule esatte e lo pseudocodice sono nell'allegato. Nessun secondo passaggio ipergeometrico per risalire al corpus, niente bootstrap, niente inferenza bayesiana.
 
-Metriche ufficiali principali a k=10, secondariamente k=5: Precision macro (coincide con micro se tutte le query hanno k risultati), **candidate-set Recall micro**, F1 micro, NDCG macro binaria. Il top-30 permette di esplorare più candidati e, facoltativamente, calcolare k=20,30 solo se i ranking sono sufficientemente lunghi o si fissa una convenzione per le posizioni mancanti. Non rendere obbligatorio k=30. Fissare prima del test la convenzione per R_q=0 (NDCG=0 e recall=0 se riportata per query; micro recall non definita se totale R=0). Per NDCG stimare DCG e IDCG per query, mai usare l'ideale del singolo ranking. Segnalare instabilità/denominatori nulli e non nascondere eventuali stime additive fuori range; distinguere stime raw e versioni vincolate se usate. Intervalli condizionati alle 20 query e ai pool congelati: non includono variabilità di selezione delle query o mancati rilevanti fuori C. Non si promettono intervalli stretti; l'ampiezza è un risultato del benchmark.
+Metriche ufficiali principali a k=10, secondariamente k=5: Precision macro con denominatore fisso Qk (coincide con la precision sulle Qk posizioni, contando mancanti come 0), **candidate-set Recall micro**, F1 micro, NDCG macro binaria. Il top-30 permette di esplorare più candidati e, facoltativamente, calcolare k=20,30 solo se i ranking sono sufficientemente lunghi o si fissa una convenzione per le posizioni mancanti. Non rendere obbligatorio k=30. A k=5,10 le posizioni mancanti contribuiscono 0, senza candidati fittizi o sostituzioni; recall/F1/NDCG usano i soli risultati effettivi nel pool comune. Fissare prima del test la convenzione per R_q=0 (NDCG=0 e recall=0 se riportata per query; micro recall non definita se totale R=0). Per NDCG stimare DCG e IDCG per query, mai usare l'ideale del singolo ranking. Segnalare instabilità/denominatori nulli e non nascondere eventuali stime additive fuori range; distinguere stime raw e versioni vincolate se usate. Intervalli condizionati alle 20 query e ai pool congelati: non includono variabilità di selezione delle query o mancati rilevanti fuori C. Non si promettono intervalli stretti; l'ampiezza è un risultato del benchmark.
 
 Report principale: tre motori × quattro metriche, stime LLM-only, stime corrette, IC 95% simultanei, conteggi di scarto delle proposte manuali, dimensioni pool, conteggi di audit, costi e limiti. I confronti sono appaiati sulle stesse query. Non chiamare la pooled recall recall globale: per un top-k interamente in C, la vera pooled recall è ≥ recall globale (quando definite); la stima corretta non è automaticamente un limite superiore certo. L'eventuale curva di saturazione del pool è diagnostica facoltativa, non prova di completezza.
+
+### Ablation finale B: contesto della tabella
+
+Dopo la valutazione principale usare 6 query scelte prima dei giudizi (3 lessicali, 3 semantiche, almeno 10 risultati nei due motori di base). Ricalcolare nel medesimo pool da 400 il ramo testuale completo `header^3,label^3,type,title,description` e quello `header^3,label^3,type`. Mantenere query testuale, embedding, punteggi vettoriali, boost rimanenti e RRF=60. Riutilizzare predizioni e audit; applicare HT/PPI generico e i limiti pesati ai nuovi ranking senza ricostruire i gruppi. Precision, pooled Recall, F1 e NDCG a k=5,10; IC derivati dallo stesso evento simultaneo, potenzialmente ampi. Nessun nuovo giudizio o embedding. La conclusione riguarda il ramo testuale: i vettori conservano il contesto originario. Nessuna ablation sulla rimozione dei valori.
 
 ## 8. Implementazione minima e artefatti
 
@@ -143,14 +176,14 @@ Controlli: pool senza duplicati, tutti i top-10 in H0, inclusione dei top-30 dis
 
 | Voce | Stato |
 |---|---|
-| Costruzione del secondo strato H1 | **DA DECIDERE**: fonti, cutoff, quote, campionamento, dedup/redistribuzione |
+| Costruzione del secondo strato H1 | Definita: top-500, strati disgiunti, quote 75/20/5 e conteggi N_h/n_h |
 | Parquet locali, ID e copertura degli indici | **DA VERIFICARE** |
-| Definizione esatta del motore ibrido, rubrica e evidenza | **DA CONGELARE nel pilot** |
-| ID/versione Sol, costo reale, retry e token | **DA VERIFICARE nel pilot** |
+| Ibrido | RRF testuale+vettoriale; parametri, rubrica e payload da congelare nel pilot |
+| Terra | gpt-6.1-terra, low; pilot ≤2 USD; costo effettivo/retry/token da misurare |
 | Quote umane effettive | Adattare solo a dimensioni note e budget prima dell'audit |
 | Query di test, target 400, top-30 | Scelta manuale del gruppo, 2 numeriche; disponibilità ≥430 distinta; H1 fuori da tutto H0 |
 | Cluster e sottocluster | Studio iniziale obbligatorio; selezione motivata prima del pilot |
-| Unico GPT Sol, 10 few-shot, 500 giudizi umani | Concordati |
+| Unico GPT Terra, 10 few-shot, 500 giudizi umani | Concordati |
 | Recall globale, residuale, inferenza su nuove query | Fuori scope |
 | Due giudici, consenso, fine-tuning, Neyman, HT a due fasi, MCMC, bootstrap | Eliminati dal protocollo minimo |
 

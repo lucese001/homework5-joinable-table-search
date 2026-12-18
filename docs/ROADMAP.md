@@ -3,7 +3,7 @@
 Aggiornata il 18 dicembre 2026. Sostituisce `01_protocollo_joinable_table_search_v2_1.md`.
 I contratti conservati e aggiornati sono in [EVALUATION_DESIGN.md](EVALUATION_DESIGN.md);
 formule e dimostrazioni in [02_allegato_matematico_v2_1.md](02_allegato_matematico_v2_1.md).
-Le cifre di pianificazione non sono risultati sperimentali.
+Le cifre di pianificazione non sono risultati sperimentali. Configurazione approvata: [config/evaluation.json](../config/evaluation.json). Giudice unico **gpt-6.1-terra**, reasoning **low**. Si procede una milestone o parte alla volta, con riepilogo prima di proseguire.
 
 ## Stato e regole di avanzamento
 
@@ -21,16 +21,20 @@ con quella storica senza dichiarare il cambio di metodo.
 | ID | Obiettivo e dipendenze | Criteri misurabili di completamento | Evidenza prevista | Stato |
 |---|---|---|---|---|
 | M0 | Setup e disegno prima del codice | Branch dedicato; 3 documenti esaminati; roadmap, Mermaid e contratti coerenti; nessun pull | Questa roadmap, diagramma, diff Git; controllo screening e slide di metodo | completato |
-| M1 | Verificare identità e copertura degli input | Tutte le fonti usate riconciliate con snapshot/manifest/indici; ID colonna e tabella risolvibili; difetti bloccanti = 0 | Manifest della campagna e inventario coperture | da fare |
+| M1 | Verificare identità e copertura degli input (M1a + M1b) | Tutte le fonti usate riconciliate con snapshot/manifest/indici; ID colonna e tabella risolvibili; difetti bloccanti = 0 | Manifest della campagna e inventario coperture | in corso |
+| M1a | Configurazione, contratti e inventario locale in sola lettura | Coerenza manifest/snapshot, conteggi Parquet/SQLite, riferimenti indici/KG/cluster/gerarchia; controlli su fixture prima dei dati reali | [Esito M1a](EVALUATION_M1A_20261218.md): 49 controlli metadati passati, 16 test mirati passati | completato |
+| M1b | Completare M1 prima di M2 | Hash completi, archivio embedding e risoluzione ID tra fonti verificati; identità UUID/mapping/conteggi live dei 4 indici attestata separatamente | Report locale completo e integrazione Elasticsearch | da fare |
 | M2 | Cercare granularità ottimali di cluster e sottocluster, dopo M1 | Tutte le configurazioni della griglia confrontate con campione fisso, almeno 3 seed; report dimensioni e qualità per livello; scelta o rifiuto motivato per ogni padre | `analysis/` per studio, report sotto la generazione sperimentale | da fare |
-| M3 | Scelta manuale delle query e screening, dopo M2 | 6 pilot + 20 test disgiunte; 2 test numeriche; ogni motore ≥10 risultati; unione fonti ≥430 ID validi distinti per query; tutte le proposte/scarti tracciati | Registro query, report screening | da fare |
-| M4 | Allineare motori e costruire pool pilot | 3 motori definiti; esclusione intera tabella sorgente; lessicale ordinato uguale a Brute Force sulle fixture; 400 coppie/query; H0∩H1 vuoto; tutti i top-30 disponibili in H0 | Fixture, ranking e manifest pool | da fare |
-| M5 | Pilot e congelamento, dopo M4 | 10 few-shot + 40 ulteriori atti umani; prompt/rubrica/evidenza/modello/versione/retry congelati; token, costo e capienza verificati; regole H1 congelate | Manifest firmato da hash e report pilot | da fare |
+| M3 | Scelta manuale delle query e screening, dopo M2 | 6 pilot + 20 test disgiunte; 2 test numeriche; 5 query per fascia di hit 0 / 1–99 / 100–999 / ≥1000; ranking corti ammessi; unione fonti ≥430 ID validi distinti per query; tutte le proposte/scarti tracciati | Registro query, report screening | da fare |
+| M4 | Allineare motori e costruire pool pilot | 3 motori definiti; esclusione intera tabella sorgente; lessicale ordinato uguale a Brute Force sulle fixture; 400 coppie/query; H0∩H1 vuoto; top-500 e strati H1 disgiunti 75/20/5; tutti i top-30 disponibili in H0 | Fixture, ranking e manifest pool | da fare |
+| M4u | UI prima dei giudizi umani di pilot | App locale; Luca/Forest/Dragos; 2 colonne affiancate, tabelle apribili internamente, soli voti 0/1; salvataggio e ripresa verificati | Fixture e test UI/persistenza | da fare |
+| M5 | Pilot Terra e congelamento, dopo M4 e M4u | 10 esempi (5+/5−) + 40 coppie disgiunte; confronto 0/10 few-shot; spesa totale ≤2 USD incluse ripetizioni; token/costo proiettati su 8000 coppie; scelta finale del gruppo e configurazione congelata | Manifest, report pilot e stima di capienza | da fare |
 | M6 | Ranking e annotazioni di test, dopo M5 | 20 pool ×400 =8000 coppie; predizioni binarie complete al 100%; duplicati =0; ranking immutati; originali conservati | Runs, pool e giudizi LLM con checkpoint | da fare |
-| M7 | Audit umano cieco, dopo M6 | 4 gruppi esaustivi/disgiunti; ogni gruppo non vuoto campionato o censito; quote congelate prima dei giudizi; massimo 500 atti umani totali incluso sviluppo e seconde letture | Manifest audit, probabilità di inclusione, giudizi originali/finali | da fare |
+| M7 | Audit umano cieco, dopo M6 | 4 gruppi esaustivi/disgiunti; ogni gruppo non vuoto campionato o censito; quote congelate prima dei giudizi; 450 coppie, 150 a testa; massimo 500 atti totali incluso sviluppo; nessuna seconda lettura automatica | Manifest audit, probabilità di inclusione, giudizi originali/finali | da fare |
 | M8 | Stime e verifica matematica | Censimento coincide con vero valore; casi zero/tutti successi; limiti pesati verificati per enumerazione sintetica; al massimo 4 IC di base; 3 motori ×4 metriche a k=5,10 | Test statistici e `metrics.json`, stime raw e IC simultanei | da fare |
 | M9 | Report della campagna, dopo M8 | Confronti appaiati, pooled recall dichiarata; risultati per categorie descrittivi; 2 casi numerici discussi anche se non falliscono; costi/deficit/IC ampi riportati | Report con manifest e limiti | da fare |
-| M10 | PPT finale, ultimo passo dopo M9 | Slide su matematica, valutazione ed evidenze effettive; numeri rintracciabili; nessun risultato inventato | `demo/valutazione/valutazione.pptx` e sorgente riproducibile | da fare |
+| M9a | Ablation contesto, dopo valutazione principale | 6 query congelate prima dei giudizi (3 lessicali, 3 semantiche), almeno 10 risultati per i due motori di base; ranking nel medesimo pool da 400; titolo/descrizione esclusi solo dal ramo testuale; embedding e giudizi riusati | Metriche appaiate e IC con audit originale | da fare |
+| M10 | PPT finale, ultimo passo dopo M9 e M9a | Slide su matematica, valutazione ed evidenze effettive; numeri rintracciabili; nessun risultato inventato | `demo/valutazione/valutazione.pptx` e sorgente riproducibile | da fare |
 | M11 | Integrazione Git dopo verifica | Roadmap aggiornata; commit pertinenti; push branch verificato; successivo merge senza perdere modifiche locali | Commit e riferimento remoto | da fare |
 
 ## Studio iniziale di cluster e sottocluster
@@ -71,55 +75,89 @@ una generazione separata e validarla prima di qualsiasi attivazione. La scelta
 deve precedere il test e non massimizzare i risultati di retrieval sulle etichette
 di test. Eventuali affinamenti della griglia sono sviluppo e vanno registrati.
 
-## Categorie delle query
+## Query manuali: struttura e diversità
 
-Le **categorie sono proposte**, gli ID li sceglie il gruppo. Quote di test proposte
-per ottenere 20 query diverse; l'unico vincolo numerico già richiesto è 2 numeriche.
-La categoria primaria è unica per il conteggio, gli altri tratti sono tag multipli.
+Il gruppo sceglie 6 sorgenti pilot e 20 test disgiunte. Le quote principali di test sono:
 
-| Categoria primaria | Test proposte | Diversità cercata |
-|---|---:|---|
-| Geografia e amministrazione | 3 | Paesi, città, territori; livelli geografici differenti |
-| Persone e organizzazioni | 3 | Nomi propri, enti, ambiguità/omonimia |
-| Codici e identificativi testuali | 3 | Codici contro nomi estesi, namespace e formati diversi |
-| Categorie di dominio | 3 | Sanità, sport, economia o cultura; tassonomie diverse |
-| Lingue e varianti di scrittura | 2 | Traduzioni, sinonimi, abbreviazioni, diacritici |
-| Date e periodi | 2 | Formati e granularità temporali; non contano come le 2 numeriche |
-| Contesto scarso o ambiguo | 2 | Header assenti, parole generiche, dipendenza dal contesto |
-| Numeriche | **2** | Una chiave numerica/identificativo; una misura quantitativa con unità e granularità |
-| Totale | **20** | Nessun ID preselezionato automaticamente |
+| Hit lessicali distinti completi | Query |
+|---|---:|
+| 0 | 5 |
+| 1–99 (almeno un caso con 1–9) | 5 |
+| 100–999 | 5 |
+| ≥1000 | 5 |
 
-Per la misura numerica non presumere che uguaglianza di valori implichi una chiave
-utile. Annotare con la stessa rubrica ed esporre falsi positivi, falsi negativi e
-successi effettivi. Le categorie sovrapposte non devono far contare una terza query
-puramente numerica nel test senza una revisione esplicita del piano.
+Incrociare cardinalità 1–3, 4–15, 16–99, ≥100 distinti, lingue, namespace,
+qualità header e temi (geografia, persone/enti, codici, domini, date, contesto
+ambiguo). I temi sono tag, non quote rigide. Includere **2 query numeriche fra
+le 20**: identificativo e misura quantitativa. Gli ID sono scelti dal gruppo,
+mai generati automaticamente o sostituiti dopo i giudizi. Verificare prima
+nell'inventario quali combinazioni esistono; segnalare quote impossibili.
 
-Distribuire trasversalmente cardinalità (1–3, 4–15, 16+), quantità di valori mancanti,
-overlap atteso basso/alto motivato senza etichette, qualità header, dominio,
-granularità e namespace. Preferire tabelle sorgenti diverse. Il pilot usa 6 colonne
-diverse dal test, coprendo almeno un caso numerico e le trasformazioni da calibrare.
-Congelare categorie effettive e ragioni della scelta prima dei giudizi di test.
+Ranking corti o vuoti validi sono ammessi: posizioni mancanti con contributo 0,
+denominatore Precision fisso Qk, nessun fallback. Guasti e artefatti incompatibili
+sono errori da risolvere, non ranking vuoti. Le 6 query dell'ablation finale sono
+scelte dal gruppo prima dei giudizi, 3 lessicali e 3 semantiche, con almeno 10
+risultati per entrambi i motori di base; non coincidono necessariamente con le
+6 query di pilot.
 
-## Controlli di pool e annotazione
+## Pool e probabilità
 
-Per query, `U_q` è l'unione degli ID validi delle fonti abilitate, dopo esclusione
-dell'intera tabella sorgente e delle colonne vuote. Richiedere `|U_q| ≥430` e
-registrare deficit e conteggi prima/dopo dedup. Il controllo non equivale a sommare
-le lunghezze delle ricerche. Ogni motore deve inoltre avere almeno 10 risultati.
+Congelare fino a 500 risultati per motore. H0 unisce i top-30 disponibili;
+H1 è esterno a tutta H0 e completa le 400 coppie. Quote H1: **75% motori ai
+rank 31–500, 20% grafo/cluster esterni all'unione dei top-500, 5% residuo**.
+Le categorie sono disgiunte: 7 combinazioni di appartenenza ai motori,
+3 combinazioni grafo/cluster, residuo. Conservare tutte le provenienze.
 
-H0 contiene tutta l'unione dei top-30 disponibili dei tre motori. H1 contiene
-`400 - |H0|` ulteriori colonne esterne **a tutta H0**, usando ranking oltre 30,
-vicinati KG, cluster e sottocluster. Le quote delle fonti si determinano nel pilot.
-Deduplicare per coppia query/candidata, conservando provenienze multiple e rank.
-La stessa colonna può apparire per query diverse. Se le quote non consentono il
-pool completo, bloccarlo anche se 430 ID erano disponibili. Nessuna etichetta di
-test entra nella scelta di query, cluster o candidate.
+Le sorgenti ausiliarie enumerano vicinati diretti completi del grafo e il
+sottocluster Embedding della sorgente, oppure il padre se non suddiviso.
+Il residuo comprende tutte le altre colonne non vuote esterne alla tabella
+sorgente: ignoto per rilevanza, non per identità o numerosità.
 
-Un unico giudice automatico Sol; il nome del protocollo fornito è una scelta
-progettuale, non un ID API verificato. Verificare ID disponibile, parametri e prezzi
-prima dell'esecuzione. Il target resta 8000 giudizi, audit iniziale 125/100/100/125
-nei quattro gruppi globali, entro 500 atti umani totali. Le stime tariffarie
-conservate nel disegno non costituiscono un preventivo corrente.
+Estrarre direttamente colonne, uniformemente senza reinserimento. Registrare
+N_h, n_h, π_h=n_h/N_h, seed e snapshot. Ripartire uniformemente entro i gruppi
+fra strati non vuoti, arrotondare ai maggiori resti; redistribuire carenze prima
+nel gruppo e poi fra gruppi secondo 75/20/5, dichiarando ogni scostamento.
+Richiedere almeno 430 ID validi distinti disponibili; verificare separatamente
+che le quote consentano il pool da 400. Nessuna etichetta entra nel campionamento.
+
+Il target inferenziale resta il pool congelato. π_h descrive l'estrazione del
+pool; non pesa le metriche e non si moltiplica per ρ_i dell'audit. Restano 4
+gruppi globali, HT/PPI e IC ipergeometrici simultanei ≥95% con Bonferroni.
+Le fonti possono cambiare l'ampiezza degli IC, non questa procedura.
+
+## Terra, evidenze, UI e ablation
+
+Unico giudice **gpt-6.1-terra**, Batch API, reasoning **low**; nessuna azione
+esterna del modello. File evidenze separato da ranking/audit: sorgente,
+candidate, rubrica, titoli/header, statistiche e fino a 20 righe deterministiche
+con due colonne vicine alla chiave. JSONL fino a 10 candidate della stessa query
+per richiesta. Motori, rank, strati, punteggi e giudizi umani esclusi.
+
+Pilot: 5 esempi positivi +5 negativi; confronto 0 contro 10 few-shot sulle
+stesse 40 coppie umane disgiunte dagli esempi. Tetto **2 USD incluse ripetizioni**.
+Registrare input/output/reasoning/cache, costi e proiezione su 8000 coppie;
+il gruppo sceglie la configurazione finale prima del test. Tariffe Batch di
+riferimento del 18 dicembre: 0,50 USD/M input e 2,50 USD/M output per richieste
+entro 272000 token input; registrare le tariffe applicate e le altre componenti.
+Chiave solo nel `.env` ignorato, mai in Git/log/report. Risposte invalide o
+insufficienti non diventano 0.
+
+UI locale prima del pilot umano: scelta Luca, Forest o Dragos; due colonne
+affiancate e chiavi evidenziate; apertura interna di una tabella alla volta
+in sola lettura; due voti a sinistra **1 Join rilevante, anche con conversioni**
+e **0 Join non rilevante**. Nessun Rimanda, voto altrui o segnale LLM. Un errore
+di caricamento blocca il voto. Salvataggio persistente atomico, ripresa e
+protezione dai doppi invii. Audit: 450 coppie, 150 a testa, assegnate casualmente
+e bilanciate fra gruppi; totale massimo 500 atti, inclusi 10+40 di sviluppo.
+
+Ablation finale B: confrontare ramo testuale completo (header, label, tipo,
+titolo, descrizione) con header/label/tipo. Mantenere query testuale, vettori,
+punteggi vettoriali, boost rimanenti e RRF invariati. Ricalcolare entrambe le
+configurazioni sulle stesse 400 candidate delle 6 query prescelte. Riutilizzare
+giudizi/audit originali, senza rigenerazioni o nuove annotazioni. Riportare
+Precision, pooled Recall, F1 e NDCG a k=5,10 e IC derivati dagli stessi quattro
+gruppi; la conclusione riguarda il solo ramo testuale, non il contesto già
+presente negli embedding. **Nessuna ablation sulla rimozione dei valori**.
 
 ## Checkpoint Git
 
@@ -141,3 +179,6 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-18 | M0 | Branch, Mermaid prima del codice, migrazione protocollo in roadmap/disegno, allegato aggiornato | 3 documenti confermati; 430 disponibili e 400 annotati confermati; nessun pull, nessun batch o rebuild | Completare controllo documentale e strumenti di screening; M1/M2 prima della scelta definitiva delle query |
 | 2026-12-18 | M0 concluso | Controllo puro `src/evaluation/screening.py` su liste già filtrate; 6 fixture indipendenti; 11 slide modificabili con note in `demo/valutazione/` | 6 test screening passati; link documentali e integrità PPTX verificati; nessun rendering slide. Controllo non ancora collegato ai motori: identità, esclusioni e recupero restano responsabilità degli adattatori futuri | M1, poi studio M2; aggiornare le slide con risultati reali solo dopo M9 |
 | 2026-12-18 | Verifica setup | Suite offline: `.venv/Scripts/python.exe -m pytest -m "not integration" --tb=short -q` | 277 passati, 7 deselezionati, 1 warning di deprecazione Starlette/httpx; nessuna integrazione Elasticsearch o esecuzione full. Commit e push sul branch di setup dopo queste verifiche; SHA/esito da registrare al checkpoint successivo | Integrazione e studio sui dati ancora da eseguire |
+| 2026-12-18 | Checkpoint Git precedente | Commit `4aebb0c` del setup | Push riuscito su `origin/setup/roadmap-valutazione`; nessun pull o merge | Conservare il lavoro preesistente |
+| 2026-12-18 | M1a completata | Configurazione Terra approvata, roadmap/diagramma/contratti aggiornati, screening con ranking corti, chiave solo locale; inventario riproducibile in sola lettura | [Report](EVALUATION_M1A_20261218.md): 16 test sintetici mirati e 49 controlli metadati passati su mentor-full-02; nessuna chiamata a pagamento o modifica dei dati. M1 resta aperta | M1b: checksum/integrità/ID e archivio embedding; integrazione Elasticsearch separata prima di M2 |
+| 2026-12-18 | Verifica M1a | Suite offline completa, link documentali, corrispondenza hash sorgente/configurazione/report e `.env` ignorato/non tracciato | 287 test passati, 7 deselezionati, 1 warning Starlette/httpx preesistente; `git diff --check` superato. Commit e push sul branch dopo questi controlli; esito/SHA da riportare al prossimo checkpoint | Fermarsi a M1a, senza avviare M1b o ulteriori milestone in questo step |

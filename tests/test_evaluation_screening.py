@@ -25,11 +25,23 @@ def test_threshold_and_expansion_exclude_top30_of_every_engine():
     assert len(result["expansion_available_ids"]) == 340
 
 
-def test_large_auxiliary_source_does_not_replace_short_engine():
+def test_short_engine_is_valid_without_substituting_its_results():
     result = screen_query({"lexical": ids(0, 10), "semantic": ids(0, 9),
                            "hybrid": ids(0, 10), "clusters": ids(0, 500)})
-    assert not result["eligible"]
-    assert result["reasons"] == ["insufficient_engine_results:semantic"]
+    assert result["eligible"]
+    assert result["distinct_counts"]["semantic"] == 9
+
+
+def test_explicit_empty_engine_is_valid_but_missing_engine_is_not():
+    sources = {"lexical": [], "semantic": ids(0, 10), "hybrid": ids(0, 10), "residual": ids(0, 430)}
+    assert screen_query(sources)["eligible"]
+    del sources["lexical"]
+    assert screen_query(sources)["reasons"] == ["missing_engine_ranking:lexical"]
+
+
+def test_engine_depth_is_enforced_without_silent_truncation():
+    result = screen_query({"lexical": ids(0, 501), "semantic": [], "hybrid": []})
+    assert result["reasons"] == ["engine_depth_exceeded:lexical"]
 
 
 def test_duplicate_engine_ranking_is_invalid():
