@@ -1,0 +1,38 @@
+{
+  "version": "m2-sample-study-v1",
+  "generation": "mentor-full-02",
+  "sample_size": 8192,
+  "sampling_seed": 42,
+  "evaluation_fraction": 0.25,
+  "seeds": [42, 43, 44],
+  "parent_k": [8, 16, 24, 32, 48, 64],
+  "child_k": [2, 3, 4, 5, 6, 7, 8],
+  "parent_constraints": {
+    "minimum_size_absolute": 25,
+    "minimum_size_denominator": 1000,
+    "minimum_ari": 0.70,
+    "minimum_coverage": 1.0,
+    "minimum_silhouette": 0.0
+  },
+  "child_constraints": {
+    "minimum_size_absolute": 25,
+    "minimum_size_denominator": 100,
+    "minimum_ari": 0.70,
+    "minimum_coverage": 1.0,
+    "minimum_silhouette": 0.08
+  },
+  "kg_resolution": [0.5, 1.0, 1.5, 2.0],
+  "kg_constraints": {
+    "minimum_size_absolute": 2,
+    "minimum_ari": 0.70,
+    "minimum_connected_coverage": 1.0
+  },
+  "kmeans": {"batch_size": 512, "n_init": 5, "max_iter": 100},
+  "leiden_iterations": 4,
+  "threads": 2,
+  "resources": {"max_seconds": 1800, "max_rss_bytes": 1073741824, "max_output_bytes": 268435456},
+  "selection": "mean_silhouette_then_minimum_ari_then_smaller_k",
+  "parent_seed_for_children": 42,
+  "no_admissible_parent": "diagnose_existing_24_parents_on_sample_without_recommending_or_activating_them",
+  "full_run_authorized": false
+}
