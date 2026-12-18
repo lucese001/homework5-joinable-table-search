@@ -23,12 +23,12 @@ Il catalogo deriva da Mentor Tables. Tutte le tabelle di partenza e candidate pr
 
 ### Esplorare tabelle a partire da una colonna
 
-- **NAV-1 · Ricerca dalla selezione.** «Trova colonne per un join» cerca le corrispondenze esatte di una colonna. «Cerca tabelle per corrispondenze» ordina le tabelle candidate rispetto alle colonne nella selezione. Le scorciatoie della Home e i risultati testuali usano gli stessi comandi.
+- **NAV-1 · Ricerca dalla selezione.** Il pannello offre Lessicale, Semantica e Ibrida per trovare tabelle candidate per join. La selezione dell’intera tabella usa tutte le sue colonne valide. «Trova colonne per un join esatto» mostra la graduatoria da una singola colonna query. L’icona delle tabelle sovrapposte, accanto a quella del grafo, avvia «Cerca tabelle simili».
 - **NAV-2 · Evidenze leggibili.** Le schede delle corrispondenze riportano nomi delle colonne e valori condivisi verificati. Le schede del catalogo riportano gli indizi testuali e le eventuali relazioni del grafo che hanno contribuito al riordino.
 
 ### Trovare candidati per un join
 
-- **JOIN-1 · Modalità esatta.** Dalla colonna selezionata l'analista ottiene il top-k delle colonne con overlap positivo, in ordine di overlap decrescente e ID in caso di parità. La colonna interrogata è esclusa. Ogni candidato identifica tabella e colonna e mostra overlap, numero di distinti nella query ed esempi di valori condivisi e assenti. Se la colonna non ha valori validi, spiega perché la ricerca non parte. Una ricerca interrotta è un errore, distinto dall'esito senza candidati.
+- **JOIN-1 · Modalità esatta.** Dalla colonna selezionata l'analista ottiene le colonne con overlap positivo, in ordine di overlap decrescente, somma decrescente degli IDF dei valori condivisi e ID crescente. Se le frequenze della generazione sono indisponibili, una parità di overlap si risolve per ID. La colonna interrogata è esclusa. Ogni candidato identifica tabella e colonna e mostra la percentuale di valori distinti sorgente coperti, con esempi di valori condivisi e assenti. Una ricerca interrotta è un errore, distinto dall'esito senza candidati.
 - **JOIN-1b · Ricerca per tabella.** L'Explorer consente una query con colonne di più fonti, anche selezionando una tabella intera. Ordina le candidate per copertura media dei valori distinti esatti sulle colonne sorgenti. Mostra la query per fonte, posizione, totale, durata e abbinamenti per colonna. Il limite interattivo è di 32 colonne con valori validi.
 ### Anteprima nell'API locale
 

@@ -33,7 +33,7 @@ function scheduled(load, visible) {
 }
 
 export function tableViewport({groups, snapshot, mode = 'read', label = 'Tabella', resizable = false,
-  selection, onColumn, onAll, onSubmit, onStale}) {
+  selection, onColumn, onAll, onSubmit, onStale, highlighted = new Set()}) {
   let columnCount = 0;
   const sections = groups.map(group => {
     const first = columnCount;
@@ -59,7 +59,7 @@ export function tableViewport({groups, snapshot, mode = 'read', label = 'Tabella
   let baseWidth;
   let offsetsDirty = true;
   let drag = null;
-  let revealColumn = null;
+  let revealColumn = !grouped && groups.length === 1 && highlighted.size ? Math.min(...highlighted) : null;
 
   function drawSoon() {
     if (!frame) frame = requestAnimationFrame(() => draw(visible));
@@ -210,14 +210,16 @@ export function tableViewport({groups, snapshot, mode = 'read', label = 'Tabella
         const width = offsetAt(x + 1) - offsetAt(x);
         const position = {left: `${GUTTER + offsetAt(x)}px`, width: `${width}px`};
         const selected = col && mode === 'select' && selection(section.table, col);
+        const candidate = !grouped && highlighted.has(index);
         const colKey = `${sectionIndex}-${index}`;
-        const state = `${selected ? ' selected' : ''}${hot === colKey ? ' hot' : ''}`;
+        const state = `${candidate ? ' candidate' : ''}${selected ? ' selected' : ''}${hot === colKey ? ' hot' : ''}`;
         const text = col ? header(col) : '…';
         const headingCell = node('div', {class: `column-heading${state}`, role: 'columnheader', 'aria-colindex': x + 2,
+          'aria-label': candidate && col ? `${text} · colonna candidata` : null,
           'data-column': colKey, style: position});
         if (mode === 'select' && col) {
           headingCell.classList.add('selectable');
-          const label = col.distinct_count ? text : `${text} (senza valori validi)`;
+          const label = candidate ? `${text} · colonna candidata` : col.distinct_count ? text : `${text} (senza valori validi)`;
           headingCell.append(node('button', {type: 'button', title: label, 'aria-label': label,
             'aria-disabled': col.distinct_count ? null : 'true', 'data-focus': colKey,
             'aria-pressed': Boolean(selected).toString(), onclick: event => onColumn(section.table, col, event),

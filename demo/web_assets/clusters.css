@@ -269,6 +269,8 @@
 
 .cluster-panel-list button { padding: 5px 8px; }
 .cluster-member-scroll li button { height: calc(var(--member-height) - 3px); }
+.cluster-member-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+.cluster-panel-list .cluster-expand-table { width: auto; justify-content: center; color: var(--blue-dark); }
 .cluster-panel-list button:hover:not(:disabled), .cluster-listing li button:hover { background: var(--blue-tint); border-color: #b7c8ec; }
 .cluster-panel-list button:disabled { opacity: .8; }
 .cluster-panel-list button small { color: var(--muted); }

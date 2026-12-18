@@ -1,7 +1,7 @@
 import {api, dimensions, empty, header, icon, iconButton, message, node, number, overlay, percent, seconds, title} from './ui.js';
 import {tableViewport} from './table.js';
 import {graphChooser, graphView} from './graph.js';
-import {coverageLabel, semanticJoinActions, semanticSignals} from './semantic.js';
+import {coverageLabel, joinEvidence, semanticSignals} from './semantic.js';
 import {clusterView} from './clusters.js';
 
 const main = document.querySelector('#content');
@@ -12,19 +12,19 @@ const views = new Set();
 const homeCache = new Map();
 const caps = {missing: 'mancante', incompatible: 'incompatibile', unavailable: 'temporaneamente indisponibile'};
 const capabilityLabels = {browse: 'Catalogo', lexical: 'Ricerca lessicale', exact: 'Ricerca esatta', kg: 'Grafo dei metadati',
-  hybrid: 'Ricerca ibrida', semantic_text: 'Ricerca semantica da testo', semantic: 'Ricerca da tabella o colonna'};
+  hybrid: 'Ricerca ibrida', semantic_text: 'Ricerca semantica da testo', semantic: 'Ricerca di tabelle simili',
+  semantic_join: 'Ricerca semantica per join'};
 const searchModes = {
   ibrida: {label: 'Ibrida', apiMode: 'hybrid'},
   lessicale: {label: 'Lessicale', apiMode: 'catalog'},
   semantica: {label: 'Semantica', apiMode: 'semantic'},
 };
-const resultLimits = [6, 12, 25];
-const defaultLimit = 12;
+const featuredLimit = 12;
 const queryLength = 500;
 const maxColumns = 32;
+const minimumServiceVersion = 14;
 const selectionTip = 'Tieni premuto Ctrl (Cmd su Mac) per selezionare più colonne.';
 let state;
-let limit = defaultLimit;
 let graphHeaders = false;
 let cartExpanded = true;
 let busy = false;
@@ -32,6 +32,7 @@ let requestVersion = 0;
 let renderController;
 let matchController;
 let lastResult = readSession('mentor.lastResult');
+let submittedSelection;
 let selectionBar;
 let searchButton;
 let searchField;
@@ -59,19 +60,12 @@ function homeMode() {
   const requested = params().get('modo');
   return Object.hasOwn(searchModes, requested) ? requested : 'ibrida';
 }
-function homeSearchUrl(q, mode, size) {
+function homeSearchUrl(q, mode) {
   const query = new URLSearchParams(q ? {q} : {});
   if (q && mode !== 'ibrida') query.set('modo', mode);
-  if (size !== defaultLimit) query.set('limite', size);
   return query.size ? `/?${query}` : '/';
 }
 function resultId() { return params().get('id') || lastResult; }
-function currentResult() {
-  const result = inMemoryResults.get(resultId()) ?? readSession(`mentor.result.${resultId()}`);
-  return result?.snapshot === state?.snapshot ? result : null;
-}
-const inMemoryResults = new Map();
-
 function reportedError(error) {
   if (error.name === 'AbortError') return;
   if (error.code === 'stale_snapshot') {
@@ -214,23 +208,21 @@ function renderCart(amount, exactReady) {
     searchField.focus();
   }, {class: 'icon-button cart-clear'});
   const singleColumn = amount === 1 && [...selections.values()][0].columns?.[0];
-  const semanticReady = state?.capabilities.semantic === 'ready';
+  const semanticReady = state?.capabilities.semantic_join === 'ready';
+  const invalid = busy || amount > maxColumns;
   const body = node('div', {id: 'selection-cart-body', class: 'cart-body', hidden: !cartExpanded},
     node('ul', {class: 'cart-list'}, groups),
     amount > maxColumns && message(`La ricerca interattiva accetta fino a ${maxColumns} colonne con dati. Restringi la selezione.`, 'error'),
     amount <= maxColumns && !exactReady && message(state?.capability_details?.exact?.action ||
       'La ricerca esatta è indisponibile per questa generazione.'),
-    singleColumn && semanticReady && node('div', {class: 'cart-search-group'}, node('h3', {}, 'Ricerca semantica'),
-      node('button', {class: 'button secondary cart-column-action', type: 'button',
-        disabled: busy, onclick: () => discover('join', {column_id: singleColumn.column_id})}, 'Trova colonne per significato'),
-      node('button', {class: 'button secondary cart-column-action', type: 'button',
-        disabled: busy, onclick: () => discover('similar', {column_id: singleColumn.column_id})}, 'Esplora tabelle simili')),
-    node('div', {class: 'cart-search-group'}, node('h3', {}, 'Ricerca esatta'),
+    node('div', {class: 'cart-search-group'}, node('h3', {}, 'Cerca tabelle per join'),
+      [['lexical', 'Lessicale', exactReady], ['semantic', 'Semantica', semanticReady], ['hybrid', 'Ibrida', exactReady]]
+        .map(([mode, label, ready]) => node('button', {class: 'button secondary cart-column-action', type: 'button',
+          disabled: invalid || !ready, onclick: () => submitMatches(mode)}, label)),
       singleColumn && node('button', {class: 'button primary cart-column-action', type: 'button',
-        disabled: busy || !exactReady, onclick: () => submitMatches(singleColumn)}, 'Trova colonne per un join esatto')),
-    node('div', {class: 'cart-actions'}, clear, node('button', {class: `button ${singleColumn ? 'secondary' : 'primary'}`, type: 'button',
-      disabled: busy || amount > maxColumns || !exactReady, onclick: () => submitMatches()},
-    busy ? 'Ricerca in corso…' : 'Cerca tabelle per corrispondenze')));
+        disabled: invalid || !exactReady, onclick: () => submitMatches('lexical', {column: singleColumn})},
+      'Trova colonne per un join esatto')),
+    node('div', {class: 'cart-actions'}, clear));
   selectionBar.replaceChildren(toggle, body);
 }
 
@@ -250,44 +242,37 @@ function updateSelection() {
   if (state?.snapshot) saveSession('mentor.selection', {snapshot: state.snapshot, items: [...selections], cartExpanded});
 }
 
-function viewport(groups, viewportMode, label, snapshot = state.snapshot) {
-  return tableViewport({groups, snapshot, mode: viewportMode, label, selection: selected, onColumn: selectColumn,
+function viewport(groups, viewportMode, label, snapshot = state.snapshot, highlighted) {
+  return tableViewport({groups, snapshot, highlighted, mode: viewportMode, label, selection: selected, onColumn: selectColumn,
     onAll: selectAll, onSubmit: submitMatches, onStale: reportedError});
 }
 
-function expand(groups, titleText, subtitle, trigger, snapshot = state.snapshot) {
-  const grid = tableViewport({groups, snapshot, label: titleText, resizable: true, onStale: reportedError});
-  const dialog = overlay(titleText, subtitle, node('div', {class: 'table-overlay-body'}, grid), trigger, 'table-overlay');
+function expand(groups, titleText, subtitle, trigger, snapshot = state.snapshot, highlighted, mount) {
+  const grid = tableViewport({groups, snapshot, highlighted, label: titleText, resizable: true, onStale: reportedError});
+  const dialog = overlay(titleText, subtitle, node('div', {class: 'table-overlay-body'}, grid), trigger, 'table-overlay', mount);
   dialog.addEventListener('close', () => grid.dispose());
 }
 
 function searchHeader() {
   const graphPage = path() === '/grafo';
   const clustersPage = path() === '/cluster';
-  const label = graphPage ? 'Trova una tabella nel grafo' : 'Cerca tabelle';
-  searchField = node('input', {type: 'search', name: 'q', maxlength: graphPage ? queryLength : queryLength + ' /semantic'.length,
+  const label = 'Cerca tabelle';
+  searchField = node('input', {type: 'search', name: 'q', maxlength: queryLength + ' /semantic'.length,
     autocomplete: 'off', oninput: event => event.currentTarget.setCustomValidity(''),
-    value: history.state?.searchDraft ?? params().get('q') ?? '', 'aria-label': label,
-    title: graphPage ? null : 'Usa /semantic o /lexical per scegliere la modalità di ricerca.',
-    placeholder: label === 'Cerca tabelle' ? 'Cerca tabelle per nome o argomento…' : `${label}…`});
+    value: history.state?.searchDraft ?? (graphPage ? '' : params().get('q')) ?? '', 'aria-label': label,
+    title: 'Usa /semantic o /lexical per scegliere la modalità di ricerca.',
+    placeholder: 'Cerca tabelle per nome o argomento…'});
   searchButton = iconButton('search', label, null, {type: 'submit'});
   const form = node('form', {class: 'search-form', role: 'search', onsubmit: event => {
     event.preventDefault();
-    submitText(graphPage);
+    submitText();
   }}, searchField, searchButton);
-  const limits = node('select', {id: 'result-limit', onchange: event => {
-    const url = homeSearchUrl((params().get('q') || '').trim(), homeMode(), Number(event.target.value));
-    navigate(url, {searchDraft: searchField.value});
-    document.getElementById('result-limit')?.focus({preventScroll: true});
-  }}, resultLimits.map(size => node('option', {value: size}, String(size))));
-  limits.value = limit;
   const brand = link('', '/', null, false);
   brand.className = 'brand';
   brand.setAttribute('aria-label', 'Source Discovery · Home');
   brand.append(node('span', {class: 'brand-mark'}, icon('logo', 22)), node('span', {}, 'Source Discovery'));
   topbar.replaceChildren(node('div', {class: 'topbar-inner'}, brand,
-    node('div', {class: 'search-controls', hidden: path() === '/stato'}, form,
-      path() === '/' && node('label', {class: 'result-limit', for: limits.id}, 'Risultati', limits)),
+    node('div', {class: 'search-controls', hidden: path() === '/stato'}, form),
     node('nav', {'aria-label': 'Navigazione principale'}, link('Home', '/', 'home', path() === '/'),
       link('Risultati', lastResult ? `/risultati?id=${encodeURIComponent(lastResult)}` : '/risultati', 'results', path() === '/risultati'),
       link('Grafo', '/grafo', 'graph', graphPage), link('Cluster', '/cluster', 'grid', clustersPage))));
@@ -298,44 +283,32 @@ function heading(name, description, meta) {
 }
 
 function resultMeta(data) {
-  const count = data.kind === 'exact' ? (data.total === 1 ? 'colonna trovata' : 'colonne trovate') :
+  const count = ['exact', 'join'].includes(data.kind) ? (data.total === 1 ? 'colonna trovata' : 'colonne trovate') :
     (data.total === 1 ? 'tabella trovata' : 'tabelle trovate');
   return node('div', {class: 'result-meta', 'aria-live': 'polite'}, icon('clock', 16),
-    `${number.format(data.total)} ${count} in ${seconds.format(data.elapsed_ms / 1000)} s` +
-    (data.total > data.items.length ? ` · prime ${number.format(data.items.length)}` : ''));
+    `${number.format(data.total)} ${count} in ${seconds.format(data.elapsed_ms / 1000)} s`);
 }
 
 function matchDetails(item, result) {
-  const reused = new Set(item.matches.map(match => match.target.column_id)).size < item.matches.length;
+  const sourcesByTarget = new Map();
+  for (const match of item.matches) {
+    const sources = sourcesByTarget.get(match.target.column_id) ?? new Set();
+    sources.add(match.source.column_id);
+    sourcesByTarget.set(match.target.column_id, sources);
+  }
+  const reused = [...sourcesByTarget.values()].some(sources => sources.size > 1);
   const details = node('details', {class: 'match-details'}, node('summary', {}, 'Colonne abbinate', icon('chevron', 15)));
   const lines = item.matches.map(match => {
     const group = result.query.find(source => source.table.table_id === match.source_table_id);
-    const examples = node('div', {class: 'match-examples'});
-    const check = node('button', {type: 'button', class: 'text-button', onclick: async () => {
-      check.disabled = true;
-      try {
-        const evidence = await api('matches/evidence', {params: {snapshot: result.snapshot,
-          source_column_id: match.source.column_id, target_column_id: match.target.column_id}});
-        examples.replaceChildren(node('small', {}, `Condivisi: ${evidence.shared.join(', ') || '—'}`),
-          node('small', {}, `Assenti: ${evidence.missing.join(', ') || '—'}`));
-        check.remove();
-      } catch (error) { check.disabled = false; examples.replaceChildren(message(error.message, 'error')); reportedError(error); }
-    }}, 'Esempi');
     return node('li', {}, node('small', {}, title(group.table)), node('div', {}, header(match.source), icon('arrow', 13), header(match.target)),
-      node('small', {}, `${number.format(match.overlap)} / ${number.format(match.query_distinct)} valori distinti`), check, examples);
+      match.overlap != null && node('small', {}, `Copertura esatta · ${percent.format(match.overlap / match.query_distinct)}`),
+      match.semantic && semanticSignals({signals: {vector: match.semantic}}, {semanticLabel: 'Posizione semantica della colonna'}),
+      joinEvidence(match, result.snapshot, reportedError));
   });
   details.append(node('ul', {class: 'match-list'}, lines));
   if (reused) details.append(message('Una colonna candidata contribuisce a più abbinamenti.'));
-  if (item.header_hints.length) details.append(node('p', {class: 'muted'}, `Intestazioni uguali: ${item.header_hints.map(header).join(', ')}`));
+  if (item.header_hints?.length) details.append(node('p', {class: 'muted'}, `Intestazioni uguali: ${item.header_hints.map(header).join(', ')}`));
   return details;
-}
-
-function exactDetails(hit, result) {
-  return node('footer', {class: 'card-footer exact-evidence'},
-    node('div', {class: 'card-score'}, node('strong', {}, number.format(hit.overlap)),
-      node('span', {}, `su ${number.format(result.query_distinct)} valori distinti · ${header(hit)}`)),
-    node('p', {}, node('strong', {}, 'Condivisi '), hit.shared.join(', ') || '—'),
-    node('p', {}, node('strong', {}, 'Assenti '), hit.missing.join(', ') || '—'));
 }
 
 function catalogEvidence(item) {
@@ -350,35 +323,138 @@ function catalogEvidence(item) {
         `${relation.header ?? relation.node} · riferimento ${relation.reference_table_id}`))))];
 }
 
-function card(item, result, exactHit) {
-  const grid = viewport([{table: item}], 'select', title(item));
+function originBadge(inLexical, inSemantic) {
+  if (!inLexical && !inSemantic) return null;
+  const badge = inLexical && inSemantic ? 'L&S' : inLexical ? 'L' : 'S';
+  const label = {L: 'Candidato lessicale', S: 'Candidato semantico', 'L&S': 'Candidato lessicale e semantico'}[badge];
+  return node('span', {class: 'rank-badge origin', role: 'img', title: label, 'aria-label': label}, badge);
+}
+
+function rankingBadge(item, result) {
+  if (item.matches) {
+    return originBadge(Boolean(item.signals?.lexical) || item.matches.some(match => match.overlap != null),
+      Boolean(item.signals?.vector) || item.matches.some(match => match.semantic));
+  }
+  if (result?.kind !== 'text') return null;
+  if (result.mode === 'hybrid') {
+    const inLexical = Boolean(item.signals?.lexical || result.effective === 'catalog');
+    const inSemantic = Boolean(item.signals?.vector);
+    return originBadge(inLexical, inSemantic);
+  }
+  if (result.mode !== 'catalog' || !item.kg) return null;
+  const delta = item.kg.lexical_rank - item.kg.reranked_rank;
+  if (!delta) return null;
+  const places = Math.abs(delta);
+  const label = `Il grafo ha fatto ${delta > 0 ? 'guadagnare' : 'perdere'} ${places} ${places === 1 ? 'posizione' : 'posizioni'}`;
+  return node('span', {class: `rank-badge ${delta > 0 ? 'up' : 'down'}`, role: 'img', title: label, 'aria-label': label},
+    `${delta > 0 ? '↑' : '↓'} ${number.format(places)}`);
+}
+
+function card(item, result) {
+  const snapshot = result?.snapshot ?? state.snapshot;
+  const targets = item.matches?.map(match => match.target) ?? (item.column ? [item.column] : []);
+  const highlighted = new Set(targets.map(column => column.column_index));
+  const grid = viewport([{table: item}], 'select', title(item), snapshot, highlighted);
   const home = path() === '/';
-  const similar = state?.capabilities.semantic === 'ready' && result?.kind !== 'join';
-  const graph = () => iconButton('graph', `Apri nel grafo · ${title(item)}`, () => goGraph(item.table_id));
+  const similar = state?.capabilities.semantic === 'ready';
   views.add(grid);
   return node('article', {class: 'table-card'}, node('header', {class: 'table-card-header'},
-    item.rank && node('span', {class: 'rank', 'aria-label': `Posizione ${item.rank}`}, `#${item.rank}`),
+    item.rank && node('div', {class: 'rank-group'},
+      node('span', {class: 'rank', 'aria-label': `Posizione ${item.rank}`}, `#${item.rank}`), rankingBadge(item, result)),
     node('div', {class: 'table-title'}, node('h2', {title: title(item)}, title(item)), node('p', {}, dimensions(item))),
-    node('div', {class: 'card-actions'}, home ? null : graph(),
-      iconButton('expand', `Espandi tabella · ${title(item)}`, event => expand([{table: item}], title(item), dimensions(item), event.currentTarget)))),
-  grid, item.signals ? node('footer', {class: 'card-footer semantic-footer'},
-    semanticSignals(item), catalogEvidence(item), result?.kind === 'join' && semanticJoinActions(item, result, reportedError)) :
-    exactHit ? exactDetails(exactHit, result) : result ? node('footer', {class: 'card-footer'},
-    node('div', {class: 'card-score'}, node('strong', {}, percent.format(item.coverage)),
-      node('span', {}, `copertura media · ${item.matches.length}/${result.query_columns} colonne`)),
-    matchDetails(item, result)) :
-    node('div', {class: 'card-evidence'}, catalogEvidence(item)),
-  (home || similar) && node('div', {class: 'semantic-card-action'},
-    similar && node('button', {class: 'text-button', type: 'button', onclick: () => discover('similar', {table_id: item.table_id})},
-      'Esplora tabelle simili'),
-    home && node('div', {class: 'card-destinations'}, graph(),
-      iconButton('grid', `Apri nel clustering · ${title(item)}`,
-        () => navigate(`/cluster?${new URLSearchParams({tabella: item.table_id})}`)))));
+    node('div', {class: 'card-actions'},
+      iconButton('graph', `Apri nel grafo · ${title(item)}`, () => goGraph(item.table_id)),
+      similar && iconButton('similarTables', `Cerca tabelle simili · ${title(item)}`,
+        () => discover('similar', {table_id: item.table_id})),
+      home && iconButton('grid', `Apri nel clustering · ${title(item)}`,
+        () => navigate(`/cluster?${new URLSearchParams({tabella: item.table_id})}`)),
+      iconButton('expand', `Espandi tabella · ${title(item)}`, event =>
+        expand([{table: item}], title(item), dimensions(item), event.currentTarget, snapshot, highlighted)))),
+  grid, item.matches ? node('footer', {class: 'card-footer'},
+    item.coverage != null && node('div', {class: 'card-score'}, node('strong', {}, percent.format(item.coverage)),
+      node('span', {}, `copertura esatta · ${item.matches.filter(match => match.overlap != null).length}/${result.query_columns} colonne`)),
+    item.signals && semanticSignals(item, {lexicalLabel: 'Posizione esatta'}), matchDetails(item, result)) :
+    item.signals ? node('footer', {class: 'card-footer semantic-footer'}, semanticSignals(item), catalogEvidence(item)) :
+    node('div', {class: 'card-evidence'},
+      result?.kind === 'text' && semanticSignals({signals: {lexical: {rank: item.rank}}}), catalogEvidence(item)));
 }
 
 function grid(items, result) {
-  return node('div', {class: 'card-grid'}, items.map((item, index) => result?.kind === 'exact' ?
-    card({...item.table, rank: index + 1}, result, item) : card(item, result)));
+  const offset = result?.page ? (result.page - 1) * result.page_size : 0;
+  if (result?.kind === 'exact') {
+    const [{table, columns: [source]}] = result.query;
+    items = items.map((hit, index) => ({
+      ...hit.table, rank: offset + index + 1, coverage: hit.coverage,
+      matches: [{source_table_id: table.table_id, source, target: hit, overlap: hit.overlap,
+        query_distinct: result.query_distinct, shared: hit.shared, missing: hit.missing}],
+    }));
+  } else if (result?.kind === 'join') {
+    const {table, column: source} = result.source;
+    result = {...result, query: [{table, columns: [source]}]};
+    items = items.map(item => ({...item, matches: [{source_table_id: table.table_id, source,
+      target: item.column, semantic: item.signals?.vector}]}));
+  }
+  return node('div', {class: 'card-grid'}, items.map(item => card(item, result)));
+}
+
+function resultGrid(data, context = data) {
+  const emptyResults = context.kind === 'text' ? 'Nessuna tabella trovata' : 'Nessuna corrispondenza';
+  if (!data.items.length) return empty(emptyResults, 'Prova con una ricerca diversa.');
+  function turn(page) {
+    const url = new URL(location.href);
+    url.searchParams.set('id', data.id);
+    url.searchParams.set('pagina', page);
+    navigate(url.pathname + url.search);
+  }
+  const pagination = node('nav', {class: 'search-pagination', 'aria-label': 'Pagine dei risultati'},
+    node('button', {class: 'button secondary', type: 'button', disabled: data.page === 1,
+      onclick: () => turn(data.page - 1)}, 'Precedente'),
+    node('span', {'aria-live': 'polite'}, `Pagina ${number.format(data.page)} di ${number.format(data.pages)}`),
+    node('button', {class: 'button secondary', type: 'button', disabled: data.page === data.pages,
+      onclick: () => turn(data.page + 1)}, 'Successiva'));
+  return node('div', {class: 'search-results'}, grid(data.items, context), pagination);
+}
+
+async function loadSearch(body, signal, id = params().get('id')) {
+  const snapshot = state.snapshot;
+  const requested = Number(params().get('pagina'));
+  const page = id && Number.isSafeInteger(requested) && requested > 0 ? requested : 1;
+  if (!id && body) {
+    ({id} = await api('search-results', {body: {snapshot, ...body}, signal}));
+    if (signal.aborted) return null;
+    const url = new URL(location.href);
+    url.searchParams.set('id', id);
+    url.searchParams.set('pagina', 1);
+    history.replaceState(history.state, '', url);
+  }
+  if (!id) return null;
+  while (!signal.aborted) {
+    const data = await api('search-results', {params: {snapshot, id, page}, signal});
+    if (data.state === 'ready') return data;
+    await new Promise(resolve => {
+      const timer = setTimeout(finish, 450);
+      signal.addEventListener('abort', finish, {once: true});
+      if (signal.aborted) finish();
+      function finish() { clearTimeout(timer); signal.removeEventListener('abort', finish); resolve(); }
+    });
+  }
+  return null;
+}
+
+function searchError(error, content, signal, restart) {
+  if (signal.aborted) return;
+  if (error.code === 'stale_snapshot') {
+    content.replaceChildren(empty('Il catalogo è cambiato', error.message,
+      node('button', {class: 'button secondary', type: 'button', onclick: () => {
+        history.replaceState({}, '', '/');
+        refresh({stale: true});
+      }}, 'Aggiorna il catalogo')));
+    return;
+  }
+  content.replaceChildren(empty(error.code === 'expired_search' ? 'Ripeti la ricerca' : 'Ricerca indisponibile',
+    error.message, restart ?
+      node('button', {class: 'button secondary', type: 'button', onclick: restart}, 'Ripeti la ricerca') :
+      link('Esplora il catalogo', '/', 'arrow', false)));
 }
 
 function queryPanel(result) {
@@ -394,12 +470,8 @@ function queryPanel(result) {
   result.skipped_columns > 0 && node('p', {class: 'query-caption'}, `${number.format(result.skipped_columns)} colonne senza dati escluse.`));
 }
 
-function submitText(graphPage) {
+function submitText() {
   const text = searchField.value.trim();
-  if (graphPage) {
-    navigate(text ? `/grafo?${new URLSearchParams({q: text})}` : '/grafo');
-    return;
-  }
   let mode = 'ibrida';
   const q = text.replace(/(?:^|\s+)\/(semantic|lexical)(?=\s|$)/gi, (_, tag) => {
     mode = tag.toLowerCase() === 'semantic' ? 'semantica' : 'lessicale';
@@ -410,7 +482,7 @@ function submitText(graphPage) {
     searchField.reportValidity();
     return;
   }
-  navigate(homeSearchUrl(q, mode, limit));
+  navigate(homeSearchUrl(q, mode));
 }
 
 function searchModePicker(q, selected) {
@@ -419,14 +491,14 @@ function searchModePicker(q, selected) {
       class: 'search-mode', type: 'button', 'aria-pressed': String(key === selected),
       onclick: () => {
         if (key === selected) return;
-        navigate(homeSearchUrl(q, key, limit), {searchDraft: searchField.value});
+        navigate(homeSearchUrl(q, key), {searchDraft: searchField.value});
         document.querySelector('.search-mode[aria-pressed="true"]')?.focus({preventScroll: true});
       },
     }, label)));
 }
 
 function discover(kind, ids) {
-  navigate(`/risultati?${new URLSearchParams({semantica: kind, snapshot: state.snapshot, limit, ...ids})}`);
+  navigate(`/risultati?${new URLSearchParams({semantica: kind, snapshot: state.snapshot, ...ids})}`);
 }
 
 async function renderDiscovery(kind, intro, content, signal) {
@@ -441,60 +513,64 @@ async function renderDiscovery(kind, intro, content, signal) {
   }
   content.replaceChildren(message('Ricerca semantica in corso…'));
   try {
-    const data = await api(`semantic/${kind}`, {params: query, signal});
-    if (signal.aborted) return;
+    const data = await loadSearch({kind, table_id: query.get('table_id') ?? undefined,
+      column_id: query.get('column_id') ?? undefined}, signal);
+    if (!data || signal.aborted) return;
     const {source} = data;
     const label = [title(source.table), source.column && header(source.column)].filter(Boolean).join(' · ');
-    intro.replaceChildren(back(), heading(name, `Sorgente · ${label}`,
-      node('p', {class: 'result-meta'}, `${number.format(data.items.length)} proposte · ${seconds.format(data.elapsed_ms / 1000)} s`)));
-    content.replaceChildren(data.items.length ? grid(data.items, {...data, kind}) :
-      empty('Nessuna proposta', 'Scegli una sorgente diversa nel catalogo.'));
+    intro.replaceChildren(back(), heading(name, `Sorgente · ${label}`, resultMeta(data)));
+    content.replaceChildren(resultGrid(data));
   } catch (error) {
-    if (signal.aborted) return;
-    content.replaceChildren(empty('Ricerca semantica indisponibile', error.message,
-      link('Torna alla Home', '/', 'arrow', false)));
-    if (error.code === 'stale_snapshot') reportedError(error);
+    searchError(error, content, signal, () => {
+      query.delete('id'); query.delete('pagina');
+      navigate(`/risultati?${query}`, {replace: true});
+    });
   }
 }
 
-async function submitMatches(exactColumn = null) {
+async function submitMatches(mode = 'lexical', {column} = {}) {
+  const ready = state?.capabilities[mode === 'semantic' ? 'semantic_join' : 'exact'] === 'ready';
   const amount = countSelection();
-  if (!amount || amount > maxColumns || busy || state?.capabilities.exact !== 'ready') return;
+  if (!amount || amount > maxColumns || busy || !ready) return;
   const version = ++requestVersion;
   matchController = new AbortController();
   busy = true;
   updateSelection();
-  showNotice(exactColumn ? 'Ricerca delle colonne in corso…' : 'Ricerca delle tabelle in corso…');
+  showNotice(column ? 'Ricerca delle colonne in corso…' : 'Ricerca delle tabelle per join in corso…');
   const snapshot = state.snapshot;
   try {
-    const body = exactColumn ? {snapshot, column_id: exactColumn.column_id, k: limit} :
-      {snapshot, limit, selections: [...selections.values()].map(group => ({
+    const body = column ? {snapshot, kind: 'exact', column_id: column.column_id} :
+      {snapshot, kind: 'matches', mode, selections: [...selections.values()].map(group => ({
         table_id: group.table.table_id,
         ...(group.all ? {all: true, exclude: group.excluded ?? []} : {columns: group.columns.map(column => column.column_id)}),
       }))};
-    const data = await api(exactColumn ? 'exact' : 'matches', {signal: matchController.signal, body});
+    const data = await api('search-results', {signal: matchController.signal, body});
     if (version !== requestVersion || snapshot !== state.snapshot) return;
-    const result = {...data, kind: exactColumn ? 'exact' : 'matches'};
-    lastResult = crypto.randomUUID();
-    const ids = readSession('mentor.resultIds') || [];
-    ids.unshift(lastResult);
-    while (ids.length > 6) { const old = ids.pop(); deleteSession(`mentor.result.${old}`); inMemoryResults.delete(old); }
-    inMemoryResults.set(lastResult, result);
-    saveSession('mentor.resultIds', ids);
-    saveSession(`mentor.result.${lastResult}`, result);
+    lastResult = data.id;
     saveSession('mentor.lastResult', lastResult);
-    selections.clear();
-    navigate(`/risultati?id=${encodeURIComponent(lastResult)}`);
+    submittedSelection = {id: data.id, entries: JSON.stringify([...selections])};
+    navigate(`/risultati?id=${encodeURIComponent(lastResult)}&pagina=1`);
   } catch (error) {
     if (version === requestVersion) {
-      if (error.code === 'empty_column' || error.code === 'stale_snapshot') reportedError(error);
-      else if (error.name !== 'AbortError') showNotice(error.message, 'error', () => submitMatches(exactColumn));
+      if (['empty_column', 'stale_snapshot', 'unprofiled', 'selection_limit'].includes(error.code)) reportedError(error);
+      else if (error.name !== 'AbortError') showNotice(error.message, 'error', () => submitMatches(mode, {column}));
     }
   }
   finally { if (version === requestVersion) { busy = false; updateSelection(); } }
 }
 
 function goGraph(tableId) { navigate(`/grafo?${new URLSearchParams({tabella: tableId})}`); }
+
+function graphSearch() {
+  const label = 'Trova una tabella nel grafo';
+  const field = node('input', {type: 'search', name: 'q', maxlength: queryLength, 'aria-label': label,
+    placeholder: `${label}…`, value: params().get('q') ?? ''});
+  return node('form', {class: 'search-form graph-search-form', role: 'search', 'aria-label': label, onsubmit: event => {
+    event.preventDefault();
+    const q = field.value.trim();
+    navigate(q ? `/grafo?${new URLSearchParams({q})}` : '/grafo');
+  }}, field, iconButton('search', label, null, {type: 'submit'}));
+}
 
 async function renderGraph(content, signal) {
   const tableId = params().get('tabella');
@@ -595,10 +671,6 @@ async function render() {
     path() === '/risultati' ? 'Risultati · Source Discovery' :
     path() === '/cluster' ? 'Cluster · Source Discovery' :
     path() === '/stato' ? 'Stato · Source Discovery' : 'Source Discovery';
-  if (path() === '/') {
-    const requested = Number(params().get('limite'));
-    limit = resultLimits.includes(requested) ? requested : defaultLimit;
-  }
   searchHeader();
   const notice = node('div', {id: 'page-notice'});
   const intro = node('div');
@@ -608,7 +680,10 @@ async function render() {
     return;
   }
   if (path() === '/cluster' && state?.snapshot) {
-    const view = clusterView(state.snapshot, {signal, goGraph, tableId: params().get('tabella'),
+    const snapshot = state.snapshot;
+    const view = clusterView(snapshot, {signal, goGraph, tableId: params().get('tabella'),
+      expandTable: (table, trigger, mount) =>
+        expand([{table}], title(table), dimensions(table), trigger, snapshot, undefined, mount),
       refresh: () => refresh({stale: true})});
     views.add(view);
     main.replaceChildren(notice, view.root);
@@ -620,7 +695,9 @@ async function render() {
     updateSelection();
   } else main.replaceChildren(notice, content);
   if (!state?.snapshot) {
-    content.append(empty(state?.connectionError ? 'Connessione all’API indisponibile' : 'Catalogo indisponibile',
+    const problem = state?.outdated ? 'Aggiornamento dell’API richiesto' :
+      state?.connectionError ? 'Connessione all’API indisponibile' : 'Catalogo indisponibile';
+    content.append(empty(problem,
       state?.action || 'Avvia Explorer e attiva una generazione.',
       node('button', {class: 'button secondary', type: 'button', onclick: () => refresh()}, 'Riprova')));
     return;
@@ -631,18 +708,44 @@ async function render() {
       await renderDiscovery(semantic, intro, content, signal);
       return;
     }
-    const result = currentResult();
-    if (!result) { content.append(empty('Nessuna ricerca avviata', 'Scegli una o più colonne dalla Home per trovare corrispondenze.',
+    const id = resultId();
+    if (!id) { content.append(empty('Nessuna ricerca avviata', 'Scegli una o più colonne dalla Home per trovare corrispondenze.',
       link('Esplora il catalogo', '/', 'arrow', false))); return; }
-    intro.append(heading(result.kind === 'exact' ? 'Join esatto' : 'Corrispondenze esatte tra tabelle',
-      result.kind === 'exact' ? 'Ordinate per numero di valori distinti condivisi.' :
-        'Ordinate per copertura media delle colonne selezionate.', resultMeta(result)));
-    content.append(node('div', {class: 'results-layout'}, queryPanel(result), result.items.length ? grid(result.items, result) :
-        empty('Nessuna corrispondenza', 'Prova a selezionare altre colonne nel catalogo.', link('Torna alla Home', '/', 'arrow', false))));
+    content.append(message('Preparazione della graduatoria…'));
+    let result;
+    try {
+      result = await loadSearch(null, signal, id);
+    } catch (error) {
+      searchError(error, content, signal);
+      return;
+    }
+    if (!result || signal.aborted) return;
+    if (submittedSelection?.id === id) {
+      if (submittedSelection.entries === JSON.stringify([...selections])) {
+        selections.clear();
+        updateSelection();
+      }
+      submittedSelection = null;
+    }
+    const modes = {lexical: 'Lessicale', semantic: 'Semantica', hybrid: 'Ibrida'};
+    intro.append(heading(result.kind === 'exact' ? 'Colonne per un join esatto' : 'Tabelle candidate per join',
+      result.kind === 'exact' ? (result.tie_breaker === 'idf' ?
+        'Valori distinti condivisi, con spareggio per informatività.' : 'Valori distinti condivisi.') :
+        modes[result.mode ?? 'lexical'], resultMeta(result)));
+    if (result.tie_breaker === 'column_id') intro.append(message('Frequenze indisponibili. Le parità sono ordinate per ID colonna.'));
+    if (result.fallback) intro.append(message(`Mostriamo le corrispondenze esatte. ${result.fallback.message}`));
+    if (result.unprofiled_columns?.length) {
+      const missing = result.unprofiled_columns.map(column => {
+        const group = result.query.find(source => source.table.table_id === column.table_id);
+        return `${title(group?.table)} · ${header(column)}`;
+      });
+      intro.append(message(`Colonne senza profilo semantico · ${missing.join(', ')}`));
+    }
+    content.replaceChildren(node('div', {class: 'results-layout'}, queryPanel(result), resultGrid(result)));
     return;
   }
   if (path() === '/grafo') {
-    content.append(heading('Knowledge Graph', 'Esplora i collegamenti osservati tra tabelle, articoli e intestazioni.'));
+    content.append(heading('Knowledge Graph', 'Esplora i collegamenti osservati tra tabelle, articoli e intestazioni.'), graphSearch());
     const graphBody = node('div', {}, message('Caricamento del grafo…'));
     content.append(graphBody);
     try { await renderGraph(graphBody, signal); }
@@ -659,36 +762,44 @@ async function render() {
   const {label, apiMode} = searchModes[selectedMode];
   const subtitle = q || selectionTip;
   const snapshot = state.snapshot;
-  const lookup = JSON.stringify([snapshot, limit]);
-  const pageTitle = q ? 'Risultati della ricerca' : 'Esplora il catalogo';
+  const lookup = snapshot;
+  const pageTitle = q ? 'Risultati della ricerca di tabelle' : 'Esplora il catalogo';
   const pageHeading = heading(pageTitle, subtitle);
   intro.append(pageHeading);
   if (q) intro.append(searchModePicker(q, selectedMode));
   content.append(message('Caricamento delle tabelle…'));
   try {
-    const data = (!q && homeCache.get(lookup)) || await api('home', {
-      params: {snapshot, q, limit, stats: true, kg: false, mode: q ? apiMode : 'catalog'}, signal,
+    const data = q ? await loadSearch({kind: 'text', q, mode: apiMode}, signal) : homeCache.get(lookup) || await api('home', {
+      params: {snapshot, limit: featuredLimit, stats: true}, signal,
     });
-    if (signal.aborted) return;
+    if (!data || signal.aborted) return;
     if (!q) homeCache.set(lookup, data);
-    const meta = q ? (data.total != null ? resultMeta(data) : node('p', {class: 'result-meta', 'aria-live': 'polite'},
-      `${number.format(data.items.length)} ${data.items.length === 1 ? 'tabella mostrata' : 'tabelle mostrate'} · ${seconds.format(data.elapsed_ms / 1000)} s`)) :
+    const meta = q ? resultMeta(data) :
       state.scope !== 'full' &&
       node('span', {class: 'scope'}, state.scope === 'sample' ? 'Campione' : 'Fixture');
     pageHeading.replaceWith(heading(pageTitle, subtitle, meta));
     if (data.fallback) intro.append(message(`Ricerca per significato indisponibile. Mostriamo i risultati lessicali. ${data.fallback.message}`));
-    content.replaceChildren(data.items.length ? grid(data.items) : empty(q ? 'Nessuna tabella trovata' : 'Catalogo vuoto',
-      q ? 'Prova un nome, un’intestazione o un argomento diverso.' : 'Attiva una generazione che contenga tabelle.'));
+    if (q && data.kg && data.kg !== 'ready' && apiMode !== 'semantic') {
+      intro.append(message('Grafo indisponibile. Il ramo testuale usa l’ordine BM25.'));
+    }
+    if (q && apiMode === 'hybrid' && !data.fallback &&
+      data.items.some(item => !item.signals?.lexical || !item.signals?.vector)) {
+      intro.append(node('p', {class: 'result-meta'}, 'Ogni posizione indica il rango nella lista che ha proposto la tabella.'));
+    }
+    content.replaceChildren(q ? resultGrid(data, {...data, effective: data.effective_mode}) :
+      data.items.length ? grid(data.items) : empty('Catalogo vuoto', 'Attiva una generazione che contenga tabelle.'));
     updateSelection();
   } catch (error) {
     if (signal.aborted) return;
-    const headingText = q ? `Ricerca ${label.toLowerCase()} indisponibile` : 'Catalogo indisponibile';
+    if (error.code === 'stale_snapshot') { searchError(error, content, signal); return; }
+    const headingText = error.code === 'expired_search' ? 'Ripeti la ricerca' :
+      q ? `Ricerca ${label.toLowerCase()} indisponibile` : 'Catalogo indisponibile';
     content.replaceChildren(empty(headingText, error.message,
       node('div', {class: 'catalog-actions'},
-        node('button', {class: 'button secondary', type: 'button', onclick: () => refresh()}, 'Riprova'),
-        q && apiMode !== 'catalog' && link('Passa alla ricerca lessicale', homeSearchUrl(q, 'lessicale', limit), 'search', false),
+        node('button', {class: 'button secondary', type: 'button', onclick: () =>
+          q ? navigate(homeSearchUrl(q, selectedMode), {replace: true}) : refresh()}, 'Riprova'),
+        q && apiMode !== 'catalog' && link('Passa alla ricerca lessicale', homeSearchUrl(q, 'lessicale'), 'search', false),
         q && apiMode === 'catalog' && link('Sfoglia il catalogo', '/', 'grid', false))));
-    if (error.code === 'stale_snapshot') reportedError(error);
   }
 }
 
@@ -704,13 +815,18 @@ async function refresh({stale = false} = {}) {
   refreshing = true;
   try {
     const next = await api('status');
-    if (next.api_version !== 2) throw new Error('Aggiorna l’API con il launcher dell’Explorer.');
+    if (next.api_version !== 2 || !Number.isInteger(next.service_version) || next.service_version < minimumServiceVersion) {
+      state = {snapshot: null, capabilities: {}, outdated: true,
+        action: 'Avvia il launcher dell’Explorer per aggiornare l’API, poi riprova.'};
+      render();
+      return;
+    }
     const changed = knownSnapshot !== undefined && next.snapshot !== knownSnapshot;
     if (stale || changed) {
       closeDialogs();
       selections.clear(); homeCache.clear(); lastResult = null; cancelMatches();
       (readSession('mentor.resultIds') || []).forEach(id => deleteSession(`mentor.result.${id}`));
-      inMemoryResults.clear();
+      submittedSelection = null;
       deleteSession('mentor.resultIds');
       deleteSession('mentor.selection'); deleteSession('mentor.lastResult');
     } else if (startup) {

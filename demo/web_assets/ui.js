@@ -22,6 +22,7 @@ const icons = {
   home: '<path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/>',
   results: '<path d="M9 6h11M9 12h11M9 18h11M4 6h1m-1 6h1m-1 6h1"/>',
   graph: '<path d="m7 11 8-5M7 13l8 5m3-10v8"/><circle cx="5" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/>',
+  similarTables: '<rect x="3" y="3" width="13" height="13" rx="2"/><path d="M3 8h13M9 8v8m2 3a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2"/>',
   expand: '<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>',
   fullscreen: '<path d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m11-5v4a1 1 0 0 1-1 1h-4M9 15l6-6m-4 0h4v4"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
@@ -80,7 +81,7 @@ export function message(text, type = 'notice') {
   return node('p', {class: type, role: type === 'error' ? 'alert' : 'status'}, text);
 }
 
-export function overlay(titleText, subtitle, content, trigger, extraClass = '') {
+export function overlay(titleText, subtitle, content, trigger, extraClass = '', mount = document.body) {
   const dialog = node('dialog', {class: `overlay ${extraClass}`, 'aria-label': titleText});
   const close = iconButton('close', 'Chiudi', () => dialog.close(), {autofocus: true});
   dialog.append(node('header', {class: 'overlay-header'}, node('div', {}, node('h2', {}, titleText),
@@ -88,10 +89,10 @@ export function overlay(titleText, subtitle, content, trigger, extraClass = '') 
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
     dialog.remove();
-    if (!document.querySelector('dialog[open]')) document.body.classList.remove('has-overlay');
+    if (!document.querySelector('dialog.overlay[open]')) document.body.classList.remove('has-overlay');
     trigger?.focus({preventScroll: true});
   });
-  document.body.append(dialog);
+  mount.append(dialog);
   document.body.classList.add('has-overlay');
   dialog.showModal();
   return dialog;

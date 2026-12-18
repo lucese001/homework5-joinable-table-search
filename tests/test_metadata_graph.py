@@ -107,6 +107,19 @@ def test_home_graph_opt_out_and_fallback(graph_snapshot, monkeypatch):
         article = client.get("/graph/article", params={"snapshot": "fixture", "article": "Target_Article"}).json()
         assert [table["table_id"] for table in article["items"]] == ["target"]
         assert home() == ("ready", ["anchor", "target"])
+        lexical = client.get("/home", params={"q": "name", "limit": 4}).json()
+        moved = next(item for item in lexical["items"] if item["table_id"] == "target")
+        assert moved["kg"]["lexical_rank"] == 4 and moved["kg"]["reranked_rank"] == 2
+        monkeypatch.setattr(Explorer, "text_candidates", lambda *_: ([
+            {"_id": "isolated", "_source": {"table_id": "isolated"}, "_score": 0.9},
+            {"_id": "target", "_source": {"table_id": "target"}, "_score": 0.8},
+        ], {}))
+        hybrid = client.get("/home", params={"q": "name", "mode": "hybrid", "limit": 4}).json()
+        by_id = {item["table_id"]: item for item in hybrid["items"]}
+        assert by_id["target"]["signals"]["lexical"]["rank"] == 2
+        assert by_id["target"]["signals"]["vector"]["rank"] == 2
+        assert "vector" not in by_id["anchor"]["signals"]
+        home()
         assert backend.size == 50
         assert home(kg="false") == ("disabled", ["anchor", "isolated"])
         assert backend.size == 2

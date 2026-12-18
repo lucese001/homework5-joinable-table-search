@@ -14,6 +14,20 @@ Per la chiave composta, usare una sorgente con `(San Pietro, RM)` e tre righe ca
 
 ## Progressione delle prove
 
+### Collaudo dei percorsi di ricerca dell’Explorer
+
+Il 18 dicembre 2026 la suite offline ha superato 272 test. Le fixture coprono l’ordine esatto con spareggio IDF prima del top-k, il ripiego su ID colonna, il ramo KG prima della fusione testuale e la distinzione tra coppie esatte e semantiche. La suite Elasticsearch richiede un’istanza isolata. I suoi sette casi sono stati saltati perché gli URL di test non erano configurati.
+
+Lo smoke test in lettura su `mentor-full-02` ha restituito sei risultati per modo. Con `Solar System` nell’header, le singole richieste Lessicale, Semantica e Ibrida hanno impiegato circa 1,10 s, 3,25 s e 1,28 s. La pubblicazione riportava 541.945 tabelle profilate su 550.271. Il KG era disponibile e Ibrida ha restituito candidati da entrambi i rami. Con `UN continental region` e `UN statistical region` come colonne sorgenti, le tre modalità di join hanno impiegato circa 4,18 s, 0,58 s e 2,96 s, con entrambi i profili disponibili. Il join esatto su `UN continental region` ha applicato l’IDF e ha contato 61.147 colonne candidate in circa 5,24 s.
+
+Le misure sono richieste singole di smoke test. Ripetendo il join esatto con batch delle posting di 1 e 3, ordine e punteggi IDF sono risultati identici. Le fixture locali prive di indici attivi sono state verificate offline. Il collaudo live su una generazione separata di campione richiede il ripristino degli indici corrispondenti.
+
+Playwright ha verificato le tre modalità in entrambi i percorsi, le azioni delle card, i badge KG e di provenienza, l’evidenziazione della colonna candidata anche nell’overlay e il pannello delle evidenze vuoto con overlap zero. L’overlay Embedding si apre anche dalla mappa a schermo intero e restituisce il focus al pulsante della tabella quando si preme Escape.
+
+Il ricollaudo sulla porta abituale `8503` ha riprodotto il disallineamento fra la UI aggiornata e il vecchio processo API sulla `8511`. Playwright ha verificato l’avviso con la vecchia API, poi il recupero della selezione e l’invito a ricalcolare un risultato precedente dopo l’aggiornamento. Con Explorer 12 e servizio API 13, il launcher ha riutilizzato entrambi i processi al secondo avvio. Il collaudo ha usato gli indici esistenti di `mentor-full-02` su `9220` e ha ripetuto i flussi di ricerca, le azioni sulle card e l’apertura dal cluster sulla porta abituale.
+
+Il ricollaudo della paginazione su `8503` ha verificato il passaggio da tastiera alla seconda pagina, la ricarica, la cronologia e l’ultima pagina. `Solar System` ha restituito 1.044 tabelle nel catalogo, 1.093 in Ibrida e 50 in Semantica. Il join esatto da `UN continental region` ha reso navigabili 61.147 colonne. Il KG resta confinato ai primi 50 candidati testuali. I test su fixture confrontano tutte le pagine del join esatto con gli attesi e verificano che la fusione conservi candidati oltre la vecchia finestra.
+
 ### Contratto dei Parquet e degli indici
 
 - **Preprocessing.** Verificare header tardivi, testo assente, null, vuoti, letterali validi e ripetizioni. Confrontare celle conservate, distinti, frequenze e documenti dell'indice con gli attesi manuali. Un valore ripetuto in una colonna contribuisce una sola volta alla posting.
@@ -129,7 +143,7 @@ Avviare la fixture su una radice e porte dedicate, con Elasticsearch 8.19 del pr
 
 1. Dalla Home cercare `City`. Confrontare **Ordine testuale** e **Con grafo** e aprire l'evidenza dell'intestazione condivisa.
 2. Selezionare `City` da **City population** e premere **Trova colonne per un join**. **City services** condivide 3 dei 4 distinti. `Empty` è tra gli assenti.
-3. Selezionare `Reference` da **Survey reference** per mostrare un esito valido senza corrispondenze. Poi selezionarla insieme a `City` di **City population** con Ctrl o Cmd e usare **Cerca tabelle per corrispondenze**. **City services** mostra una copertura media di 37,5%. Aprire **Colonne abbinate** per vedere la coppia che contribuisce al punteggio.
+3. Selezionare `Reference` da **Survey reference** per mostrare un esito valido senza corrispondenze. Poi selezionarla insieme a `City` di **City population** con Ctrl o Cmd e scegliere **Lessicale** nel pannello **Cerca tabelle per join**. **City services** mostra una copertura media di 37,5%. Aprire **Colonne abbinate** per vedere la coppia che contribuisce al punteggio.
 4. Aprire **Stato** e identificare lo snapshot. Sul corpus reale, passare all'Explorer del full attivo e mostrare il catalogo con `population` o la ricerca esatta sulla colonna `UN continental region`.
 
 Gli attesi manuali e i dati della fixture sono documentati accanto al JSONL. Le cardinalità di 9 righe con chiave singola e 6 con chiave composta fanno parte delle prove dell'API locale. [Fixture di demo](../data/synthetic/README.md)

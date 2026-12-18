@@ -248,12 +248,14 @@ def finish_parquet(db, lookup, output, options, audit, report_step):
     return totals
 
 
-def read_manifest(path: Path, *, hashes=False) -> dict:
+def read_manifest(path: Path, *, hashes=False, optional_artifacts=()) -> dict:
     manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
     if (manifest["version"] != VERSION or manifest["normalization"] != NORMALIZATION_VERSION
             or manifest["generation"] != path.name or set(manifest["artifacts"]) != set(FILES)):
         raise ValueError("Incompatible lexical manifest")
     for name in FILES:
+        if name in optional_artifacts:
+            continue
         artifact = path / name
         saved = manifest["artifacts"][name]
         if artifact.stat().st_size != saved["bytes"] or (hashes and sha256_file(artifact) != saved["sha256"]):

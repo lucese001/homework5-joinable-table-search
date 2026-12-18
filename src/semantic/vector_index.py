@@ -194,6 +194,14 @@ def hits(response):
     return response["hits"]["hits"]
 
 
+def reciprocal_rank(rank):
+    return 1 / (60 + rank)
+
+
+def cosine(score):
+    return max(-1.0, min(1.0, 2 * score - 1))
+
+
 def rrf(text, vector):
     """Return scores and independent rank evidence with a stable ID tie-breaker."""
     ranked = {}
@@ -203,9 +211,9 @@ def rrf(text, vector):
             evidence = {"rank": rank, "score": hit["_score"]}
             if label == "vector":
                 item["document"] = hit["_source"]
-                evidence["cosine"] = max(-1.0, min(1.0, 2 * hit["_score"] - 1))
+                evidence["cosine"] = cosine(hit["_score"])
             item[label] = evidence
-            item["score"] += 1 / (60 + rank)
+            item["score"] += reciprocal_rank(rank)
     return [item for _, item in sorted(ranked.items(), key=lambda pair: (-pair[1]["score"], pair[0]))]
 
 

@@ -1,10 +1,10 @@
 ﻿"""Local HTTP interface for the lexical Explorer."""
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from dataclasses import asdict
-from functools import lru_cache
-from itertools import islice
+from functools import lru_cache, partial
+from itertools import chain, islice
 import json
 import logging
 import os
@@ -13,6 +13,7 @@ import sqlite3
 from threading import BoundedSemaphore, RLock
 import time
 
+import duckdb
 from elasticsearch import ApiError, TransportError
 import httpx
 from starlette.applications import Starlette
@@ -26,20 +27,24 @@ from src.clustering.artifact import (IncompatibleClusters, PAGE_SIZE as CLUSTER_
 from src.data.preprocessing import normalize_value
 from src.data.pipeline import sha256_file
 from src.index.identity import assert_identity, client_for
-from src.index.postings import require_complete
+from src.index.postings import ElasticBackend, require_complete
+from src.lexical import frequencies
 from src.lexical.generation import generation_path, read_manifest
 from src.lexical.indexes import INDEX_FILE, load_indexes, TEXT_FIELDS, VerifiedBackend, verify_role
 from src.lexical.metadata_graph import article_tables, IncompatibleGraph, identity as graph_identity, neighborhood, open_graph, rerank
+from src.lexical.search_pages import PAGE_SIZE, Ranking, SearchPages
 from src.lexical.store import IncompatibleStore, join_preview, Store
-from src.lexical.table_matches import rank_tables
-from src.search.mergelist import search
+from src.lexical.table_matches import fuse_tables, rank_semantic_tables, rank_tables
+from src.search.contracts import Metrics, SearchHit
+from src.search.mergelist import rank_all, search
 from src.semantic.embedding_batches import load_json
 from src.semantic.openai_embeddings import OpenAI, api_key
 from src.semantic import vector_index
 
 LOG = logging.getLogger(__name__)
 API_VERSION = 2
-SERVICE_VERSION = 12
+SERVICE_VERSION = 14
+SEARCH_TIMEOUT = 180
 MAX_MATCH_COLUMNS = 32
 FEATURED_TABLES = ("5a70d850c868a712fd79bb18", "5a708aebc868a712fd72aed5", "5a708b2cc868a712fd72b2de")
 RECOVERY = {
@@ -61,6 +66,8 @@ RECOVERY = {
                       "Verifica manifest e identità dell’indice delle tabelle.", "Verifica Elasticsearch e OPENAI_API_KEY."),
     "semantic": ("Indici semantici dello snapshot", "Genera gli embedding della generazione attiva.",
                  "Verifica manifest e identità degli indici semantici.", "Verifica la connessione a Elasticsearch."),
+    "semantic_join": ("Indice semantico delle colonne", "Pubblica gli embedding delle colonne.",
+                      "Verifica l’indice delle colonne.", "Verifica la connessione a Elasticsearch."),
 }
 
 
@@ -73,7 +80,7 @@ class Problem(Exception):
 class Snapshot:
     def __init__(self, path, _manifest_stamp):
         self.path = path
-        self.manifest = read_manifest(path)
+        self.manifest = read_manifest(path, optional_artifacts=(frequencies.FILE,))
         self.manifest_sha256 = sha256_file(path / "manifest.json")
         self.graph_identity = graph_identity(path, self.manifest)
         self.store = Store(path)
@@ -141,6 +148,7 @@ class Explorer:
         self.exact_slots = BoundedSemaphore(2)
         self.semantic_slots = BoundedSemaphore(4)
         self.open_snapshot = lru_cache(maxsize=2)(Snapshot)
+        self.search_pages = SearchPages()
 
     def active_generation(self):
         try:
@@ -170,7 +178,7 @@ class Explorer:
         action = None
         try:
             snapshot = self.snapshot()
-            read_manifest(snapshot.path)
+            read_manifest(snapshot.path, optional_artifacts=(frequencies.FILE,))
             snapshot.store.sql("SELECT table_id FROM catalog LIMIT 1")
             snapshot.store.sql("SELECT row_group FROM cell_groups LIMIT 1")
         except Problem as error:
@@ -195,11 +203,14 @@ class Explorer:
                 table_state, publication = self.semantic_state(snapshot, roles=("tables",))
             if table_state == "ready" and not api_key():
                 table_state = "unavailable"
-            capabilities.update(semantic=semantic_state, semantic_text=table_state,
+            column_state = (semantic_state if semantic_state == "ready" else
+                            self.semantic_state(snapshot, roles=("columns",))[0])
+            capabilities.update(semantic=semantic_state, semantic_text=table_state, semantic_join=column_state,
                                 hybrid=capabilities["lexical"] if table_state == "ready" else table_state)
             semantic = self.embedding_status(snapshot, publication)
             clustering = {view: self.clustering_status(snapshot, view) for view in CLUSTER_VIEWS}
-        payload = {"api_version": API_VERSION, "snapshot": None, "capabilities": capabilities,
+        payload = {"api_version": API_VERSION, "service_version": SERVICE_VERSION,
+                   "snapshot": None, "capabilities": capabilities,
                    "embeddings": semantic, "clustering": clustering, "capability_details": {
                 role: {"prerequisite": RECOVERY[role][0], "action": recovery(role, value)}
                 for role, value in capabilities.items()}}
@@ -284,7 +295,7 @@ class Explorer:
             raise Problem(503, "incompatible", "L’indice semantico contiene riferimenti a tabelle incompatibili.")
         return hits, publication["coverage"]
 
-    def text_discovery(self, snapshot, query, limit, *, mode, stats):
+    def text_discovery(self, snapshot, query, limit, *, mode, stats, kg=True):
         started = time.perf_counter()
         window = vector_index.candidate_window(limit)
         try:
@@ -293,16 +304,18 @@ class Explorer:
         except Problem as error:
             if mode != "hybrid" or error.status != 503:
                 raise
-            return self.home(snapshot, query, limit, kg=False, stats=stats) | {
+            return self.home(snapshot, query, limit, kg=kg, stats=stats) | {
                 "effective_mode": "catalog", "fallback": {"code": error.code, "message": str(error)},
                 "elapsed_ms": (time.perf_counter() - started) * 1000,
             }
 
-        catalog = {}
+        catalog, explanations, lexical = {}, {}, []
+        graph_state = None
         if mode == "hybrid":
-            result = self.catalog_hits(snapshot, query, window, article_boost=stats, count=False)
-            catalog = {hit["_id"]: hit for hit in result["hits"]["hits"]}
-        lexical = [hit | {"_source": {"table_id": oid}} for oid, hit in catalog.items()]
+            _, catalog, order, graph_state = self.catalog_order(snapshot, query, window, kg=kg,
+                                                                article_boost=stats, count=False)
+            explanations = dict(order)
+            lexical = [catalog[oid] | {"_source": {"table_id": oid}} for oid, _ in order]
         ranking = vector_index.rrf(lexical, vector)
         items = []
         for rank, item in enumerate(ranking[:limit], 1):
@@ -311,13 +324,13 @@ class Explorer:
             items.append(summary(snapshot.store, snapshot.store.table(oid)) | {
                 "profile": semantic_profile(document), "signals": item, "rank": rank,
                 "evidence": catalog.get(oid, {}).get("highlight", {}),
-            })
+            } | ({"kg": explanations[oid]} if explanations.get(oid) is not None else {}))
         return {"items": items, "source": None, "coverage": coverage, "ranked_window": len(ranking),
-                "effective_mode": mode, "elapsed_ms": (time.perf_counter() - started) * 1000}
+                "effective_mode": mode, "kg": graph_state, "elapsed_ms": (time.perf_counter() - started) * 1000}
 
-    def semantic_search(self, snapshot, fields, action):
+    def semantic_search(self, snapshot, fields, action, *, paged=False):
         started = time.perf_counter()
-        limit = integer(fields.get("limit", 12), 1, 25)
+        limit = PAGE_SIZE if paged else integer(fields.get("limit", 12), 1, 25)
         state, publication = self.semantic_state(snapshot)
         if state != "ready":
             raise Problem(503, state, recovery("semantic", state))
@@ -351,27 +364,37 @@ class Explorer:
         ranking = vector_index.retrieve(self.client, indexes[role], role, text, vector, limit,
                                         source_table=source_table, joinable=joinable)
         self.assert_current(indexes[role])
-        items = []
+        rows = []
         seen = set()
-        candidates = store.columns_by_id(item["document"]["column_id"] for item in ranking) if role == "columns" else {}
         for item in ranking:
-            document = item.pop("document")
+            document = item["document"]
             oid = document["table_id"]
             if not joinable and oid in seen:
                 continue
             seen.add(oid)
-            record = summary(store, store.table(oid)) | {"profile": semantic_profile(document),
-                                                         "signals": item, "rank": len(items) + 1}
-            if role == "columns":
-                column = candidates[document["column_id"]]
+            rows.append((oid, document.get("column_id") if role == "columns" else None,
+                         semantic_profile(document), {key: value for key, value in item.items() if key != "document"}))
+            if not paged and len(rows) == limit:
+                break
+        meta = {"source": reference, "coverage": publication["coverage"], "ranked_window": len(ranking),
+                "elapsed_ms": (time.perf_counter() - started) * 1000}
+        if paged:
+            return Ranking(meta, rows, partial(self.discovery_items, store))
+        return meta | {"items": self.discovery_items(store, rows, 0)}
+
+    @staticmethod
+    def discovery_items(store, rows, offset):
+        items = []
+        candidates = store.columns_by_id(cid for _, cid, _, _ in rows if cid is not None)
+        for rank, (oid, cid, profile, signals) in enumerate(rows, offset + 1):
+            record = summary(store, store.table(oid)) | {"profile": profile, "signals": signals, "rank": rank}
+            if cid is not None:
+                column = candidates[cid]
                 if column["table_id"] != oid:
                     raise IncompatibleStore("La colonna semantica appartiene a un’altra tabella.")
                 record["column"] = public_column(column)
             items.append(record)
-            if len(items) == limit:
-                break
-        return {"items": items, "source": reference, "coverage": publication["coverage"], "ranked_window": len(ranking),
-                "elapsed_ms": (time.perf_counter() - started) * 1000}
+        return items
 
     def identity(self, snapshot, role):
         state, identity = snapshot.index_state(self.client, role)
@@ -408,20 +431,12 @@ class Explorer:
             pool.extend(shortcuts)
             featured = list({table["table_id"]: table for table in pool}.values())[:limit]
             return {"items": [summary(store, table) for table in featured]}
-        graph_state = snapshot.graph_state() if kg else "disabled"
-        size = vector_index.candidate_window(limit) if graph_state == "ready" else limit
-        result = self.catalog_hits(snapshot, query, size, article_boost=stats, count=stats)
-        hits = {hit["_id"]: hit for hit in result["hits"]["hits"]}
-        ranking = [(oid, None) for oid in hits]
-        if graph_state == "ready":
-            try:
-                with snapshot.graph() as graph:
-                    ranking = rerank(graph, [(oid, hit["_score"]) for oid, hit in hits.items()])
-            except (FileNotFoundError, IncompatibleGraph, OSError, sqlite3.Error) as error:
-                graph_state = graph_error_state(error)
+        size = vector_index.candidate_window(limit) if kg else limit
+        result, hits, ranking, graph_state = self.catalog_order(snapshot, query, size, kg=kg,
+                                                               article_boost=stats, count=stats)
         items = []
-        for oid, explanation in ranking[:limit]:
-            item = summary(store, store.table(oid)) | {"evidence": hits[oid].get("highlight", {})}
+        for rank, (oid, explanation) in enumerate(ranking[:limit], 1):
+            item = summary(store, store.table(oid)) | {"rank": rank, "evidence": hits[oid].get("highlight", {})}
             if explanation is not None:
                 item["kg"] = explanation
             items.append(item)
@@ -433,29 +448,125 @@ class Explorer:
             payload.update(total=total["value"], elapsed_ms=(time.perf_counter() - started) * 1000)
         return payload
 
-    def catalog_hits(self, snapshot, query, size, *, article_boost, count):
-        identity = self.identity(snapshot, "catalog")
+    def catalog_order(self, snapshot, query, size, *, kg, article_boost, count):
+        result = self.catalog_hits(snapshot, query, size, article_boost=article_boost, count=count)
+        hits = {hit["_id"]: hit for hit in result["hits"]["hits"]}
+        ranking, graph_state = self.catalog_graph_order(snapshot, hits, kg)
+        return result, hits, ranking, graph_state
+
+    @staticmethod
+    def catalog_graph_order(snapshot, hits, kg):
+        ranking = [(oid, None) for oid in hits]
+        graph_state = "disabled"
+        if kg:
+            try:
+                with snapshot.graph() as graph:
+                    ranking = rerank(graph, [(oid, hit["_score"]) for oid, hit in hits.items()])
+                graph_state = "ready"
+            except (FileNotFoundError, IncompatibleGraph, OSError, sqlite3.Error) as error:
+                graph_state = graph_error_state(error)
+        return [(oid, explanation | {"reranked_rank": rank} if explanation is not None else None)
+                for rank, (oid, explanation) in enumerate(ranking, 1)], graph_state
+
+    @staticmethod
+    def catalog_request(query, *, article_boost):
         text_query = {"multi_match": {"query": query, "fields": ["title^3", "headers^2", "context", "source"]}}
         # Mentor's reference context often stores the article name as one underscore-delimited token.
         article_name = "_".join(query.replace("_", " ").split())
         if article_boost and article_name != query:
             text_query = {"bool": {"should": [text_query, {"match_phrase": {
                 "context": {"query": article_name, "boost": 5}}}], "minimum_should_match": 1}}
-        result = self.client.search(
-            index=identity["index"], allow_partial_search_results=False, size=size, track_total_hits=count,
-            source=False, sort=[{"_score": "desc"}, {"table_id": "asc"}],
-            query=text_query,
-            highlight={"encoder": "html", "fields": {
-                field: {"number_of_fragments": 1, "fragment_size": 160} for field in TEXT_FIELDS}},
-        )
+        return {"source": False, "sort": [{"_score": "desc"}, {"table_id": "asc"}],
+                "query": text_query, "highlight": {"encoder": "html", "fields": {
+                    field: {"number_of_fragments": 1, "fragment_size": 160} for field in TEXT_FIELDS}}}
+
+    def catalog_hits(self, snapshot, query, size, *, article_boost, count):
+        identity = self.identity(snapshot, "catalog")
+        result = self.client.search(index=identity["index"], allow_partial_search_results=False, size=size,
+                                    track_total_hits=count, **self.catalog_request(query, article_boost=article_boost))
         require_complete(result)
         self.assert_current(identity)
         return result
 
-    def matches(self, snapshot, body):
+    def text_ranking(self, snapshot, body):
         started = time.perf_counter()
+        deadline = time.monotonic() + SEARCH_TIMEOUT
+        query = string(body.get("q"), "q").strip()
+        mode = body.get("mode", "catalog")
+        if not query or len(query) > 500 or mode not in ("catalog", "semantic", "hybrid"):
+            raise ValueError("Query o modalità di ricerca non valida.")
+        window = vector_index.candidate_window(PAGE_SIZE)
+        vector, coverage, fallback = [], None, None
+        effective = mode
+        if mode != "catalog":
+            try:
+                with self.semantic_slot():
+                    vector, coverage = self.text_candidates(snapshot, query, window)
+            except Problem as error:
+                if mode != "hybrid" or error.status != 503:
+                    raise
+                effective = "catalog"
+                fallback = {"code": error.code, "message": str(error)}
+        vectors = {hit["_id"]: ({"rank": rank, "score": hit["_score"],
+                                  "cosine": vector_index.cosine(hit["_score"])}, semantic_profile(hit["_source"]))
+                   for rank, hit in enumerate(vector, 1)}
+        graph_state = None
+        rows = []
+        if effective != "semantic":
+            identity = self.identity(snapshot, "catalog")
+            backend = ElasticBackend(self.client, identity["index"], page_size=1000)
+            with backend.snapshot(Metrics()) as session:
+                session.deadline = deadline
+                hits = chain.from_iterable(session.ranked_pages(self.catalog_request(query, article_boost=True)))
+                prefix = {hit["_id"]: hit for hit in islice(hits, window)}
+                order, graph_state = self.catalog_graph_order(snapshot, prefix, True)
+                ordered = chain(((prefix[oid], kg) for oid, kg in order),
+                                ((hit, None) for hit in hits))
+                for rank, (hit, kg) in enumerate(ordered, 1):
+                    oid = hit["_id"]
+                    semantic, profile = vectors.pop(oid, (None, None))
+                    signals = self.text_signals({"rank": rank, "score": hit["_score"]}, semantic) if effective == "hybrid" else None
+                    rows.append((oid, hit.get("highlight", {}), kg, signals, profile))
+            self.assert_current(identity)
+        rows.extend((oid, {}, None, self.text_signals(None, semantic), profile)
+                    for oid, (semantic, profile) in vectors.items())
+        if effective != "catalog":
+            rows.sort(key=lambda row: (-row[3]["score"], row[0]))
+        return Ranking({"q": query, "mode": mode, "effective_mode": effective, "fallback": fallback,
+                        "kg": graph_state, "coverage": coverage, "elapsed_ms": (time.perf_counter() - started) * 1000},
+                       rows, partial(self.text_items, snapshot.store))
+
+    @staticmethod
+    def text_signals(lexical, semantic):
+        signals = {}
+        if lexical is not None:
+            signals["lexical"] = lexical
+        if semantic is not None:
+            signals["vector"] = semantic
+        return signals | {"score": sum(vector_index.reciprocal_rank(branch["rank"]) for branch in signals.values())}
+
+    @staticmethod
+    def text_items(store, rows, offset):
+        items = []
+        for rank, (oid, evidence, kg, signals, profile) in enumerate(rows, offset + 1):
+            item = summary(store, store.table(oid)) | {"rank": rank, "evidence": evidence}
+            if kg is not None:
+                item["kg"] = kg
+            if signals is not None:
+                item["signals"] = signals
+            if profile is not None:
+                item["profile"] = profile
+            items.append(item)
+        return items
+
+    def matches(self, snapshot, body, *, paged=False):
+        started = time.perf_counter()
+        deadline = time.monotonic() + (SEARCH_TIMEOUT if paged else self.timeout)
         store = snapshot.store
-        limit = integer(body.get("limit", 12), 1, 50)
+        limit = PAGE_SIZE if paged else integer(body.get("limit", 12), 1, 50)
+        mode = body.get("mode", "lexical")
+        if mode not in ("lexical", "semantic", "hybrid"):
+            raise ValueError("Modalità di join sconosciuta.")
         selection = body.get("selections")
         if not isinstance(selection, list) or not 1 <= len(selection) <= MAX_MATCH_COLUMNS:
             raise ValueError("Specificare le tabelle e le colonne della query.")
@@ -503,25 +614,69 @@ class Explorer:
         if not query_columns:
             raise Problem(422, "empty_column", "Seleziona almeno una colonna con valori validi.")
 
-        identity = self.identity(snapshot, "exact")
-        backend = VerifiedBackend(self.client, identity, store, page_size=self.page_size,
-                                  timeout=self.timeout, batch_size=self.match_batch_size)
-        values = [store.distinct(column) for column in query_columns]
-        total, winners = rank_tables(backend, values, sources, limit)
-        self.assert_current(identity)
+        window = vector_index.candidate_window(limit)
+        lexical, semantic, unprofiled, total = [], [], [], 0
+        effective = mode
+        fallback = None
+        if mode in ("lexical", "hybrid"):
+            lexical_limit = None if paged else window if mode == "hybrid" else limit
+            total, lexical = self.exact_table_ranking(snapshot, query_columns, sources,
+                                                      lexical_limit, deadline)
+        if mode in ("semantic", "hybrid"):
+            try:
+                with self.semantic_slot():
+                    semantic, unprofiled = self.semantic_table_ranking(snapshot, query_columns, sources, window, deadline)
+            except Problem as error:
+                if mode != "hybrid" or (error.status != 503 and error.code != "unprofiled"):
+                    raise
+                effective = "lexical"
+                fallback = {"code": error.code, "message": str(error)}
+        if effective == "lexical":
+            ranking = [(oid, {}) for oid, _, _ in lexical]
+        elif effective == "semantic":
+            ranking = [(oid, {"vector": {"rank": rank, "score": score}})
+                       for rank, (oid, score, _) in enumerate(semantic, 1)]
+            total = len(ranking)
+        else:
+            ranking = fuse_tables(lexical, semantic if paged else semantic[:window])
+            total = len(ranking)
+        lexical_by_id = {oid: (score, best) for oid, score, best in lexical}
+        semantic_by_id = {oid: best for oid, _, best in semantic}
+        winners = ranking if paged else ranking[:limit]
+        rows = ((oid, signals, *lexical_by_id.get(oid, (None, {})),
+                 semantic_by_id[oid] if "vector" in signals else {}) for oid, signals in winners)
+        meta = {"query": [source for source in sources.values() if source["columns"]],
+                "query_columns": len(query_columns), "skipped_columns": skipped, "total": total,
+                "mode": mode, "effective_mode": effective, "fallback": fallback, "unprofiled_columns": unprofiled,
+                "elapsed_ms": (time.perf_counter() - started) * 1000}
+        if paged:
+            return Ranking(meta, rows, partial(self.match_items, store, query_columns))
+        return meta | {"items": self.match_items(store, query_columns, list(rows), 0)}
+
+    @staticmethod
+    def match_items(store, query_columns, rows, offset):
+        target_ids = set()
+        for _, _, _, exact_pairs, semantic_pairs in rows:
+            target_ids.update(cid for cid, _ in exact_pairs.values())
+            target_ids.update(hit["_id"] for hit, _ in semantic_pairs.values())
         items = []
-        target_columns = store.columns_by_id(column_id for _, _, best in winners for column_id, _ in best.values())
+        target_columns = store.columns_by_id(target_ids)
+        if target_columns.keys() != target_ids:
+            raise IncompatibleStore("A candidate column is missing from the catalog")
         source_headers = sorted({header for col in query_columns if (header := normalize_value(col["header"]))})
-        for rank, (oid, coverage, best) in enumerate(winners, 1):
+        for rank, (oid, signals, coverage, exact_pairs, semantic_pairs) in enumerate(rows, offset + 1):
+            pairs = {(int(index), cid): {"overlap": overlap} for index, (cid, overlap) in exact_pairs.items()}
+            for index, (hit, column_rank) in semantic_pairs.items():
+                pairs.setdefault((int(index), hit["_id"]), {})["semantic"] = {
+                    "rank": column_rank, "cosine": vector_index.cosine(hit["_score"])}
             matches = []
-            for index, (column_id, overlap) in best.items():
+            for (index, column_id), evidence in pairs.items():
                 source = query_columns[index]
                 target = target_columns[column_id]
                 if target["table_id"] != oid:
-                    raise RuntimeError("Column identity and catalog disagree")
+                    raise IncompatibleStore("Column identity and catalog disagree")
                 matches.append({"source_table_id": source["table_id"], "source": public_column(source),
-                                "target": public_column(target), "overlap": overlap,
-                                "query_distinct": len(values[index])})
+                                "target": public_column(target), "query_distinct": source["distinct_count"]} | evidence)
             header_hints = []
             if source_headers:
                 marks = ",".join("?" for _ in source_headers)
@@ -529,10 +684,64 @@ class Explorer:
                                      AND trim(header) IN ({marks}) ORDER BY column_index LIMIT 32""", (oid, *source_headers))
                 header_hints = [hint | {"header": excerpt(hint["header"], 240)} for hint in hints]
             items.append(summary(store, store.table(oid)) | {"rank": rank, "coverage": coverage,
-                         "matches": matches, "header_hints": header_hints})
-        return {"items": items, "query": [source for source in sources.values() if source["columns"]],
-                "query_columns": len(query_columns), "skipped_columns": skipped, "total": total,
-                "elapsed_ms": (time.perf_counter() - started) * 1000}
+                         "matches": matches, "header_hints": header_hints} | ({"signals": signals} if signals else {}))
+        return items
+
+    def exact_table_ranking(self, snapshot, columns, sources, window, deadline):
+        if not self.exact_slots.acquire(blocking=False):
+            raise Problem(503, "busy", "Ricerca esatta occupata. Riprovare.")
+        try:
+            identity = self.identity(snapshot, "exact")
+            store = snapshot.store
+            values = [store.distinct(column) for column in columns]
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("Exact search deadline exceeded")
+            backend = VerifiedBackend(self.client, identity, store, page_size=self.page_size,
+                                      timeout=remaining, batch_size=self.match_batch_size)
+            result = rank_tables(backend, values, sources, window)
+            self.assert_current(identity)
+            return result
+        finally:
+            self.exact_slots.release()
+
+    def semantic_table_ranking(self, snapshot, columns, sources, window, deadline):
+        state, publication = self.semantic_state(snapshot, roles=("columns",))
+        if state != "ready":
+            raise Problem(503, state, recovery("semantic_join", state))
+        index = publication["indexes"]["columns"]
+        filters = [{"bool": {"must_not": [{"terms": {"table_id": sorted(sources)}}]}},
+                   {"range": {"distinct_count": {"gt": 0}}}]
+        matches, unprofiled = {}, []
+        try:
+            for index_in_query, column in enumerate(columns):
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("Semantic join deadline exceeded")
+                client = self.client.options(request_timeout=remaining, max_retries=0)
+                source = vector_index.source_vector(client, index["index"], column["column_id"])
+                if source is None:
+                    unprofiled.append(public_column(column) | {"table_id": column["table_id"]})
+                    continue
+                document, vector = source
+                if (document.get("table_id"), document.get("column_id")) != (column["table_id"], column["column_id"]):
+                    raise Problem(503, "incompatible", "Il profilo sorgente appartiene a un’altra colonna.")
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("Semantic join deadline exceeded")
+                client = self.client.options(request_timeout=remaining, max_retries=0)
+                matches[index_in_query] = vector_index.vector_hits(client, index, vector, window, filters=filters)
+                if any(hit["_id"] != hit["_source"].get("column_id") or hit["_source"]["table_id"] in sources
+                       for hit in matches[index_in_query]):
+                    raise Problem(503, "incompatible", "L’indice semantico contiene riferimenti incompatibili.")
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Semantic join deadline exceeded")
+            self.assert_current(index)
+        except (ApiError, TransportError, TimeoutError, OSError, RuntimeError, ValueError) as error:
+            raise Problem(503, "unavailable", "La ricerca semantica per join non è stata completata.") from error
+        if not matches:
+            raise Problem(422, "unprofiled", "Nessuna colonna della selezione ha un profilo semantico.")
+        return rank_semantic_tables(matches, len(columns)), unprofiled
 
     def graph(self, snapshot, action, fields):
         store = snapshot.store
@@ -553,23 +762,49 @@ class Explorer:
             raise Problem(503, graph_error_state(error), "Grafo indisponibile per questa generazione.") from error
         return payload
 
-    def exact(self, snapshot, body):
+    def exact(self, snapshot, body, *, paged=False):
         started = time.perf_counter()
         store = snapshot.store
         oid = string(body.get("column_id"), "column_id")
-        k = integer(body.get("k", 10), 1, 50)
+        k = PAGE_SIZE if paged else integer(body.get("k", 10), 1, 50)
         column = store.column(oid)
         values = store.distinct(column)
         if not values:
             raise Problem(422, "empty_column", "La colonna non contiene valori dati validi.")
         identity = self.identity(snapshot, "exact")
-        result = search(VerifiedBackend(self.client, identity, store, page_size=self.page_size,
-                                        timeout=self.timeout, batch_size=self.batch_size),
-                        values, k, excluded_ids=(oid,))
+        try:
+            weights = frequencies.weights(snapshot.path, snapshot.manifest, values)
+        except (OSError, ValueError, KeyError, TypeError, duckdb.Error) as error:
+            LOG.warning("Exact IDF unavailable: %s", error)
+            weights = None
+        backend = VerifiedBackend(self.client, identity, store, page_size=self.page_size,
+                                  timeout=SEARCH_TIMEOUT if paged else self.timeout, batch_size=self.batch_size)
+        if paged:
+            result = rank_all(backend, values, excluded_ids=(oid,), weights=weights)
+            rows = result.rows
+        else:
+            result = search(backend, values, k, excluded_ids=(oid,), weights=weights)
+            rows = [(hit.column_id, hit.overlap) for hit in result.hits]
         self.assert_current(identity)
+        source = store.table(column["table_id"])
+        metadata = {"tie_breaker": "idf" if weights is not None else "column_id",
+                    "query_distinct": len(values), "metrics": result.metrics.to_dict(),
+                    "query": [{"table": summary(store, source), "columns": [public_column(column)]}],
+                    "query_columns": 1, "skipped_columns": 0, "total": result.metrics.candidate_count,
+                    "elapsed_ms": (time.perf_counter() - started) * 1000}
+        information = result.information
+        ranked = ((cid, overlap, information[cid] if information is not None else None) for cid, overlap in rows)
+        if paged:
+            return Ranking(metadata, ranked, partial(self.exact_items, store, values))
+        return metadata | {"items": self.exact_items(store, values, ranked, 0)}
+
+    @staticmethod
+    def exact_items(store, values, rows, offset):
         items = []
-        for hit in result.hits:
-            metadata = store.column(hit.column_id)
+        for cid, overlap, information in rows:
+            metadata = store.column(cid)
+            hit = SearchHit(cid, metadata["table_id"], metadata["header"], metadata.get("source"),
+                            overlap, overlap / len(values))
             candidate = set(store.distinct(metadata))
             shared = [value for value in values if value in candidate]
             missing = (value for value in values if value not in candidate)
@@ -581,11 +816,28 @@ class Explorer:
                                        "header": excerpt(hit.header, 240), "source": excerpt(hit.source, 240),
                                        "shared": [excerpt(value, 240) for value in shared[:5]],
                                        "missing": [excerpt(value, 240) for value in islice(missing, 5)]})
-        source = store.table(column["table_id"])
-        return {"items": items, "query_distinct": len(values), "metrics": result.metrics.to_dict(),
-                "query": [{"table": summary(store, source), "columns": [public_column(column)]}],
-                "query_columns": 1, "skipped_columns": 0, "total": result.metrics.candidate_count,
-                "elapsed_ms": (time.perf_counter() - started) * 1000}
+            if information is not None:
+                items[-1]["information"] = information
+        return items
+
+    def build_search(self, snapshot, fields):
+        kind = fields["kind"]
+        if kind == "text":
+            ranking = self.text_ranking(snapshot, fields)
+        elif kind == "matches":
+            ranking = self.matches(snapshot, fields, paged=True)
+        elif kind == "exact":
+            if not self.exact_slots.acquire(blocking=False):
+                raise Problem(503, "busy", "Ricerca esatta occupata. Riprovare.")
+            try:
+                ranking = self.exact(snapshot, fields, paged=True)
+            finally:
+                self.exact_slots.release()
+        else:
+            with self.semantic_slot():
+                ranking = self.semantic_search(snapshot, fields, f"semantic/{kind}", paged=True)
+        ranking.metadata["kind"] = kind
+        return ranking
 
     def execute(self, action, fields):
         if action == "status":
@@ -596,7 +848,22 @@ class Explorer:
             if fields.get("snapshot") != generation:
                 raise Problem(409, "stale_snapshot", "Il catalogo è cambiato. Ricaricare e riconfermare la selezione.")
         store = snapshot.store
-        if action == "home":
+        if action == "start-search":
+            if fields.get("kind") not in ("text", "matches", "exact", "similar", "join"):
+                raise ValueError("Tipo di ricerca non valido.")
+            key = self.search_pages.submit(snapshot.manifest_sha256, partial(self.build_search, snapshot, fields))
+            if key is None:
+                raise Problem(503, "busy", "Ci sono già due ricerche in preparazione. Riprovare.")
+            payload = {"id": key, "state": "pending"}
+        elif action == "search-results":
+            key = string(fields.get("id"), "id")
+            page = integer(fields.get("page", 1), 1, 2_147_483_647)
+            payload = self.search_pages.get(key, snapshot.manifest_sha256, page)
+            if payload is None:
+                raise Problem(410, "expired_search", "I risultati sono scaduti. Ripeti la ricerca.")
+            if payload["state"] == "stale":
+                raise Problem(409, "stale_snapshot", "Il catalogo è cambiato. Ripeti la ricerca.")
+        elif action == "home":
             q = fields.get("q", "")
             if not isinstance(q, str) or len(q) > 500:
                 raise ValueError("La ricerca accetta fino a 500 caratteri.")
@@ -610,7 +877,7 @@ class Explorer:
             limit = integer(fields.get("limit", 12), 1, 25)
             stats = fields.get("stats") == "true"
             if q and mode != "catalog":
-                payload = self.text_discovery(snapshot, q, limit, mode=mode, stats=stats)
+                payload = self.text_discovery(snapshot, q, limit, mode=mode, stats=stats, kg=kg == "true")
             else:
                 payload = self.home(snapshot, q, limit, kg=kg == "true", stats=stats)
         elif action in {"semantic/similar", "semantic/join"}:
@@ -669,11 +936,13 @@ class Explorer:
                                    source_distinct=len(values), target_distinct=len(candidate))
             finally:
                 self.exact_slots.release()
-        elif action in {"exact", "matches"}:
+        elif action == "matches":
+            payload = self.matches(snapshot, fields)
+        elif action == "exact":
             if not self.exact_slots.acquire(blocking=False):
                 raise Problem(503, "busy", "Ricerca esatta occupata. Riprovare.")
             try:
-                payload = self.exact(snapshot, fields) if action == "exact" else self.matches(snapshot, fields)
+                payload = self.exact(snapshot, fields)
             finally:
                 self.exact_slots.release()
         else:
@@ -816,6 +1085,13 @@ def create_app(root, url="http://127.0.0.1:9200", *, client=None, page_size=4000
     explorer = Explorer(root, client if client is not None else client_for(url, timeout),
                         page_size, timeout, batch_size, match_batch_size=match_batch_size)
 
+    @asynccontextmanager
+    async def lifespan(app):
+        try:
+            yield
+        finally:
+            await run_in_threadpool(explorer.search_pages.close)
+
     async def dispatch(request):
         try:
             action = request.url.path.strip("/")
@@ -823,10 +1099,12 @@ def create_app(root, url="http://127.0.0.1:9200", *, client=None, page_size=4000
                 fields = await request.json()
                 if not isinstance(fields, dict):
                     raise ValueError("La richiesta deve contenere un oggetto JSON.")
+                if action == "search-results":
+                    action = "start-search"
             else:
                 fields = dict(request.query_params)
             payload = await run_in_threadpool(explorer.execute, action, fields)
-            return JSONResponse(payload)
+            return JSONResponse(payload, status_code=202 if action == "start-search" else 200)
         except Problem as error:
             return JSONResponse({"code": error.code, "message": str(error)}, status_code=error.status)
         except KeyError:
@@ -844,13 +1122,14 @@ def create_app(root, url="http://127.0.0.1:9200", *, client=None, page_size=4000
 
     get = [Route(f"/{action}", dispatch, methods=["GET"]) for action in
            ("status", "home", "table", "viewport", "graph", "graph/article", "matches/evidence",
-            "semantic/similar", "semantic/join", "clusters", "clusters/detail", "clusters/table", "clusters/locate")]
-    post = [Route(f"/{action}", dispatch, methods=["POST"]) for action in ("exact", "preview", "matches")]
+            "semantic/similar", "semantic/join", "clusters", "clusters/detail", "clusters/table", "clusters/locate",
+            "search-results")]
+    post = [Route(f"/{action}", dispatch, methods=["POST"]) for action in ("exact", "preview", "matches", "search-results")]
     async def health(request):
         return JSONResponse({"service_version": SERVICE_VERSION, "api_version": API_VERSION,
                              "root": str(root.resolve()), "elastic_url": url.rstrip("/")})
 
-    return Starlette(routes=get + post + [Route("/health", health)])
+    return Starlette(routes=get + post + [Route("/health", health)], lifespan=lifespan)
 
 
 def app():
