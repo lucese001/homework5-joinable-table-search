@@ -1,13 +1,14 @@
 # Roadmap del progetto · valutazione Joinable Table Search
 
-Aggiornata il 18 dicembre 2026. Sostituisce `01_protocollo_joinable_table_search_v2_1.md`.
+Aggiornata il 19 dicembre 2026. Sostituisce `01_protocollo_joinable_table_search_v2_1.md`.
 I contratti conservati e aggiornati sono in [EVALUATION_DESIGN.md](EVALUATION_DESIGN.md);
 formule e dimostrazioni in [02_allegato_matematico_v2_1.md](02_allegato_matematico_v2_1.md).
 Le cifre di pianificazione non sono risultati sperimentali. Configurazione approvata: [config/evaluation.json](../config/evaluation.json). Giudice unico **gpt-6.1-terra**, reasoning **low**. Si procede una milestone o parte alla volta, con riepilogo prima di proseguire.
 
 ## Stato e regole di avanzamento
 
-Branch di setup: `setup/roadmap-valutazione`. Nessun pull durante il setup.
+Branch di setup: `setup/roadmap-valutazione`. Checkpoint M1b sul nuovo branch
+`analisi-dataset`, creato da `80dad56`. Nessun pull o merge durante questo step.
 Gli artefatti locali e le modifiche preesistenti restano separati dal lavoro di questa roadmap.
 Sono stati trovati e considerati i **3** nuovi documenti confermati dal gruppo:
 protocollo (sostituito), allegato matematico e `LEGGIMI-MENTOR.md`.
@@ -21,9 +22,9 @@ con quella storica senza dichiarare il cambio di metodo.
 | ID | Obiettivo e dipendenze | Criteri misurabili di completamento | Evidenza prevista | Stato |
 |---|---|---|---|---|
 | M0 | Setup e disegno prima del codice | Branch dedicato; 3 documenti esaminati; roadmap, Mermaid e contratti coerenti; nessun pull | Questa roadmap, diagramma, diff Git; controllo screening e slide di metodo | completato |
-| M1 | Verificare identità e copertura degli input (M1a + M1b) | Tutte le fonti usate riconciliate con snapshot/manifest/indici; ID colonna e tabella risolvibili; difetti bloccanti = 0 | Manifest della campagna e inventario coperture | in corso |
+| M1 | Verificare identità e copertura degli input (M1a + M1b) | Tutte le fonti usate riconciliate con snapshot/manifest/indici; ID colonna e tabella risolvibili; difetti bloccanti = 0 | [Attestazione M1](EVALUATION_M1B_20261219.md), inventario e verifica live separata: zero difetti bloccanti | completato |
 | M1a | Configurazione, contratti e inventario locale in sola lettura | Coerenza manifest/snapshot, conteggi Parquet/SQLite, riferimenti indici/KG/cluster/gerarchia; controlli su fixture prima dei dati reali | [Esito M1a](EVALUATION_M1A_20261218.md): 49 controlli metadati passati, 16 test mirati passati | completato |
-| M1b | Completare M1 prima di M2 | Hash completi, archivio embedding e risoluzione ID tra fonti verificati; identità UUID/mapping/conteggi live dei 4 indici attestata separatamente | Report locale completo e integrazione Elasticsearch | da fare |
+| M1b | Completare M1 prima di M2 | Hash completi, archivio embedding e risoluzione ID tra fonti verificati; identità UUID/mapping/conteggi live dei 4 indici attestata separatamente | [Esito M1b](EVALUATION_M1B_20261219.md): 79 controlli full, 49 metadati ripetuti, 20 controlli live passati; 143 frammenti embedding verificati | completato |
 | M2 | Cercare granularità ottimali di cluster e sottocluster, dopo M1 | Tutte le configurazioni della griglia confrontate con campione fisso, almeno 3 seed; report dimensioni e qualità per livello; scelta o rifiuto motivato per ogni padre | `analysis/` per studio, report sotto la generazione sperimentale | da fare |
 | M3 | Scelta manuale delle query e screening, dopo M2 | 6 pilot + 20 test disgiunte; 2 test numeriche; 5 query per fascia di hit 0 / 1–99 / 100–999 / ≥1000; ranking corti ammessi; unione fonti ≥430 ID validi distinti per query; tutte le proposte/scarti tracciati | Registro query, report screening | da fare |
 | M4 | Allineare motori e costruire pool pilot | 3 motori definiti; esclusione intera tabella sorgente; lessicale ordinato uguale a Brute Force sulle fixture; 400 coppie/query; H0∩H1 vuoto; top-500 e strati H1 disgiunti 75/20/5; tutti i top-30 disponibili in H0 | Fixture, ranking e manifest pool | da fare |
@@ -182,3 +183,6 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-18 | Checkpoint Git precedente | Commit `4aebb0c` del setup | Push riuscito su `origin/setup/roadmap-valutazione`; nessun pull o merge | Conservare il lavoro preesistente |
 | 2026-12-18 | M1a completata | Configurazione Terra approvata, roadmap/diagramma/contratti aggiornati, screening con ranking corti, chiave solo locale; inventario riproducibile in sola lettura | [Report](EVALUATION_M1A_20261218.md): 16 test sintetici mirati e 49 controlli metadati passati su mentor-full-02; nessuna chiamata a pagamento o modifica dei dati. M1 resta aperta | M1b: checksum/integrità/ID e archivio embedding; integrazione Elasticsearch separata prima di M2 |
 | 2026-12-18 | Verifica M1a | Suite offline completa, link documentali, corrispondenza hash sorgente/configurazione/report e `.env` ignorato/non tracciato | 287 test passati, 7 deselezionati, 1 warning Starlette/httpx preesistente; `git diff --check` superato. Commit e push sul branch dopo questi controlli; esito/SHA da riportare al prossimo checkpoint | Fermarsi a M1a, senza avviare M1b o ulteriori milestone in questo step |
+| 2026-12-19 | Checkpoint M1a | Commit base `80dad56`; nuovo branch `analisi-dataset` per M1b | Lavoro locale preesistente preservato; nessun pull o merge | Completare esclusivamente M1b in questo step |
+| 2026-12-19 | M1b completata, M1 chiusa | [Report](EVALUATION_M1B_20261219.md) e [attestazione](../results/validation/evaluation-m1b-20261219.json) su mentor-full-02, snapshot `c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb` | 79 controlli full e 49 metadati ripetuti passati: hash completi di 156 artefatti, integrità SQLite, 143 frammenti/2.843.595 vettori, ID e appartenenze riconciliati; 20 controlli live sui quattro indici passati con UUID/mapping/conteggi attesi. Zero difetti bloccanti; input locali invariati. Nessun rebuild, modello o selezione query | Fermarsi a M1b; M2 solo in uno step successivo |
+| 2026-12-19 | Verifica M1b e checkpoint Git | Comandi riproducibili nel report; 36 test mirati e suite offline `.venv/Scripts/python.exe -m pytest -m "not integration" --tb=short -q` | 307 passati, 7 deselezionati, un warning Starlette/httpx preesistente; live separato con `--es-url http://127.0.0.1:9220`. Integrità/ID non dimostrano rilevanza; nessuna nuova ingestione raw o confronto di efficacia. Commit dei soli file pertinenti e push `git push -u origin analisi-dataset` dopo verifica; SHA/esito da registrare al checkpoint successivo | Nessun pull o merge; conservare report e lavoro locale originale |
