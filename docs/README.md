@@ -2,6 +2,9 @@
 
 L'Explorer apre il catalogo Mentor e cerca colonne e tabelle candidate per arricchire i dati.
 
+- [Roadmap del progetto e checkpoint misurabili](ROADMAP.md)
+- [Processo di valutazione (Mermaid)](EVALUATION_FLOW.md)
+- [Disegno operativo della valutazione](EVALUATION_DESIGN.md) e [allegato matematico](02_allegato_matematico_v2_1.md)
 - [Prodotto](PRD.md)
 - [Dalla lezione al sito](SOURCE_DISCOVERY.md)
 - [Architettura](ARCHITECTURE.md)

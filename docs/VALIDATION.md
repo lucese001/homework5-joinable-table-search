@@ -42,7 +42,13 @@ Per ciascun set salvare algoritmo o criterio di selezione, versione, seed quando
 
 Registrare tempi, memoria, scarti e copertura dei profili. Controllare le corrispondenze esatte con Brute Force e ispezionare un insieme limitato di descrizioni e anteprime. Ricondurre i difetti a regressioni sintetiche quando possibile. Usare il campione per autorizzare il passaggio tecnico al full. Efficacia e prestazioni del corpus completo si misurano sul suo indice.
 
-## Campagna di efficacia sul corpus Mentor
+## Nuovo benchmark di join: riferimento operativo
+
+La campagna lessicale/semantica/ibrida segue la [roadmap](ROADMAP.md), il [diagramma](EVALUATION_FLOW.md), il [disegno binario](EVALUATION_DESIGN.md) e l’[allegato matematico](02_allegato_matematico_v2_1.md). Prima del pilot confrontare numero e dimensioni dei cluster e dei sottocluster, con criteri fissati senza etichette di test. Le query sono manuali (20 test, di cui 2 numeriche; 6 pilot disgiunte). Ogni query deve avere almeno 10 risultati per motore e almeno 430 candidate valide distinte nell’unione delle fonti; il pool annotato ne contiene 400. H0 unisce i top-30 e H1 è esterno a tutta questa unione.
+
+La rubrica di questo benchmark è binaria, l’audit è probabilistico sui quattro gruppi globali e le stime usano HT/PPI con IC ipergeometrici simultanei. Le procedure graduate storiche sotto non sostituiscono questo disegno e non vanno mescolate con la nuova baseline. La correttezza esatta contro Brute Force resta una verifica separata. Il setup documentale non attesta esecuzioni full o giudizi già acquisiti.
+
+## Campagna storica di efficacia sul corpus Mentor
 
 1. **Preparare le query.** Per MergeList includere valori rari, frequenti, assenti e colonne di diversa cardinalità. Per le estensioni aggiungere parafrasi, codici contro nomi estesi, identificativi con overlap accidentale e tabelle collegate ma irrilevanti. Separare le query del pilot da quelle finali. Prima della campagna finale congelare snapshot, query, k, varianti e regole di giudizio.
 2. **Giudicare ogni coppia una volta.** Unire il top-k dei sistemi confrontati e deduplicare per query, unità di valutazione e ID del candidato. Valutare la tabella per la navigazione da testo e la coppia di colonne per il join. Presentare schede con intestazioni, esempi e contesto, mescolate e senza sistema o punteggio. Usare le euristiche per scegliere casi informativi. Riutilizzare giudizi soltanto quando snapshot, evidenza e rubriche sono compatibili.
