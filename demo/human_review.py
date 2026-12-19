@@ -33,10 +33,17 @@ def create_app(review):
                 if origin and origin != str(request.base_url).rstrip("/"):
                     raise ValueError("Origine non valida")
                 body = await request.json()
-                await run_in_threadpool(review.save, body["annotator"], body["task_id"], body["label"], body["receipt"])
+                if request.url.path == "/api/revise":
+                    await run_in_threadpool(review.revise, body["annotator"], body["task_id"], body["label"], body["receipt"],
+                        body["revision"], body["event_id"])
+                else:
+                    await run_in_threadpool(review.save, body["annotator"], body["task_id"], body["label"], body["receipt"])
                 result = {"saved": True}
             elif request.url.path == "/api/next":
                 result = await run_in_threadpool(review.next, request.query_params["annotator"])
+            elif request.url.path == "/api/history":
+                p = request.query_params
+                result = await run_in_threadpool(review.history,p["annotator"],p.get("task_id"),p.get("direction"))
             else:
                 p = request.query_params
                 result = await run_in_threadpool(review.table, p["annotator"], p["task_id"], p["side"],
@@ -50,6 +57,7 @@ def create_app(review):
             return JSONResponse({"message": "Impossibile caricare o salvare i dati. Voto bloccato; riprovare."}, status_code=503)
 
     return Starlette(lifespan=lifespan, routes=[Route("/", page), Route("/api/next", api),
+        Route("/api/history", api), Route("/api/revise", api, methods=["POST"]),
         Route("/api/table", api), Route("/api/vote", api, methods=["POST"]),
         Mount("/assets", StaticFiles(directory=ASSETS))])
 

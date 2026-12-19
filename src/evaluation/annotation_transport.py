@@ -119,7 +119,7 @@ def advance_parts(output, provider):
             submit(provider, folder, state, job)
             active.append(job)
         return {"stage": "M6", "status": "in_progress", "judged_pairs": len(predictions),
-            "target_pairs": 2000, "semantic_attempt": state["phase"], "active_jobs": len(active),
+            "target_pairs": manifest["target_pairs"], "semantic_attempt": state["phase"], "active_jobs": len(active),
             "pending_requests": len(state["todo"]), "requests_per_job": state["max_requests_per_job"],
             "base_usd_so_far": usage["base_usd"], "capacity_rejections": state["original_capacity_rejections"] +
                 sum(bool(j.get("capacity_rejected")) for j in state["attempts"])}

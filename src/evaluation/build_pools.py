@@ -55,9 +55,26 @@ def parquet_new(path, rows, schema):
     pq.write_table(pa.Table.from_pylist(rows, schema=schema), path, compression="zstd")
 
 
-def run(root, output, es_url):
+def load_base(generation, snapshot, queries):
+    """Reuse a frozen generation by identity, never rerank its judged queries."""
+    complete = json.loads((generation / "complete.json").read_text(encoding="utf-8"))
+    if not complete.get("m4_complete") or complete.get("status") != "complete" or complete["snapshot_sha256"] != snapshot:
+        raise ValueError("Invalid base generation")
+    for name, entry in complete["artifacts"].items():
+        if sha256_file(generation / name) != entry["sha256"]:
+            raise ValueError("Base artifact changed: " + name)
+    registered = {q["query_id"]: q for q in queries}
+    old = pq.read_table(generation / "queries.parquet").to_pylist()
+    for q in old:
+        if q["query_id"] not in registered or any(str(q[k]) != str(registered[q["query_id"]][k])
+            for k in ("column_id", "table_id", "values_sha256")):
+            raise ValueError("Base query identity changed")
+    return complete, old
+
+
+def run(root, output, es_url, *, config_path=None, base_generation=None):
     started = perf_counter()
-    config_path = root / "config/evaluation.json"
+    config_path = config_path or root / "config/evaluation.json"
     config = json.loads(config_path.read_text(encoding="utf-8"))
     query_path = root / config["queries"]["selection_file"]
     with query_path.open(encoding="utf-8-sig", newline="") as stream:
@@ -65,7 +82,7 @@ def run(root, output, es_url):
     if (len(queries) != config["queries"]["test_count"] or len({q["column_id"] for q in queries}) != len(queries)
             or len({q["query_id"] for q in queries}) != len(queries)):
         raise ValueError("Invalid approved query registry")
-    if config["queries"]["pilot_sources"] != "same_five_queries_disjoint_pairs":
+    if config["queries"]["pilot_sources"] not in ("same_five_queries_disjoint_pairs", "same_approved_queries_disjoint_pairs"):
         raise ValueError("This generation requires the approved same-query, disjoint-pair development design")
     output.mkdir(parents=True, exist_ok=False)
     lexical = root / "data/processed/lexical" / config["generation"]
@@ -73,6 +90,8 @@ def run(root, output, es_url):
     clusters = root / "data/processed/clusters" / config["generation"]
     manifest = read_manifest(lexical)
     snapshot_hash = manifest_hash(lexical)
+    base, old_queries = load_base(base_generation, snapshot_hash, queries) if base_generation else (None, [])
+    old_ids = {q["query_id"] for q in old_queries}
     exact = load_indexes(lexical, manifest)["exact"]
     publication = load_publication(semantic, config["generation"], snapshot_hash)
     active = json.loads((clusters / "active.json").read_text(encoding="utf-8"))
@@ -94,6 +113,8 @@ def run(root, output, es_url):
         checksums[hierarchy_path] = hierarchy["build"]
     sources = [*checksums, config_path, query_path, lexical / "manifest.json", lexical / "indexes.json",
                semantic / "embeddings.json", clusters / "active.json"]
+    if base:
+        sources.extend(base_generation / n for n in ["complete.json", *base["artifacts"]])
     stamps = {p: (p.stat().st_size, p.stat().st_mtime_ns) for p in sources}
     for path, digest in checksums.items():
         print(f"Verify immutable input: {path.name}", flush=True)
@@ -117,10 +138,21 @@ def run(root, output, es_url):
         "sampling": "independent Algorithm R reservoirs, sorted ID traversal, per-query/stratum seed derivation",
         "development": "10 pairs per query, uniform over top500 engine union outside that query's 400 test pairs",
         "no_judgments_or_model_calls": True}
-    write_new(output / "provenance.json", provenance)
     client, store, frames = client_for(es_url, timeout=180), Store(lexical), None
     runs, pool, development, query_rows, reports = [], [], [], [], []
-    observed_rss = []
+    if base:
+        runs = pq.read_table(base_generation / "runs.parquet").to_pylist()
+        pool = pq.read_table(base_generation / "pool.parquet").to_pylist()
+        development = pq.read_table(base_generation / "development.parquet").to_pylist()
+        query_rows, reports = old_queries, list(base["queries"])
+        provenance["reused_base_complete_sha256"] = sha256_file(base_generation / "complete.json")
+        provenance["reused_query_ids"] = sorted(old_ids)
+        for name in base["artifacts"]:
+            if name.endswith(("-manifest.json", "-rankings.json")):
+                with (output / name).open("xb") as stream:
+                    stream.write((base_generation / name).read_bytes())
+    write_new(output / "provenance.json", provenance)
+    observed_rss = [psutil.Process().memory_info().rss]
     try:
         verify_role(client, manifest, "exact", exact)
         verify(client, publication["identity"], publication["indexes"], roles=["columns"])
@@ -132,8 +164,10 @@ def run(root, output, es_url):
             raise ValueError("KG provenance mismatch")
         if frames.population != manifest["totals"]["nonempty_columns"]:
             raise ValueError("Full eligible population mismatch")
-        choices = frames.prepare_auxiliary([(q["query_id"], q["table_id"]) for q in queries])
+        choices = frames.prepare_auxiliary([(q["query_id"], q["table_id"]) for q in queries if q["query_id"] not in old_ids])
         for q in queries:
+            if q["query_id"] in old_ids:
+                continue
             qid = q["query_id"]
             column = store.column(q["column_id"])
             values = store.distinct(column)
@@ -218,8 +252,12 @@ def main():
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--es-url", default="http://127.0.0.1:9220")
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--base-generation", type=Path)
     args = parser.parse_args()
-    run(args.root.resolve(), args.output.resolve(), args.es_url)
+    run(args.root.resolve(), args.output.resolve(), args.es_url,
+        config_path=args.config.resolve() if args.config else None,
+        base_generation=args.base_generation.resolve() if args.base_generation else None)
 
 
 if __name__ == "__main__":

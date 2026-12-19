@@ -76,7 +76,7 @@ def pack(prompt, source, candidates, examples, config, attempt):
         yield body(prompt, source, group, examples, max_output_tokens=config["max_output_tokens"] * attempt)
 
 
-def prepare(root, generation, pilot, queue, output):
+def prepare(root, generation, pilot, queue, output, *, base_run=None):
     if output.exists():
         raise FileExistsError(output)
     started = perf_counter()
@@ -94,10 +94,11 @@ def prepare(root, generation, pilot, queue, output):
     if main["judge"]["final_fewshot_count"] != 4 or main["judge"]["model"] != frozen["model"]:
         raise ValueError("Final judge configuration mismatch")
     m4 = load(generation / "complete.json")
+    expected_m4 = m4.get("reused_base_complete_sha256") if base_run else sha256_file(generation / "complete.json")
     if (m4.get("status") != "complete" or not m4.get("m4_complete")
-            or sha256_file(generation / "complete.json") != frozen["m4_complete_sha256"]):
+            or expected_m4 != frozen["m4_complete_sha256"]):
         raise ValueError("M4 provenance mismatch")
-    checks[generation / "complete.json"] = frozen["m4_complete_sha256"]
+    checks[generation / "complete.json"] = sha256_file(generation / "complete.json")
     checks[pilot / "frozen.json"] = sha256_file(pilot / "frozen.json")
     checks.update({generation / name: value["sha256"] for name, value in m4["artifacts"].items()})
     for path, value in checks.items():
@@ -108,7 +109,28 @@ def prepare(root, generation, pilot, queue, output):
     development = {(r["query_id"], r["candidate_column_id"]) for r in
                    pq.read_table(generation / "development.parquet").to_pylist()}
     pairs = {(r["query_id"], r["candidate_column_id"]) for r in pool}
-    if (len(pool) != 2000 or len(pairs) != 2000 or pairs & development or len(queries) != 5
+    target_pairs = 2000
+    if base_run:
+        base_manifest, base_complete = load(base_run/"manifest.json"),load(base_run/"complete.json")
+        verify_inputs(base_run,base_manifest)
+        for name,key in (("judgments_llm.parquet","judgments_sha256"),("judgments_llm.jsonl","judgments_jsonl_sha256")):
+            if sha256_file(base_run/name) != base_complete[key]:
+                raise ValueError("Base predictions changed")
+            checks[base_run/name] = base_complete[key]
+        checks[base_run/"complete.json"] = sha256_file(base_run/"complete.json")
+        old = pq.read_table(base_run/"judgments_llm.parquet").to_pylist()
+        old_pairs = {(r["query_id"],r["candidate_column_id"]) for r in old}
+        old_ids = {q for q,c in old_pairs}
+        if (len(queries)!=20 or len(pool)!=8000 or len(old)!=2000 or len(old_pairs)!=2000
+                or base_complete.get("status")!="complete" or not old_pairs<=pairs
+                or base_manifest["m5_freeze_sha256"] != sha256_file(pilot/"frozen.json")
+                or any(r["status"]!="judged" or r["relevant"] not in (0,1) for r in old)):
+            raise ValueError("Invalid extension or base predictions")
+        pool = [r for r in pool if r["query_id"] not in old_ids]
+        queries = {k:v for k,v in queries.items() if k not in old_ids}
+        pairs = {(r["query_id"],r["candidate_column_id"]) for r in pool}
+        target_pairs = 6000
+    if (len(pool) != target_pairs or len(pairs) != target_pairs or pairs & development or len(queries) != target_pairs//400
             or Counter(r["query_id"] for r in pool) != {q: 400 for q in queries}):
         raise ValueError("Expected exactly five unchanged pools of 400, outside development")
     examples = {}
@@ -184,11 +206,11 @@ def prepare(root, generation, pilot, queue, output):
             for request in request_rows(output / f"requests-{attempt}.jsonl"):
                 payload = json.loads(request["body"]["input"][1]["content"])
                 observed.extend((request_queries[request["custom_id"]], c["column_id"]) for c in payload["candidates"])
-            if len(observed) != 2000 or len(set(observed)) != 2000 or set(observed) != pairs:
+            if len(observed) != target_pairs or len(set(observed)) != target_pairs or set(observed) != pairs:
                 raise ValueError("Prepared requests differ from frozen test pairs")
         code_root = Path(__file__).resolve().parents[2]
         manifest = {"stage": "M6", "status": "prepared", "model": frozen["model"], "arms": [4],
-            "reasoning": "low", "config": config, "target_pairs": 2000, "query_count": 5,
+            "reasoning": "low", "config": config, "target_pairs": target_pairs, "query_count": len(queries),
             "m5_freeze_sha256": sha256_file(pilot / "frozen.json"), "snapshot_sha256": m4["snapshot_sha256"],
             "immutable_sources": {str(p.resolve()): h for p, h in checks.items()},
             "lexical_path": str(review.store.path.resolve()), "corpus_stamps": review.meta["corpus_stamps"],
@@ -196,7 +218,7 @@ def prepare(root, generation, pilot, queue, output):
             "maximum_reserved_usd_including_one_retry": sum(reservations.values()),
             "m5_pilot_total_base_usd": freeze["total_pilot_base_usd"],
             "m5_linear_test_cost_projection_usd": load(pilot / "pilot-report.json")["projection_2000_pairs"]["4"]["linear_pilot_times_50_including_retries"]["base_usd"],
-            "cost_scope": "2000 authorized pairs; at most one retry of unresolved cases; M5 pilot cap does not apply to M6",
+            "cost_scope": f"{target_pairs} authorized pairs; at most one retry of unresolved cases; M5 pilot cap does not apply to M6",
             "prompt_sha256": freeze["prompt_sha256"], "candidate_order_seed": config["candidate_order_seed"],
             "max_candidates_per_request": 10, "no_join_explanations": True,
             "preparation_elapsed_seconds": perf_counter() - started, "observed_rss_bytes": max(rss),
@@ -221,7 +243,7 @@ def report_for(output, manifest, predictions, usage):
         counts[qid] = {"target": 400, "judged": len(values), "positive": values.count(1),
                        "negative": values.count(0), "unresolved": 400 - len(values)}
     return {"stage": "M6", "status": "complete" if set(predictions) == expected else "incomplete",
-        "target_pairs": 2000, "judged_pairs": len(predictions), "unresolved_pairs": len(expected - set(predictions)),
+        "target_pairs": len(expected), "judged_pairs": len(predictions), "unresolved_pairs": len(expected - set(predictions)),
         "queries": counts, "usage": usage,
         "total_base_usd_including_m5": manifest["m5_pilot_total_base_usd"] + usage["base_usd"],
         "m5_freeze_sha256": manifest["m5_freeze_sha256"], "snapshot_sha256": manifest["snapshot_sha256"],
@@ -260,7 +282,9 @@ def finalize(output, manifest, predictions, usage, records, state, *, write_comp
     report.update(completed_at_utc=datetime.now(timezone.utc).isoformat(),
         batches=len(state["attempts"]), retry_batches=max(0, len(state["attempts"]) - 1),
         judgments_sha256=sha256_file(path), judgments_jsonl_sha256=sha256_file(jsonl),
-        all_2000_pairs_binary=True, duplicate_pairs=0, frozen_sources_unchanged=True)
+        all_target_pairs_binary=True, duplicate_pairs=0, frozen_sources_unchanged=True)
+    if manifest["target_pairs"] == 2000:
+        report["all_2000_pairs_binary"] = True
     if write_complete:
         save(output / "complete.json", report)
     return report
@@ -340,6 +364,7 @@ def main():
     prep.add_argument("--root", type=Path, default=Path("."))
     for name in ("generation", "pilot", "queue", "output"):
         prep.add_argument("--" + name, type=Path, required=True)
+    prep.add_argument("--base-run", type=Path)
     run = sub.add_parser("advance")
     run.add_argument("--run", type=Path, required=True)
     run.add_argument("--segmented", action="store_true")
@@ -347,7 +372,8 @@ def main():
     args = parser.parse_args()
     if args.action == "prepare":
         result = prepare(args.root.resolve(), args.generation.resolve(), args.pilot.resolve(),
-                         args.queue.resolve(), args.output.resolve())
+                         args.queue.resolve(), args.output.resolve(),
+                         base_run=args.base_run.resolve() if args.base_run else None)
         print(json.dumps({k: result[k] for k in ("stage", "status", "target_pairs", "request_counts",
             "maximum_reserved_usd_including_one_retry", "preparation_elapsed_seconds", "observed_rss_bytes")}))
     else:

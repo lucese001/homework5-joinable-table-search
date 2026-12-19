@@ -10,12 +10,13 @@ al task. Lo [storico](archive/README.md) non è un prerequisito automatico.
 
 - M1 conclusa: identità e integrità degli input e verifica separata dei quattro indici.
 - M2a conclusa sul campione; M2b è un extra opzionale finale.
-- M3 conclusa: cinque query di test approvate, registro unico con ID e hash.
+- M3 iniziale conclusa; estensione approvata a 20 query, registro con ID e hash separato.
 - M4 conclusa: ranking congelati, 2.000 coppie test e 50 di sviluppo disgiunte.
 - M4u conclusa: UI locale cieca, coda delle 50 coppie di sviluppo e ripresa persistente.
 - Le 50 coppie sono annotate; tre rettifiche autorizzate conservano gli originali.
 - M5 conclusa: Terra Batch low, quattro esempi (2+/2−) scelti dal gruppo e configurazione congelata.
-- M6 conclusa: 2.000/2.000 giudizi automatici; prossimo passo M7, audit umano.
+- M6 iniziale ed estensione concluse: 8.000/8.000 giudizi, riusando i 2.000 originali.
+- M7: coda locale pronta sulle 20 query, 420 coppie da annotare; storico e correzione dei propri voti disponibili.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
 ## Ambiente
@@ -165,8 +166,8 @@ per ripetere giudizi: questi rientrano nel budget umano.
 La coda e i voti originali rimangono nel database SQLite locale ignorato da
 Git. Conservarlo anche dopo i 50 giudizi. Motori, ranking, strati, punteggi e
 voti altrui non sono esposti. Nessuna chiamata a modelli o Elasticsearch.
-Le coppie di audit non sono ancora assegnate: M7 segue il freeze M5/M6.
-Con tre rettifiche autorizzate, il budget residuo è 447 coppie, 149 a testa.
+Per la nuova coda M7 si vedano i comandi sotto: 420 coppie, 140 a testa,
+più 27 atti di riserva per correzioni. I 50 giudizi originali restano congelati.
 
 Solo per una **nuova** preparazione concordata, su un percorso che non esiste:
 
@@ -266,6 +267,53 @@ Per la conclusione sono necessari `complete.json`, `judgments_llm.parquet` e
 di richiesta, risposta ed evidenze. `report.json` da solo può essere incompleto.
 Una nuova invocazione dopo il completamento verifica gli hash senza chiamare
 il modello. Conservare generazione e originali fuori da Git.
+
+## Estensione a 20 query e M7 · audit umano
+
+Le quindici aggiunte sono approvate nel [registro operativo](../analysis/TEST_QUERIES_20_20261219.csv).
+Si usa [evaluation_twenty.json](../config/evaluation_twenty.json) senza cambiare
+la configurazione e gli artefatti originali delle cinque query. Pool estesi:
+`results/validation/local/evaluation/m7-twenty-query-pools-20261219`,
+8.000 coppie; T01–T05 riusano ranking e pool originali. Le 150 nuove coppie
+di sviluppo restano solo riservate, non assegnate agli annotatori.
+
+La valutazione Terra aggiuntiva riguarda solo T06–T20, con stesso prompt ed
+esempi M5, nella generazione `m6-extension-fifteen-terra-20261219`.
+Conclusa con 6.000/6.000 esiti nuovi, zero retry: costo aggiuntivo **4,548068 USD**;
+totale con tutte le valutazioni precedenti e M5 **6,1849925 USD**.
+[Report M7](archive/EVALUATION_M7_20261219.md) e
+[attestazione](../results/validation/evaluation-m7-20261219.json).
+Una ripresa usa gli stessi Batch, mai un nuovo percorso:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.annotation_run advance --run results/validation/local/evaluation/m6-extension-fifteen-terra-20261219 --segmented --wait
+```
+
+La coda M7 è già preparata sulle 8.000 predizioni binarie verificate. Campionamento SRS senza reinserimento nei quattro gruppi globali
+(top-10 uniti × voto Terra); i gruppi, le probabilità e i voti Terra restano
+fuori dall'interfaccia. Budget: 53 atti precedenti + 420 coppie + fino a 27
+correzioni = massimo 500. La riserva non genera nuove assegnazioni.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.audit --generation results/validation/local/evaluation/m7-twenty-query-pools-20261219 --predictions results/validation/local/evaluation/m6-terra-fourshot-20261219 results/validation/local/evaluation/m6-extension-fifteen-terra-20261219 --output results/validation/local/evaluation/m7-audit-twenty-20261219
+.\.venv\Scripts\python.exe -m demo.human_review --queue results/validation/local/evaluation/m7-audit-twenty-20261219/queue.sqlite
+```
+
+La prima riga del comando è solo per documentare la preparazione già eseguita;
+per riavviare usare soltanto la seconda. Non ripetere la preparazione: il database conserva
+assegnazioni, originali e revisioni. Aprire <http://127.0.0.1:8504>, scegliere
+Luca, Forest o Dragos. **Coppia precedente/successiva** permette di rivedere
+soltanto le proprie coppie già annotate; **Riprendi da valutare** torna alla
+prima non votata. La decisione corrente è visibile durante la revisione:
+selezionare l'altro voto registra una correzione senza cancellare l'originale.
+Non è possibile saltare avanti alle coppie non ancora valutate. Gli errori
+di caricamento bloccano anche la correzione. A riserva esaurita resta possibile
+consultare lo storico; le ulteriori modifiche vengono bloccate.
+
+`ready.json` attesta la preparazione, non la raccolta dei giudizi. M7 resta
+in corso fino alle **420 valutazioni umane reali** e al loro controllo finale.
+Coda, manifest dettagliati, risposte Terra e giudizi restano fuori da Git;
+si versionano codice, documentazione e attestazioni aggregate.
 
 ## M7–M11 · proseguire una milestone alla volta
 

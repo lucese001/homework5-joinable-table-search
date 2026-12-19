@@ -83,6 +83,28 @@ La lista candidata iniziale è stata eliminata da analysis dopo la scelta del
 gruppo; registri originali e checkpoint sono conservati localmente per provenienza.
 
 
+### Estensione approvata a venti query dopo M6
+
+Il gruppo ha approvato 15 aggiunte alle cinque già valutate: quattro indicate
+manualmente e undici proposte dal corpus e poi approvate. Il registro corrente
+è [TEST_QUERIES_20_20261219.csv](../analysis/TEST_QUERIES_20_20261219.csv),
+con [contenuti e motivazioni](../analysis/QUERY_SELECTION_ADDITIONS_20261219.md).
+La configurazione separata è [evaluation_twenty.json](../config/evaluation_twenty.json).
+T01–T05 conservano esattamente ranking, pool e 2.000 predizioni originali;
+T06–T20 aggiungono 6.000 coppie, per **20×400=8.000**. Notes di Naroa Agirre
+introduce un caso di misura numerica con unità. Le fasce restano descrittive.
+
+Prompt, quattro esempi e modello restano quelli congelati in M5; nessun
+nuovo sviluppo del prompt e nessun giudizio di audit usato per tuning.
+Le 150 coppie di sviluppo esterne dei nuovi pool sono solo riservate, non
+assegnate né annotate; le 50 originali e le tre rettifiche restano immutate.
+Prima di M7 il gruppo ha confermato l'esecuzione di Terra sulle sole 6.000
+coppie nuove, riusando le 2.000 esistenti: si mantengono i quattro gruppi di
+audit incrociati con la predizione, senza passare a un audit pre-Terra.
+Le inferenze successive saranno condizionate alle venti sorgenti e ai loro
+pool congelati; la selezione estesa avviene dopo il pilot e M6 delle prime
+cinque, senza sostenere indipendenza o rappresentatività del corpus.
+
 ### Screening prima del congelamento
 
 Applicare la [configurazione approvata](../config/evaluation.json) e le quote
@@ -102,7 +124,7 @@ superare 430 non garantisce di rispettare le quote di espansione.
 
 ## 4. Pool e strati disgiunti
 
-Target: **5×400=2.000 coppie di test**, più 50 coppie di sviluppo esterne. H0 è l'unione dei top-30 disponibili dei tre
+Target corrente: **20×400=8.000 coppie di test**, con 200 coppie di sviluppo esterne riservate (solo le 50 originali già annotate). La baseline a cinque query resta conservata. H0 è l'unione dei top-30 disponibili dei tre
 motori, al massimo 90. H1 esclude tutta H0 e contiene 400−|H0| coppie:
 
 | Gruppo H1 | Quota | Frame |
@@ -195,27 +217,35 @@ locale ignorato, mai in log, manifest o commit.
 
 ## 6. Audit umano: quattro strati globali
 
-Dopo aver congelato pool, ranking e predizioni binarie, costruire un unico frame delle coppie di test, aggregando le cinque query. Sia A(q) l'unione dei top-10 dei tre motori, **non** l'intero H0 (che contiene i top-30). I quattro strati di audit sono:
+Dopo aver congelato pool, ranking e predizioni binarie, costruire un unico frame delle coppie di test, aggregando le venti query. Sia A(q) l'unione dei top-10 dei tre motori, **non** l'intero H0 (che contiene i top-30). I quattro strati di audit sono:
 
 | Gruppo | Appartenenza | Predizione Terra | Quota umana iniziale |
 |---|---|---:|---:|
-| G1 | A(q), top-10 di almeno un motore | 1 | 124 |
-| G2 | A(q), top-10 di almeno un motore | 0 | 100 |
-| G3 | C(q) fuori A(q) (include rank 11–30 e H1) | 1 | 99 |
-| G4 | C(q) fuori A(q) | 0 | 124 |
-| Totale | | | 447 |
+| G1 | A(q), top-10 di almeno un motore | 1 | 117 |
+| G2 | A(q), top-10 di almeno un motore | 0 | 94 |
+| G3 | C(q) fuori A(q) (include rank 11–30 e H1) | 1 | 93 |
+| G4 | C(q) fuori A(q) | 0 | 116 |
+| Totale | | | 420 |
 
-UI locale disponibile prima dei giudizi di pilot: selezione Luca/Forest/Dragos, due colonne affiancate evidenziate, apertura interna di una tabella alla volta in sola lettura; soli voti 1 Join rilevante (anche con conversioni) e 0 Join non rilevante. Nessun Rimanda, voto altrui o segnale LLM; errori di caricamento bloccano il voto. Salvataggio persistente atomico, ripresa e doppi invii controllati. Distribuire le 447 coppie di audit casualmente e in modo bilanciato fra gruppi: **149 a testa**.
+UI locale disponibile prima dei giudizi di pilot: selezione Luca/Forest/Dragos, due colonne affiancate evidenziate, apertura interna di una tabella alla volta in sola lettura; soli voti 1 Join rilevante (anche con conversioni) e 0 Join non rilevante. Nessun Rimanda, voto altrui o segnale LLM; errori di caricamento bloccano il voto. Salvataggio persistente atomico, ripresa e doppi invii controllati. Distribuire le 420 coppie di audit casualmente: **140 a testa**. Le assegnazioni sono fissate prima dei voti; i gruppi restano ciechi.
 
 Budget umano massimo: **500 atti di giudizio**. Il gruppo ha autorizzato tre
 rettifiche 1→0 per confusione fra tabella e colonna: originali conservati,
 correzioni append-only e riferimento effettivo 29 positivi/21 negativi.
-Contarle prudenzialmente come tre atti aggiuntivi: 10 few-shot + 40 pilot +
-3 rettifiche + **447 audit** = 500. Quote iniziali riscalate da 125/100/100/125
-con maggiori resti e spareggio G2 prima di G3; capienza e quote definitive
-restano da verificare in M7. Nessun'altra etichetta è modificata in base alle
-predizioni del modello. Se servono ulteriori seconde letture/adjudication,
-conteggiarle nel limite prima di estrarre l'audit. Il modello matematico assume
+Contarle prudenzialmente come tre atti aggiuntivi. Per consentire le correzioni
+richieste nella UI, il budget corrente è **53 atti già consumati + 420 coppie
+nuove + 27 correzioni di riserva = 500**. Le quote iniziali 117/94/93/116
+sono ottenute riscalando i pesi 124/100/99/124 con maggiori resti; capacità e
+redistribuzioni effettive sono congelate nel manifest M7 prima dei giudizi.
+Non spendere automaticamente la riserva in nuove coppie. Tornare indietro
+mostra soltanto i propri voti; una modifica effettiva aggiunge una revisione
+immutabile e consuma un atto, un retry identico o la riconferma dello stesso
+voto non duplicano l'atto. Gli originali rimangono in `judgments`, la storia
+in `revisions`, il valore corrente in `final_judgments`. Nessun aggiornamento
+retroattivo dei giudizi di sviluppo o del freeze M5. Non modificare voti in
+base alle predizioni Terra. La chiusura M7 richiede la raccolta umana reale;
+una coda caricata attesta solo la preparazione, non 420 giudizi completati.
+Il modello matematico assume
 etichette umane finali corrette rispetto alla rubrica; non stima il bias umano.
 Annotatori ciechi a predizioni/rank/provenienza; stesso materiale originale e
 stessa rubrica. Nessuna scelta manuale dei casi di audit perché interessanti.
@@ -228,13 +258,13 @@ Riferimento per l'implementazione statistica: [allegato matematico](archive/02_a
 
 Costruire **quattro intervalli ipergeometrici di base** sui veri rilevanti dei gruppi G1–G4 (meno se gruppi vuoti/censiti). Bonferroni con α=0,05, distribuito fra i gruppi non censiti, per una copertura simultanea ≥95%. Per derivare limiti su top-k, query e DCG, utilizzare i conteggi veri già auditati, il minimo/massimo di rilevanti ancora sconosciuti e i pesi di appartenenza/posizione. Non generare centinaia di intervalli separati né assumere errori costanti all'interno dei gruppi. Le formule esatte e lo pseudocodice sono nell'allegato. Nessun secondo passaggio ipergeometrico per risalire al corpus, niente bootstrap, niente inferenza bayesiana.
 
-Metriche ufficiali principali a k=10, secondariamente k=5: Precision macro con denominatore fisso Qk (coincide con la precision sulle Qk posizioni, contando mancanti come 0), **candidate-set Recall micro**, F1 micro, NDCG macro binaria. Il top-30 permette di esplorare più candidati e, facoltativamente, calcolare k=20,30 solo se i ranking sono sufficientemente lunghi o si fissa una convenzione per le posizioni mancanti. Non rendere obbligatorio k=30. A k=5,10 le posizioni mancanti contribuiscono 0, senza candidati fittizi o sostituzioni; recall/F1/NDCG usano i soli risultati effettivi nel pool comune. Fissare prima del test la convenzione per R_q=0 (NDCG=0 e recall=0 se riportata per query; micro recall non definita se totale R=0). Per NDCG stimare DCG e IDCG per query, mai usare l'ideale del singolo ranking. Segnalare instabilità/denominatori nulli e non nascondere eventuali stime additive fuori range; distinguere stime raw e versioni vincolate se usate. Intervalli condizionati alle cinque query e ai pool congelati: non includono variabilità di selezione delle query o mancati rilevanti fuori C. Non si promettono intervalli stretti; l'ampiezza è un risultato del benchmark.
+Metriche ufficiali principali a k=10, secondariamente k=5: Precision macro con denominatore fisso Qk (coincide con la precision sulle Qk posizioni, contando mancanti come 0), **candidate-set Recall micro**, F1 micro, NDCG macro binaria. Il top-30 permette di esplorare più candidati e, facoltativamente, calcolare k=20,30 solo se i ranking sono sufficientemente lunghi o si fissa una convenzione per le posizioni mancanti. Non rendere obbligatorio k=30. A k=5,10 le posizioni mancanti contribuiscono 0, senza candidati fittizi o sostituzioni; recall/F1/NDCG usano i soli risultati effettivi nel pool comune. Fissare prima del test la convenzione per R_q=0 (NDCG=0 e recall=0 se riportata per query; micro recall non definita se totale R=0). Per NDCG stimare DCG e IDCG per query, mai usare l'ideale del singolo ranking. Segnalare instabilità/denominatori nulli e non nascondere eventuali stime additive fuori range; distinguere stime raw e versioni vincolate se usate. Intervalli condizionati alle venti query e ai pool congelati: non includono variabilità di selezione delle query o mancati rilevanti fuori C. Non si promettono intervalli stretti; l'ampiezza è un risultato del benchmark.
 
 Report principale: tre motori × quattro metriche, stime LLM-only, stime corrette, IC 95% simultanei, conteggi di scarto delle proposte manuali, dimensioni pool, conteggi di audit, costi e limiti. I confronti sono appaiati sulle stesse query. Non chiamare la pooled recall recall globale: per un top-k interamente in C, la vera pooled recall è ≥ recall globale (quando definite); la stima corretta non è automaticamente un limite superiore certo. L'eventuale curva di saturazione del pool è diagnostica facoltativa, non prova di completezza.
 
 ### Ablation finale B: contesto della tabella
 
-Dopo la valutazione principale usare tutte le cinque query approvate prima dei giudizi, ciascuna con almeno 10 risultati nei due motori di base; la vecchia quota 3+3 è sostituita dalla selezione manuale corrente. Ricalcolare nel medesimo pool da 400 il ramo testuale completo `header^3,label^3,type,title,description` e quello `header^3,label^3,type`. Mantenere query testuale, embedding, punteggi vettoriali, boost rimanenti e RRF=60. Riutilizzare predizioni e audit; applicare HT/PPI generico e i limiti pesati ai nuovi ranking senza ricostruire i gruppi. Precision, pooled Recall, F1 e NDCG a k=5,10; IC derivati dallo stesso evento simultaneo, potenzialmente ampi. Nessun nuovo giudizio o embedding. La conclusione riguarda il ramo testuale: i vettori conservano il contesto originario. Nessuna ablation sulla rimozione dei valori.
+Dopo la valutazione principale usare tutte le venti query approvate prima dei rispettivi giudizi, ciascuna con almeno 10 risultati nei due motori di base; la vecchia quota 3+3 è sostituita dalla selezione manuale corrente. Ricalcolare nel medesimo pool da 400 il ramo testuale completo `header^3,label^3,type,title,description` e quello `header^3,label^3,type`. Mantenere query testuale, embedding, punteggi vettoriali, boost rimanenti e RRF=60. Riutilizzare predizioni e audit; applicare HT/PPI generico e i limiti pesati ai nuovi ranking senza ricostruire i gruppi. Precision, pooled Recall, F1 e NDCG a k=5,10; IC derivati dallo stesso evento simultaneo, potenzialmente ampi. Nessun nuovo giudizio o embedding. La conclusione riguarda il ramo testuale: i vettori conservano il contesto originario. Nessuna ablation sulla rimozione dei valori.
 
 ## 8. Implementazione minima e artefatti
 
@@ -259,7 +289,7 @@ Controlli: pool senza duplicati, tutti i top-10 in H0, inclusione dei top-30 dis
 | Ibrido | RRF testuale+vettoriale; parametri fissati in M4; rubrica e payload da congelare nel pilot |
 | Terra | gpt-6.1-terra, low; pilot ≤2 USD; costo effettivo/retry/token da misurare |
 | Quote umane effettive | Adattare solo a dimensioni note e budget prima dell'audit |
-| Query di test, target 400, top-30 | Cinque sorgenti approvate, nessuna numerica; almeno 430 ID distinti; H1 fuori da tutto H0; sviluppo su coppie esterne ai 2.000 test |
+| Query di test, target 400, top-30 | Venti sorgenti approvate, una misura numerica con unità; almeno 430 ID distinti; H1 fuori da tutto H0; sviluppo su coppie esterne ai 2.000 test |
 | Cluster e sottocluster | Mappe esistenti registrate prima dello screening e congelate con i pool; studio M2b opzionale finale |
 | Unico GPT Terra, 10 few-shot, 500 giudizi umani | Concordati |
 | Recall globale, residuale, inferenza su nuove query | Fuori scope |

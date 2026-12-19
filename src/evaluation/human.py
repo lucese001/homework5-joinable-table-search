@@ -95,6 +95,64 @@ class Queue:
             db.execute("INSERT INTO judgments VALUES(?,?,?,?,?)", (task_id, annotator, label,
                 datetime.now(timezone.utc).isoformat(), evidence_sha256))
 
+    def historical(self, annotator, task_id=None, direction=None):
+        if annotator not in ANNOTATORS or not self.metadata().get("allow_revisions"):
+            raise Conflict("Cronologia non disponibile per questa coda")
+        current, progress = self.next(annotator)
+        with closing(self.connect()) as db:
+            rows = db.execute("""SELECT t.*,j.label FROM tasks t LEFT JOIN judgments j USING(task_id)
+                WHERE t.annotator=? ORDER BY ordinal""", (annotator,)).fetchall()
+            allowed = [r for r in rows if r["label"] is not None or current and r["task_id"] == current["task_id"]]
+            if not allowed:
+                return None, progress, {"previous": False, "next": False}
+            selected = task_id or (current["task_id"] if current else allowed[-1]["task_id"])
+            index = next((i for i,r in enumerate(allowed) if r["task_id"] == selected), None)
+            if index is None:
+                raise Conflict("Coppia non disponibile")
+            if direction not in (None, "previous", "next"):
+                raise ValueError("Direzione non valida")
+            index += -1 if direction == "previous" else 1 if direction == "next" else 0
+            if not 0 <= index < len(allowed):
+                raise Conflict("Fine della cronologia")
+            row = dict(allowed[index])
+            revision = db.execute("SELECT id,label FROM revisions WHERE task_id=? ORDER BY id DESC LIMIT 1",
+                                  (row["task_id"],)).fetchone()
+            navigation = {"previous": index > 0, "next": index + 1 < len(allowed),
+                "label": revision["label"] if revision else row["label"],
+                "revision": revision["id"] if revision else 0}
+            return row, progress, navigation
+
+    def revise(self, annotator, task_id, label, receipt, revision, event_id):
+        if type(label) is not int or label not in (0,1) or type(revision) is not int or not isinstance(event_id,str) or not 1 <= len(event_id) <= 100:
+            raise ValueError("Correzione non valida")
+        meta = self.metadata()
+        if not meta.get("allow_revisions"):
+            raise Conflict("Correzioni non abilitate")
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            old_event = db.execute("SELECT * FROM revisions WHERE event_id=?",(event_id,)).fetchone()
+            if old_event:
+                if (old_event["task_id"],old_event["annotator"],old_event["label"],old_event["evidence_sha256"],old_event["expected_revision"]) != (task_id,annotator,label,receipt,revision):
+                    raise Conflict("Identificativo correzione già utilizzato")
+                return
+            original = db.execute("SELECT j.label FROM judgments j JOIN tasks t USING(task_id) WHERE j.task_id=? AND t.annotator=?",
+                                  (task_id,annotator)).fetchone()
+            if original is None:
+                raise Conflict("Voto originale assente o coppia non assegnata")
+            latest = db.execute("SELECT id,label FROM revisions WHERE task_id=? ORDER BY id DESC LIMIT 1",(task_id,)).fetchone()
+            if (latest["id"] if latest else 0) != revision:
+                raise Conflict("Il voto è cambiato: ricaricare la coppia")
+            previous = latest["label"] if latest else original["label"]
+            if previous == label:
+                return
+            # Reserve every still-unjudged assignment before consuming correction acts.
+            tasks = db.execute("SELECT count(*) FROM tasks").fetchone()[0]
+            corrections = db.execute("SELECT count(*) FROM revisions").fetchone()[0]
+            if meta["prior_human_acts"] + tasks + corrections + 1 > meta["total_human_budget"]:
+                raise Conflict("Riserva per correzioni esaurita; voto originale conservato")
+            db.execute("INSERT INTO revisions(task_id,annotator,previous_label,label,saved_at_utc,evidence_sha256,expected_revision,event_id) VALUES(?,?,?,?,?,?,?,?)",
+                       (task_id,annotator,previous,label,datetime.now(timezone.utc).isoformat(),receipt,revision,event_id))
+
 
 def prepare(root, generation, output):
     """Verify M4 split and snapshot; persist only development tasks, no labels."""
@@ -186,6 +244,8 @@ class Review:
                 raise Conflict("Snapshot modificato: voto bloccato")
 
     def next(self, annotator):
+        if self.meta.get("allow_revisions"):
+            return self.history(annotator)
         with self.lock:
             self.check()
             task, progress = self.queue.next(annotator)
@@ -204,6 +264,29 @@ class Review:
             return {"progress": progress, "pair": {"task_id": task["task_id"],
                 "receipt": digest, "source": source, "candidate": candidate}}
 
+    def history(self, annotator, task_id=None, direction=None):
+        with self.lock:
+            self.check()
+            task, progress, navigation = self.queue.historical(annotator, task_id, direction)
+            if task is None:
+                return {"progress": progress, "pair": None, "navigation": navigation}
+            self.receipts.pop((annotator,task["task_id"]),None)
+            source = evidence(self.store,task["source_id"])
+            candidate = evidence(self.store,task["candidate_id"])
+            self.check()
+            import hashlib
+            receipt = hashlib.sha256(json.dumps([source,candidate],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            self.receipts[(annotator,task["task_id"])] = receipt
+            return {"progress": progress, "navigation": navigation, "pair": {
+                "task_id": task["task_id"], "receipt": receipt, "source": source, "candidate": candidate}}
+
+    def revise(self, annotator, task_id, label, receipt, revision, event_id):
+        with self.lock:
+            self.check()
+            if self.receipts.get((annotator,task_id)) != receipt:
+                raise Conflict("Caricare entrambe le colonne prima di correggere")
+            self.queue.revise(annotator,task_id,label,receipt,revision,event_id)
+
     def save(self, annotator, task_id, label, receipt):
         with self.lock:
             self.check()
@@ -215,6 +298,8 @@ class Review:
         with self.lock:
             self.check()
             task, _ = self.queue.next(annotator)
+            if self.meta.get("allow_revisions"):
+                task, _, _ = self.queue.historical(annotator,task_id)
             if task is None or task["task_id"] != task_id or side not in ("source", "candidate"):
                 raise Conflict("Tabella non disponibile per questa coppia")
             try:

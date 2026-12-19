@@ -1,6 +1,7 @@
 # Le cinque query di test approvate
 
-Decisione del gruppo del 19 dicembre 2026. Questa è l’unica lista corrente delle query; nessuna selezione automatica.
+Decisione del gruppo del 19 dicembre 2026. Registro della campagna iniziale a cinque query, conservato per provenienza.
+L’estensione approvata a venti è in [TEST_QUERIES_20_20261219.csv](TEST_QUERIES_20_20261219.csv); nessuna selezione automatica.
 
 [Registro CSV con ID e hash dei valori](TEST_QUERIES_20261219.csv). Snapshot `mentor-full-02`.
 

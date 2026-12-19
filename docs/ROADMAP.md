@@ -12,6 +12,12 @@ Branch di setup: `setup/roadmap-valutazione`. Checkpoint M1b sul nuovo branch
 pull o merge. Il 19 dicembre il gruppo ha autorizzato l'integrazione con `main`
 dopo la PR #6 di Forest; `analisi-dataset` riparte dalla base comune integrata.
 Gli artefatti locali e le modifiche preesistenti restano separati dal lavoro di questa roadmap.
+Le [quattro nuove query indicate dopo M6](../analysis/QUERY_SELECTION_ADDITIONS_20261219.md)
+e le undici proposte successive sono approvate: **20 query totali** nel
+[registro operativo](../analysis/TEST_QUERIES_20_20261219.csv). Gli originali
+della campagna conclusa rimangono congelati; l’estensione riusa ranking, pool
+e predizioni delle prime cinque. Il gruppo ha confermato Terra prima
+dell’audit; nessun passaggio al campionamento pre-Terra.
 Sono stati trovati e considerati i **3** nuovi documenti confermati dal gruppo:
 protocollo (sostituito), allegato matematico e guida di trasferimento (ora nello storico).
 
@@ -35,15 +41,16 @@ con quella storica senza dichiarare il cambio di metodo.
 | M2 | Studio delle configurazioni di cluster e KG, extra opzionale finale | Tutte le configurazioni della griglia confrontate con campione fisso, almeno 3 seed; report dimensioni e qualità per livello; scelta o rifiuto motivato per ogni padre | [M2a conclusa](archive/EVALUATION_M2A_20261219.md); M2b differita dopo la campagna principale, senza bloccare M3 | opzionale differito |
 | M2a | Studio su campione deterministico, senza attivazione | 6 k padri, 2–8 figli per padre quando ammissibili, 4 risoluzioni KG, 3 seed e tutte le coppie ARI; dimensioni/qualità/costi e rifiuti tracciati | [Piano](../analysis/M2_PLAN_20261219.md), [report](archive/EVALUATION_M2A_20261219.md), aggregato e grafici; 12 fixture passate | completato |
 | M2b | Studio full opzionale, dopo la campagna principale e M2a | Perimetro/tempo/RAM/disco concordati; valutazione a ID fissi separata dal training con cap esplicito; generazione separata validata senza attivazione automatica | [Piano congelato](#piano-m2b-e-preflight) e [preflight storico](../results/validation/evaluation-m2b-preflight-20261219.json); risorse da rivalutare prima dell'extra | opzionale differito |
-| M3 | Scelta manuale delle query e screening, dopo M1 | 5 test approvate; sviluppo sulle stesse sorgenti con coppie disgiunte; quote precedenti sostituite dalla scelta del gruppo; unione fonti ≥430 ID validi distinti per query; tutte le proposte/scarti tracciati | [Registro definitivo delle cinque query](../analysis/TEST_QUERIES_20261219.md); capienza e top-10 verificate | completato |
-| M4 | Allineare motori, costruire 5 pool test e sviluppo separato | 3 motori definiti; 2.000 coppie test + 50 sviluppo disgiunte; esclusione intera tabella sorgente; lessicale ordinato uguale a Brute Force sulle fixture; 400 coppie/query; H0∩H1 vuoto; top-500 e strati H1 disgiunti 75/20/5; tutti i top-30 disponibili in H0 | [Report M4](archive/EVALUATION_M4_20261219.md), [attestazione](../results/validation/evaluation-m4-20261219.json), 346 test offline | completato |
+| M3 | Scelta manuale iniziale delle query e screening, dopo M1 | 5 test approvate; sviluppo sulle stesse sorgenti con coppie disgiunte; quote precedenti sostituite dalla scelta del gruppo; unione fonti ≥430 ID validi distinti per query; tutte le proposte/scarti tracciati | [Registro definitivo delle cinque query](../analysis/TEST_QUERIES_20261219.md); capienza e top-10 verificate | completato |
+| M4 | Campagna iniziale: allineare motori, costruire 5 pool test e sviluppo separato | 3 motori definiti; 2.000 coppie test + 50 sviluppo disgiunte; esclusione intera tabella sorgente; lessicale ordinato uguale a Brute Force sulle fixture; 400 coppie/query; H0∩H1 vuoto; top-500 e strati H1 disgiunti 75/20/5; tutti i top-30 disponibili in H0 | [Report M4](archive/EVALUATION_M4_20261219.md), [attestazione](../results/validation/evaluation-m4-20261219.json), 346 test offline | completato |
 | M4u | UI prima dei giudizi umani di pilot | App locale; Luca/Forest/Dragos; 2 colonne affiancate, tabelle apribili internamente, soli voti 0/1; salvataggio e ripresa verificati | [Report M4u](archive/EVALUATION_M4U_20261219.md), fixture e browser su copia isolata; coda 50 coppie, zero giudizi reali al checkpoint | completato |
 | M5 | Pilot Terra e congelamento, dopo M4 e M4u | Confronto iniziale 0/10, poi quattro esempi 2+/2− richiesti dal gruppo sulle stesse 40 coppie; spesa totale ≤2 USD incluse ripetizioni; proiezione su 2.000 coppie; configurazione finale congelata | [Report M5](archive/EVALUATION_M5_20261219.md): 36/40 accordi con quattro esempi, costo pilot cumulativo 0,1080245 USD, freeze a 4 | completato |
-| M6 | Ranking e annotazioni di test, dopo M5 | 5 pool ×400 =2.000 coppie; predizioni binarie complete al 100%; duplicati =0; ranking immutati; originali conservati | [Report M6](archive/EVALUATION_M6_20261219.md), [attestazione](../results/validation/evaluation-m6-20261219.json); 982 positivi/1.018 negativi automatici, 1,5289 USD, 368 test offline | completato |
-| M7 | Audit umano cieco, dopo M6 | 4 gruppi esaustivi/disgiunti; ogni gruppo non vuoto campionato o censito; quote congelate prima dei giudizi; 447 coppie, 149 a testa; massimo 500 atti totali inclusi sviluppo e 3 rettifiche; nessuna seconda lettura automatica | Manifest audit, probabilità di inclusione, giudizi originali/finali | da fare |
+| M6 | Campagna iniziale: ranking e annotazioni di test, dopo M5 | 5 pool ×400 =2.000 coppie; predizioni binarie complete al 100%; duplicati =0; ranking immutati; originali conservati | [Report M6](archive/EVALUATION_M6_20261219.md), [attestazione](../results/validation/evaluation-m6-20261219.json); 982 positivi/1.018 negativi automatici, 1,5289 USD, 368 test offline | completato |
+| M3–M6 estensione | Aggiungere le 15 query approvate conservando la baseline | 20 pool da 400, 6.000 nuove predizioni, riuso esatto delle 2.000 precedenti; zero duplicati/irrisolti | [Report](archive/EVALUATION_M7_20261219.md): 24 job Batch, costo aggiuntivo 4,548068 USD, 375 test offline | completato |
+| M7 | Audit umano cieco sulle 20 query, dopo Terra completo | 4 gruppi esaustivi/disgiunti; ogni gruppo non vuoto campionato o censito; quote congelate prima dei giudizi; 420 coppie, 140 a testa, 27 correzioni di riserva; massimo 500 atti inclusi i 53 precedenti; originali e revisioni append-only | [Report M7](archive/EVALUATION_M7_20261219.md), [attestazione](../results/validation/evaluation-m7-20261219.json): 8.000 predizioni verificate, 420 assegnazioni caricate; UI locale con storico; raccolta umana ancora 0/420 alla preparazione | in corso |
 | M8 | Stime e verifica matematica | Censimento coincide con vero valore; casi zero/tutti successi; limiti pesati verificati per enumerazione sintetica; al massimo 4 IC di base; 3 motori ×4 metriche a k=5,10 | Test statistici e `metrics.json`, stime raw e IC simultanei | da fare |
-| M9 | Report della campagna, dopo M8 | Confronti appaiati, pooled recall dichiarata; risultati per categorie descrittivi; assenza di query numeriche e selezione manuale dichiarate come limiti; costi/deficit/IC ampi riportati | Report con manifest e limiti | da fare |
-| M9a | Ablation contesto, dopo valutazione principale | 5 query approvate prima dei giudizi, almeno 10 risultati per i due motori di base; ranking nel medesimo pool da 400; titolo/descrizione esclusi solo dal ramo testuale; embedding e giudizi riusati | Metriche appaiate e IC con audit originale | da fare |
+| M9 | Report della campagna, dopo M8 | Confronti appaiati, pooled recall dichiarata; risultati per categorie descrittivi; selezione manuale e unica query di misura numerica dichiarate come limiti; costi/deficit/IC ampi riportati | Report con manifest e limiti | da fare |
+| M9a | Ablation contesto, dopo valutazione principale | 20 query approvate prima dei rispettivi giudizi, almeno 10 risultati per i due motori di base; ranking nel medesimo pool da 400; titolo/descrizione esclusi solo dal ramo testuale; embedding e giudizi riusati | Metriche appaiate e IC con audit originale | da fare |
 | M10 | PPT finale, ultimo passo dopo M9 e M9a | Slide su matematica, valutazione ed evidenze effettive; numeri rintracciabili; nessun risultato inventato | `demo/valutazione/valutazione.pptx` e sorgente riproducibile | da fare |
 | M11 | Integrazione Git dopo verifica | Roadmap aggiornata; commit pertinenti; push branch verificato; successivo merge senza perdere modifiche locali | Commit e riferimento remoto | da fare |
 
@@ -70,13 +77,16 @@ flowchart TD
     PIL --> COST[Token e costi entro 2 USD, proiezione su 2.000 coppie]
     COST --> F[Scelta del gruppo e freeze di metodo, query, pool, prompt e ablation]
     F --> L[Unico giudice Terra: predizioni binarie sulle 2.000 coppie test]
-    L --> G[Quattro gruppi: top-10 sì o no, predizione 1 o 0]
-    G --> A[Audit cieco SRS senza reinserimento: 447 coppie, 149 a testa dopo 3 rettifiche]
+    L --> EXT[Il gruppo approva 15 aggiunte: riuso immutato delle prime cinque]
+    EXT --> EP[Pool esteso: 20 query, 8.000 coppie, stesso metodo]
+    EP --> EL[Terra sulle sole 6.000 nuove coppie, prompt M5 congelato]
+    EL --> G[Quattro gruppi su 8.000 coppie: top-10 sì o no, predizione 1 o 0]
+    G --> A[Audit cieco SRS: 420 coppie, 140 a testa, 27 correzioni di riserva]
     A --> T[HT e correzione PPI per totali e somme pesate]
     T --> CI[Quattro IC ipergeometrici e Bonferroni: copertura simultanea almeno 95%]
     CI --> M[Precision, pooled Recall, F1 micro e NDCG macro a k 5 e 10]
     M --> REPORT[Report: stime raw e corrette, IC, costi, categorie e limiti]
-    REPORT --> AB[Ablation contesto nel ramo testuale: 5 query e pool originale]
+    REPORT --> AB[Ablation contesto nel ramo testuale: 20 query e pool esteso]
     AB --> PPT[PPT finale su matematica e valutazione con sole evidenze disponibili]
     PPT --> END[Verifica, push del branch e successiva integrazione concordata]
     END -. Extra opzionale .-> EXTRA[M2b: studio delle configurazioni di cluster e KG separato dalla campagna]
@@ -99,7 +109,7 @@ Le probabilità di costruzione del pool non pesano le metriche: gli IC restano s
 pool congelato, con probabilità dell'audit. Le fonti possono cambiare l'ampiezza,
 non richiedono ulteriori IC di base.
 
-L'ablation usa tutte le cinque query approvate scelte prima dei giudizi umani;
+L'ablation usa le venti query approvate prima dei rispettivi giudizi di test;
 si esegue alla fine sulle stesse 400 candidate, riusando embedding, predizioni e
 audit. Titolo e descrizione sono disattivati solo nel ramo testuale. Nessuna
 rimozione dei valori e nessuna nuova annotazione.
@@ -190,7 +200,7 @@ M2b e non impedisce l'avvio di M3.
 
 ## Query manuali: struttura e diversità
 
-Il 19 dicembre il gruppo ha approvato le **cinque query di test** del
+Nella campagna iniziale il gruppo ha approvato le **cinque query di test** del
 [registro unico](../analysis/TEST_QUERIES_20261219.md), con ID, conteggi e hash
 dei valori. Sostituiscono il piano iniziale di venti test e due numeriche:
 non si applicano più quote per fascia. Le fasce osservate sono 0 / 1 / 3 / 1
@@ -208,8 +218,11 @@ etichette/chiamate e concordare una variazione nel budget umano.
 
 Le liste candidate superate sono fuori da analysis, conservate nello storico
 locale ignorato. Ranking corti e vuoti restano ammessi, senza fallback; le
-cinque scelte attuali hanno almeno dieci risultati in entrambi i motori di base.
-L'ablation finale riusa tutte le cinque query, senza la vecchia quota 3+3.
+venti scelte attuali hanno almeno dieci risultati in entrambi i motori di base.
+Il registro operativo esteso aggiunge quindici scelte manualmente approvate:
+cardinalità da 5 a 868 nelle aggiunte, una misura numerica con unità. Le fasce
+restano descrittori e non quote di popolazione. L’ablation finale riusa tutte
+le venti query, senza la vecchia quota 3+3.
 
 
 ## Pool e probabilità
@@ -261,15 +274,16 @@ affiancate e chiavi evidenziate; apertura interna di una tabella alla volta
 in sola lettura; due voti a sinistra **1 Join rilevante, anche con conversioni**
 e **0 Join non rilevante**. Nessun Rimanda, voto altrui o segnale LLM. Un errore
 di caricamento blocca il voto. Salvataggio persistente atomico, ripresa e
-protezione dai doppi invii. Audit: 447 coppie, 149 a testa, assegnate casualmente
-e bilanciate fra gruppi; totale massimo 500 atti, inclusi 10+40 di sviluppo
+protezione dai doppi invii. Audit: 420 coppie, 140 a testa, assegnate casualmente;
+27 atti di riserva per le revisioni richieste nella UI, con originali conservati
+e storico append-only. Totale massimo 500 atti, inclusi 10+40 di sviluppo
 e le tre rettifiche autorizzate. Output Terra senza spiegazioni del join,
 come richiesto dal gruppo prima dell'invio M5.
 
 Ablation finale B: confrontare ramo testuale completo (header, label, tipo,
 titolo, descrizione) con header/label/tipo. Mantenere query testuale, vettori,
 punteggi vettoriali, boost rimanenti e RRF invariati. Ricalcolare entrambe le
-configurazioni sulle stesse 400 candidate delle cinque query approvate. Riutilizzare
+configurazioni sulle stesse 400 candidate delle venti query approvate. Riutilizzare
 giudizi/audit originali, senza rigenerazioni o nuove annotazioni. Riportare
 Precision, pooled Recall, F1 e NDCG a k=5,10 e IC derivati dagli stessi quattro
 gruppi; la conclusione riguarda il solo ramo testuale, non il contesto già
@@ -332,3 +346,6 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-19 | Checkpoint Git M5 | Commit `372c0e3`, push verificato su `origin/analisi-dataset`; freeze quattro esempi confermato dal gruppo | Base immutata delle 2.000 valutazioni M6 | Nessun pull o merge |
 | 2026-12-19 | M6 conclusa | [Report](archive/EVALUATION_M6_20261219.md), [attestazione](../results/validation/evaluation-m6-20261219.json), generazione locale `m6-terra-fourshot-20261219` | 2.000/2.000 predizioni binarie, 982 positive e 1.018 negative, zero duplicati/irrisolti. Terra Batch con quattro esempi; nove job elaborati, due rifiuti preliminari di capacità. Un job annullato conservando gli output: ritentate soltanto dieci coppie mancanti e una insufficiente. Costo M6 1,5289 USD, cumulativo M5+M6 1,6369245 USD | Fermarsi a M6; prossimo passo M7, audit umano di 447 coppie |
 | 2026-12-19 | Verifica M6 e checkpoint Git | 15 test mirati; suite offline 368 passati, 7 deselezionati, 118,43 s, warning Starlette/httpx preesistente. Riconciliazione indipendente di tutte le predizioni raw, export Parquet/JSONL, evidenze e costi | Pool e ranking M4, freeze M5, 50 voti umani originali con tre sole rettifiche e cinque file locali preesistenti invariati. Predizioni automatiche, nessuna misura di accuratezza o efficacia dei motori. Commit dei soli file M6 e push `analisi-dataset` a milestone conclusa; SHA/esito al checkpoint successivo | Nessun avvio M7, pull, merge o rigenerazione; originali conservati fuori da Git |
+| 2026-12-19 | Checkpoint Git M6 | Commit `4fea6a9`, push verificato su `origin/analisi-dataset`; originali delle 2.000 predizioni e freeze M5 invariati | Base della successiva estensione autorizzata a venti query | Nessun pull o merge |
+| 2026-12-19 | Estensione M3–M6 conclusa e coda M7 caricata | [Registro venti query](../analysis/TEST_QUERIES_20_20261219.csv), [report](archive/EVALUATION_M7_20261219.md), [attestazione](../results/validation/evaluation-m7-20261219.json) | 8.000 coppie, riuso esatto di 2.000; Terra sulle 6.000 nuove con 24 job e 600 richieste, zero retry/irrisolti; 4,548068 USD aggiuntivi, 6,1849925 USD cumulativi con M5. Audit nei quattro gruppi: 117/94/93/116, 140 coppie per Luca/Forest/Dragos; 27 correzioni di riserva, massimo 500 atti | Preparazione conclusa, M7 resta in corso fino alle 420 annotazioni umane reali; non avviare M8 |
+| 2026-12-19 | Verifica e push richiesto | 375 test offline passati, 7 deselezionati, 133,32 s; warning Starlette/httpx preesistente. Browser Edge su fixture per storico/correzione/ripresa; lettura live separata dei tre annotatori sulla coda reale | Riconciliate indipendentemente tutte le 8.000 risposte, evidenze, costi, pool e probabilità; originali umani e lavoro locale preservati. UI su localhost:8504, zero voti reali scritti dai controlli. Push dei soli file pertinenti come richiesto; SHA/esito al prossimo checkpoint | Nessuna etichetta umana inventata, nessun pull/merge, originali e risposte raw fuori da Git |

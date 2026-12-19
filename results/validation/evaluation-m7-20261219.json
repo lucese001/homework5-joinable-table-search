@@ -1,0 +1,148 @@
+{
+  "stage": "M7",
+  "status": "ready_for_human_annotation",
+  "created_at_utc": "2026-12-19T17:09:00.289711+00:00",
+  "queries": 20,
+  "pool_pairs": 8000,
+  "binary_predictions": 8000,
+  "new_terra_pairs": 6000,
+  "reused_terra_pairs": 2000,
+  "human_pairs_assigned": 420,
+  "human_labels_collected": 0,
+  "correction_reserve": 27,
+  "prior_human_acts": 53,
+  "maximum_human_acts": 500,
+  "assignment_counts": {
+    "Luca": 140,
+    "Forest": 140,
+    "Dragos": 140
+  },
+  "groups": {
+    "G1": {
+      "population": 357,
+      "sample": 117,
+      "rho": 0.3277310924369748
+    },
+    "G2": {
+      "population": 124,
+      "sample": 94,
+      "rho": 0.7580645161290323
+    },
+    "G3": {
+      "population": 2598,
+      "sample": 93,
+      "rho": 0.03579676674364896
+    },
+    "G4": {
+      "population": 4921,
+      "sample": 116,
+      "rho": 0.023572444625076204
+    }
+  },
+  "per_query_audit_counts": {
+    "T01": 19,
+    "T02": 19,
+    "T03": 17,
+    "T04": 17,
+    "T05": 19,
+    "T06": 24,
+    "T07": 29,
+    "T08": 24,
+    "T09": 20,
+    "T10": 20,
+    "T11": 18,
+    "T12": 21,
+    "T13": 21,
+    "T14": 22,
+    "T15": 19,
+    "T16": 22,
+    "T17": 23,
+    "T18": 22,
+    "T19": 26,
+    "T20": 18
+  },
+  "base_usd": {
+    "m6-terra-fourshot-20261219": "1.5289000",
+    "m6-extension-fifteen-terra-20261219": "4.5480680"
+  },
+  "tokens": {
+    "m6-terra-fourshot-20261219": {
+      "input": 2685665,
+      "cached": 0,
+      "output": 74427,
+      "reasoning": 5531
+    },
+    "m6-extension-fifteen-terra-20261219": {
+      "input": 7994051,
+      "cached": 0,
+      "output": 220417,
+      "reasoning": 14873
+    }
+  },
+  "total_base_usd_including_m5": "6.1849925",
+  "checks": {
+    "original_five_pools_and_rankings_preserved": true,
+    "all_raw_predictions_reconciled": true,
+    "evidence_hashes_verified": true,
+    "all_top30_in_pool": true,
+    "development_disjoint": true,
+    "srs_sample_reproduced": true,
+    "blind_queue_matches_manifest": true,
+    "original_fifty_human_votes_preserved": true
+  },
+  "pool_complete_sha256": "37156ac10d2dfcee0cc27a5a7cfa05d4ac922d7fb127fe9c8e3750efb97d6d5b",
+  "terra_complete_sha256": {
+    "m6-terra-fourshot-20261219": "a32d45476e6440c12ffa26e6c2b9a6fa5119dbce00052ea94419d897952ba063",
+    "m6-extension-fifteen-terra-20261219": "6656a064ca0b61748aa5e7e0342a6ea5935ec3934731e1b4862b5ebd407de3cf"
+  },
+  "audit_manifest_sha256": "b4259e26b44b4d4750c12bacf7e296f1f15da0e6e392ab8847a5adfd5e35d448",
+  "browser_fixture_checks": {
+    "status": "passed",
+    "browser": "Edge headless",
+    "fixture_only": true,
+    "real_votes_written": 0,
+    "checks": [
+      "previous_pair",
+      "change_vote",
+      "original_preserved",
+      "revision_append_only",
+      "table_in_history",
+      "resume_unjudged",
+      "browser_reload"
+    ],
+    "screenshots": [
+      "desktop.png",
+      "mobile.png"
+    ]
+  },
+  "offline_tests": {
+    "passed": 375,
+    "deselected": 7,
+    "seconds": 133.32
+  },
+  "limitations": [
+    "Human annotation is pending; M7 collection is not complete",
+    "Predictions are not human ground truth",
+    "Manual adaptive query extension; no corpus-wide inference"
+  ],
+  "code_commit_base": "4fea6a916a83b6850bd8a029d3dfaa42ef21d61e",
+  "implementation_sha256": {
+    "src/evaluation/audit.py": "379104707d366d943de4e156d787284e4db8183cbd1a60e8880bb27a71f99105",
+    "src/evaluation/human.py": "2462a8439793c337edb7e320c39db15e040a37c632fe0cd4e1c231234690dfaa",
+    "src/evaluation/build_pools.py": "58ef43a00ac6edf947b747a336cdce5d4033eeb9a6be1416f8f0f067f12f27b4",
+    "src/evaluation/annotation_run.py": "07ce293025276e0a898f9257e80f26840ffd5a4ddd044365c3080179606b280f",
+    "src/evaluation/annotation_transport.py": "8aefffce3ad153cd8c167dfc8da5e6dc4b3cc32e0e570a7921c2328942ff4590",
+    "demo/human_review.py": "d58d7cef1f8187b9654c9173eae6870504d4051ca2b80b0343850a095c7d2f1a",
+    "demo/human_assets/app.js": "ed869ee79b3f8bfe1ef2ee4fc8356d28e239bfc46e87438ab00f67856c2a79a6",
+    "demo/human_assets/index.html": "19545584ee7baeb81bc4d7ecc991f296636df1faaf8584df8a8b20aad6054d5e",
+    "config/evaluation_twenty.json": "cb3eeddc30537b5ec58d0431518a1d911f1582896a2071a8410242bde5233e85",
+    "analysis/TEST_QUERIES_20_20261219.csv": "7aed61f727a6fe7920967ec5a4edcc81f4689c2b125c3f181a1d82e5ae51ff22"
+  },
+  "live_ui_readonly_checks": {
+    "url": "http://127.0.0.1:8504",
+    "annotators_checked": 3,
+    "each_assigned": 140,
+    "real_votes_written": 0,
+    "history_controls_present": true
+  }
+}

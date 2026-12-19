@@ -210,6 +210,41 @@ def test_packing_preserves_ten_limit_and_short_context_bound():
     assert digest({"b":2,"a":1})[0] == digest({"a":1,"b":2})[0]
 
 
+def test_extension_sends_only_6000_new_pairs_and_rejects_changed_base(run_path, frozen_plan, tmp_path):
+    root = frozen_plan.parent
+    provider, _ = provider_for(run_path)
+    with provider:
+        assert advance(run_path,provider)["status"] == "complete"
+    generation = tmp_path/"twenty"
+    generation.mkdir()
+    old = root/"m4"
+    queries = pq.read_table(old/"queries.parquet").to_pylist()
+    pool = pq.read_table(old/"pool.parquet").to_pylist()
+    # Additional synthetic query identities share a small original-cell fixture.
+    for i in range(5,20):
+        queries.append({**queries[0],"query_id":f"T{i}"})
+        pool.extend({**r,"query_id":f"T{i}"} for r in pool[:400])
+    for name,rows in (("queries",queries),("pool",pool),("development",pq.read_table(old/"development.parquet").to_pylist())):
+        pq.write_table(pa.Table.from_pylist(rows),generation/(name+".parquet"))
+    write_new(generation/"complete.json", {"status":"complete","m4_complete":True,
+        "snapshot_sha256":load(old/"complete.json")["snapshot_sha256"],
+        "reused_base_complete_sha256":sha256_file(old/"complete.json"),
+        "artifacts":{p.name:{"sha256":sha256_file(p)} for p in generation.iterdir()}})
+    output = tmp_path/"extension"
+    report=prepare(root,generation,root/"m5",root/"queue.sqlite",output,base_run=run_path)
+    assert report["target_pairs"]==6000 and report["query_count"]==15
+    targets=load(output/"targets.json")
+    assert len(targets)==6000 and not {r["query_id"] for r in targets}&{f"T{i}" for i in range(5)}
+    provider,submitted=provider_for(output)
+    with provider:
+        result=advance(output,provider)
+        assert result["status"]=="complete" and result["judged_pairs"]==6000 and len(submitted)==1
+    with (run_path/"judgments_llm.parquet").open("ab") as stream:
+        stream.write(b"tamper")
+    with pytest.raises(ValueError,match="Base predictions"):
+        prepare(root,generation,root/"m5",root/"queue.sqlite",tmp_path/"bad-extension",base_run=run_path)
+
+
 def test_segmented_capacity_recovery_preserves_requests_and_semantic_attempts(run_path):
     folder = run_path / "transport"
     paid = []
