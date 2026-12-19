@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valutazione dei join</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body><header><h1>Valutazione dei join</h1><label>Annotatore <select id="annotator"><option value="">Scegli il tuo nome</option><option>Luca</option><option>Forest</option><option>Dragos</option></select></label><span id="progress"></span></header>
+<p class="rubric">Valuta se le chiavi permettono un join significativo, direttamente o con una conversione spiegabile. Considera significato, entità, granularità e valori. La sola affinità tematica o un valore in comune non bastano.</p>
+<p id="status" role="status">Scegli il tuo nome per iniziare o riprendere.</p><button id="retry" hidden>Ricarica la coppia</button>
+<main><aside><button id="yes" disabled>1 Join rilevante, anche con conversioni</button><button id="no" disabled>0 Join non rilevante</button><p>I voti sono salvati automaticamente e non modificabili.</p></aside><div id="pair" class="pair"></div></main>
+<dialog id="table"><h2 id="table-title"></h2><button id="close">Chiudi tabella</button><div id="table-page"></div><nav><button id="prev">Righe precedenti</button><button id="next">Righe successive</button><button id="left">Colonne precedenti</button><button id="right">Colonne successive</button></nav><p id="table-count"></p></dialog>
+<script src="/assets/app.js" defer></script></body></html>

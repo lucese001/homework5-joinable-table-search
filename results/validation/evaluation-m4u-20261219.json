@@ -1,0 +1,66 @@
+{
+  "stage": "M4u",
+  "status": "passed",
+  "created_at_utc": "2026-12-19T13:34:51.603692+00:00",
+  "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+  "m4_complete_sha256": "d262541cf495dc267fbffd962f97c36d07d9408039da47a302fac786afb58e65",
+  "code_sha256": {
+    "src/evaluation/human.py": "9b1bfb2f5d10a2ff4f3e76942ded9480d7c859b0d9eb8d7b6f5e94c43f8bb497",
+    "demo/human_review.py": "2a94b33d2b60f0aec1676dbd306a606ac1b597f56d71a1ee447b8683495eb878",
+    "demo/human_assets/index.html": "70449be1c927c096e3c85d36f6525d133acea8772fffd225b98bde4a41c879fe",
+    "demo/human_assets/app.js": "fdd3da5ae9cc8e4b1d05108d4367af5dda4154ad1363cabe046f89dc323fa827",
+    "demo/human_assets/style.css": "61fcfca8962006c94d9c14af40e72d21d4ba13ec9f4be3b022e751bfca02ade5",
+    "tests/test_human_review.py": "8d9bd3b9dc5b0049b7dfa887f3ac645ee8c4497deef00fd81bfa04da818db857",
+    "scripts/evaluation/smoke_human_ui.py": "274f99a8ed461f96e3d2aeeb131bbc32e9f1998605dc155fc52ea5a5975ee47f"
+  },
+  "initial_queue_sha256": "7965f4198abb2a85614e42235db1b4287fd8125020a25c6db09acf581e933024",
+  "development_tasks": 50,
+  "assignments": {
+    "Dragos": 16,
+    "Forest": 17,
+    "Luca": 17
+  },
+  "seed": 44,
+  "real_judgments_at_checkpoint": 0,
+  "database_integrity": "ok",
+  "checks": {
+    "all_50_assignments_match_frozen_development": true,
+    "development_test_pairs_disjoint": true,
+    "original_m4_artifacts_unchanged": 15,
+    "preexisting_local_files_unchanged": 5,
+    "modified_document_links_valid": true
+  },
+  "offline_tests": {
+    "passed": 353,
+    "deselected": 7,
+    "seconds": 122.55,
+    "warnings": 1,
+    "targeted_tests": 7,
+    "command": ".venv/Scripts/python.exe -m pytest -m \"not integration\" --tb=short -q"
+  },
+  "browser": {
+    "browser": "Edg/159.0.4402.55",
+    "status": "passed",
+    "isolated_queue": true,
+    "simulated_votes": 1,
+    "before": "0 / 17 completati",
+    "after": "1 / 17 completati",
+    "checks": [
+      "two_columns",
+      "highlighted_keys",
+      "internal_table",
+      "duplicate_click",
+      "persistent_resume",
+      "failed_load_blocks_votes",
+      "desktop_and_mobile_render"
+    ]
+  },
+  "service_url": "http://127.0.0.1:8504",
+  "limitations": [
+    "Local trusted annotator selection, no authentication",
+    "One shared queue on this computer",
+    "Full content hashes at preparation; immutable size/mtime checks during use",
+    "No real labels or label-quality assessment",
+    "Audit assignment and judge pilot remain later milestones"
+  ]
+}

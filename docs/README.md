@@ -12,7 +12,8 @@ al task. Lo [storico](archive/README.md) non è un prerequisito automatico.
 - M2a conclusa sul campione; M2b è un extra opzionale finale.
 - M3 conclusa: cinque query di test approvate, registro unico con ID e hash.
 - M4 conclusa: ranking congelati, 2.000 coppie test e 50 di sviluppo disgiunte.
-- Prossimo passo: M4u, UI per i giudizi umani, prima di M5.
+- M4u conclusa: UI locale cieca, coda delle 50 coppie di sviluppo e ripresa persistente.
+- Prossimo passo: etichettare le 50 coppie di sviluppo nella UI, poi M5.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
 ## Ambiente
@@ -137,7 +138,53 @@ I ranking e i pool di questa generazione precedono i giudizi; il pilot M5
 sceglie il giudice, senza cambiare retroattivamente i motori o i pool.
 
 
-## M4u–M11 · proseguire una milestone alla volta
+## M4u · giudizi umani di sviluppo
+
+Avviare la UI sulla coda già preparata, senza ricrearla:
+
+```powershell
+.\.venv\Scripts\python.exe -m demo.human_review --queue results/validation/local/evaluation/m4u-development-20261219.sqlite
+```
+
+Aprire <http://127.0.0.1:8504> e scegliere il proprio nome: Luca, Forest o
+Dragos. Le 50 coppie sono assegnate rispettivamente 17/17/16, con ordine
+casuale fissato prima dei giudizi. Usare **un'unica coda sul PC**, passando
+da un annotatore all'altro; le tre copie indipendenti non costituiscono una
+campagna condivisa. La scelta del nome identifica l'annotatore, senza login.
+
+Confrontare le chiavi evidenziate e il contesto; «Apri tabella» permette di
+scorrere tutte le righe e colonne originali, una tabella alla volta. I soli
+giudizi sono 1 rilevante (anche con conversioni) e 0 non rilevante. I voti
+sono immediatamente persistenti e non modificabili dalla UI; ricaricare o
+riavviare riprende dalla prima coppia ancora da valutare. Un errore blocca
+il voto e richiede di ricaricare la coppia. Non copiare né azzerare il database
+per ripetere giudizi: questi rientrano nel budget umano.
+
+La coda e i voti originali rimangono nel database SQLite locale ignorato da
+Git. Conservarlo anche dopo i 50 giudizi. Motori, ranking, strati, punteggi e
+voti altrui non sono esposti. Nessuna chiamata a modelli o Elasticsearch.
+Le 450 coppie di audit non sono ancora assegnate: M7 segue il freeze M5/M6.
+
+Solo per una **nuova** preparazione concordata, su un percorso che non esiste:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.human --generation results/validation/local/evaluation/m4-five-query-20261219-v2 --output results/validation/local/evaluation/m4u-nuova-coda.sqlite
+```
+
+Il comando verifica gli hash M4 e del corpus, la disgiunzione delle 50 coppie
+dai 2.000 test e il caricamento delle evidenze originali. Non sovrascrive code.
+All'avvio e durante l'uso la UI verifica dimensioni e timestamp dello snapshot
+attestato; se cambia, blocca il lavoro. Non modificare gli artefatti mentre
+si annota. [Report M4u](archive/EVALUATION_M4U_20261219.md).
+
+Prima di iniziare i giudizi, prova browser Windows/Edge su una copia temporanea isolata della coda
+(i voti simulati non entrano nella campagna; output nuovo):
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluation/smoke_human_ui.py --queue results/validation/local/evaluation/m4u-development-20261219.sqlite --output results/validation/local/evaluation/m4u-nuova-prova-browser
+```
+
+## M5–M11 · proseguire una milestone alla volta
 
 La roadmap stabilisce dipendenze, criteri di completamento e prossimo passo.
 EVALUATION_DESIGN governa query manuali, pool, pilot, audit e metriche. Per ora
