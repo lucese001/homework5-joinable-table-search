@@ -6,6 +6,9 @@ il [PRD](PRD.md) serve ai task sui requisiti del prodotto.
 Le regole di consultazione sono in `AGENTS.md`: leggere soltanto quanto serve
 al task. Lo [storico](archive/README.md) non è un prerequisito automatico.
 
+I [casi interessanti per demo e presentazione](DEMO_QUERIES.md) si consultano
+solo per registrarli, recuperarli o preparare questi materiali.
+
 ## Stato da cui ripartire
 
 - M1 conclusa: identità e integrità degli input e verifica separata dei quattro indici.
@@ -291,8 +294,12 @@ Una ripresa usa gli stessi Batch, mai un nuovo percorso:
 
 La coda M7 è già preparata sulle 8.000 predizioni binarie verificate. Campionamento SRS senza reinserimento nei quattro gruppi globali
 (top-10 uniti × voto Terra); i gruppi, le probabilità e i voti Terra restano
-fuori dall'interfaccia. Budget: 53 atti precedenti + 420 coppie + fino a 27
-correzioni = massimo 500. La riserva non genera nuove assegnazioni.
+fuori dall'interfaccia. La raccolta è stata azzerata su richiesta del gruppo:
+101 giudizi e 3 correzioni M7 sono nel solo backup storico locale. Si rifanno
+le stesse 420 coppie, con due voti indipendenti (joinabilità e rilevanza
+semantica). Ogni annotatore riparte da 0/140. Il nuovo massimo cumulativo è
+604 invii di coppia, includendo il consumo storico e 27 correzioni di riserva;
+il limite precedente di 500 è superato dalla ripetizione autorizzata.
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.evaluation.audit --generation results/validation/local/evaluation/m7-twenty-query-pools-20261219 --predictions results/validation/local/evaluation/m6-terra-fourshot-20261219 results/validation/local/evaluation/m6-extension-fifteen-terra-20261219 --output results/validation/local/evaluation/m7-audit-twenty-20261219
@@ -307,8 +314,10 @@ per riavviare usare soltanto la seconda. Non ripetere la preparazione: il databa
 assegnazioni, originali e revisioni. Aprire <http://127.0.0.1:8504>, scegliere
 Luca, Forest o Dragos. **Coppia precedente/successiva** permette di rivedere
 soltanto le proprie coppie già annotate; **Riprendi da valutare** torna alla
-prima non votata. La decisione corrente è visibile durante la revisione:
-selezionare l'altro voto registra una correzione senza cancellare l'originale.
+prima non votata. Selezionare un voto per la joinabilità e uno per la rilevanza
+semantica, poi **Salva entrambi i giudizi**. Le due decisioni sono visibili
+durante la revisione: modificarle e salvarle registra una correzione senza
+cancellare l'originale. I voti Terra restano nascosti; Luna non è ancora avviato.
 Non è possibile saltare avanti alle coppie non ancora valutate. Gli errori
 di caricamento bloccano anche la correzione. A riserva esaurita resta possibile
 consultare lo storico; le ulteriori modifiche vengono bloccate.
@@ -317,6 +326,14 @@ consultare lo storico; le ulteriori modifiche vengono bloccate.
 in corso fino alle **420 valutazioni umane reali** e al loro controllo finale.
 Coda, manifest dettagliati, risposte Terra e giudizi restano fuori da Git;
 si versionano codice, documentazione e attestazioni aggregate.
+
+Il riavvio è già stato eseguito: **non ripeterlo**. Il backup della precedente
+raccolta è `results/validation/local/evaluation/m7-audit-twenty-20261219/queue-before-dual-labels-20261219.sqlite`.
+Il comando dedicato è `python -m src.evaluation.restart_human --queue PATH --backup NUOVO_PATH`:
+richiede il server fermo, crea un backup SQLite verificato, conserva le
+assegnazioni e rifiuta il reset di una sessione già a due dimensioni.
+Le note in DEMO_QUERIES riportano i voti della sessione storica scartata,
+non etichette della nuova raccolta.
 
 ## M7–M11 · proseguire una milestone alla volta
 

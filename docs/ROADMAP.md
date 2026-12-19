@@ -7,6 +7,15 @@ Le cifre di pianificazione non sono risultati sperimentali. Configurazione appro
 
 ## Stato e regole di avanzamento
 
+**M7 riavviata su richiesta del gruppo:** stessa coda di 420 assegnazioni,
+zero voti attivi iniziali; due etichette indipendenti per coppia (joinabilità
+e rilevanza semantica). I precedenti 101 voti M7 e 3 revisioni sono archiviati
+localmente ed esclusi dal riferimento corrente. Terra e pilot M5 conservati;
+Luna tematico ancora da eseguire. Il riavvio sostituisce il vecchio limite
+di 500 con un massimo cumulativo di 604 invii di coppia, inclusi storico,
+nuova raccolta e 27 correzioni. Dettagli nel disegno, sezione 6.
+Evidenze del riavvio e delle verifiche: [attestazione](../results/validation/evaluation-m7-human-restart-20261219.json).
+
 Branch di setup: `setup/roadmap-valutazione`. Checkpoint M1b sul nuovo branch
 `analisi-dataset`, creato da `80dad56`. Setup e checkpoint M1/M2a eseguiti senza
 pull o merge. Il 19 dicembre il gruppo ha autorizzato l'integrazione con `main`
@@ -47,7 +56,7 @@ con quella storica senza dichiarare il cambio di metodo.
 | M5 | Pilot Terra e congelamento, dopo M4 e M4u | Confronto iniziale 0/10, poi quattro esempi 2+/2− richiesti dal gruppo sulle stesse 40 coppie; spesa totale ≤2 USD incluse ripetizioni; proiezione su 2.000 coppie; configurazione finale congelata | [Report M5](archive/EVALUATION_M5_20261219.md): 36/40 accordi con quattro esempi, costo pilot cumulativo 0,1080245 USD, freeze a 4 | completato |
 | M6 | Campagna iniziale: ranking e annotazioni di test, dopo M5 | 5 pool ×400 =2.000 coppie; predizioni binarie complete al 100%; duplicati =0; ranking immutati; originali conservati | [Report M6](archive/EVALUATION_M6_20261219.md), [attestazione](../results/validation/evaluation-m6-20261219.json); 982 positivi/1.018 negativi automatici, 1,5289 USD, 368 test offline | completato |
 | M3–M6 estensione | Aggiungere le 15 query approvate conservando la baseline | 20 pool da 400, 6.000 nuove predizioni, riuso esatto delle 2.000 precedenti; zero duplicati/irrisolti | [Report](archive/EVALUATION_M7_20261219.md): 24 job Batch, costo aggiuntivo 4,548068 USD, 375 test offline | completato |
-| M7 | Audit umano cieco sulle 20 query, dopo Terra completo | 4 gruppi esaustivi/disgiunti; ogni gruppo non vuoto campionato o censito; quote congelate prima dei giudizi; 420 coppie, 140 a testa, 27 correzioni di riserva; massimo 500 atti inclusi i 53 precedenti; originali e revisioni append-only | [Report M7](archive/EVALUATION_M7_20261219.md), [attestazione](../results/validation/evaluation-m7-20261219.json): 8.000 predizioni verificate, 420 assegnazioni caricate; UI locale con storico; raccolta umana ancora 0/420 alla preparazione | in corso |
+| M7 | Audit umano cieco sulle 20 query, dopo Terra completo | 4 gruppi esaustivi/disgiunti; quote e assegnazioni conservate; 420 coppie, 140 a testa, ciascuna con joinabilità e rilevanza semantica; 27 correzioni di riserva; massimo cumulativo 604 invii dopo il riavvio richiesto; originali e revisioni append-only | [Preparazione originale](../results/validation/evaluation-m7-20261219.json); sessione a due dimensioni riavviata da zero, precedente raccolta archiviata; Terra invariato e Luna ancora da avviare | in corso |
 | M8 | Stime e verifica matematica | Censimento coincide con vero valore; casi zero/tutti successi; limiti pesati verificati per enumerazione sintetica; al massimo 4 IC di base; 3 motori ×4 metriche a k=5,10 | Test statistici e `metrics.json`, stime raw e IC simultanei | da fare |
 | M9 | Report della campagna, dopo M8 | Confronti appaiati, pooled recall dichiarata; risultati per categorie descrittivi; selezione manuale e unica query di misura numerica dichiarate come limiti; costi/deficit/IC ampi riportati | Report con manifest e limiti | da fare |
 | M9a | Ablation contesto, dopo valutazione principale | 20 query approvate prima dei rispettivi giudizi, almeno 10 risultati per i due motori di base; ranking nel medesimo pool da 400; titolo/descrizione esclusi solo dal ramo testuale; embedding e giudizi riusati | Metriche appaiate e IC con audit originale | da fare |
@@ -272,12 +281,15 @@ insufficienti non diventano 0.
 UI locale prima del pilot umano: scelta Luca, Forest o Dragos; due colonne
 affiancate e chiavi evidenziate; apertura interna di una tabella alla volta
 in sola lettura; due voti a sinistra **1 Join rilevante, anche con conversioni**
-e **0 Join non rilevante**. Nessun Rimanda, voto altrui o segnale LLM. Un errore
+e **0 Join non rilevante**. Nella sessione M7 corrente si aggiungono due pulsanti
+0/1 per campi diversi o simili/correlati e un salvataggio esplicito di entrambi
+i voti. Nessun Rimanda, voto altrui o segnale LLM. Un errore
 di caricamento blocca il voto. Salvataggio persistente atomico, ripresa e
 protezione dai doppi invii. Audit: 420 coppie, 140 a testa, assegnate casualmente;
 27 atti di riserva per le revisioni richieste nella UI, con originali conservati
-e storico append-only. Totale massimo 500 atti, inclusi 10+40 di sviluppo
-e le tre rettifiche autorizzate. Output Terra senza spiegazioni del join,
+e storico append-only. Il limite storico di 500 è sostituito dopo il riavvio
+da 604 invii cumulativi: 53 di sviluppo, 104 M7 scartati, 420 nuove coppie
+con due etichette e 27 correzioni. Output Terra senza spiegazioni del join,
 come richiesto dal gruppo prima dell'invio M5.
 
 Ablation finale B: confrontare ramo testuale completo (header, label, tipo,
@@ -349,3 +361,4 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-19 | Checkpoint Git M6 | Commit `4fea6a9`, push verificato su `origin/analisi-dataset`; originali delle 2.000 predizioni e freeze M5 invariati | Base della successiva estensione autorizzata a venti query | Nessun pull o merge |
 | 2026-12-19 | Estensione M3–M6 conclusa e coda M7 caricata | [Registro venti query](../analysis/TEST_QUERIES_20_20261219.csv), [report](archive/EVALUATION_M7_20261219.md), [attestazione](../results/validation/evaluation-m7-20261219.json) | 8.000 coppie, riuso esatto di 2.000; Terra sulle 6.000 nuove con 24 job e 600 richieste, zero retry/irrisolti; 4,548068 USD aggiuntivi, 6,1849925 USD cumulativi con M5. Audit nei quattro gruppi: 117/94/93/116, 140 coppie per Luca/Forest/Dragos; 27 correzioni di riserva, massimo 500 atti | Preparazione conclusa, M7 resta in corso fino alle 420 annotazioni umane reali; non avviare M8 |
 | 2026-12-19 | Verifica e push richiesto | 375 test offline passati, 7 deselezionati, 133,32 s; warning Starlette/httpx preesistente. Browser Edge su fixture per storico/correzione/ripresa; lettura live separata dei tre annotatori sulla coda reale | Riconciliate indipendentemente tutte le 8.000 risposte, evidenze, costi, pool e probabilità; originali umani e lavoro locale preservati. UI su localhost:8504, zero voti reali scritti dai controlli. Push dei soli file pertinenti come richiesto; SHA/esito al prossimo checkpoint | Nessuna etichetta umana inventata, nessun pull/merge, originali e risposte raw fuori da Git |
+| 2026-12-19 | Riavvio M7 a due dimensioni richiesto dal gruppo | [Attestazione](../results/validation/evaluation-m7-human-restart-20261219.json): 101 giudizi e 3 revisioni esclusi dalla raccolta attiva, backup SQLite verificato; stesse 420 assegnazioni e probabilità, inizialmente 0/140 per annotatore. UI con quattro pulsanti e salvataggio atomico di joinabilità e rilevanza semantica, storico e revisioni per entrambe | 13 test mirati; 376 offline passati, 7 deselezionati, 156,71 s, warning Starlette preesistente. Browser Edge su fixture: selezione obbligatoria di entrambi i voti, salvataggio, precedente, correzione solo semantica, originale e ripresa. Quattro hash sorgente Terra e manifest audit invariati, nessun voto reale scritto dai controlli. Vecchio budget 500 sostituito dal riavvio con 604 invii cumulativi | M7 in corso, Luna non avviato; nessun pull/merge. Commit e push esplicitamente richiesti per questo task; SHA/esito al checkpoint successivo |

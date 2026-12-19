@@ -75,9 +75,12 @@ class Queue:
                 (annotator,)).fetchone()
             return dict(row) if row else None, {"done": done, "total": total}
 
-    def save(self, annotator, task_id, label, evidence_sha256):
+    def save(self, annotator, task_id, label, evidence_sha256, semantic_label=None):
         if type(label) is not int or label not in (0, 1) or annotator not in ANNOTATORS:
             raise ValueError("Voto o annotatore non valido")
+        dual = self.metadata().get("dual_labels", False)
+        if dual and (type(semantic_label) is not int or semantic_label not in (0, 1)):
+            raise ValueError("Valutare anche la rilevanza semantica")
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             task = db.execute("SELECT * FROM tasks WHERE task_id=? AND annotator=?", (task_id, annotator)).fetchone()
@@ -85,15 +88,20 @@ class Queue:
                 raise Conflict("Coppia non assegnata")
             old = db.execute("SELECT * FROM judgments WHERE task_id=?", (task_id,)).fetchone()
             if old:
-                if old["label"] != label or old["evidence_sha256"] != evidence_sha256:
+                if (old["label"] != label or old["evidence_sha256"] != evidence_sha256
+                        or dual and old["semantic_label"] != semantic_label):
                     raise Conflict("Giudizio già salvato: non è modificabile")
                 return  # Idempotent retry, including after process restart.
             first = db.execute("""SELECT t.task_id FROM tasks t LEFT JOIN judgments j USING(task_id)
                 WHERE t.annotator=? AND j.task_id IS NULL ORDER BY ordinal LIMIT 1""", (annotator,)).fetchone()
             if first[0] != task_id:
                 raise Conflict("La coppia corrente è cambiata")
-            db.execute("INSERT INTO judgments VALUES(?,?,?,?,?)", (task_id, annotator, label,
-                datetime.now(timezone.utc).isoformat(), evidence_sha256))
+            fields = "task_id,annotator,label,saved_at_utc,evidence_sha256"
+            values = (task_id, annotator, label, datetime.now(timezone.utc).isoformat(), evidence_sha256)
+            if dual:
+                fields += ",semantic_label"
+                values += (semantic_label,)
+            db.execute(f"INSERT INTO judgments({fields}) VALUES({','.join('?' for _ in values)})", values)
 
     def historical(self, annotator, task_id=None, direction=None):
         if annotator not in ANNOTATORS or not self.metadata().get("allow_revisions"):
@@ -115,43 +123,55 @@ class Queue:
             if not 0 <= index < len(allowed):
                 raise Conflict("Fine della cronologia")
             row = dict(allowed[index])
-            revision = db.execute("SELECT id,label FROM revisions WHERE task_id=? ORDER BY id DESC LIMIT 1",
+            revision = db.execute("SELECT * FROM revisions WHERE task_id=? ORDER BY id DESC LIMIT 1",
                                   (row["task_id"],)).fetchone()
             navigation = {"previous": index > 0, "next": index + 1 < len(allowed),
                 "label": revision["label"] if revision else row["label"],
                 "revision": revision["id"] if revision else 0}
+            if self.metadata().get("dual_labels"):
+                original = db.execute("SELECT semantic_label FROM judgments WHERE task_id=?", (row["task_id"],)).fetchone()
+                navigation["dual_labels"] = True
+                navigation["semantic_label"] = revision["semantic_label"] if revision else original[0] if original else None
             return row, progress, navigation
 
-    def revise(self, annotator, task_id, label, receipt, revision, event_id):
+    def revise(self, annotator, task_id, label, receipt, revision, event_id, semantic_label=None):
         if type(label) is not int or label not in (0,1) or type(revision) is not int or not isinstance(event_id,str) or not 1 <= len(event_id) <= 100:
             raise ValueError("Correzione non valida")
         meta = self.metadata()
+        dual = meta.get("dual_labels", False)
+        if dual and (type(semantic_label) is not int or semantic_label not in (0, 1)):
+            raise ValueError("Valutare anche la rilevanza semantica")
         if not meta.get("allow_revisions"):
             raise Conflict("Correzioni non abilitate")
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             old_event = db.execute("SELECT * FROM revisions WHERE event_id=?",(event_id,)).fetchone()
             if old_event:
-                if (old_event["task_id"],old_event["annotator"],old_event["label"],old_event["evidence_sha256"],old_event["expected_revision"]) != (task_id,annotator,label,receipt,revision):
+                if ((old_event["task_id"],old_event["annotator"],old_event["label"],old_event["evidence_sha256"],old_event["expected_revision"]) != (task_id,annotator,label,receipt,revision)
+                        or dual and old_event["semantic_label"] != semantic_label):
                     raise Conflict("Identificativo correzione già utilizzato")
                 return
-            original = db.execute("SELECT j.label FROM judgments j JOIN tasks t USING(task_id) WHERE j.task_id=? AND t.annotator=?",
+            original = db.execute("SELECT j.* FROM judgments j JOIN tasks t USING(task_id) WHERE j.task_id=? AND t.annotator=?",
                                   (task_id,annotator)).fetchone()
             if original is None:
                 raise Conflict("Voto originale assente o coppia non assegnata")
-            latest = db.execute("SELECT id,label FROM revisions WHERE task_id=? ORDER BY id DESC LIMIT 1",(task_id,)).fetchone()
+            latest = db.execute("SELECT * FROM revisions WHERE task_id=? ORDER BY id DESC LIMIT 1",(task_id,)).fetchone()
             if (latest["id"] if latest else 0) != revision:
                 raise Conflict("Il voto è cambiato: ricaricare la coppia")
             previous = latest["label"] if latest else original["label"]
-            if previous == label:
+            if previous == label and (not dual or (latest or original)["semantic_label"] == semantic_label):
                 return
             # Reserve every still-unjudged assignment before consuming correction acts.
             tasks = db.execute("SELECT count(*) FROM tasks").fetchone()[0]
             corrections = db.execute("SELECT count(*) FROM revisions").fetchone()[0]
             if meta["prior_human_acts"] + tasks + corrections + 1 > meta["total_human_budget"]:
                 raise Conflict("Riserva per correzioni esaurita; voto originale conservato")
-            db.execute("INSERT INTO revisions(task_id,annotator,previous_label,label,saved_at_utc,evidence_sha256,expected_revision,event_id) VALUES(?,?,?,?,?,?,?,?)",
-                       (task_id,annotator,previous,label,datetime.now(timezone.utc).isoformat(),receipt,revision,event_id))
+            fields = "task_id,annotator,previous_label,label,saved_at_utc,evidence_sha256,expected_revision,event_id"
+            values = (task_id,annotator,previous,label,datetime.now(timezone.utc).isoformat(),receipt,revision,event_id)
+            if dual:
+                fields += ",semantic_label"
+                values += (semantic_label,)
+            db.execute(f"INSERT INTO revisions({fields}) VALUES({','.join('?' for _ in values)})", values)
 
 
 def prepare(root, generation, output):
@@ -275,24 +295,24 @@ class Review:
             candidate = evidence(self.store,task["candidate_id"])
             self.check()
             import hashlib
-            receipt = hashlib.sha256(json.dumps([source,candidate],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            receipt = hashlib.sha256(json.dumps([source,candidate,self.meta.get("human_session")],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
             self.receipts[(annotator,task["task_id"])] = receipt
             return {"progress": progress, "navigation": navigation, "pair": {
                 "task_id": task["task_id"], "receipt": receipt, "source": source, "candidate": candidate}}
 
-    def revise(self, annotator, task_id, label, receipt, revision, event_id):
+    def revise(self, annotator, task_id, label, receipt, revision, event_id, semantic_label=None):
         with self.lock:
             self.check()
             if self.receipts.get((annotator,task_id)) != receipt:
                 raise Conflict("Caricare entrambe le colonne prima di correggere")
-            self.queue.revise(annotator,task_id,label,receipt,revision,event_id)
+            self.queue.revise(annotator,task_id,label,receipt,revision,event_id,semantic_label)
 
-    def save(self, annotator, task_id, label, receipt):
+    def save(self, annotator, task_id, label, receipt, semantic_label=None):
         with self.lock:
             self.check()
             if self.receipts.get((annotator, task_id)) != receipt:
                 raise Conflict("Caricare entrambe le colonne prima di votare")
-            self.queue.save(annotator, task_id, label, receipt)
+            self.queue.save(annotator, task_id, label, receipt, semantic_label)
 
     def table(self, annotator, task_id, side, offset, start):
         with self.lock:

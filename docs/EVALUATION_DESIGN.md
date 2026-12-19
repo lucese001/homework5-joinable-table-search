@@ -217,6 +217,45 @@ locale ignorato, mai in log, manifest o commit.
 
 ## 6. Audit umano: quattro strati globali
 
+### Sessione corrente: riavvio a due dimensioni autorizzato il 19 dicembre
+
+Il gruppo ha scartato tutti i voti della raccolta M7 precedente e richiesto
+di rifarla sulle stesse 420 coppie, con le stesse assegnazioni e probabilità.
+La sessione attiva riparte da zero: 101 giudizi e 3 revisioni sono esclusi
+dall'analisi corrente e conservati soltanto nel backup locale
+`queue-before-dual-labels-20261219.sqlite`. I giudizi storici di sviluppo,
+il freeze M5 e tutte le 8.000 predizioni Terra restano originali storici.
+
+Per ogni coppia si registrano **due etichette binarie indipendenti**:
+`label` per la joinabilità secondo la rubrica esistente e `semantic_label`
+per una relazione tematica concreta e utile tra le colonne nel contesto
+delle tabelle. La seconda può essere 1 anche senza join o valori comuni;
+stessa lingua, parole comuni o un dominio troppo generico non bastano.
+I quattro pulsanti selezionano i due voti; **Salva entrambi i giudizi**
+li registra atomicamente. Nessun avanzamento con un solo voto. Storico,
+correzioni append-only e controllo di concorrenza si applicano a entrambi.
+`final_judgments` espone le due etichette correnti senza sovrascrivere gli
+originali. Una correzione cambia una o entrambe nella stessa transazione.
+
+Il vecchio tetto cumulativo di 500 atti è superato dalla richiesta di
+rifare la raccolta: 53 atti storici di sviluppo + 104 atti M7 scartati +
+420 nuove coppie + 27 correzioni di riserva = **604 invii di coppia**.
+Ogni invio corrente contiene due etichette; non va presentato come 500
+singoli giudizi binari. I consumi precedenti non vengono azzerati dalla
+cancellazione della raccolta attiva. Le quote restano 117/94/93/116,
+140 coppie per annotatore. M7 richiede 420 coppie con entrambi i voti.
+
+La futura etichetta tematica di Luna resta separata dalle predizioni Terra;
+non è ancora calcolata né visibile agli annotatori. Le stime principali di
+joinabilità continuano a usare `label`; `semantic_label` non può sostituirla
+nelle analisi o essere confrontata come se avesse la stessa rubrica.
+
+### Campionamento congelato e protocollo precedente
+
+Le quote e i gruppi qui sotto restano invariati. I riferimenti ai due soli
+pulsanti e al budget di 500 descrivono la sessione precedente e sono
+sostituiti dalle regole correnti sopra riportate.
+
 Dopo aver congelato pool, ranking e predizioni binarie, costruire un unico frame delle coppie di test, aggregando le venti query. Sia A(q) l'unione dei top-10 dei tre motori, **non** l'intero H0 (che contiene i top-30). I quattro strati di audit sono:
 
 | Gruppo | Appartenenza | Predizione Terra | Quota umana iniziale |

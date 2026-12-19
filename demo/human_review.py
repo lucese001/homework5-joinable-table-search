@@ -35,9 +35,9 @@ def create_app(review):
                 body = await request.json()
                 if request.url.path == "/api/revise":
                     await run_in_threadpool(review.revise, body["annotator"], body["task_id"], body["label"], body["receipt"],
-                        body["revision"], body["event_id"])
+                        body["revision"], body["event_id"], body.get("semantic_label"))
                 else:
-                    await run_in_threadpool(review.save, body["annotator"], body["task_id"], body["label"], body["receipt"])
+                    await run_in_threadpool(review.save, body["annotator"], body["task_id"], body["label"], body["receipt"], body.get("semantic_label"))
                 result = {"saved": True}
             elif request.url.path == "/api/next":
                 result = await run_in_threadpool(review.next, request.query_params["annotator"])

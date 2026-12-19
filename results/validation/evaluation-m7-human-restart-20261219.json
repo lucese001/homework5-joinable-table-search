@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19",
+  "status": "ready_for_dual_human_annotation",
+  "milestone_complete": false,
+  "human_labels": ["joinability", "semantic_relevance"],
+  "assignments_preserved": 420,
+  "assignments_per_annotator": 140,
+  "initial_active_judgments": 0,
+  "initial_active_revisions": 0,
+  "archived_judgments": 101,
+  "archived_revisions": 3,
+  "backup_sha256": "dd8952f6dfbfa2684c2027ba610d104a56896a168757fdb2652df03f3c5f2335",
+  "audit_manifest_sha256": "b4259e26b44b4d4750c12bacf7e296f1f15da0e6e392ab8847a5adfd5e35d448",
+  "terra_prediction_source_files_verified_unchanged": 4,
+  "terra_predictions_preserved": 8000,
+  "luna_semantic_evaluation_started": false,
+  "budget": {
+    "unit": "pair_submission_with_two_labels_in_current_session",
+    "historical_development_acts": 53,
+    "discarded_audit_acts": 104,
+    "new_pairs": 420,
+    "correction_reserve": 27,
+    "cumulative_submission_limit": 604,
+    "superseded_limit": 500
+  },
+  "checks": {
+    "targeted_tests_passed": 13,
+    "offline_tests_passed": 376,
+    "offline_tests_deselected": 7,
+    "offline_seconds": 156.71,
+    "browser": "Edge headless on isolated synthetic queue",
+    "browser_verified": ["two_labels_required", "atomic_save", "back_navigation", "semantic_only_correction", "original_preserved", "resume_clears_selections"],
+    "production_read_only_checks": "Three annotators at initial 0/140; assignment manifest and all four Terra source hashes unchanged",
+    "real_human_votes_written_by_checks": 0
+  }
+}
