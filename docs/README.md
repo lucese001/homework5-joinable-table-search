@@ -13,7 +13,9 @@ al task. Lo [storico](archive/README.md) non è un prerequisito automatico.
 - M3 conclusa: cinque query di test approvate, registro unico con ID e hash.
 - M4 conclusa: ranking congelati, 2.000 coppie test e 50 di sviluppo disgiunte.
 - M4u conclusa: UI locale cieca, coda delle 50 coppie di sviluppo e ripresa persistente.
-- Prossimo passo: etichettare le 50 coppie di sviluppo nella UI, poi M5.
+- Le 50 coppie sono annotate; tre rettifiche autorizzate conservano gli originali.
+- M5 conclusa: Terra Batch low, quattro esempi (2+/2−) scelti dal gruppo e configurazione congelata.
+- Prossimo passo: M6 sulle 2.000 coppie di test, senza nuove query o rigenerazioni.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
 ## Ambiente
@@ -163,7 +165,8 @@ per ripetere giudizi: questi rientrano nel budget umano.
 La coda e i voti originali rimangono nel database SQLite locale ignorato da
 Git. Conservarlo anche dopo i 50 giudizi. Motori, ranking, strati, punteggi e
 voti altrui non sono esposti. Nessuna chiamata a modelli o Elasticsearch.
-Le 450 coppie di audit non sono ancora assegnate: M7 segue il freeze M5/M6.
+Le coppie di audit non sono ancora assegnate: M7 segue il freeze M5/M6.
+Con tre rettifiche autorizzate, il budget residuo è 447 coppie, 149 a testa.
 
 Solo per una **nuova** preparazione concordata, su un percorso che non esiste:
 
@@ -184,7 +187,52 @@ Prima di iniziare i giudizi, prova browser Windows/Edge su una copia temporanea 
 .\.venv\Scripts\python.exe scripts/evaluation/smoke_human_ui.py --queue results/validation/local/evaluation/m4u-development-20261219.sqlite --output results/validation/local/evaluation/m4u-nuova-prova-browser
 ```
 
-## M5–M11 · proseguire una milestone alla volta
+## M5 · pilot del giudice
+
+Generazione locale: `results/validation/local/evaluation/m5-terra-20261219`.
+Braccio aggiuntivo richiesto dal gruppo, con due esempi positivi e due negativi:
+`results/validation/local/evaluation/m5-terra-20261219-fourshot`. Le 40 coppie
+restano le stesse; i sei esempi esclusi rimangono riservati. Riprendere il nuovo
+Batch con lo stesso comando seguente, usando il percorso con suffisso `-fourshot`.
+Il [prompt esatto](../prompts/evaluation/judge_it_v1.txt) non richiede spiegazioni.
+I [dieci esempi originali e i quattro scelti](../config/evaluation_pilot.json) hanno etichette
+ed evidenze originali conservate soltanto nel pacchetto locale; gli altri 40
+casi sono uguali per i due bracci. Le tre correzioni 1→0 sono nella tabella
+append-only `amendments`; `judgments` conserva i 50 voti originali e la vista
+`effective_judgments` espone quelli rettificati. Backup locale prima delle correzioni.
+
+Per riprendere **lo stesso** Batch e raccoglierne l'esito, senza duplicare invii:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.judge_batches --run results/validation/local/evaluation/m5-terra-20261219
+```
+
+Il comando conserva ID remoti, richieste e risposte raw, controlla hash e budget
+e fa al massimo un retry dei casi irrisolti. Se un invio è incerto lo riconcilia
+tramite i metadati remoti; non ne crea automaticamente un altro. Il pilot usa
+Batch Responses, Terra low, nessuno strumento esterno e nessun giudizio di test.
+Non rigenerare un pacchetto per riprendere un invio già esistente.
+
+I risultati sono in `pilot-report.json`: 35/40 accordi con le etichette umane
+per entrambi i bracci, stessi cinque disaccordi, zero irrisolti. Tariffazione
+base calcolata dall'usage: 0,0196765 USD senza esempi e 0,0548715 USD con dieci;
+totale iniziale 0,074548 USD. Il successivo braccio con quattro esempi ottiene
+36/40 accordi, zero irrisolti, e costa 0,0334765 USD: **pilot cumulativo
+0,1080245 USD**. Sono costi da token, non una fattura; riserva aggiuntiva
+del 10% nel controllo del budget. La richiesta del gruppo di usare quattro
+esempi è registrata nel freeze:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.judge_freeze --run results/validation/local/evaluation/m5-terra-20261219-fourshot --arm 4 --authority "scelta esplicita del gruppo"
+```
+
+Il freeze è già stato eseguito: non ripeterlo o sovrascrivere `frozen.json`.
+La configurazione registra `final_fewshot_count=4` e `fourshot_pairs` come lista
+definitiva. Non avvia M6. Proiezione lineare sui 2.000 test: 1,673825 USD;
+inclusi tutti i pilot già eseguiti: 1,7818495 USD (circa 1,97 USD con margine
+del 10% arrotondato per eccesso). [Report M5](archive/EVALUATION_M5_20261219.md).
+
+## M6–M11 · proseguire una milestone alla volta
 
 La roadmap stabilisce dipendenze, criteri di completamento e prossimo passo.
 EVALUATION_DESIGN governa query manuali, pool, pilot, audit e metriche. Per ora

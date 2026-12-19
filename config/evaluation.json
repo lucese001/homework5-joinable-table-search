@@ -22,17 +22,26 @@
     },
     "pilot": {
       "human_validation_pairs": 40,
-      "fewshot_positive": 5,
-      "fewshot_negative": 5,
+      "fewshot_positive": 2,
+      "fewshot_negative": 2,
       "arms": [
         0,
-        10
+        10,
+        4
       ],
       "shared_query_sources": true,
       "development_pairs_per_query": 10,
-      "development_disjoint_from_test": true
+      "development_disjoint_from_test": true,
+      "initial_comparison_arms": [
+        0,
+        10
+      ],
+      "reserved_original_examples": 10,
+      "unused_reserved_examples": 6
     },
-    "final_fewshot_count": null
+    "final_fewshot_count": 4,
+    "final_examples_config": "config/evaluation_pilot.json",
+    "final_examples_key": "fourshot_pairs"
   },
   "queries": {
     "selection": "manual",
@@ -119,23 +128,26 @@
       "Dragos"
     ],
     "total_budget": 500,
-    "audit_pairs": 450,
+    "audit_pairs": 447,
     "audit_initial_quotas": [
-      125,
+      124,
       100,
-      100,
-      125
+      99,
+      124
     ],
     "audit_loads": [
-      150,
-      150,
-      150
+      149,
+      149,
+      149
     ],
     "labels": [
       0,
       1
     ],
-    "host": "127.0.0.1"
+    "host": "127.0.0.1",
+    "development_pairs": 50,
+    "authorized_development_corrections": 3,
+    "development_acts_used": 53
   },
   "ablation": {
     "name": "text_table_context",

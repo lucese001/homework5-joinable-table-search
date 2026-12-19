@@ -38,9 +38,9 @@ con quella storica senza dichiarare il cambio di metodo.
 | M3 | Scelta manuale delle query e screening, dopo M1 | 5 test approvate; sviluppo sulle stesse sorgenti con coppie disgiunte; quote precedenti sostituite dalla scelta del gruppo; unione fonti ≥430 ID validi distinti per query; tutte le proposte/scarti tracciati | [Registro definitivo delle cinque query](../analysis/TEST_QUERIES_20261219.md); capienza e top-10 verificate | completato |
 | M4 | Allineare motori, costruire 5 pool test e sviluppo separato | 3 motori definiti; 2.000 coppie test + 50 sviluppo disgiunte; esclusione intera tabella sorgente; lessicale ordinato uguale a Brute Force sulle fixture; 400 coppie/query; H0∩H1 vuoto; top-500 e strati H1 disgiunti 75/20/5; tutti i top-30 disponibili in H0 | [Report M4](archive/EVALUATION_M4_20261219.md), [attestazione](../results/validation/evaluation-m4-20261219.json), 346 test offline | completato |
 | M4u | UI prima dei giudizi umani di pilot | App locale; Luca/Forest/Dragos; 2 colonne affiancate, tabelle apribili internamente, soli voti 0/1; salvataggio e ripresa verificati | [Report M4u](archive/EVALUATION_M4U_20261219.md), fixture e browser su copia isolata; coda 50 coppie, zero giudizi reali al checkpoint | completato |
-| M5 | Pilot Terra e congelamento, dopo M4 e M4u | 10 esempi (5+/5−) + 40 coppie disgiunte; confronto 0/10 few-shot; spesa totale ≤2 USD incluse ripetizioni; token/costo proiettati su 2.000 coppie; scelta finale del gruppo e configurazione congelata | Manifest, report pilot e stima di capienza | da fare |
+| M5 | Pilot Terra e congelamento, dopo M4 e M4u | Confronto iniziale 0/10, poi quattro esempi 2+/2− richiesti dal gruppo sulle stesse 40 coppie; spesa totale ≤2 USD incluse ripetizioni; proiezione su 2.000 coppie; configurazione finale congelata | [Report M5](archive/EVALUATION_M5_20261219.md): 36/40 accordi con quattro esempi, costo pilot cumulativo 0,1080245 USD, freeze a 4 | completato |
 | M6 | Ranking e annotazioni di test, dopo M5 | 5 pool ×400 =2.000 coppie; predizioni binarie complete al 100%; duplicati =0; ranking immutati; originali conservati | Runs, pool e giudizi LLM con checkpoint | da fare |
-| M7 | Audit umano cieco, dopo M6 | 4 gruppi esaustivi/disgiunti; ogni gruppo non vuoto campionato o censito; quote congelate prima dei giudizi; 450 coppie, 150 a testa; massimo 500 atti totali incluso sviluppo; nessuna seconda lettura automatica | Manifest audit, probabilità di inclusione, giudizi originali/finali | da fare |
+| M7 | Audit umano cieco, dopo M6 | 4 gruppi esaustivi/disgiunti; ogni gruppo non vuoto campionato o censito; quote congelate prima dei giudizi; 447 coppie, 149 a testa; massimo 500 atti totali inclusi sviluppo e 3 rettifiche; nessuna seconda lettura automatica | Manifest audit, probabilità di inclusione, giudizi originali/finali | da fare |
 | M8 | Stime e verifica matematica | Censimento coincide con vero valore; casi zero/tutti successi; limiti pesati verificati per enumerazione sintetica; al massimo 4 IC di base; 3 motori ×4 metriche a k=5,10 | Test statistici e `metrics.json`, stime raw e IC simultanei | da fare |
 | M9 | Report della campagna, dopo M8 | Confronti appaiati, pooled recall dichiarata; risultati per categorie descrittivi; assenza di query numeriche e selezione manuale dichiarate come limiti; costi/deficit/IC ampi riportati | Report con manifest e limiti | da fare |
 | M9a | Ablation contesto, dopo valutazione principale | 5 query approvate prima dei giudizi, almeno 10 risultati per i due motori di base; ranking nel medesimo pool da 400; titolo/descrizione esclusi solo dal ramo testuale; embedding e giudizi riusati | Metriche appaiate e IC con audit originale | da fare |
@@ -66,12 +66,12 @@ flowchart TD
     H0 --> H1[H1 fuori da H0: strati disgiunti, 75% motori, 20% ausiliarie, 5% residuo]
     H1 --> P[Pool comune di 400 coppie per query, top-10 tutti inclusi]
     P --> UI[UI locale Luca, Forest e Dragos, persistenza dei voti]
-    UI --> PIL[Pilot Terra: 0 contro 10 few-shot sulle stesse 40 coppie umane]
+    UI --> PIL[Pilot Terra: 0 e 10, poi 4 esempi sulle stesse 40 coppie umane]
     PIL --> COST[Token e costi entro 2 USD, proiezione su 2.000 coppie]
     COST --> F[Scelta del gruppo e freeze di metodo, query, pool, prompt e ablation]
     F --> L[Unico giudice Terra: predizioni binarie sulle 2.000 coppie test]
     L --> G[Quattro gruppi: top-10 sì o no, predizione 1 o 0]
-    G --> A[Audit cieco SRS senza reinserimento: 450 coppie, 150 a testa]
+    G --> A[Audit cieco SRS senza reinserimento: 447 coppie, 149 a testa dopo 3 rettifiche]
     A --> T[HT e correzione PPI per totali e somme pesate]
     T --> CI[Quattro IC ipergeometrici e Bonferroni: copertura simultanea almeno 95%]
     CI --> M[Precision, pooled Recall, F1 micro e NDCG macro a k 5 e 10]
@@ -199,8 +199,9 @@ Queste sono cinque scelte manuali, non un campione rappresentativo del corpus.
 
 Il pilot usa le stesse cinque sorgenti e 50 coppie disgiunte dai 2.000 test,
 come autorizzato dal gruppo: 10 per query dall'unione dei motori fuori dal pool.
-In M5 il gruppo sceglierà dieci esempi bilanciati 5+/5− fra i 50 casi di sviluppo;
-i quaranta rimanenti serviranno al confronto 0/10 few-shot. Questa scelta usa
+In M5 sono state usate le dieci coppie proposte al gruppo prima dell'avvio,
+bilanciate 5+/5− fra i 50 casi di sviluppo; i quaranta rimanenti sono serviti
+al confronto 0/10 few-shot. Questa scelta usa
 etichette di sviluppo: non dichiarare indipendenza fra query o test del giudice
 su nuove sorgenti. Se il bilanciamento non è possibile, fermarsi prima di nuove
 etichette/chiamate e concordare una variazione nel budget umano.
@@ -244,8 +245,10 @@ candidate, rubrica, titoli/header, statistiche e fino a 20 righe deterministiche
 con due colonne vicine alla chiave. JSONL fino a 10 candidate della stessa query
 per richiesta. Motori, rank, strati, punteggi e giudizi umani esclusi.
 
-Pilot: 5 esempi positivi +5 negativi; confronto 0 contro 10 few-shot sulle
-stesse 40 coppie umane disgiunte dagli esempi. Tetto **2 USD incluse ripetizioni**.
+Pilot iniziale: 5 esempi positivi +5 negativi; confronto 0 contro 10 few-shot.
+Il gruppo richiede poi quattro esempi (2+/2−), sottoinsieme dei dieci originali,
+sulle stesse 40 coppie umane disgiunte da tutti gli esempi. I sei esclusi restano
+riservati; esiti 0/10 riusati senza nuovi invii. Tetto cumulativo **2 USD incluse ripetizioni**.
 Registrare input/output/reasoning/cache, costi e proiezione su 2.000 coppie;
 il gruppo sceglie la configurazione finale prima del test. Tariffe Batch di
 riferimento del 18 dicembre: 0,50 USD/M input e 2,50 USD/M output per richieste
@@ -258,8 +261,10 @@ affiancate e chiavi evidenziate; apertura interna di una tabella alla volta
 in sola lettura; due voti a sinistra **1 Join rilevante, anche con conversioni**
 e **0 Join non rilevante**. Nessun Rimanda, voto altrui o segnale LLM. Un errore
 di caricamento blocca il voto. Salvataggio persistente atomico, ripresa e
-protezione dai doppi invii. Audit: 450 coppie, 150 a testa, assegnate casualmente
-e bilanciate fra gruppi; totale massimo 500 atti, inclusi 10+40 di sviluppo.
+protezione dai doppi invii. Audit: 447 coppie, 149 a testa, assegnate casualmente
+e bilanciate fra gruppi; totale massimo 500 atti, inclusi 10+40 di sviluppo
+e le tre rettifiche autorizzate. Output Terra senza spiegazioni del join,
+come richiesto dal gruppo prima dell'invio M5.
 
 Ablation finale B: confrontare ramo testuale completo (header, label, tipo,
 titolo, descrizione) con header/label/tipo. Mantenere query testuale, vettori,
@@ -320,3 +325,7 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-19 | Checkpoint Git M3/M4 | Commit `77e6f6e`, push verificato su `origin/analisi-dataset` | Base invariata di M4u; nessun pull o merge | Implementare soltanto M4u |
 | 2026-12-19 | M4u completata | [UI locale e guida](README.md#m4u--giudizi-umani-di-sviluppo), [report](archive/EVALUATION_M4U_20261219.md), [attestazione](../results/validation/evaluation-m4u-20261219.json); 50 coppie sviluppo assegnate Luca/Forest/Dragos 17/17/16 con seed 44 | Celle originali da Parquet, colonne affiancate e chiavi evidenziate, tabella interna paginata in sola lettura; voti 0/1 ciechi, salvataggio atomico e ripresa, invii simultanei/idempotenti e caricamenti falliti verificati. Coda reale con zero giudizi; nessuna assegnazione audit o chiamata a modelli | Il gruppo annota le 50 coppie di sviluppo, poi M5; fermarsi qui al riepilogo |
 | 2026-12-19 | Verifica M4u e checkpoint Git | 7 fixture/test mirati, browser Edge 159 su copia temporanea isolata e suite offline finale | 353 passati, 7 deselezionati, 122,55 s; warning Starlette/httpx preesistente. Doppio click, ripresa e blocco su errore provati nel browser; un voto simulato solo nella copia. Tutte le 50 assegnazioni riconciliate con M4, 15 artefatti M4 e 5 file locali originali invariati; integrità database e link verificati. Commit dei soli file pertinenti e push a milestone conclusa; SHA/esito al checkpoint successivo | M5 non avviata; conservare il database originale dei giudizi fuori da Git |
+| 2026-12-19 | Checkpoint Git M4u | Commit `1b6d6d2`, push verificato su `origin/analisi-dataset` | Base della raccolta dei 50 giudizi e di M5; nessun pull o merge | Avviare soltanto il pilot M5 richiesto |
+| 2026-12-19 | Rettifiche e pilot M5 iniziale | Tre correzioni 1→0 autorizzate dal gruppo, originali e backup preservati; riferimento effettivo 29+/21−. Prompt senza spiegazioni, 10 esempi 5+/5− e confronto sulle altre 40 coppie | Terra Batch low, 80 predizioni, 35/40 accordi per entrambi i bracci 0/10, stessi cinque disaccordi. Costo 0,074548 USD; nessun retry. Conteggio prudenziale 53 atti umani, audit residuo 447 (149 a testa) | Scelta finale sospesa su richiesta del gruppo per stimare i costi |
+| 2026-12-19 | M5 conclusa con quattro esempi richiesti | [Report](archive/EVALUATION_M5_20261219.md), [attestazione](../results/validation/evaluation-m5-20261219.json), [prompt](../prompts/evaluation/judge_it_v1.txt), selezione 2+/2− e freeze nella generazione locale `m5-terra-20261219-fourshot` | Un solo nuovo Batch, 40 predizioni aggiuntive, 36/40 accordi (TP20/TN16/FP0/FN4), zero irrisolti. Stesse 40 coppie, sei esempi esclusi riservati; esiti 0/10 riusati senza nuovi invii. Costo aggiuntivo 0,0334765 USD, pilot cumulativo 0,1080245 USD; proiezione test 1,673825 USD e totale con tutti i pilot 1,7818495 USD. Configurazione finale a quattro esempi registrata sulla richiesta del gruppo | Fermarsi a M5; M6 sulle 2.000 coppie resta il prossimo passo |
+| 2026-12-19 | Verifica M5 e checkpoint Git | 7 test mirati e suite offline finale: 360 passati, 7 deselezionati, 61,08 s; warning Starlette/httpx preesistente. Controllo separato di tutte le 120 predizioni e costi ricalcolati dall'usage raw | Due Batch Responses, 15 richieste, nessun retry; quattro esempi bilanciati, schema senza spiegazioni, riferimenti e hash del freeze verificati. Originali dei 50 voti, 15 artefatti M4 e 5 file locali preesistenti invariati. Confronto di sviluppo adattivo, nessuna prova di superiorità generale o correttezza perfetta dei giudizi umani. Commit e push solo ora a milestone conclusa; SHA/esito al checkpoint successivo | Nessuna chiamata M6 o audit M7; conservare evidenze e giudizi originali fuori da Git |

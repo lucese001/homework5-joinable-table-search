@@ -1,0 +1,41 @@
+{
+  "version": "column-judge-pilot-v1",
+  "prompt_file": "prompts/evaluation/judge_it_v1.txt",
+  "fewshot_pairs": [
+    ["T01", "mentor:5a70caeac868a712fd78817d:0"],
+    ["T01", "mentor:5a709ac7c868a712fd743d7a:1"],
+    ["T02", "mentor:5a70902bc868a712fd730b7e:1"],
+    ["T03", "mentor:5a70bf14c868a712fd7777cd:0"],
+    ["T02", "mentor:5a70bee0c868a712fd777347:1"],
+    ["T04", "mentor:5a70bf9bc868a712fd778297:2"],
+    ["T03", "mentor:5a70c830c868a712fd783b65:0"],
+    ["T05", "mentor:5a708c68c868a712fd72c2ff:0"],
+    ["T04", "mentor:5a709439c868a712fd7371c7:0"],
+    ["T05", "mentor:5a708d3bc868a712fd72d243:1"]
+  ],
+  "fourshot_pairs": [
+    ["T02", "mentor:5a70902bc868a712fd730b7e:1"],
+    ["T03", "mentor:5a70bf14c868a712fd7777cd:0"],
+    ["T04", "mentor:5a709439c868a712fd7371c7:0"],
+    ["T05", "mentor:5a708c68c868a712fd72c2ff:0"]
+  ],
+  "candidate_order_seed": 45,
+  "max_rows": 20,
+  "adjacent_columns": 2,
+  "max_cell_characters": 512,
+  "max_complete_distinct_values": 100,
+  "max_output_tokens": 4096,
+  "max_attempts": 2,
+  "pricing_verified_date": "2026-12-19",
+  "batch_input_usd_per_million": "0.50",
+  "batch_cached_input_usd_per_million": "0.025",
+  "batch_output_usd_per_million": "2.50",
+  "billing_reserve_multiplier": "1.10",
+  "budget_usd": "2.00",
+  "pricing_sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/guides/batch",
+    "https://developers.openai.com/api/docs/guides/structured-outputs"
+  ]
+}

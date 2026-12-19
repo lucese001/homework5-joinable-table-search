@@ -1,0 +1,100 @@
+{
+  "stage": "M5",
+  "status": "passed",
+  "created_at_utc": "2026-12-19T14:38:15.481382+00:00",
+  "selected_arm": 4,
+  "positive_examples": 2,
+  "negative_examples": 2,
+  "reserved_unused_original_examples": 6,
+  "model": "gpt-6.1-terra",
+  "reasoning": "low",
+  "transport": "batch",
+  "endpoint": "/v1/responses",
+  "join_explanations_requested": false,
+  "batches": 2,
+  "requests": 15,
+  "binary_predictions": 120,
+  "validation_pairs_per_arm": 40,
+  "retries": 0,
+  "arms": {
+    "0": {
+      "correct": 35,
+      "total": 40,
+      "TP": 19,
+      "TN": 16,
+      "FP": 0,
+      "FN": 5,
+      "unresolved": 0
+    },
+    "10": {
+      "correct": 35,
+      "total": 40,
+      "TP": 19,
+      "TN": 16,
+      "FP": 0,
+      "FN": 5,
+      "unresolved": 0
+    },
+    "4": {
+      "correct": 36,
+      "total": 40,
+      "TP": 20,
+      "TN": 16,
+      "FP": 0,
+      "FN": 4,
+      "unresolved": 0
+    }
+  },
+  "base_usd_by_arm": {
+    "0": "0.0196765",
+    "10": "0.0548715",
+    "4": "0.0334765"
+  },
+  "total_pilot_base_usd": "0.1080245",
+  "projected_2000_base_usd": "1.6738250",
+  "projected_total_including_all_pilots_usd": "1.7818495",
+  "human_original_labels": 50,
+  "authorized_corrections": 3,
+  "human_acts_used": 53,
+  "remaining_audit_budget": 447,
+  "manifest_sha256": {
+    "m5-terra-20261219": "5a1b243ddf0eea1216d9d1bff560a5a0f17e55f55f27d7052cb0dcbddea491ad",
+    "m5-terra-20261219-fourshot": "de1d8f85121247e36590761ad26fcb5fbc09889509881d841486355a4dadd856"
+  },
+  "report_sha256": {
+    "m5-terra-20261219": "f92b2d0caf23dea8c927cdb441196ea61da747dfe6493dd3b0fafcc1b5ecca03",
+    "m5-terra-20261219-fourshot": "8c6db6180c0bc910a8c537afbae75092ea0e0b30f797bc9294766cbb03c8253d"
+  },
+  "freeze_sha256": "01632680ee1a31a0f48898e93a6b7f4747eabc7c7c15cfce109c7d1c1ef9489c",
+  "code_and_config_sha256": {
+    "src/evaluation/amendments.py": "9183dde3fd3492a2beccb90cf69dcb9a820b00847f38459ae72cbf12f948050f",
+    "src/evaluation/judge_inputs.py": "08818d64b8624cfa3967e326df3c9b5cdbc1819df218673c9b3fe99dcd06643c",
+    "src/evaluation/pilot.py": "c12ac57a0ecf99a64ef845f0421ddaa634f6f6190d89417c7409fa1053fcaedc",
+    "src/evaluation/judge_batches.py": "64cce81f168a47a12250424bbe73433204cdb4702b1d56c615248041f4f427e8",
+    "src/evaluation/judge_freeze.py": "1d8a11a70d98bf4760aa3b5948b9768441f5716e5f085e64d8c88293515202e6",
+    "tests/test_judge_pilot.py": "fcd3dd2313431ab79c2986f5288cdb0356fd5b42b6438ceec1b80ab5ba2407af",
+    "config/evaluation.json": "019a83454f07dc1be02a1b28c1b2fad5d9238f2249d169c5b7e5050cbbd76768",
+    "config/evaluation_pilot.json": "f0ce6f4cf3bbe4e3c1181b25677db790069897561aaf45563ef9da549a655e2c",
+    "prompts/evaluation/judge_it_v1.txt": "75fcc3214496997598d3923d22b6d28f4f26d04a8cd51430dd5663d861e07a04"
+  },
+  "checks": {
+    "all_predictions_verified_independently": true,
+    "same_forty_validation_pairs": true,
+    "original_human_votes_preserved": true,
+    "original_m4_artifacts_unchanged": 15,
+    "preexisting_local_files_unchanged": 5
+  },
+  "offline_tests": {
+    "passed": 360,
+    "deselected": 7,
+    "seconds": 61.08,
+    "targeted_tests": 7,
+    "targeted_repeated_after_freeze_code_update": true
+  },
+  "limitations": [
+    "Adaptive extension after initial pilot; same five sources and same development pairs",
+    "Agreement with human reference is not independently verified accuracy",
+    "Linear full-run cost projection, not a guaranteed maximum",
+    "No M6 test judgments or M7 audit performed"
+  ]
+}

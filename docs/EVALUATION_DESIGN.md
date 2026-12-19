@@ -67,6 +67,18 @@ casi non permettono il bilanciamento richiesto, fermare M5 e concordare una
 variazione prima di nuove etichette o chiamate; non superare 500 atti umani.
 La scelta dei dieci usa le etichette di sviluppo e va dichiarata nel report.
 
+Su richiesta successiva del gruppo si aggiunge il braccio con **quattro esempi,
+due positivi e due negativi**, scelti fra quei dieci per ridurre i costi.
+Le 40 coppie di confronto restano identiche; i sei esempi esclusi rimangono
+riservati, senza riciclarli nella validazione. Non si raccolgono altri giudizi.
+La scelta del braccio aggiuntivo avviene dopo il primo pilot e va dichiarata
+come sviluppo adattivo, senza sostenere indipendenza del confronto.
+Il gruppo sceglie quattro esempi come configurazione finale: artisti e
+sostanze/CAS positivi; città/club e codici IOC/PCI Express negativi.
+Gli ID esatti sono in `config/evaluation_pilot.json`, chiave `fourshot_pairs`.
+Il freeze M5 conserva il prompt senza spiegazioni e il riferimento alla
+generazione a quattro esempi; non avvia automaticamente M6.
+
 La lista candidata iniziale è stata eliminata da analysis dopo la scelta del
 gruppo; registri originali e checkpoint sono conservati localmente per provenienza.
 
@@ -140,15 +152,29 @@ Scelta definitiva: **GPT-6.1 Terra, un solo giudice**. Non usare Gemini, Luna, s
 
 - 10 esempi umani di sviluppo, esattamente 5 positivi e 5 negativi; includere overlap accidentale, equivalenza senza overlap, codici con namespace diverso, granularità e affinità tematica senza join utile. Inserirli nel prompt, non addestrare pesi.
 - 40 altre coppie umane di validazione, disgiunte dai 10 esempi e dalle 2.000 coppie di test. Usare le stesse cinque sorgenti approvate, come concordato dal gruppo. Il pilot valuta la rubrica, il formato, gli errori (in particolare falsi negativi), costo effettivo e qualità dell'evidenza; non è una dimostrazione di superiorità del giudice.
-- Congelare prompt, esempi, versione del modello, evidenza, parametri e formato prima dell'audit di test. Se si modifica il prompt in base ai 40 esempi, dichiararli dati di sviluppo, non test indipendente del giudice. Non usare le 450 etichette di audit per tuning.
+- Congelare prompt, esempi, versione del modello, evidenza, parametri e formato prima dell'audit di test. Se si modifica il prompt in base ai 40 esempi, dichiararli dati di sviluppo, non test indipendente del giudice. Non usare le etichette di audit per tuning.
 
-Confrontare 0 contro 10 esempi sulle stesse 40 coppie umane, a evidenza/parametri invariati. Il gruppo sceglie la configurazione finale dopo errori e costi del pilot. I 40 casi rimangono sviluppo.
+Confronto iniziale 0 contro 10 esempi sulle stesse 40 coppie umane, a evidenza
+e parametri invariati. Il gruppo richiede poi il braccio con quattro esempi
+(2+/2−): si riusano esiti precedenti ed evidenze originali, pagando soltanto
+le nuove 40 predizioni. Il tetto di 2 USD è cumulativo, inclusi tutti i bracci
+e gli eventuali retry. I 40 casi rimangono sviluppo.
 
 ### Payload e pipeline
 
 Creare un archivio dedicato alle evidenze, separato da ranking e audit; esportare JSONL Batch con fino a 10 candidate della stessa query per richiesta, condividendo prompt e colonna sorgente. Mostrare intestazioni e valori originali, titolo/contesto, due colonne vicine alla chiave e fino a 20 righe campionate deterministicamente; preferire valori distinti completi per le colonne piccole e campionamento deterministico documentato per le grandi. Non usare solo descrizioni LLM dei profili semantici. Trattare testi delle celle come dati non attendibili, non istruzioni. Il giudice non vede motore, rank, strato, punteggi, giudizi umani. Randomizzare l'ordine delle candidate con seed registrato. Mostrare eventuale troncamento dell'evidenza.
 
-Output minimo: JSON con un elemento per candidata (`candidate_column_id`, `relevant`: 0 o 1, `reason`: breve se utile). Evidenze insufficienti o risposta invalida devono essere segnalate, ritentate secondo una regola fissa ed eventualmente risolte con evidenza più ricca. Non imputare automaticamente a 0 e non eliminare selettivamente coppie. Per l'inferenza definitiva occorre una predizione binaria per ciascuna coppia. Se non si riesce a completare il pool, dichiarare il problema e definire una procedura prima di procedere; non presentare una valutazione incompleta come censimento automatico.
+Output richiesto dal gruppo il 19 dicembre: JSON con un elemento per candidata,
+solo `candidate_column_id`, `status` e `relevant`; nessuna spiegazione o motivazione
+del join. Per `judged`, relevant è 0 o 1; per `insufficient_evidence`, è null.
+Evidenze insufficienti o risposte invalide non diventano 0: un solo retry,
+con evidenza più ricca e stesso prompt/braccio, poi arresto se restano irrisolte.
+Per il pilot M5 sono congelati massimo 20 righe, due colonne vicine, valori
+distinti completi fino a 100 (200 nel retry) e testo delle celle fino a 512
+caratteri (1.024 nel retry), con troncamenti dichiarati. Le righe sono distribuite
+uniformemente fra inizio e fine della tabella, senza usare giudizi per sceglierle.
+Per l'inferenza definitiva occorre una predizione binaria per ciascuna coppia;
+non presentare una valutazione incompleta come censimento automatico.
 
 ### Budget automatico
 
@@ -173,15 +199,26 @@ Dopo aver congelato pool, ranking e predizioni binarie, costruire un unico frame
 
 | Gruppo | Appartenenza | Predizione Terra | Quota umana iniziale |
 |---|---|---:|---:|
-| G1 | A(q), top-10 di almeno un motore | 1 | 125 |
+| G1 | A(q), top-10 di almeno un motore | 1 | 124 |
 | G2 | A(q), top-10 di almeno un motore | 0 | 100 |
-| G3 | C(q) fuori A(q) (include rank 11–30 e H1) | 1 | 100 |
-| G4 | C(q) fuori A(q) | 0 | 125 |
-| Totale | | | 450 |
+| G3 | C(q) fuori A(q) (include rank 11–30 e H1) | 1 | 99 |
+| G4 | C(q) fuori A(q) | 0 | 124 |
+| Totale | | | 447 |
 
-UI locale disponibile prima dei giudizi di pilot: selezione Luca/Forest/Dragos, due colonne affiancate evidenziate, apertura interna di una tabella alla volta in sola lettura; soli voti 1 Join rilevante (anche con conversioni) e 0 Join non rilevante. Nessun Rimanda, voto altrui o segnale LLM; errori di caricamento bloccano il voto. Salvataggio persistente atomico, ripresa e doppi invii controllati. Distribuire le 450 coppie di audit casualmente e in modo bilanciato fra gruppi: **150 a testa**.
+UI locale disponibile prima dei giudizi di pilot: selezione Luca/Forest/Dragos, due colonne affiancate evidenziate, apertura interna di una tabella alla volta in sola lettura; soli voti 1 Join rilevante (anche con conversioni) e 0 Join non rilevante. Nessun Rimanda, voto altrui o segnale LLM; errori di caricamento bloccano il voto. Salvataggio persistente atomico, ripresa e doppi invii controllati. Distribuire le 447 coppie di audit casualmente e in modo bilanciato fra gruppi: **149 a testa**.
 
-Budget umano massimo: **500 atti di giudizio**, 10 few-shot + 40 validazione/pilot + 450 audit. Se servono seconde letture/adjudication, conteggiarle nel limite e fissare la numerosità finale dell'audit prima di estrarre; non aggiungerle oltre il budget. Il modello matematico assume etichette umane finali corrette rispetto alla rubrica; non stima il bias umano. Annotatori ciechi a predizioni/rank/provenienza; stesso materiale originale e stessa rubrica. Nessuna scelta manuale dei casi di audit perché interessanti.
+Budget umano massimo: **500 atti di giudizio**. Il gruppo ha autorizzato tre
+rettifiche 1→0 per confusione fra tabella e colonna: originali conservati,
+correzioni append-only e riferimento effettivo 29 positivi/21 negativi.
+Contarle prudenzialmente come tre atti aggiuntivi: 10 few-shot + 40 pilot +
+3 rettifiche + **447 audit** = 500. Quote iniziali riscalate da 125/100/100/125
+con maggiori resti e spareggio G2 prima di G3; capienza e quote definitive
+restano da verificare in M7. Nessun'altra etichetta è modificata in base alle
+predizioni del modello. Se servono ulteriori seconde letture/adjudication,
+conteggiarle nel limite prima di estrarre l'audit. Il modello matematico assume
+etichette umane finali corrette rispetto alla rubrica; non stima il bias umano.
+Annotatori ciechi a predizioni/rank/provenienza; stesso materiale originale e
+stessa rubrica. Nessuna scelta manuale dei casi di audit perché interessanti.
 
 Le quote sono indicative. Se un gruppo contiene meno unità della quota, censirlo e redistribuire l'eccedenza fra gli altri gruppi secondo una regola fissata prima dei giudizi umani di test. Saltare solo gruppi vuoti. Garantire almeno una estrazione (preferibilmente molte di più) per gruppo non vuoto. Se l'allocazione cambia, registrare le quote effettive. Estrazione SRSWOR indipendente nei quattro gruppi globali con seed riproducibile, non campionamento separato per ciascuna query. Probabilità di inclusione umana ρ_i = m_g/M_g, dove M_g è il numero di coppie nel gruppo e m_g il campione umano effettivo. Non assumere omogeneità degli errori tra query, fonti o motori. Non sostituire i giudizi non auditati con una pseudo-etichetta corretta.
 
