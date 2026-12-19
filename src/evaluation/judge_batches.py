@@ -55,8 +55,8 @@ def usage_cost(usage, config):
         "reserved_billing_usd": cost * float(config["billing_reserve_multiplier"])}
 
 
-def collect(output, state, manifest):
-    predictions, usages, returned_models = {}, [], set()
+def collect(output, state, manifest, *, include_records=False):
+    predictions, usages, returned_models, records = {}, [], set(), {}
     for attempt in state["attempts"]:
         if not attempt.get("collected"):
             continue
@@ -96,13 +96,21 @@ def collect(output, state, manifest):
             except (ValueError, KeyError, TypeError):
                 continue  # Raw response preserved; never impute invalid output as 0.
             _, arm_text, qid = cid.split("-")
+            qid = manifest.get("request_queries", {}).get(cid, qid)
             arm = int(arm_text.removeprefix("shot"))
             for item in parsed:
                 if item["status"] == "judged":
-                    predictions[arm, qid, item["candidate_column_id"]] = item["relevant"]
-    return predictions, {"requests": usages, "base_usd": sum(u["base_usd"] for u in usages),
+                    key = arm, qid, item["candidate_column_id"]
+                    predictions[key] = item["relevant"]
+                    if include_records:
+                        records[key] = {"query_id": qid, "candidate_column_id": item["candidate_column_id"],
+                            "relevant": item["relevant"], "status": "judged", "model": result["model"],
+                            "attempt": attempt["number"], "custom_id": cid, "batch_id": attempt["batch_id"],
+                            "response_id": result.get("id"), "request_id": response.get("request_id")}
+    usage = {"requests": usages, "base_usd": sum(u["base_usd"] for u in usages),
         "billing_upper_estimate_usd": sum(u["reserved_billing_usd"] for u in usages),
         "returned_models": sorted(str(m) for m in returned_models)}
+    return (predictions, usage, records) if include_records else (predictions, usage)
 
 
 def next_requests(output, manifest, predictions, number):
@@ -112,6 +120,7 @@ def next_requests(output, manifest, predictions, number):
     chosen = []
     for row in rows:
         _, arm_text, qid = row["custom_id"].split("-")
+        qid = manifest.get("request_queries", {}).get(row["custom_id"], qid)
         arm = int(arm_text.removeprefix("shot"))
         payload = json.loads(row["body"]["input"][1]["content"])
         payload["candidates"] = [c for c in payload["candidates"] if (arm, qid, c["column_id"]) not in predictions]

@@ -15,7 +15,7 @@ al task. Lo [storico](archive/README.md) non è un prerequisito automatico.
 - M4u conclusa: UI locale cieca, coda delle 50 coppie di sviluppo e ripresa persistente.
 - Le 50 coppie sono annotate; tre rettifiche autorizzate conservano gli originali.
 - M5 conclusa: Terra Batch low, quattro esempi (2+/2−) scelti dal gruppo e configurazione congelata.
-- Prossimo passo: M6 sulle 2.000 coppie di test, senza nuove query o rigenerazioni.
+- M6 conclusa: 2.000/2.000 giudizi automatici; prossimo passo M7, audit umano.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
 ## Ambiente
@@ -232,7 +232,42 @@ definitiva. Non avvia M6. Proiezione lineare sui 2.000 test: 1,673825 USD;
 inclusi tutti i pilot già eseguiti: 1,7818495 USD (circa 1,97 USD con margine
 del 10% arrotondato per eccesso). [Report M5](archive/EVALUATION_M5_20261219.md).
 
-## M6–M11 · proseguire una milestone alla volta
+## M6 · giudizi sulle 2.000 coppie di test
+
+Generazione locale: `results/validation/local/evaluation/m6-terra-fourshot-20261219`.
+Conclusa: **2.000/2.000 coppie**, 982 positivi e 1.018 negativi automatici,
+zero duplicati e irrisolti. Costo Batch M6 **1,5289 USD**, cumulativo con M5
+**1,6369245 USD**. [Report M6](archive/EVALUATION_M6_20261219.md) e
+[attestazione](../results/validation/evaluation-m6-20261219.json).
+Il prompt, i quattro esempi e le impostazioni del giudice provengono dal freeze
+M5; le candidate sono esattamente i cinque pool M4 da 400. Evidenze originali
+lette da Parquet e conservate su disco in `evidence.sqlite`, separate da ranking
+e risultati. Nessun embedding, descrizione o indice rigenerato.
+
+Riprendere la stessa generazione e gli stessi Batch, senza duplicare invii:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.annotation_run advance --run results/validation/local/evaluation/m6-terra-fourshot-20261219 --segmented --wait
+```
+
+Il Batch unico è stato rifiutato per capacità della coda prima di elaborare
+richieste; il trasporto suddivide le stesse richieste in piccoli job, al massimo
+due contemporanei, dimezzando la dimensione dopo un rifiuto di capacità.
+Questi rifiuti con zero richieste elaborate restano registrati separatamente
+dai tentativi di giudizio. Ogni coppia ha al massimo un retry semantico, soltanto
+se mancante, invalida o insufficiente, con evidenze più ricche e stesso prompt.
+Non convertire casi irrisolti in negativi né creare una nuova generazione per
+riprendere questa. Un invio incerto viene riconciliato tramite ID/metadati remoti.
+Nella campagna conclusa un job bloccato è stato annullato conservando gli
+output parziali: ritentate soltanto dieci coppie mancanti e una insufficiente.
+
+Per la conclusione sono necessari `complete.json`, `judgments_llm.parquet` e
+`judgments_llm.jsonl`: esattamente 2.000 coppie uniche con voto 0/1 e provenienza
+di richiesta, risposta ed evidenze. `report.json` da solo può essere incompleto.
+Una nuova invocazione dopo il completamento verifica gli hash senza chiamare
+il modello. Conservare generazione e originali fuori da Git.
+
+## M7–M11 · proseguire una milestone alla volta
 
 La roadmap stabilisce dipendenze, criteri di completamento e prossimo passo.
 EVALUATION_DESIGN governa query manuali, pool, pilot, audit e metriche. Per ora

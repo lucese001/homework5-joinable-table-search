@@ -1,0 +1,82 @@
+{
+  "stage": "M6",
+  "status": "passed",
+  "created_at_utc": "2026-12-19T15:46:55.979971+00:00",
+  "pairs": 2000,
+  "binary_predictions": 2000,
+  "duplicate_pairs": 0,
+  "unresolved_pairs": 0,
+  "queries": {
+    "T01": {
+      "positive": 253,
+      "negative": 147
+    },
+    "T02": {
+      "positive": 289,
+      "negative": 111
+    },
+    "T03": {
+      "positive": 235,
+      "negative": 165
+    },
+    "T04": {
+      "positive": 140,
+      "negative": 260
+    },
+    "T05": {
+      "positive": 65,
+      "negative": 335
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "reasoning": "low",
+  "examples": {
+    "positive": 2,
+    "negative": 2
+  },
+  "join_explanations": false,
+  "transport": "batch_responses_segmented",
+  "processed_batches": 9,
+  "capacity_rejections_before_processing": 2,
+  "retry_batches": 1,
+  "requests_with_output": 201,
+  "tokens": {
+    "input": 2685665,
+    "cached": 0,
+    "output": 74427,
+    "reasoning": 5531
+  },
+  "base_usd": "1.5289000",
+  "total_base_usd_including_m5": "1.6369245",
+  "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+  "m5_freeze_sha256": "01632680ee1a31a0f48898e93a6b7f4747eabc7c7c15cfce109c7d1c1ef9489c",
+  "m6_manifest_sha256": "d4bbf1b1e7ab17c61fd1804a638805207a27cdda69df63fd2910a3a658366c2a",
+  "m6_complete_sha256": "a32d45476e6440c12ffa26e6c2b9a6fa5119dbce00052ea94419d897952ba063",
+  "judgments_sha256": "d428900e64d183a9d716fe6b3d53ac7141667f6ada4e9bd65e54d13723a0893f",
+  "code_sha256": {
+    "src/evaluation/annotation_run.py": "4cd7c63821a2ff1b6bbba3d3443d20a56673e86ae10c1958f339038b209cd428",
+    "src/evaluation/annotation_transport.py": "a4bfb6b18d185bfa4c1273bb3f8123ec0381f383509c9fb4083d7c3a0b14ac6b",
+    "src/evaluation/judge_batches.py": "eb0e2d5698f167fe26a0347f10857dfd97ebc08013f8da5cb80fcb18f74617ae",
+    "src/evaluation/judge_inputs.py": "08818d64b8624cfa3967e326df3c9b5cdbc1819df218673c9b3fe99dcd06643c",
+    "tests/test_annotation_run.py": "ef0a88ffa3209ee2505e1e7aa1f1de39b3f44495e3eb05d7d2a436d8ebe398d6"
+  },
+  "checks": {
+    "all_raw_predictions_reconciled": true,
+    "every_exported_evidence_hash_verified": true,
+    "frozen_m4_m5_sources_unchanged": true,
+    "development_disjoint": true,
+    "fifty_original_human_votes_match_backup": true,
+    "three_authorized_amendments_preserved": true,
+    "five_preexisting_local_files_unchanged": true
+  },
+  "offline_tests": {
+    "passed": 368,
+    "deselected": 7,
+    "seconds": 118.43,
+    "targeted_tests": 15
+  },
+  "limitations": [
+    "Automatic predictions; human audit M7 not performed",
+    "No retrieval efficacy estimates yet"
+  ]
+}
