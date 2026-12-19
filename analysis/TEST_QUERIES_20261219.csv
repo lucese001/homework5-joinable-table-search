@@ -1,0 +1,6 @@
+﻿query_id,column_id,table_id,title,header,focus,distinct_count,data_rows,lexical_total_complete,selection,values_sha256
+T01,mentor:5a708b2cc868a712fd72b2de:0,5a708b2cc868a712fd72b2de,UEFA Champions League - Player,Player,manual,11,11,191,manual_approved_20261219,e1d08b983f31d4054a44a125bc5d2e8bcff6ec1e2cdb0394da0ea973f1e6f339
+T02,mentor:5a70a8c7c868a712fd7593b0:0,5a70a8c7c868a712fd7593b0,Seven Ages of Rock - Artist,Artist,manual,65,179,4741,manual_approved_20261219,3af1bcd4827587b8cb82be82f4c0b72d57cbf1fc5ad5ec1df7963ae13c9a6ae1
+T03,mentor:5a70980bc868a712fd73f858:1,5a70980bc868a712fd73f858,Citta sede degli Europei U23 di atletica,City | City,lexical,4,4,471,manual_approved_20261219,2a8d43b061c6cdecaaef1c3dec7b27cce6b68d1c731f071db50a2dc7499aac77
+T04,mentor:5a70a2c4c868a712fd75082f:0,5a70a2c4c868a712fd75082f,Nomi di sostanze chimiche,Chemical name,semantic,34,34,26,manual_approved_20261219,a8ff1db556382eca4faa1b96d922d0bd2d297821e82b02bbbb242d3b28312aba
+T05,mentor:5a70ca36c868a712fd787141:1,5a70ca36c868a712fd787141,Codici IOC dei paesi degli ASEAN School Games,IOC-Code,semantic,10,10,184,manual_approved_20261219,483e1ad370dc5d91b2de8f92315d85d4f9ad3b42af9815edfae2300e0052e65a

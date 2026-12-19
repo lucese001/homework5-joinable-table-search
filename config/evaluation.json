@@ -1,5 +1,5 @@
 {
-  "version": "source-discovery-evaluation-v1",
+  "version": "source-discovery-evaluation-five-queries-v2",
   "generation": "mentor-full-02",
   "judge": {
     "model": "gpt-6.1-terra",
@@ -16,56 +16,148 @@
       "short_context_input_limit": 272000,
       "source": "https://developers.openai.com/api/docs/pricing"
     },
-    "evidence": {"max_rows": 20, "adjacent_columns": 2},
-    "pilot": {"human_validation_pairs": 40, "fewshot_positive": 5, "fewshot_negative": 5, "arms": [0, 10]},
+    "evidence": {
+      "max_rows": 20,
+      "adjacent_columns": 2
+    },
+    "pilot": {
+      "human_validation_pairs": 40,
+      "fewshot_positive": 5,
+      "fewshot_negative": 5,
+      "arms": [
+        0,
+        10
+      ],
+      "shared_query_sources": true,
+      "development_pairs_per_query": 10,
+      "development_disjoint_from_test": true
+    },
     "final_fewshot_count": null
   },
   "queries": {
     "selection": "manual",
-    "pilot_count": 6,
-    "test_count": 20,
-    "numeric_test_count": 2,
+    "pilot_count": 5,
+    "test_count": 5,
+    "numeric_test_count": 0,
     "lexical_hit_bands": [
-      {"min": 0, "max": 0, "count": 5},
-      {"min": 1, "max": 99, "count": 5},
-      {"min": 100, "max": 999, "count": 5},
-      {"min": 1000, "max": null, "count": 5}
+      {
+        "min": 0,
+        "max": 0,
+        "count": 0
+      },
+      {
+        "min": 1,
+        "max": 99,
+        "count": 1
+      },
+      {
+        "min": 100,
+        "max": 999,
+        "count": 3
+      },
+      {
+        "min": 1000,
+        "max": null,
+        "count": 1
+      }
     ],
-    "include_1_to_9_hits": true,
-    "cardinality_bands": [[1, 3], [4, 15], [16, 99], [100, null]]
+    "include_1_to_9_hits": false,
+    "cardinality_bands": [
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        15
+      ],
+      [
+        16,
+        99
+      ],
+      [
+        100,
+        null
+      ]
+    ],
+    "selection_file": "analysis/TEST_QUERIES_20261219.csv",
+    "pilot_sources": "same_five_queries_disjoint_pairs",
+    "test_pairs": 2000,
+    "development_pairs": 50,
+    "lexical_hit_bands_are": "observed_descriptors_not_quotas"
   },
   "pool": {
     "target": 400,
     "minimum_distinct_available": 430,
     "priority_depth": 30,
     "engine_depth": 500,
-    "expansion_weights": {"engines": 75, "auxiliary": 20, "residual": 5},
+    "expansion_weights": {
+      "engines": 75,
+      "auxiliary": 20,
+      "residual": 5
+    },
     "sampling_unit": "column",
     "strata": "disjoint_membership",
     "allocation": "equal_within_group_largest_remainders_capped",
     "redistribution": "within_group_then_weighted_between_groups",
     "seed": 42
   },
-  "metrics": {"k": [5, 10], "primary_k": 10, "missing_rank_relevance": 0, "target": "frozen_pool", "alpha": 0.05},
+  "metrics": {
+    "k": [
+      5,
+      10
+    ],
+    "primary_k": 10,
+    "missing_rank_relevance": 0,
+    "target": "frozen_pool",
+    "alpha": 0.05
+  },
   "human": {
-    "users": ["Luca", "Forest", "Dragos"],
+    "users": [
+      "Luca",
+      "Forest",
+      "Dragos"
+    ],
     "total_budget": 500,
     "audit_pairs": 450,
-    "audit_initial_quotas": [125, 100, 100, 125],
-    "audit_loads": [150, 150, 150],
-    "labels": [0, 1],
+    "audit_initial_quotas": [
+      125,
+      100,
+      100,
+      125
+    ],
+    "audit_loads": [
+      150,
+      150,
+      150
+    ],
+    "labels": [
+      0,
+      1
+    ],
     "host": "127.0.0.1"
   },
   "ablation": {
     "name": "text_table_context",
-    "query_selection": "manual_before_human_judgments",
-    "lexical_queries": 3,
-    "semantic_queries": 3,
+    "query_selection": "all_five_tests_approved_before_judgments",
+    "lexical_queries": null,
+    "semantic_queries": null,
     "minimum_lexical_and_semantic_results": 10,
     "candidate_frame": "original_pool",
-    "baseline_text_fields": ["header^3", "label^3", "type", "title", "description"],
-    "ablated_text_fields": ["header^3", "label^3", "type"],
+    "baseline_text_fields": [
+      "header^3",
+      "label^3",
+      "type",
+      "title",
+      "description"
+    ],
+    "ablated_text_fields": [
+      "header^3",
+      "label^3",
+      "type"
+    ],
     "rrf_constant": 60,
-    "reuse_embeddings_and_judgments": true
+    "reuse_embeddings_and_judgments": true,
+    "query_count": 5
   }
 }

@@ -1,0 +1,676 @@
+{
+  "stage": "M4",
+  "status": "complete",
+  "m4_complete": true,
+  "generation": "mentor-full-02",
+  "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+  "code_commit_base": "6a28bd8aee92126e9b65d00ba6c0e8469e5c39b6",
+  "code_sha256": {
+    "src/evaluation/build_pools.py": "9a6a7c30ba3f40eb6aadff37de547367cb912be10a1bf54c0f504406508fc675",
+    "src/evaluation/frames.py": "407c243b0d2d28365e90369cff7024657cb1e95eb59705370e0a5aa5b6d30b36",
+    "src/evaluation/pooling.py": "25b5d2705599ba65876d3946426ee44bb078e907b8bdf05a45214435843aff09",
+    "src/evaluation/candidate_counts.py": "d5ce6c3da37671f37125430bb6dc03e0245bd842e5cfe6defc2623618f9cca69",
+    "src/search/mergelist.py": "b99898cb1069c8d3d235a6bb9391993bd44d630717aae45a0374fed1874f1136",
+    "src/semantic/vector_index.py": "d7b42d693b6265da9e6ded4254e7eded077b9414f9ef238d150bfeb7207f6624"
+  },
+  "inputs": {
+    "data\\processed\\lexical\\mentor-full-02\\lookup.sqlite": "7171e4eb38347df07e77603ac39e0929c9c79508e1da5f12e1e374c3da82fe08",
+    "data\\processed\\lexical\\mentor-full-02\\columns.parquet": "a84ea2244c351f3a1e5f460c38a3b1b359aa6a6d89ed0f0dd1fa2bc58f27cd5b",
+    "data\\processed\\lexical\\mentor-full-02\\frequencies.parquet": "6287a2c57fa3f134f05a7ef614bf66211bed5975ea6d728d565e221a9c00ab53",
+    "data\\processed\\lexical\\mentor-full-02\\metadata-kg.sqlite": "cc37a59f0b8937776452cbe3bd6d8399108d6b0bf01987da07176dbb6d5e68c1",
+    "data\\processed\\clusters\\mentor-full-02\\full\\embedding-f8a037c53d548d9becbfeafd9e611297490580c4130c73e48358b17f1838624e.sqlite": "f8a037c53d548d9becbfeafd9e611297490580c4130c73e48358b17f1838624e",
+    "data\\processed\\clusters\\mentor-full-02\\full\\hierarchy-3c9f1b21a9f300c485b7e0d9040a1e6dc83b3d3b143855673809e4850c6fc988.sqlite": "3c9f1b21a9f300c485b7e0d9040a1e6dc83b3d3b143855673809e4850c6fc988",
+    "config\\evaluation.json": "bb507e56ace850db1a94e009d991c7d06847e554a02f82d3614aa8d729f4db66",
+    "analysis\\TEST_QUERIES_20261219.csv": "13b196ba0afaf37bdbe3d6e2882cae2ea4248ef78aa477a403fae83c5d468067",
+    "data\\processed\\lexical\\mentor-full-02\\manifest.json": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+    "data\\processed\\lexical\\mentor-full-02\\indexes.json": "6406cbdc23a4ac9b48af099ec1e1c232f61b8f114786a6f1b1024a650b3872f9",
+    "data\\processed\\semantic\\mentor-full-02\\embeddings.json": "4681b41ea0959d838b279c48a6bbdcdd2467a86ad0a5c490780d212c870a2a3d",
+    "data\\processed\\clusters\\mentor-full-02\\active.json": "4bddfe4913d9b33c82634b55cb65c75f0500bf02057153f906d27e35547c5d41"
+  },
+  "indexes": {
+    "exact": {
+      "index": "mentor-lexical-mentor-full-02-exact",
+      "uuid": "Q1T1erTiS0eyWtxJCApMnA",
+      "posting_probes": [
+        {
+          "value_excerpt": "! -attention-",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "! 0021 230",
+          "encoded_as_digest": false,
+          "df": 1
+        },
+        {
+          "value_excerpt": "\"(Sittin' On) The Dock of the Bay\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"7/11\"",
+          "encoded_as_digest": false,
+          "df": 10
+        },
+        {
+          "value_excerpt": "\"(Love Is Like A) Heat Wave\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "\"(Sweet Sweet Baby) Since You've Been Gone\"",
+          "encoded_as_digest": false,
+          "df": 100
+        },
+        {
+          "value_excerpt": "Turnout",
+          "encoded_as_digest": false,
+          "df": 341216
+        },
+        {
+          "value_excerpt": "Majority",
+          "encoded_as_digest": false,
+          "df": 233152
+        }
+      ],
+      "bulk_calls": 2356,
+      "retries": 0,
+      "documents": 2355380,
+      "store_bytes": 733715413,
+      "seconds": 433.67967599999974
+    },
+    "columns": {
+      "index": "mentor-semantic-0f3858c3b71e-columns",
+      "uuid": "yqggme6NRh6yequlJ3DTag"
+    }
+  },
+  "embedding_map": {
+    "generation": "mentor-full-02",
+    "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+    "view": "embedding",
+    "source_stamp": [
+      1028,
+      1797511874115305700
+    ],
+    "scope": "full",
+    "embeddings_sha256": "4681b41ea0959d838b279c48a6bbdcdd2467a86ad0a5c490780d212c870a2a3d",
+    "version": 1,
+    "build": "f8a037c53d548d9becbfeafd9e611297490580c4130c73e48358b17f1838624e"
+  },
+  "hierarchy": {
+    "version": 1,
+    "build": "3c9f1b21a9f300c485b7e0d9040a1e6dc83b3d3b143855673809e4850c6fc988",
+    "parent_build": "f8a037c53d548d9becbfeafd9e611297490580c4130c73e48358b17f1838624e",
+    "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+    "embeddings_sha256": "4681b41ea0959d838b279c48a6bbdcdd2467a86ad0a5c490780d212c870a2a3d"
+  },
+  "queries": [
+    {
+      "query_id": "T01",
+      "pool_count": 400,
+      "h0_count": 70,
+      "h1_count": 330,
+      "allocation": {
+        "initial": {
+          "engines": 248,
+          "auxiliary": 66,
+          "residual": 16
+        },
+        "final": {
+          "engines": 248,
+          "auxiliary": 66,
+          "residual": 16
+        },
+        "capacities": {
+          "engines": 836,
+          "auxiliary": 253729,
+          "residual": 2100742
+        },
+        "redistributed": false
+      },
+      "strata": {
+        "engine:1": {
+          "N_h": 145,
+          "n_h": 60,
+          "inclusion_probability": 0.41379310344827586
+        },
+        "engine:2": {
+          "N_h": 238,
+          "n_h": 59,
+          "inclusion_probability": 0.24789915966386555
+        },
+        "engine:3": {
+          "N_h": 8,
+          "n_h": 8,
+          "inclusion_probability": 1.0
+        },
+        "engine:4": {
+          "N_h": 227,
+          "n_h": 58,
+          "inclusion_probability": 0.2555066079295154
+        },
+        "engine:5": {
+          "N_h": 0,
+          "n_h": 0,
+          "inclusion_probability": null
+        },
+        "engine:6": {
+          "N_h": 213,
+          "n_h": 58,
+          "inclusion_probability": 0.27230046948356806
+        },
+        "engine:7": {
+          "N_h": 5,
+          "n_h": 5,
+          "inclusion_probability": 1.0
+        },
+        "aux:1": {
+          "N_h": 175605,
+          "n_h": 22,
+          "inclusion_probability": 0.0001252811708094872
+        },
+        "aux:2": {
+          "N_h": 68895,
+          "n_h": 22,
+          "inclusion_probability": 0.00031932651135786343
+        },
+        "aux:3": {
+          "N_h": 9229,
+          "n_h": 22,
+          "inclusion_probability": 0.0023837902264600714
+        },
+        "residual": {
+          "N_h": 2100742,
+          "n_h": 16,
+          "inclusion_probability": 7.616356506415352e-06
+        }
+      },
+      "eligible_population": 2355377,
+      "auxiliary_selection": {
+        "parent": "embedding-8524479fca9d1f49",
+        "child": "sub-8524479fca9d1f49",
+        "source": "child"
+      },
+      "lexical_total_complete": 191,
+      "engine_lengths": {
+        "lexical": 191,
+        "semantic": 500,
+        "hybrid": 500
+      },
+      "engine_union": 906,
+      "development_count": 10
+    },
+    {
+      "query_id": "T02",
+      "pool_count": 400,
+      "h0_count": 74,
+      "h1_count": 326,
+      "allocation": {
+        "initial": {
+          "engines": 245,
+          "auxiliary": 65,
+          "residual": 16
+        },
+        "final": {
+          "engines": 245,
+          "auxiliary": 65,
+          "residual": 16
+        },
+        "capacities": {
+          "engines": 1115,
+          "auxiliary": 62944,
+          "residual": 2291244
+        },
+        "redistributed": false
+      },
+      "strata": {
+        "engine:1": {
+          "N_h": 416,
+          "n_h": 49,
+          "inclusion_probability": 0.11778846153846154
+        },
+        "engine:2": {
+          "N_h": 231,
+          "n_h": 49,
+          "inclusion_probability": 0.21212121212121213
+        },
+        "engine:3": {
+          "N_h": 15,
+          "n_h": 15,
+          "inclusion_probability": 1.0
+        },
+        "engine:4": {
+          "N_h": 225,
+          "n_h": 49,
+          "inclusion_probability": 0.21777777777777776
+        },
+        "engine:5": {
+          "N_h": 6,
+          "n_h": 6,
+          "inclusion_probability": 1.0
+        },
+        "engine:6": {
+          "N_h": 193,
+          "n_h": 48,
+          "inclusion_probability": 0.24870466321243523
+        },
+        "engine:7": {
+          "N_h": 29,
+          "n_h": 29,
+          "inclusion_probability": 1.0
+        },
+        "aux:1": {
+          "N_h": 20343,
+          "n_h": 22,
+          "inclusion_probability": 0.0010814530796834291
+        },
+        "aux:2": {
+          "N_h": 27586,
+          "n_h": 22,
+          "inclusion_probability": 0.0007975059812948597
+        },
+        "aux:3": {
+          "N_h": 15015,
+          "n_h": 21,
+          "inclusion_probability": 0.0013986013986013986
+        },
+        "residual": {
+          "N_h": 2291244,
+          "n_h": 16,
+          "inclusion_probability": 6.983106120517937e-06
+        }
+      },
+      "eligible_population": 2355377,
+      "auxiliary_selection": {
+        "parent": "embedding-0af123facb84acbe",
+        "child": "sub-dd27e33d84b95959",
+        "source": "child"
+      },
+      "lexical_total_complete": 4741,
+      "engine_lengths": {
+        "lexical": 500,
+        "semantic": 500,
+        "hybrid": 500
+      },
+      "engine_union": 1189,
+      "development_count": 10
+    },
+    {
+      "query_id": "T03",
+      "pool_count": 400,
+      "h0_count": 75,
+      "h1_count": 325,
+      "allocation": {
+        "initial": {
+          "engines": 244,
+          "auxiliary": 65,
+          "residual": 16
+        },
+        "final": {
+          "engines": 244,
+          "auxiliary": 65,
+          "residual": 16
+        },
+        "capacities": {
+          "engines": 1129,
+          "auxiliary": 134512,
+          "residual": 2219659
+        },
+        "redistributed": false
+      },
+      "strata": {
+        "engine:1": {
+          "N_h": 430,
+          "n_h": 60,
+          "inclusion_probability": 0.13953488372093023
+        },
+        "engine:2": {
+          "N_h": 245,
+          "n_h": 60,
+          "inclusion_probability": 0.24489795918367346
+        },
+        "engine:3": {
+          "N_h": 1,
+          "n_h": 1,
+          "inclusion_probability": 1.0
+        },
+        "engine:4": {
+          "N_h": 232,
+          "n_h": 60,
+          "inclusion_probability": 0.25862068965517243
+        },
+        "engine:5": {
+          "N_h": 0,
+          "n_h": 0,
+          "inclusion_probability": null
+        },
+        "engine:6": {
+          "N_h": 216,
+          "n_h": 58,
+          "inclusion_probability": 0.26851851851851855
+        },
+        "engine:7": {
+          "N_h": 5,
+          "n_h": 5,
+          "inclusion_probability": 1.0
+        },
+        "aux:1": {
+          "N_h": 119817,
+          "n_h": 22,
+          "inclusion_probability": 0.00018361334368244907
+        },
+        "aux:2": {
+          "N_h": 7885,
+          "n_h": 22,
+          "inclusion_probability": 0.0027901077996195307
+        },
+        "aux:3": {
+          "N_h": 6810,
+          "n_h": 21,
+          "inclusion_probability": 0.0030837004405286344
+        },
+        "residual": {
+          "N_h": 2219659,
+          "n_h": 16,
+          "inclusion_probability": 7.208314430279606e-06
+        }
+      },
+      "eligible_population": 2355375,
+      "auxiliary_selection": {
+        "parent": "embedding-b39706a4555a240a",
+        "child": "sub-a381e049ac6d5704",
+        "source": "child"
+      },
+      "lexical_total_complete": 471,
+      "engine_lengths": {
+        "lexical": 471,
+        "semantic": 500,
+        "hybrid": 500
+      },
+      "engine_union": 1204,
+      "development_count": 10
+    },
+    {
+      "query_id": "T04",
+      "pool_count": 400,
+      "h0_count": 69,
+      "h1_count": 331,
+      "allocation": {
+        "initial": {
+          "engines": 248,
+          "auxiliary": 66,
+          "residual": 17
+        },
+        "final": {
+          "engines": 248,
+          "auxiliary": 66,
+          "residual": 17
+        },
+        "capacities": {
+          "engines": 685,
+          "auxiliary": 40822,
+          "residual": 2313801
+        },
+        "redistributed": false
+      },
+      "strata": {
+        "engine:1": {
+          "N_h": 0,
+          "n_h": 0,
+          "inclusion_probability": null
+        },
+        "engine:2": {
+          "N_h": 229,
+          "n_h": 83,
+          "inclusion_probability": 0.3624454148471616
+        },
+        "engine:3": {
+          "N_h": 0,
+          "n_h": 0,
+          "inclusion_probability": null
+        },
+        "engine:4": {
+          "N_h": 226,
+          "n_h": 83,
+          "inclusion_probability": 0.3672566371681416
+        },
+        "engine:5": {
+          "N_h": 0,
+          "n_h": 0,
+          "inclusion_probability": null
+        },
+        "engine:6": {
+          "N_h": 230,
+          "n_h": 82,
+          "inclusion_probability": 0.3565217391304348
+        },
+        "engine:7": {
+          "N_h": 0,
+          "n_h": 0,
+          "inclusion_probability": null
+        },
+        "aux:1": {
+          "N_h": 1804,
+          "n_h": 22,
+          "inclusion_probability": 0.012195121951219513
+        },
+        "aux:2": {
+          "N_h": 37921,
+          "n_h": 22,
+          "inclusion_probability": 0.0005801534769652699
+        },
+        "aux:3": {
+          "N_h": 1097,
+          "n_h": 22,
+          "inclusion_probability": 0.020054694621695533
+        },
+        "residual": {
+          "N_h": 2313801,
+          "n_h": 17,
+          "inclusion_probability": 7.347217846305711e-06
+        }
+      },
+      "eligible_population": 2355377,
+      "auxiliary_selection": {
+        "parent": "embedding-6aa6a73cc7f7979d",
+        "child": "sub-6aa6a73cc7f7979d",
+        "source": "child"
+      },
+      "lexical_total_complete": 26,
+      "engine_lengths": {
+        "lexical": 26,
+        "semantic": 500,
+        "hybrid": 500
+      },
+      "engine_union": 754,
+      "development_count": 10
+    },
+    {
+      "query_id": "T05",
+      "pool_count": 400,
+      "h0_count": 73,
+      "h1_count": 327,
+      "allocation": {
+        "initial": {
+          "engines": 245,
+          "auxiliary": 66,
+          "residual": 16
+        },
+        "final": {
+          "engines": 245,
+          "auxiliary": 66,
+          "residual": 16
+        },
+        "capacities": {
+          "engines": 848,
+          "auxiliary": 220861,
+          "residual": 2133595
+        },
+        "redistributed": false
+      },
+      "strata": {
+        "engine:1": {
+          "N_h": 154,
+          "n_h": 62,
+          "inclusion_probability": 0.4025974025974026
+        },
+        "engine:2": {
+          "N_h": 245,
+          "n_h": 61,
+          "inclusion_probability": 0.24897959183673468
+        },
+        "engine:3": {
+          "N_h": 0,
+          "n_h": 0,
+          "inclusion_probability": null
+        },
+        "engine:4": {
+          "N_h": 227,
+          "n_h": 61,
+          "inclusion_probability": 0.2687224669603524
+        },
+        "engine:5": {
+          "N_h": 0,
+          "n_h": 0,
+          "inclusion_probability": null
+        },
+        "engine:6": {
+          "N_h": 222,
+          "n_h": 61,
+          "inclusion_probability": 0.2747747747747748
+        },
+        "engine:7": {
+          "N_h": 0,
+          "n_h": 0,
+          "inclusion_probability": null
+        },
+        "aux:1": {
+          "N_h": 177370,
+          "n_h": 22,
+          "inclusion_probability": 0.00012403450414388002
+        },
+        "aux:2": {
+          "N_h": 42415,
+          "n_h": 22,
+          "inclusion_probability": 0.0005186844276788871
+        },
+        "aux:3": {
+          "N_h": 1076,
+          "n_h": 22,
+          "inclusion_probability": 0.020446096654275093
+        },
+        "residual": {
+          "N_h": 2133595,
+          "n_h": 16,
+          "inclusion_probability": 7.49908019094533e-06
+        }
+      },
+      "eligible_population": 2355377,
+      "auxiliary_selection": {
+        "parent": "embedding-24b76fb7b57914d6",
+        "child": "sub-24b76fb7b57914d6",
+        "source": "child"
+      },
+      "lexical_total_complete": 184,
+      "engine_lengths": {
+        "lexical": 184,
+        "semantic": 500,
+        "hybrid": 500
+      },
+      "engine_union": 921,
+      "development_count": 10
+    }
+  ],
+  "test_pairs": 2000,
+  "development_pairs": 50,
+  "runs": 6372,
+  "elapsed_seconds": 137.17874329999904,
+  "observed_rss_bytes": 210104320,
+  "system_peak_wset_bytes": 242962432,
+  "input_stamps_unchanged": true,
+  "artifact_directory": "results/validation/local/evaluation/m4-five-query-20261219-v2",
+  "complete_sha256": "d262541cf495dc267fbffd962f97c36d07d9408039da47a302fac786afb58e65",
+  "artifacts": {
+    "development.parquet": {
+      "sha256": "77a3184d61d977fb08e61c214d7b62fb521ca9df27c04081b563219c6df55538",
+      "bytes": 3368
+    },
+    "pool.parquet": {
+      "sha256": "f6992d447691f26ac4da1aa1581742e21807ea126866382bb978408bb1627f93",
+      "bytes": 40492
+    },
+    "provenance.json": {
+      "sha256": "92d5dc125a10fc75a19232eb53d35f201303bb83986aee387fb35694190939e3",
+      "bytes": 9756
+    },
+    "queries.parquet": {
+      "sha256": "b94391dac166c29e3b59e04ea59a505f3fa9afce9deba88e7baeb84b8a4e3c09",
+      "bytes": 5538
+    },
+    "runs.parquet": {
+      "sha256": "f64cd653d272732095aa618dc866ac633bf4bbfb20d8cd97b6737232e9c310de",
+      "bytes": 75836
+    },
+    "T01-manifest.json": {
+      "sha256": "1bfc719cf8a19cd00b34b1b22674ccf002d619ad07e0bb614c22c9ed2b4bfe07",
+      "bytes": 2037
+    },
+    "T01-rankings.json": {
+      "sha256": "083668d7e7e00d4fe3eb6f76c12af4f64335a60526feffc1421845ab21c6cc0d",
+      "bytes": 145425
+    },
+    "T02-manifest.json": {
+      "sha256": "b59c1f6d87fd31075e7d8651e3e76f5c7a1485ece1493a148aff74eb5cf74cf0",
+      "bytes": 2042
+    },
+    "T02-rankings.json": {
+      "sha256": "4026fe3c2fbf1681d749773aa518fa61c1768c659368be2427eb56bd67832127",
+      "bytes": 159076
+    },
+    "T03-manifest.json": {
+      "sha256": "2578cd5c610c6b791fa82d3473da43bfc22bf73f42a430e117c536ddf76a362a",
+      "bytes": 2039
+    },
+    "T03-rankings.json": {
+      "sha256": "7e77cc7f36c0925934d9a3eec816bd419b2220d1799dab10cfa07319adb42720",
+      "bytes": 157890
+    },
+    "T04-manifest.json": {
+      "sha256": "6fa808140942ff7fea45aa4e5d9de2f41f2c2816a67223e0e50f8e0ef28bb50d",
+      "bytes": 2011
+    },
+    "T04-rankings.json": {
+      "sha256": "1af456c32eb759a53171d2b9d01ed56ce88994056880f3d55eb9a9b2846df5a1",
+      "bytes": 138415
+    },
+    "T05-manifest.json": {
+      "sha256": "7251c7cec37c4948ed0b09d0ec14e18097bda1db68e6b06ab9f0bf79e078e1bd",
+      "bytes": 2035
+    },
+    "T05-rankings.json": {
+      "sha256": "5fc593187d8727586f915605d901f6caf4ab0b9813a2289491c50af1ff93791a",
+      "bytes": 145354
+    }
+  },
+  "checks": {
+    "artifacts_and_source_fingerprints": "passed",
+    "five_approved_queries": "passed",
+    "runs_eligible_and_unique": "passed",
+    "test_2000_development_50_disjoint": "passed",
+    "all_top30_preserved_h0_h1_disjoint": "passed",
+    "quota_counts_and_probabilities": "passed",
+    "source_exclusion_and_nonempty": "passed",
+    "all_2000_auxiliary_flags_independently_rechecked": "passed"
+  },
+  "offline_tests": {
+    "passed": 346,
+    "deselected": 7,
+    "seconds": 67.06
+  },
+  "limitations": [
+    "Five manually selected textual queries, not representative; no numeric case.",
+    "Same query sources for development and test; only pairs are disjoint.",
+    "No relevance labels or judge evaluation yet.",
+    "Approximate kNN and operational RRF windows; scores are not relevance labels."
+  ]
+}

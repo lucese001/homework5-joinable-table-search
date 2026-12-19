@@ -9,8 +9,10 @@ al task. Lo [storico](archive/README.md) non è un prerequisito automatico.
 ## Stato da cui ripartire
 
 - M1 conclusa: identità e integrità degli input e verifica separata dei quattro indici.
-- M2a conclusa sul campione; M2b preparata, bloccata dal preflight RAM (2,89 GiB disponibili, 10 richiesti).
-- M3 e milestone successive non ancora avviate; le query sono scelte manualmente dal gruppo.
+- M2a conclusa sul campione; M2b è un extra opzionale finale.
+- M3 conclusa: cinque query di test approvate, registro unico con ID e hash.
+- M4 conclusa: ranking congelati, 2.000 coppie test e 50 di sviluppo disgiunte.
+- Prossimo passo: M4u, UI per i giudizi umani, prima di M5.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
 ## Ambiente
@@ -62,6 +64,10 @@ come parte di un semplice controllo M1. I dettagli sono nello storico del
 
 ## M2 · studiare cluster e sottocluster
 
+Lo studio full è un extra opzionale finale e non blocca M3. La campagna usa
+mappe e KG esistenti, con versioni registrate prima dello screening e congelate
+con i pool. L'extra non modifica retroattivamente i risultati della campagna.
+
 Lo studio su campione riusa gli embedding e non attiva mappe:
 
 ```powershell
@@ -88,9 +94,50 @@ Un preflight bloccato non crea la generazione. Se il worker parte, richiedere
 sia `report.json` completo sia il checkpoint `*-monitor.json` con stato `passed`;
 `RUN_INVALID.json` segnala una generazione non valida. Nessuna mappa viene attivata.
 Il preflight del 19 dicembre è [conservato](../results/validation/evaluation-m2b-preflight-20261219.json):
-M2 resta aperta finché lo studio full non termina entro i vincoli.
+il blocco riguarda soltanto l'extra opzionale e non impedisce M3.
 
-## M3–M11 · proseguire una milestone alla volta
+## M3 · cinque query approvate
+
+Il gruppo ha approvato **cinque query di test**, elencate solo nel
+[registro definitivo](../analysis/TEST_QUERIES_20261219.md) e nel relativo CSV:
+Player di UEFA Champions League, Artist di Seven Ages of Rock, City degli
+Europei U23, Chemical name e IOC-Code degli ASEAN School Games.
+Le liste candidate superate sono state tolte da analysis; le evidenze originali
+restano nello storico locale ignorato da Git.
+
+La decisione sostituisce le precedenti quote di venti test e due numeriche:
+le fasce di hit restano descrittori osservati. La campagna non include query
+numeriche e non permette conclusioni su nuove query o sul corpus generale.
+Il gruppo ha scelto di usare le stesse cinque sorgenti per il pilot del giudice,
+con **50 coppie di sviluppo disgiunte dalle 2.000 coppie di test**.
+
+## M4 · ranking e pool riproducibili
+
+[Report M4](archive/EVALUATION_M4_20261219.md) e
+[attestazione](../results/validation/evaluation-m4-20261219.json). Generazione valida:
+`results/validation/local/evaluation/m4-five-query-20261219-v2`. I Parquet
+originali sono locali e non vengono sovrascritti.
+
+I tre motori condividono snapshot, colonne non vuote ed esclusione dell'intera
+tabella sorgente. Lessicale: posting complete, overlap/IDF/ID; semantico puro:
+kNN sui vettori esistenti; ibrido: RRF60 di testo e vettori. Profondità 500,
+num_candidates kNN 2.500, top-30 di ogni motore inclusi integralmente nel pool.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.build_pools --output results/validation/local/evaluation/m4-nuova-generazione
+```
+
+Il percorso deve essere nuovo. Il comando verifica gli input, riusa KG,
+cluster e sottocluster attivi, costruisce il residuo completo su disco e salva
+Parquet con schemi espliciti: queries, runs, pool e development. Produce 400
+coppie/query con H1 75/20/5, N_h/n_h e probabilità registrate; riserva inoltre
+10 coppie/query dai motori, esterne al pool di test, per lo sviluppo.
+Non rigenera descrizioni o embedding e non chiama modelli.
+I ranking e i pool di questa generazione precedono i giudizi; il pilot M5
+sceglie il giudice, senza cambiare retroattivamente i motori o i pool.
+
+
+## M4u–M11 · proseguire una milestone alla volta
 
 La roadmap stabilisce dipendenze, criteri di completamento e prossimo passo.
 EVALUATION_DESIGN governa query manuali, pool, pilot, audit e metriche. Per ora
@@ -108,5 +155,6 @@ locale ignorato, mai in Git o nei report.
 Preservare il lavoro locale. Verificare prima le fixture pertinenti, poi i dati
 previsti dal task; distinguere prove offline, live e giudizi umani. Aggiornare
 la roadmap con evidenze, limiti e prossimo passo nello stesso commit, includere
-solo i file pertinenti e pushare `analisi-dataset`. Pull, merge, rigenerazioni e
+solo i file pertinenti. Pushare `analisi-dataset` soltanto alla conclusione di
+una milestone, mai per preparazioni o sottotask. Pull, merge, rigenerazioni e
 attivazioni richiedono il perimetro concordato. Fermarsi al riepilogo dello step.
