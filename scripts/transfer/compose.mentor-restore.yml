@@ -1,0 +1,9 @@
+services:
+  elasticsearch:
+    environment:
+      path.repo: /mentor-snapshot
+    volumes:
+      - type: bind
+        source: ./data/processed/transfer/elasticsearch-snapshot
+        target: /mentor-snapshot
+        read_only: true

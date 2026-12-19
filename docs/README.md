@@ -146,6 +146,13 @@ sceglie il giudice, senza cambiare retroattivamente i motori o i pool.
 
 ## M4u · giudizi umani di sviluppo
 
+La ripetizione del pilot a due dimensioni è conclusa: 50/50 coppie
+(Luca 17, Forest 17, Dragos 16), con entrambi i voti registrati.
+Il task dedicato e l'avvio su porta 8505 sono stati ritirati su richiesta.
+Il database locale `pilot-dual-repeat-20261220/queue.sqlite` conserva i giudizi;
+i voti storici M5 restano separati. Per continuare l'audit usare il task
+**Mentor · Avvia valutazione umana M7**, su <http://127.0.0.1:8504>.
+
 Avviare la UI sulla coda già preparata, senza ricrearla:
 
 ```powershell
@@ -336,6 +343,15 @@ Le note in DEMO_QUERIES riportano i voti della sessione storica scartata,
 non etichette della nuova raccolta.
 
 ## M7–M11 · proseguire una milestone alla volta
+
+La [preparazione Luna per la rilevanza semantica](LUNA_SEMANTIC.md) mantiene
+separati pool originali, giudizi Terra, giudizi umani ed eventuali output Luna.
+Le richieste sono preparate offline; l'invio API è rinviato al prossimo prompt.
+Il comando di verifica non legge chiavi e non chiama servizi:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.semantic_prepare verify --run results/validation/local/evaluation/luna-semantic-twenty-20261219
+```
 
 La roadmap stabilisce dipendenze, criteri di completamento e prossimo passo.
 EVALUATION_DESIGN governa query manuali, pool, pilot, audit e metriche. Per ora

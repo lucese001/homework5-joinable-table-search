@@ -30,10 +30,11 @@ if ($listeners.Count) {
     }
 } else {
     $logRoot = Join-Path $taskRoot 'results/validation/local/evaluation'
+    $logPrefix = 'm7-server'
     $serverArguments = @('-X', 'utf8', '-m', 'demo.human_review', '--queue', $queueRelative, '--port', "$Port")
     Start-Process -FilePath $pythonPath -ArgumentList $serverArguments -WorkingDirectory $taskRoot `
-        -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logRoot 'm7-server.stdout.log') `
-        -RedirectStandardError (Join-Path $logRoot 'm7-server.stderr.log') | Out-Null
+        -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logRoot "$logPrefix.stdout.log") `
+        -RedirectStandardError (Join-Path $logRoot "$logPrefix.stderr.log") | Out-Null
 }
 
 $ready = $false
@@ -47,6 +48,6 @@ if (-not $ready) {
     throw 'Interfaccia non pronta. Controllare results/validation/local/evaluation/m7-server.stderr.log.'
 }
 
-Write-Host "Valutazione umana M7 pronta: $appUrl"
+Write-Host "Valutazione umana pronta: $appUrl"
 Write-Host 'La coda esistente e i voti salvati vengono conservati.'
 if ($OpenBrowser) { Start-Process $appUrl }

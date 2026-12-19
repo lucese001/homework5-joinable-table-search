@@ -3,15 +3,25 @@
 Aggiornata il 19 dicembre 2026. Sostituisce `01_protocollo_joinable_table_search_v2_1.md`.
 I contratti conservati e aggiornati sono in [EVALUATION_DESIGN.md](EVALUATION_DESIGN.md);
 formule e dimostrazioni nello [storico matematico](archive/02_allegato_matematico_v2_1.md), da consultare per i task pertinenti.
-Le cifre di pianificazione non sono risultati sperimentali. Configurazione approvata: [config/evaluation.json](../config/evaluation.json). Giudice unico **gpt-6.1-terra**, reasoning **low**. Si procede una milestone o parte alla volta, con riepilogo prima di proseguire.
+Le cifre di pianificazione non sono risultati sperimentali. Configurazione approvata: [config/evaluation.json](../config/evaluation.json). Giudice unico della joinabilità **gpt-6.1-terra**, reasoning **low**; l'estensione tematica Luna ha configurazione e artefatti separati. Si procede una milestone o parte alla volta, con riepilogo prima di proseguire.
 
 ## Stato e regole di avanzamento
+
+Aggiornamento locale del 20 dicembre: ripetizione del pilot a due dimensioni
+conclusa, 50/50 coppie (Luca 17, Forest 17, Dragos 16). Task dedicato e
+avvio pilot su porta 8505 ritirati su richiesta; database e voti conservati
+localmente. M7 resta disponibile su porta 8504: 140/420 coppie complete
+(Luca 140, Forest 0, Dragos 0). La nuova ripetizione aggiunge 50 invii
+al precedente massimo cumulativo di 604; non modifica la calibrazione M5.
 
 **M7 riavviata su richiesta del gruppo:** stessa coda di 420 assegnazioni,
 zero voti attivi iniziali; due etichette indipendenti per coppia (joinabilità
 e rilevanza semantica). I precedenti 101 voti M7 e 3 revisioni sono archiviati
 localmente ed esclusi dal riferimento corrente. Terra e pilot M5 conservati;
-Luna tematico ancora da eseguire. Il riavvio sostituisce il vecchio limite
+Luna tematico preparato offline, ancora da inviare: [pacchetto e verifiche](LUNA_SEMANTIC.md).
+Le [evidenze aggregate](../results/validation/evaluation-luna-semantic-preparation-20261219.json)
+attestano 8.000 coppie, quattro esempi e zero chiamate API.
+Il riavvio sostituisce il vecchio limite
 di 500 con un massimo cumulativo di 604 invii di coppia, inclusi storico,
 nuova raccolta e 27 correzioni. Dettagli nel disegno, sezione 6.
 Evidenze del riavvio e delle verifiche: [attestazione](../results/validation/evaluation-m7-human-restart-20261219.json).
@@ -362,3 +372,4 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-19 | Estensione M3–M6 conclusa e coda M7 caricata | [Registro venti query](../analysis/TEST_QUERIES_20_20261219.csv), [report](archive/EVALUATION_M7_20261219.md), [attestazione](../results/validation/evaluation-m7-20261219.json) | 8.000 coppie, riuso esatto di 2.000; Terra sulle 6.000 nuove con 24 job e 600 richieste, zero retry/irrisolti; 4,548068 USD aggiuntivi, 6,1849925 USD cumulativi con M5. Audit nei quattro gruppi: 117/94/93/116, 140 coppie per Luca/Forest/Dragos; 27 correzioni di riserva, massimo 500 atti | Preparazione conclusa, M7 resta in corso fino alle 420 annotazioni umane reali; non avviare M8 |
 | 2026-12-19 | Verifica e push richiesto | 375 test offline passati, 7 deselezionati, 133,32 s; warning Starlette/httpx preesistente. Browser Edge su fixture per storico/correzione/ripresa; lettura live separata dei tre annotatori sulla coda reale | Riconciliate indipendentemente tutte le 8.000 risposte, evidenze, costi, pool e probabilità; originali umani e lavoro locale preservati. UI su localhost:8504, zero voti reali scritti dai controlli. Push dei soli file pertinenti come richiesto; SHA/esito al prossimo checkpoint | Nessuna etichetta umana inventata, nessun pull/merge, originali e risposte raw fuori da Git |
 | 2026-12-19 | Riavvio M7 a due dimensioni richiesto dal gruppo | [Attestazione](../results/validation/evaluation-m7-human-restart-20261219.json): 101 giudizi e 3 revisioni esclusi dalla raccolta attiva, backup SQLite verificato; stesse 420 assegnazioni e probabilità, inizialmente 0/140 per annotatore. UI con quattro pulsanti e salvataggio atomico di joinabilità e rilevanza semantica, storico e revisioni per entrambe | 13 test mirati; 376 offline passati, 7 deselezionati, 156,71 s, warning Starlette preesistente. Browser Edge su fixture: selezione obbligatoria di entrambi i voti, salvataggio, precedente, correzione solo semantica, originale e ripresa. Quattro hash sorgente Terra e manifest audit invariati, nessun voto reale scritto dai controlli. Vecchio budget 500 sostituito dal riavvio con 604 invii cumulativi | M7 in corso, Luna non avviato; nessun pull/merge. Commit e push esplicitamente richiesti per questo task; SHA/esito al checkpoint successivo |
+| 2026-12-19 | Preparazione offline Luna tematico autorizzata, invio rinviato al prossimo prompt | [Pacchetto](LUNA_SEMANTIC.md), [attestazione](../results/validation/evaluation-luna-semantic-preparation-20261219.json): 8.000 coppie/20 query, 2+/2− esempi umani semantici da 3 righe, contesti fino a 30 righe e tutte le colonne. 1.600 richieste, cinque candidate della stessa query per richiesta, 16 file JSONL; nessuna chiamata API o unione dei giudizi | 22 test mirati passati, 73,68 s, warning Starlette preesistente. Tutti gli ID e le prime 2.000 coppie riconciliati; 18.132 posizioni di cella in 30 tabelle verificate indipendentemente sui Parquet, quattro hash Terra invariati. 53 tabelle senza riassunto indicate esplicitamente, 18 con righe ridotte, fino a 1.000 colonne conservate. Preventivo con riserva 20% 1,019721 USD; consumo RAM osservato circa 357 MiB. Quattro casi few-shot marcati come già visti | Preparazione conclusa, M7 resta in corso; invio Luna soltanto al prossimo prompt. Nessun pull/merge o push del sottotask |

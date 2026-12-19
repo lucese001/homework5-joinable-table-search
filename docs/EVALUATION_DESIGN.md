@@ -246,7 +246,16 @@ cancellazione della raccolta attiva. Le quote restano 117/94/93/116,
 140 coppie per annotatore. M7 richiede 420 coppie con entrambi i voti.
 
 La futura etichetta tematica di Luna resta separata dalle predizioni Terra;
-non è ancora calcolata né visibile agli annotatori. Le stime principali di
+non è ancora calcolata né visibile agli annotatori. La preparazione offline
+è autorizzata come eccezione circoscritta al protocollo precedente: quattro
+esempi semantici umani (2+/2−) scelti dalla nuova raccolta M7, fino a tre righe
+per esempio; fino a 30 righe e tutte le colonne per le 8.000 coppie, riassunti
+preesistenti quando disponibili. Gli stessi quattro casi sono già visti dal
+modello e vanno distinti nelle diagnostiche di accordo indipendente. Il divieto
+precedente di un secondo giudice riguarda la joinabilità; Luna giudica una
+rubrica diversa. Non si autorizzano consenso fra modelli o sostituzione dei
+voti Terra. Payload e preflight sono descritti in [LUNA_SEMANTIC.md](LUNA_SEMANTIC.md).
+Le stime principali di
 joinabilità continuano a usare `label`; `semantic_label` non può sostituirla
 nelle analisi o essere confrontata come se avesse la stessa rubrica.
 

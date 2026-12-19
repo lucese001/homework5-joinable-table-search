@@ -1,0 +1,30 @@
+{
+  "version": "semantic-relevance-luna-v1",
+  "model": "gpt-6-luna",
+  "reasoning": "none",
+  "expected_query_count": 20,
+  "pairs_per_query": 400,
+  "max_rows": 30,
+  "example_rows": 3,
+  "max_table_tokens": 20000,
+  "max_request_tokens": 250000,
+  "max_output_tokens": 96,
+  "max_candidates_per_request": 5,
+  "requests_per_file": 100,
+  "budget_usd": 2.0,
+  "available_credit_reported_usd": 2.46,
+  "token_cost_reserve_factor": 1.2,
+  "pricing": {
+    "verified_date": "2026-12-19",
+    "batch_input_usd_per_million": 0.05,
+    "batch_output_usd_per_million": 0.25,
+    "source": "https://developers.openai.com/api/docs/pricing?pricing=batch",
+    "cache_savings_assumed": false
+  },
+  "examples": [
+    {"task_id": "fZprCznG_IIT2PW_gp3cCCFG", "semantic_label": 1},
+    {"task_id": "McZrGV9l0-hrd2IUh9cn6l0w", "semantic_label": 1},
+    {"task_id": "s_trqxqpSmoWM319U--CfIuO", "semantic_label": 0},
+    {"task_id": "Pk2PG4Zd5l2VCzfLWV8WY7EP", "semantic_label": 0}
+  ]
+}
