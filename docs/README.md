@@ -299,6 +299,9 @@ correzioni = massimo 500. La riserva non genera nuove assegnazioni.
 .\.venv\Scripts\python.exe -m demo.human_review --queue results/validation/local/evaluation/m7-audit-twenty-20261219/queue.sqlite
 ```
 
+In VS Code usare **Terminale → Esegui attività → Mentor · Avvia valutazione umana M7**:
+avvia il servizio o riusa quello già attivo sulla stessa coda e apre il browser.
+
 La prima riga del comando è solo per documentare la preparazione già eseguita;
 per riavviare usare soltanto la seconda. Non ripetere la preparazione: il database conserva
 assegnazioni, originali e revisioni. Aprire <http://127.0.0.1:8504>, scegliere
