@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_required_documents_and_directories():
-    for name in ("README.md", "docs/PRD.md", "docs/ARCHITECTURE.md", "AGENTS.md"):
+    for name in ("README.md", "docs/README.md", "docs/ROADMAP.md", "docs/PRD.md", "AGENTS.md"):
         assert (ROOT / name).is_file(), name
     for name in ("raw", "processed", "synthetic"):
         assert (ROOT / "data" / name).is_dir(), name

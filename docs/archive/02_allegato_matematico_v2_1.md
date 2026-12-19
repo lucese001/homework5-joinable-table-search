@@ -2,7 +2,7 @@
 
 **Versione 2.1 — aggiornamento mirato, sostituisce la v2.0 · 18 dicembre 2026**
 
-Compagno della [roadmap](ROADMAP.md) e del [disegno operativo](EVALUATION_DESIGN.md). Aggiornamento del setup: query scelte manualmente dal gruppo, 2 numeriche nel test, disponibilità di almeno 430 candidate distinte, pool annotato di 400. La scelta manuale non modifica il disegno casuale dell’audit umano. Questa versione elimina l'inferenza sul corpus non esplorato, il doppio campionamento inferenziale, il secondo giudice LLM, l'allocazione di Neyman e le tecniche di calibrazione avanzate. Rimangono Horvitz–Thompson (HT), correzione PPI, quattro intervalli ipergeometrici e Bonferroni. Tutti gli esempi numerici sono illustrativi e non risultati del dataset.
+Compagno della [roadmap](../ROADMAP.md) e del [disegno operativo](../EVALUATION_DESIGN.md). Aggiornamento del setup: query scelte manualmente dal gruppo, 2 numeriche nel test, disponibilità di almeno 430 candidate distinte, pool annotato di 400. La scelta manuale non modifica il disegno casuale dell’audit umano. Questa versione elimina l'inferenza sul corpus non esplorato, il doppio campionamento inferenziale, il secondo giudice LLM, l'allocazione di Neyman e le tecniche di calibrazione avanzate. Rimangono Horvitz–Thompson (HT), correzione PPI, quattro intervalli ipergeometrici e Bonferroni. Tutti gli esempi numerici sono illustrativi e non risultati del dataset.
 
 ## 1. Popolazione e obiettivo dell'inferenza
 

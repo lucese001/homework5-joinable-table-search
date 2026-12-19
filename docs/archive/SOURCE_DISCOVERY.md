@@ -1,6 +1,6 @@
 # Source Discovery · dalla lezione al sito
 
-Le fonti sono *Ingegneria dei dati — Source Discovery* e *Homework 5*, Paolo Merialdo, Università Roma Tre. Le copie locali si trovano in `docs/references/course/` con i nomi `id-04-source-discovery.pptx` e `id-homework-5.pptx`. I numeri sotto si riferiscono alla lezione. Per gli obblighi della consegna si veda [Prodotto](PRD.md).
+Le fonti sono *Ingegneria dei dati — Source Discovery* e *Homework 5*, Paolo Merialdo, Università Roma Tre. Le copie locali si trovano in `docs/references/course/` con i nomi `id-04-source-discovery.pptx` e `id-homework-5.pptx`. I numeri sotto si riferiscono alla lezione. Per gli obblighi della consegna si veda [Prodotto](../PRD.md).
 
 ## Trovare tabelle a partire dai dati · slide 2–11
 

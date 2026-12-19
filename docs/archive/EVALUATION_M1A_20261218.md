@@ -1,11 +1,11 @@
 # M1a · configurazione e inventario locale
 
 Checkpoint del 18 dicembre 2026. **M1a conclusa; M1 resta in corso.**
-[Roadmap](ROADMAP.md) · [Report aggregato](../results/validation/evaluation-m1a-20261218.json).
+[Roadmap](../ROADMAP.md) · [Report aggregato](../../results/validation/evaluation-m1a-20261218.json).
 
 ## Cosa è stato completato
 
-La configurazione approvata è in [config/evaluation.json](../config/evaluation.json):
+La configurazione approvata è in [config/evaluation.json](../../config/evaluation.json):
 Terra `gpt-6.1-terra`, reasoning `low`, pilot 0/10 few-shot entro 2 USD, query
 manuali con ranking corti ammessi, top-500 e quote H1 disgiunte 75/20/5, UI locale
 prima dei giudizi e ablation finale del contesto testuale. La configurazione è

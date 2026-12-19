@@ -1,10 +1,10 @@
 # M2a · granularità su campione riproducibile
 
 **M2a completata; M2 resta in corso prima del passaggio full.**
-[Piano congelato](../analysis/M2_PLAN_20261219.md) ·
-[Configurazione](../config/clustering_study.json) ·
-[Report aggregato](../results/validation/evaluation-m2a-20261219.json) ·
-[Roadmap](ROADMAP.md).
+[Piano congelato](../../analysis/M2_PLAN_20261219.md) ·
+[Configurazione](../../config/clustering_study.json) ·
+[Report aggregato](../../results/validation/evaluation-m2a-20261219.json) ·
+[Roadmap](../ROADMAP.md).
 
 ## Decisioni misurate
 
@@ -48,9 +48,9 @@ massimo/media = 34,66 e Gini = 0,8377. Il criterio congelato ammetteva gruppi
 KG da 2 tabelle: questi numeri sono un limite da discutere prima del full,
 senza cambiare retroattivamente il criterio di scelta del campione.
 
-![Granularità, stabilità e scelte diagnostiche](../results/figures/evaluation-m2a-20261219/overview.png)
+![Granularità, stabilità e scelte diagnostiche](../../results/figures/evaluation-m2a-20261219/overview.png)
 
-![Distribuzioni delle taglie, seed 42](../results/figures/evaluation-m2a-20261219/sizes.png)
+![Distribuzioni delle taglie, seed 42](../../results/figures/evaluation-m2a-20261219/sizes.png)
 
 ## Dati, copertura e risorse
 

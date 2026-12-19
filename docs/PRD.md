@@ -33,7 +33,7 @@ Il catalogo deriva da Mentor Tables. Tutte le tabelle di partenza e candidate pr
 ### Anteprima nell'API locale
 
 - **JOIN-3 · Anteprima.** L'API locale riceve le chiavi e gli attributi già selezionati. Restituisce lo schema del left join, la regola di uguaglianza e, quando osservabili, esempi con match singolo, multiplo e senza match.
-- **JOIN-4 · Chiave composta.** Un match richiede che tutte le componenti coincidano nella stessa coppia di righe. Una componente mancante o vuota impedisce l'abbinamento. Il left join conserva le righe sorgente senza match. L'API dichiara il perimetro della scansione e rifiuta i piani con snapshot superato. [Contratto di anteprima](ARCHITECTURE.md#contratto-di-anteprima)
+- **JOIN-4 · Chiave composta.** Un match richiede che tutte le componenti coincidano nella stessa coppia di righe. Una componente mancante o vuota impedisce l'abbinamento. Il left join conserva le righe sorgente senza match. L'API dichiara il perimetro della scansione e rifiuta i piani con snapshot superato. [Contratto di anteprima](archive/ARCHITECTURE.md#contratto-di-anteprima)
 
 ## Evoluzione semantica
 
@@ -50,10 +50,10 @@ La pubblicazione degli embedding abilita anche «Esplora tabelle simili», la mo
 | Join esatto | Verificare il top-k contro Brute Force, inclusi i pari merito. Provare chiavi duplicate, zero match e limiti raggiunti. Verificare esempi, schema e perimetro dichiarato dei conteggi. |
 | Join composto | Confrontare l'anteprima a chiave singola e composta su un caso con omonimi. Verificare che match su righe diverse non formino una coppia valida. Coprire chiavi incomplete, duplicati e righe senza match. |
 
-Registrare le misure con corpus, configurazione e modalità di ricerca dichiarati. Le soglie quantitative si stabiliscono quando esistono misure di riferimento o vincoli espliciti. [Protocollo di validazione](VALIDATION.md)
+Registrare le misure con corpus, configurazione e modalità di ricerca dichiarati. Le soglie quantitative si stabiliscono quando esistono misure di riferimento o vincoli espliciti. [Protocollo di validazione](archive/VALIDATION.md)
 
 ## Requisiti accademici
 
 L'Homework 5 richiede MergeList per Joinable Table Search con Apache Lucene, verifica su tabelle costruite appositamente e valutazione di efficacia ed efficienza su Mentor Tables (slide 2). La presentazione di circa 20 minuti e la demo live illustrano corpus, scelte tecniche e metodologiche, obiettivi e metriche degli esperimenti (slide 3). Le statistiche includono conteggi, medie, valori nulli e distribuzioni di righe, colonne e distinti per colonna (slide 4). La relazione è prevista per il **13 dicembre 2026 alle 18:00** secondo le istruzioni della slide 5.
 
-Il flusso esatto è il riferimento per la valutazione di MergeList. Le statistiche e le figure del corpus alimentano la presentazione. [Analisi del corpus](DATA_ANALYSIS.md) · [Fonti didattiche](SOURCE_DISCOVERY.md) · [Architettura](ARCHITECTURE.md)
+Il flusso esatto è il riferimento per la valutazione di MergeList. Le statistiche e le figure del corpus alimentano la presentazione. [Analisi del corpus](archive/VALIDATION.md#metriche-del-corpus) · [Fonti didattiche](archive/SOURCE_DISCOVERY.md) · [Architettura](archive/ARCHITECTURE.md)

@@ -1,12 +1,24 @@
 # Guida alla repository · Source Discovery
 
-## Dove iniziare
+## Regole di consultazione
 
-- [Avvio e stato](docs/README.md): ambiente Python 3.12, artefatti, Explorer e verifica offline.
-- [Roadmap](docs/ROADMAP.md): obiettivi misurabili, stato della nuova valutazione e checkpoint Git. Seguire il [diagramma](docs/EVALUATION_FLOW.md) e i contratti aggiornati prima dell'implementazione.
-- [PRD](docs/PRD.md) e [architettura](docs/ARCHITECTURE.md): requisiti, contratti e confine tra il codice disponibile e il sistema obiettivo.
-- [Validazione](docs/VALIDATION.md) e [analisi del corpus](docs/DATA_ANALYSIS.md): fixture, campioni con seed, metriche ed evidenze.
-- [Fonti didattiche](docs/SOURCE_DISCOVERY.md): collegamento fra funzionalità e consegna accademica.
+Questo file stabilisce le regole del progetto. Per un task sulle milestone,
+consulta [README](docs/README.md) e la parte pertinente della [roadmap](docs/ROADMAP.md),
+che contiene anche il diagramma. Leggi il [disegno della valutazione](docs/EVALUATION_DESIGN.md)
+quando il task riguarda metodo o contratti sperimentali; il [PRD](docs/PRD.md)
+quando riguarda requisiti del prodotto.
+
+Non esiste un obbligo generale di leggere documenti fuori da `docs/`.
+Codice, test, configurazioni, piani in `analysis/` e altre fonti esterne a
+`docs/` si consultano soltanto quando necessari al task specifico. Un link
+o una citazione non rende il file una lettura obbligatoria.
+
+`docs/archive/` conserva documentazione storica e di approfondimento:
+architettura, validazione, fonti didattiche, matematica e report conclusi.
+Non leggerla come prerequisito automatico; consulta soltanto i documenti
+necessari alla richiesta corrente, per esempio l'allegato matematico per M8
+o un report per verificare una misura precedente. Non rileggere fonti già
+esaminate nella sessione se non sono cambiate e non servono nuovi dettagli.
 
 ## Dove fare le modifiche
 
@@ -21,7 +33,7 @@ Controlla `git status` prima di intervenire e preserva il lavoro locale. Tieni l
 
 ## Come verificare
 
-Parti da fixture con attesi indipendenti. Passa al campione riproducibile e poi al full quando le verifiche precedenti sono concluse. Per modifiche alla ricerca confronta i risultati ordinati con Brute Force. Esegui separatamente prove offline, integrazioni Elasticsearch e valutazioni umane. Usa la [guida operativa](docs/README.md#4-verifiche-offline) per il comando corrente.
+Parti da fixture con attesi indipendenti. Passa al campione riproducibile e poi al full quando le verifiche precedenti sono concluse. Per modifiche alla ricerca confronta i risultati ordinati con Brute Force. Esegui separatamente prove offline, integrazioni Elasticsearch e valutazioni umane. Usa la [guida operativa](docs/README.md#verifiche) per il comando corrente.
 
 Aggiorna il documento pertinente quando cambiano requisiti, contratti o procedure. Riporta cosa è stato verificato, con quali dati e con quali limiti. Concorda le modifiche al metodo prima di confrontare nuovi risultati con la baseline.
 

@@ -20,7 +20,7 @@ SLIDES = [
         "Tre motori: lessicale, semantico puro, ibrido.",
         "Una coppia query–colonna, una rubrica binaria comune.",
         "Stato: setup e metodo definiti; nuova campagna ancora da eseguire."],
-     "Fonti: docs/ROADMAP.md, EVALUATION_DESIGN.md e 02_allegato_matematico_v2_1.md. Nessun dato di esempio è un risultato della nuova campagna."),
+     "Fonti: docs/ROADMAP.md, docs/EVALUATION_DESIGN.md e docs/archive/02_allegato_matematico_v2_1.md. Nessun dato di esempio è un risultato della nuova campagna."),
     ("Prima del benchmark: scegliere la granularità", "Numero di cluster e dimensioni effettive", [
         "Embedding: griglia proposta k = 8, 16, 24, 32, 48, 64; figli da 2 a 8.",
         "Campione fisso, valutazione separata e almeno 3 seed; nessuna etichetta di test.",

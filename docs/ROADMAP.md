@@ -2,7 +2,7 @@
 
 Aggiornata il 19 dicembre 2026. Sostituisce `01_protocollo_joinable_table_search_v2_1.md`.
 I contratti conservati e aggiornati sono in [EVALUATION_DESIGN.md](EVALUATION_DESIGN.md);
-formule e dimostrazioni in [02_allegato_matematico_v2_1.md](02_allegato_matematico_v2_1.md).
+formule e dimostrazioni nello [storico matematico](archive/02_allegato_matematico_v2_1.md), da consultare per i task pertinenti.
 Le cifre di pianificazione non sono risultati sperimentali. Configurazione approvata: [config/evaluation.json](../config/evaluation.json). Giudice unico **gpt-6.1-terra**, reasoning **low**. Si procede una milestone o parte alla volta, con riepilogo prima di proseguire.
 
 ## Stato e regole di avanzamento
@@ -13,7 +13,11 @@ pull o merge. Il 19 dicembre il gruppo ha autorizzato l'integrazione con `main`
 dopo la PR #6 di Forest; `analisi-dataset` riparte dalla base comune integrata.
 Gli artefatti locali e le modifiche preesistenti restano separati dal lavoro di questa roadmap.
 Sono stati trovati e considerati i **3** nuovi documenti confermati dal gruppo:
-protocollo (sostituito), allegato matematico e `LEGGIMI-MENTOR.md`.
+protocollo (sostituito), allegato matematico e guida di trasferimento (ora nello storico).
+
+La documentazione corrente è limitata a README, roadmap, PRD e disegno della
+valutazione. Lo storico e i file fuori da `docs/` non sono letture obbligatorie
+generali: si consultano solo quando servono al task, secondo `AGENTS.md`.
 
 Per ogni milestone aggiornare questa tabella e il registro in fondo nello stesso commit
 del lavoro: stato, valori misurati rispetto ai criteri, dati/snapshot, comando, evidenze,
@@ -24,12 +28,12 @@ con quella storica senza dichiarare il cambio di metodo.
 | ID | Obiettivo e dipendenze | Criteri misurabili di completamento | Evidenza prevista | Stato |
 |---|---|---|---|---|
 | M0 | Setup e disegno prima del codice | Branch dedicato; 3 documenti esaminati; roadmap, Mermaid e contratti coerenti; nessun pull | Questa roadmap, diagramma, diff Git; controllo screening e slide di metodo | completato |
-| M1 | Verificare identità e copertura degli input (M1a + M1b) | Tutte le fonti usate riconciliate con snapshot/manifest/indici; ID colonna e tabella risolvibili; difetti bloccanti = 0 | [Attestazione M1](EVALUATION_M1B_20261219.md), inventario e verifica live separata: zero difetti bloccanti | completato |
-| M1a | Configurazione, contratti e inventario locale in sola lettura | Coerenza manifest/snapshot, conteggi Parquet/SQLite, riferimenti indici/KG/cluster/gerarchia; controlli su fixture prima dei dati reali | [Esito M1a](EVALUATION_M1A_20261218.md): 49 controlli metadati passati, 16 test mirati passati | completato |
-| M1b | Completare M1 prima di M2 | Hash completi, archivio embedding e risoluzione ID tra fonti verificati; identità UUID/mapping/conteggi live dei 4 indici attestata separatamente | [Esito M1b](EVALUATION_M1B_20261219.md): 79 controlli full, 49 metadati ripetuti, 20 controlli live passati; 143 frammenti embedding verificati | completato |
-| M2 | Cercare granularità ottimali di cluster e sottocluster, dopo M1 | Tutte le configurazioni della griglia confrontate con campione fisso, almeno 3 seed; report dimensioni e qualità per livello; scelta o rifiuto motivato per ogni padre | [M2a conclusa](EVALUATION_M2A_20261219.md); M2b full da concordare prima dell'esecuzione | in corso |
-| M2a | Studio su campione deterministico, senza attivazione | 6 k padri, 2–8 figli per padre quando ammissibili, 4 risoluzioni KG, 3 seed e tutte le coppie ARI; dimensioni/qualità/costi e rifiuti tracciati | [Piano](../analysis/M2_PLAN_20261219.md), [report](EVALUATION_M2A_20261219.md), aggregato e grafici; 12 fixture passate | completato |
-| M2b | Concordare ed eseguire lo studio full, dopo M2a | Perimetro/tempo/RAM/disco concordati; valutazione a ID fissi separata dal training con cap esplicito; generazione separata validata senza attivazione automatica | Proposta nel [report M2a](EVALUATION_M2A_20261219.md#proposta-concreta-per-m2b-da-concordare): 8 GiB RSS, 2 ore, 2 GiB output, due thread; preflight 10 GiB RAM libera | da fare |
+| M1 | Verificare identità e copertura degli input (M1a + M1b) | Tutte le fonti usate riconciliate con snapshot/manifest/indici; ID colonna e tabella risolvibili; difetti bloccanti = 0 | [Attestazione M1](archive/EVALUATION_M1B_20261219.md), inventario e verifica live separata: zero difetti bloccanti | completato |
+| M1a | Configurazione, contratti e inventario locale in sola lettura | Coerenza manifest/snapshot, conteggi Parquet/SQLite, riferimenti indici/KG/cluster/gerarchia; controlli su fixture prima dei dati reali | [Esito M1a](archive/EVALUATION_M1A_20261218.md): 49 controlli metadati passati, 16 test mirati passati | completato |
+| M1b | Completare M1 prima di M2 | Hash completi, archivio embedding e risoluzione ID tra fonti verificati; identità UUID/mapping/conteggi live dei 4 indici attestata separatamente | [Esito M1b](archive/EVALUATION_M1B_20261219.md): 79 controlli full, 49 metadati ripetuti, 20 controlli live passati; 143 frammenti embedding verificati | completato |
+| M2 | Cercare granularità ottimali di cluster e sottocluster, dopo M1 | Tutte le configurazioni della griglia confrontate con campione fisso, almeno 3 seed; report dimensioni e qualità per livello; scelta o rifiuto motivato per ogni padre | [M2a conclusa](archive/EVALUATION_M2A_20261219.md); M2b full da concordare prima dell'esecuzione | in corso |
+| M2a | Studio su campione deterministico, senza attivazione | 6 k padri, 2–8 figli per padre quando ammissibili, 4 risoluzioni KG, 3 seed e tutte le coppie ARI; dimensioni/qualità/costi e rifiuti tracciati | [Piano](../analysis/M2_PLAN_20261219.md), [report](archive/EVALUATION_M2A_20261219.md), aggregato e grafici; 12 fixture passate | completato |
+| M2b | Concordare ed eseguire lo studio full, dopo M2a | Perimetro/tempo/RAM/disco concordati; valutazione a ID fissi separata dal training con cap esplicito; generazione separata validata senza attivazione automatica | [Proposta corrente](#proposta-m2b-da-concordare): 8 GiB RSS, 2 ore, 2 GiB output, due thread; preflight 10 GiB RAM libera | da fare |
 | M3 | Scelta manuale delle query e screening, dopo M2 | 6 pilot + 20 test disgiunte; 2 test numeriche; 5 query per fascia di hit 0 / 1–99 / 100–999 / ≥1000; ranking corti ammessi; unione fonti ≥430 ID validi distinti per query; tutte le proposte/scarti tracciati | Registro query, report screening | da fare |
 | M4 | Allineare motori e costruire pool pilot | 3 motori definiti; esclusione intera tabella sorgente; lessicale ordinato uguale a Brute Force sulle fixture; 400 coppie/query; H0∩H1 vuoto; top-500 e strati H1 disgiunti 75/20/5; tutti i top-30 disponibili in H0 | Fixture, ranking e manifest pool | da fare |
 | M4u | UI prima dei giudizi umani di pilot | App locale; Luca/Forest/Dragos; 2 colonne affiancate, tabelle apribili internamente, soli voti 0/1; salvataggio e ripresa verificati | Fixture e test UI/persistenza | da fare |
@@ -41,6 +45,68 @@ con quella storica senza dichiarare il cambio di metodo.
 | M9a | Ablation contesto, dopo valutazione principale | 6 query congelate prima dei giudizi (3 lessicali, 3 semantiche), almeno 10 risultati per i due motori di base; ranking nel medesimo pool da 400; titolo/descrizione esclusi solo dal ramo testuale; embedding e giudizi riusati | Metriche appaiate e IC con audit originale | da fare |
 | M10 | PPT finale, ultimo passo dopo M9 e M9a | Slide su matematica, valutazione ed evidenze effettive; numeri rintracciabili; nessun risultato inventato | `demo/valutazione/valutazione.pptx` e sorgente riproducibile | da fare |
 | M11 | Integrazione Git dopo verifica | Roadmap aggiornata; commit pertinenti; push branch verificato; successivo merge senza perdere modifiche locali | Commit e riferimento remoto | da fare |
+
+## Processo di valutazione
+
+Disegno approvato prima dell'implementazione · 18 dicembre 2026.
+Le attività sono nella [roadmap](ROADMAP.md), con [configurazione Terra](../config/evaluation.json).
+
+```mermaid
+flowchart TD
+    S[Branch dedicato e configurazione Terra] --> INPUTS[M1: identità e copertura degli input]
+    INPUTS --> C[Studio iniziale di cluster e sottocluster]
+    C --> C1[Confrontare granularità, dimensioni, separazione, stabilità e costi]
+    C1 --> C2[Congelare configurazione motivata senza giudizi di test]
+    C2 --> Q[Il gruppo sceglie manualmente 6 query pilot e 20 test diverse]
+    Q --> N[5 query per fascia di hit e 2 numeriche nelle 20]
+    N --> R[Lessicale, semantico puro, ibrido: stessa esclusione tabella sorgente]
+    R --> V{Unione fonti e residuo almeno 430 ID validi distinti?}
+    V -- No --> D[Registrare deficit o errore; nuova scelta manuale prima del freeze]
+    D --> Q
+    V -- Sì --> H0[H0: unione deduplicata dei top-30 dei tre motori]
+    H0 --> H1[H1 fuori da H0: strati disgiunti, 75% motori, 20% ausiliarie, 5% residuo]
+    H1 --> P[Pool comune di 400 coppie per query, top-10 tutti inclusi]
+    P --> UI[UI locale Luca, Forest e Dragos, persistenza dei voti]
+    UI --> PIL[Pilot Terra: 0 contro 10 few-shot sulle stesse 40 coppie umane]
+    PIL --> COST[Token e costi entro 2 USD, proiezione su 8000 coppie]
+    COST --> F[Scelta del gruppo e freeze di metodo, query, pool, prompt e ablation]
+    F --> L[Unico giudice Terra: predizioni binarie su tutte le 8000 coppie]
+    L --> G[Quattro gruppi: top-10 sì o no, predizione 1 o 0]
+    G --> A[Audit cieco SRS senza reinserimento: 450 coppie, 150 a testa]
+    A --> T[HT e correzione PPI per totali e somme pesate]
+    T --> CI[Quattro IC ipergeometrici e Bonferroni: copertura simultanea almeno 95%]
+    CI --> M[Precision, pooled Recall, F1 micro e NDCG macro a k 5 e 10]
+    M --> REPORT[Report: stime raw e corrette, IC, costi, categorie e limiti]
+    REPORT --> AB[Ablation contesto nel ramo testuale: 6 query e pool originale]
+    AB --> PPT[PPT finale su matematica e valutazione con sole evidenze disponibili]
+    PPT --> END[Verifica, push del branch e successiva integrazione concordata]
+```
+
+La soglia 430 riguarda l'unione delle fonti abilitate, dopo esclusioni e deduplicazione;
+400 è il numero di coppie annotate per query. La presenza di 430 ID non garantisce
+la rilevanza di nessuno di essi. H1 esclude un candidato presente nel top-30 anche
+di un solo motore, qualunque sia la fonte che lo propone.
+
+Ogni checkpoint aggiorna la roadmap nello stesso commit e viene pushato sul branch
+dopo le verifiche pertinenti. Si procede una parte alla volta; pull e merge
+si eseguono soltanto quando concordati, come nell'integrazione del 19 dicembre.
+
+Le fasce di hit lessicali sono 0, 1–99, 100–999, ≥1000. Sono ammessi ranking corti
+o vuoti validi: le posizioni mancanti contribuiscono zero senza risultati sostitutivi.
+Un guasto non equivale a lista vuota. Il residuo è contabile ma ignoto per rilevanza.
+Le probabilità di costruzione del pool non pesano le metriche: gli IC restano sul
+pool congelato, con probabilità dell'audit. Le fonti possono cambiare l'ampiezza,
+non richiedono ulteriori IC di base.
+
+L'ablation usa 3 query lessicali e 3 semantiche scelte prima dei giudizi umani;
+si esegue alla fine sulle stesse 400 candidate, riusando embedding, predizioni e
+audit. Titolo e descrizione sono disattivati solo nel ramo testuale. Nessuna
+rimozione dei valori e nessuna nuova annotazione.
+
+Il diagramma rappresenta dipendenze: il pilot si conclude prima della costruzione
+definitiva dei pool di test. Non si scelgono query o granularità dopo aver visto
+le etichette di test. Query manuali e pool finiti limitano l'inferenza al benchmark
+congelato. Nessuna fase di questo diagramma attesta esperimenti già eseguiti.
 
 ## Studio iniziale di cluster e sottocluster
 
@@ -79,6 +145,23 @@ Prima del passaggio full concordare griglia, scope, tempo, RAM e disco. Produrre
 una generazione separata e validarla prima di qualsiasi attivazione. La scelta
 deve precedere il test e non massimizzare i risultati di retrieval sulle etichette
 di test. Eventuali affinamenti della griglia sono sviluppo e vanno registrati.
+
+### Proposta M2b da concordare
+
+Stesso snapshot `mentor-full-02`: 541.945 tabelle con vettore per Embedding e
+550.271 tabelle per KG. Griglia padri 8/16/24/32/48/64, figli 2–8 quando
+ammissibili, KG resolution 0,5/1/1,5/2, seed 42/43/44. Soglie invariate e
+taglie minime calcolate sulla popolazione full. Silhouette su ID fissi esclusi
+dal training: massimo 2.048 al livello padre e 1.024 per ciascun padre nello
+studio dei figli, selezionati prima della rispettiva griglia. Il piano full
+deve congelare questo cap prima delle misure.
+
+Budget proposto, non ancora autorizzato: due thread, massimo 8 GiB RSS,
+2 ore e 2 GiB di nuovi artefatti; preflight di almeno 10 GiB di RAM libera.
+Sono limiti operativi, non costi già misurati sul full. Generazione sperimentale
+separata, nessuna attivazione automatica e nessuna nuova query o etichetta.
+Se si supera il budget, interrompere conservando i checkpoint. Non chiudere
+programmi dell'utente per liberare risorse.
 
 ## Query manuali: struttura e diversità
 
@@ -185,14 +268,16 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-18 | M0 concluso | Controllo puro `src/evaluation/screening.py` su liste già filtrate; 6 fixture indipendenti; 11 slide modificabili con note in `demo/valutazione/` | 6 test screening passati; link documentali e integrità PPTX verificati; nessun rendering slide. Controllo non ancora collegato ai motori: identità, esclusioni e recupero restano responsabilità degli adattatori futuri | M1, poi studio M2; aggiornare le slide con risultati reali solo dopo M9 |
 | 2026-12-18 | Verifica setup | Suite offline: `.venv/Scripts/python.exe -m pytest -m "not integration" --tb=short -q` | 277 passati, 7 deselezionati, 1 warning di deprecazione Starlette/httpx; nessuna integrazione Elasticsearch o esecuzione full. Commit e push sul branch di setup dopo queste verifiche; SHA/esito da registrare al checkpoint successivo | Integrazione e studio sui dati ancora da eseguire |
 | 2026-12-18 | Checkpoint Git precedente | Commit `4aebb0c` del setup | Push riuscito su `origin/setup/roadmap-valutazione`; nessun pull o merge | Conservare il lavoro preesistente |
-| 2026-12-18 | M1a completata | Configurazione Terra approvata, roadmap/diagramma/contratti aggiornati, screening con ranking corti, chiave solo locale; inventario riproducibile in sola lettura | [Report](EVALUATION_M1A_20261218.md): 16 test sintetici mirati e 49 controlli metadati passati su mentor-full-02; nessuna chiamata a pagamento o modifica dei dati. M1 resta aperta | M1b: checksum/integrità/ID e archivio embedding; integrazione Elasticsearch separata prima di M2 |
+| 2026-12-18 | M1a completata | Configurazione Terra approvata, roadmap/diagramma/contratti aggiornati, screening con ranking corti, chiave solo locale; inventario riproducibile in sola lettura | [Report](archive/EVALUATION_M1A_20261218.md): 16 test sintetici mirati e 49 controlli metadati passati su mentor-full-02; nessuna chiamata a pagamento o modifica dei dati. M1 resta aperta | M1b: checksum/integrità/ID e archivio embedding; integrazione Elasticsearch separata prima di M2 |
 | 2026-12-18 | Verifica M1a | Suite offline completa, link documentali, corrispondenza hash sorgente/configurazione/report e `.env` ignorato/non tracciato | 287 test passati, 7 deselezionati, 1 warning Starlette/httpx preesistente; `git diff --check` superato. Commit e push sul branch dopo questi controlli; esito/SHA da riportare al prossimo checkpoint | Fermarsi a M1a, senza avviare M1b o ulteriori milestone in questo step |
 | 2026-12-19 | Checkpoint M1a | Commit base `80dad56`; nuovo branch `analisi-dataset` per M1b | Lavoro locale preesistente preservato; nessun pull o merge | Completare esclusivamente M1b in questo step |
-| 2026-12-19 | M1b completata, M1 chiusa | [Report](EVALUATION_M1B_20261219.md) e [attestazione](../results/validation/evaluation-m1b-20261219.json) su mentor-full-02, snapshot `c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb` | 79 controlli full e 49 metadati ripetuti passati: hash completi di 156 artefatti, integrità SQLite, 143 frammenti/2.843.595 vettori, ID e appartenenze riconciliati; 20 controlli live sui quattro indici passati con UUID/mapping/conteggi attesi. Zero difetti bloccanti; input locali invariati. Nessun rebuild, modello o selezione query | Fermarsi a M1b; M2 solo in uno step successivo |
+| 2026-12-19 | M1b completata, M1 chiusa | [Report](archive/EVALUATION_M1B_20261219.md) e [attestazione](../results/validation/evaluation-m1b-20261219.json) su mentor-full-02, snapshot `c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb` | 79 controlli full e 49 metadati ripetuti passati: hash completi di 156 artefatti, integrità SQLite, 143 frammenti/2.843.595 vettori, ID e appartenenze riconciliati; 20 controlli live sui quattro indici passati con UUID/mapping/conteggi attesi. Zero difetti bloccanti; input locali invariati. Nessun rebuild, modello o selezione query | Fermarsi a M1b; M2 solo in uno step successivo |
 | 2026-12-19 | Verifica M1b e checkpoint Git | Comandi riproducibili nel report; 36 test mirati e suite offline `.venv/Scripts/python.exe -m pytest -m "not integration" --tb=short -q` | 307 passati, 7 deselezionati, un warning Starlette/httpx preesistente; live separato con `--es-url http://127.0.0.1:9220`. Integrità/ID non dimostrano rilevanza; nessuna nuova ingestione raw o confronto di efficacia. Commit dei soli file pertinenti e push `git push -u origin analisi-dataset` dopo verifica; SHA/esito da registrare al checkpoint successivo | Nessun pull o merge; conservare report e lavoro locale originale |
 | 2026-12-19 | Checkpoint Git M1b | Commit `dcec250`, push verificato su `origin/analisi-dataset` con SHA remoto uguale al locale | Solo cinque file M1b/roadmap; lavoro locale originale escluso; nessun pull o merge | M2a su campione prima di concordare M2b full |
-| 2026-12-19 | M2a completata, M2 in corso | [Piano congelato](../analysis/M2_PLAN_20261219.md), configurazione, driver, metriche, [report](EVALUATION_M2A_20261219.md), JSON e due grafici riproducibili | 8.192 tabelle, 8.061 vettori e 131 mancanti; 6 k padri rifiutati per stabilità (ARI min 0,5258–0,6202), 161 configurazioni figlie a tre seed e 7 escluse per dimensione; 7/24 padri attivi suddivisibili solo come diagnostica. KG resolution=1 scelta sul campione, modularità media a 1 di 0,89309; nessuna gerarchia KG. 45,61 s, picco RSS osservato 450,87 MiB; input invariati, mappe originali, nessuna query o chiamata a pagamento | M2b: concordare proposta full e risorse; nessuna attivazione e nessun passaggio a M3 |
+| 2026-12-19 | M2a completata, M2 in corso | [Piano congelato](../analysis/M2_PLAN_20261219.md), configurazione, driver, metriche, [report](archive/EVALUATION_M2A_20261219.md), JSON e due grafici riproducibili | 8.192 tabelle, 8.061 vettori e 131 mancanti; 6 k padri rifiutati per stabilità (ARI min 0,5258–0,6202), 161 configurazioni figlie a tre seed e 7 escluse per dimensione; 7/24 padri attivi suddivisibili solo come diagnostica. KG resolution=1 scelta sul campione, modularità media a 1 di 0,89309; nessuna gerarchia KG. 45,61 s, picco RSS osservato 450,87 MiB; input invariati, mappe originali, nessuna query o chiamata a pagamento | M2b: concordare proposta full e risorse; nessuna attivazione e nessun passaggio a M3 |
 | 2026-12-19 | Verifica M2a | 12 fixture indipendenti prima delle misure; controllo di hash, griglie, tre seed/tre coppie per candidato, artefatti e grafici | Suite offline: 319 passati, 7 deselezionati, 58,28 s; warning Starlette/httpx preesistente. Campione di sviluppo, non prova di ottimalità full o efficacia. Commit e push su `analisi-dataset` dopo verifiche; SHA/esito al checkpoint successivo | Fermarsi al confine full richiesto dalla roadmap finché scope e risorse non sono concordati |
 | 2026-12-19 | Checkpoint Git M2a | Commit `d8c7097`, push verificato su `origin/analisi-dataset` con SHA remoto uguale al locale | Studio campionario concluso; M2 resta in corso, nessuna autorizzazione full implicita | Integrazione esplicitamente richiesta dal gruppo prima di proseguire |
 | 2026-12-19 | Integrazione autorizzata con Forest | Unione di `analisi-dataset` (`d8c7097`) e `origin/main` (`3501eb3`, PR #6, paginazione e card dei join); merge automatico senza conflitti | 322 test offline passati, 7 deselezionati, 100,40 s, warning Starlette/httpx preesistente; 20 controlli live Elasticsearch passati separatamente. Sei file locali preesistenti con hash e timestamp invariati. Nessun rebuild, nuovo studio o scelta di query. Push atomico di `main` e `analisi-dataset` sulla stessa base dopo verifica; SHA/esito al checkpoint successivo | Riprendere il lavoro da `analisi-dataset` allineato; M2b full resta da concordare |
 | 2026-12-19 | Proposta di pulizia documentale | [Revisione di docs](../analysis/DOCS_REVIEW_20261219.md): tre file da assorbire e quattro report da archiviare; otto documenti operativi proposti | Nessun documento eliminato/spostato e nessun file locale incluso; preservare contenuti unici, evidenze, formule e legami con la consegna. Aggiornati solo i riferimenti allo stato M1/M2a in README e VALIDATION | Attuare la pulizia soltanto dopo la scelta del gruppo |
+| 2026-12-19 | Checkpoint Git integrazione | Commit `d159178`, push atomico e SHA verificati uguali per `origin/main` e `origin/analisi-dataset`; entrambi i branch locali allineati | 322 test offline e 20 controlli live passati; lavoro locale preservato. I nuovi task ripartono da questa base | Riorganizzazione documentale approvata dal gruppo |
+| 2026-12-19 | Pulizia e consultazione documentale | `AGENTS.md` aggiornato: nessuna lettura generale obbligatoria fuori da docs, storico solo per task pertinenti. Quattro documenti correnti: README, roadmap con Mermaid, PRD e disegno | Archiviati architettura, validazione, fonti, matematica e tutti i report conclusi; metriche del corpus assorbite nella validazione storica, trasferimento nel README con dettagli conservati nello storico. Vecchi README operativi preservati; risultati originali invariati. Controllo di testi, percorsi/ancore Markdown e 2 test bootstrap passati; nessuna nuova esecuzione scientifica | Riprendere le milestone dal README; M2b full resta da concordare. Commit e push su analisi-dataset dopo verifica, SHA/esito al checkpoint successivo |

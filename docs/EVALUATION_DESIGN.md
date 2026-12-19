@@ -2,9 +2,9 @@
 
 **Revisione del 18 dicembre 2026 · decisioni aggiornate del gruppo**
 
-La sequenza esecutiva e lo stato sono in [ROADMAP.md](ROADMAP.md); il [diagramma Mermaid](EVALUATION_FLOW.md) precede l’implementazione. Questo documento conserva i contratti utili del protocollo fornito, sostituito dalla roadmap.
+La sequenza esecutiva e lo stato sono in [ROADMAP.md](ROADMAP.md); il [diagramma Mermaid](ROADMAP.md#processo-di-valutazione) precede l’implementazione. Questo documento conserva i contratti utili del protocollo fornito, sostituito dalla roadmap.
 
-Questo documento riassume le decisioni concordate. Il documento separato `02_allegato_matematico_v2_1.md` contiene notazione, stimatori, dimostrazioni e intervalli. Le voci **DA DECIDERE** richiedono un'ispezione del dataset locale o il pilot; le cifre sono un piano iniziale, non risultati sperimentali. Non implementare ottimizzazioni statistiche ulteriori prima del primo benchmark.
+Questo documento riassume le decisioni concordate. Per task statistici, l'[allegato nello storico](archive/02_allegato_matematico_v2_1.md) conserva notazione, stimatori, dimostrazioni e intervalli; non è una lettura obbligatoria generale. Le voci **DA DECIDERE** richiedono un'ispezione del dataset locale o il pilot; le cifre sono un piano iniziale, non risultati sperimentali. Non implementare ottimizzazioni statistiche ulteriori prima del primo benchmark.
 
 ## 1. Obiettivo e perimetro
 
@@ -39,7 +39,7 @@ Stessa query, stesso snapshot, stessa popolazione di candidate, stessi criteri d
 
 ## 3. Query pilota e di test
 
-Le query sono **scelte manualmente dal gruppo**, non estratte casualmente. Il piano mantiene 6 query pilot e 20 test disgiunte. Gli ID sono lasciati al gruppo; le categorie e le quote proposte sono nella [roadmap](ROADMAP.md#categorie-delle-query). Nel test includere esattamente **2 query numeriche** per analizzare i limiti del modello, senza presumere che debba fallire.
+Le query sono **scelte manualmente dal gruppo**, non estratte casualmente. Il piano mantiene 6 query pilot e 20 test disgiunte. Gli ID sono lasciati al gruppo; le categorie e le quote proposte sono nella [roadmap](ROADMAP.md#query-manuali-struttura-e-diversità). Nel test includere esattamente **2 query numeriche** per analizzare i limiti del modello, senza presumere che debba fallire.
 
 Prima di osservare etichette di test registrare per ogni proposta ID colonna/tabella, split, fascia di hit, dominio, lingua, tipo, cardinalità, ragione della scelta e caratteristiche trasversali. Cercare diversità anche fra tabelle sorgenti. Le fasce 1–3, 4–15, 16–99, ≥100 distinti rimangono descrittori, non strati casuali né pesi di popolazione. Non sostituire una query dopo averne visto i giudizi. Gli intervalli restano condizionati a queste query manuali, senza inferenza su nuove query o sul corpus.
 
@@ -146,7 +146,7 @@ Le quote sono indicative. Se un gruppo contiene meno unità della quota, censirl
 
 ## 7. Stime, intervalli e report
 
-Riferimento matematico: `02_allegato_matematico_v2_1.md`. Una sola formula di stima per differenza (HT + PPI) a popolazione finita per totali additivi. Per il totale dei rilevanti, dato che f è costante entro ogni gruppo, coincide con HT stratificato sulle vere etichette umane. Per top-10, DCG e altri domini utilizzare la formula pesata generica, senza applicare un unico tasso di errore a ciascuna query.
+Riferimento per l'implementazione statistica: [allegato matematico](archive/02_allegato_matematico_v2_1.md). Una sola formula di stima per differenza (HT + PPI) a popolazione finita per totali additivi. Per il totale dei rilevanti, dato che f è costante entro ogni gruppo, coincide con HT stratificato sulle vere etichette umane. Per top-10, DCG e altri domini utilizzare la formula pesata generica, senza applicare un unico tasso di errore a ciascuna query.
 
 Costruire **quattro intervalli ipergeometrici di base** sui veri rilevanti dei gruppi G1–G4 (meno se gruppi vuoti/censiti). Bonferroni con α=0,05, distribuito fra i gruppi non censiti, per una copertura simultanea ≥95%. Per derivare limiti su top-k, query e DCG, utilizzare i conteggi veri già auditati, il minimo/massimo di rilevanti ancora sconosciuti e i pesi di appartenenza/posizione. Non generare centinaia di intervalli separati né assumere errori costanti all'interno dei gruppi. Le formule esatte e lo pseudocodice sono nell'allegato. Nessun secondo passaggio ipergeometrico per risalire al corpus, niente bootstrap, niente inferenza bayesiana.
 

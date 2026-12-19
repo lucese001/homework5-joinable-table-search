@@ -10,7 +10,7 @@
 | Adattatori | DuckDB riconcilia gli artefatti durante la build. A runtime SQLite indicizza i metadati e i locator, mentre PyArrow legge le finestre Parquet. Elasticsearch fornisce indici distinti per catalogo testuale e ricerca esatta. |
 | Bootstrap e build | Comando e processo distinti dal sito. Preparano i servizi e producono, validano e attivano le generazioni consumate dal backend. |
 
-Le risposte di catalogo e ricerca identificano lo snapshot usato. Il backend controlla lo snapshot ricevuto nelle operazioni successive. Se è cambiato, restituisce un errore dedicato e la UI chiede di ricaricare e riconfermare la selezione. [Requisiti di prodotto](PRD.md)
+Le risposte di catalogo e ricerca identificano lo snapshot usato. Il backend controlla lo snapshot ricevuto nelle operazioni successive. Se è cambiato, restituisce un errore dedicato e la UI chiede di ricaricare e riconfermare la selezione. [Requisiti di prodotto](../PRD.md)
 
 ## Bootstrap e ciclo di vita delle generazioni
 
@@ -29,9 +29,9 @@ La gerarchia Embedding aggiunge un database immutabile collegato alla build full
 
 La pipeline legge Mentor Tables in streaming e scrive Parquet in batch con schemi espliciti. Il catalogo conserva ID stabili di tabelle e colonne, intestazioni, metadati disponibili e riferimenti alle celle. Le celle conservano `cleanedText`, coordinate originali e flag header per cella. Le anteprime leggono solo i dati richiesti e la UI mantiene la griglia sparsa e rende il testo come dato.
 
-Il pacchetto del catalogo e delle celle è distinto dagli artefatti per gli esperimenti. Manifest e validazioni dichiarano snapshot, provenienza e compatibilità di catalogo, frequenze e indici. Ogni servizio risolve gli ID sullo snapshot cui appartiene il risultato. Se un artefatto è assente o incompatibile, la UI segnala quale operazione è indisponibile. [Avvio e artefatti](README.md) · [Inventario raw](../data/raw/README.md)
+Il pacchetto del catalogo e delle celle è distinto dagli artefatti per gli esperimenti. Manifest e validazioni dichiarano snapshot, provenienza e compatibilità di catalogo, frequenze e indici. Ogni servizio risolve gli ID sullo snapshot cui appartiene il risultato. Se un artefatto è assente o incompatibile, la UI segnala quale operazione è indisponibile. [Avvio e artefatti](../README.md) · [Inventario raw](../../data/raw/README.md)
 
-Il corpus elaborato registra 550.271 tabelle e 2.469.387 colonne, di cui 2.355.380 con almeno un valore. [Scansione](../results/statistics/discovery-full.json) · [Elaborazione](../results/statistics/m2-full.json) · [Riconciliazione](../results/validation/v2-1-full-summary.json) · [Grafici](../results/figures/overview/index.html)
+Il corpus elaborato registra 550.271 tabelle e 2.469.387 colonne, di cui 2.355.380 con almeno un valore. [Scansione](../../results/statistics/discovery-full.json) · [Elaborazione](../../results/statistics/m2-full.json) · [Riconciliazione](../../results/validation/v2-1-full-summary.json) · [Grafici](../../results/figures/overview/index.html)
 
 ### Contratto dal raw all'indice
 
@@ -53,7 +53,7 @@ Il lettore scansiona il JSONL in streaming e registra la posizione di origine. D
 | Frequenze globali | Una voce per valore normalizzato con numero di colonne distinte che lo contengono nello scope. |
 | Derivati di scoperta | Profili di tabella e colonna e archi di provenienza, riferiti agli ID e allo snapshot. |
 
-Testo osservato e valore normalizzato hanno ruoli distinti. I letterali validi come `0`, `NA` e `null` restano stringhe. Tipi inferiti, sinonimi e conversioni sono segnali separati. Per stimare l'unicità bastano i conteggi della colonna. Per spiegare la cardinalità di un join, calcolare le frequenze di riga per valore o tupla sulle colonne delle coppie selezionate, a partire dalle celle. Il limite di scansione determina il perimetro della misura. La build iniziale non materializza conteggi di riga per ogni coppia valore–colonna. [Definizioni delle metriche del corpus](DATA_ANALYSIS.md)
+Testo osservato e valore normalizzato hanno ruoli distinti. I letterali validi come `0`, `NA` e `null` restano stringhe. Tipi inferiti, sinonimi e conversioni sono segnali separati. Per stimare l'unicità bastano i conteggi della colonna. Per spiegare la cardinalità di un join, calcolare le frequenze di riga per valore o tupla sulle colonne delle coppie selezionate, a partire dalle celle. Il limite di scansione determina il perimetro della misura. La build iniziale non materializza conteggi di riga per ogni coppia valore–colonna. [Definizioni delle metriche del corpus](VALIDATION.md#metriche-del-corpus)
 
 ### Ingressi della pipeline e isolamento
 
@@ -61,15 +61,15 @@ La pipeline accetta tre livelli espliciti: corpus sintetico, campione Mentor e c
 
 Il corpus sintetico manuale è versionato con i suoi attesi. I casi di stress si generano in uno spazio di test. Il campione reale viene estratto in streaming dal raw, conservando record e posizione di origine, e resta un artefatto locale. Il manifest del campione lega selezione e contenuto al raw originale. L'applicazione consuma la generazione selezionata e il contratto di snapshot vale anche per le prove ridotte.
 
-La scansione del raw necessaria al campionamento è distinta dalla build full. Il full viene costruito in una nuova generazione dopo i controlli previsti sui livelli ridotti. L'attivazione avviene solo dopo la riconciliazione di artefatti e indici. [Criteri di passaggio](VALIDATION.md) · [Dati sintetici](../data/synthetic/README.md)
+La scansione del raw necessaria al campionamento è distinta dalla build full. Il full viene costruito in una nuova generazione dopo i controlli previsti sui livelli ridotti. L'attivazione avviene solo dopo la riconciliazione di artefatti e indici. [Criteri di passaggio](VALIDATION.md) · [Dati sintetici](../../data/synthetic/README.md)
 
 ## Aggregati per la presentazione
 
-L'analisi offline usa snapshot validati e conserva manifest, perimetro e versioni delle metriche. Le figure per la presentazione indicano origine, popolazione e configurazione dei probe. [Metriche e figure](DATA_ANALYSIS.md)
+L'analisi offline usa snapshot validati e conserva manifest, perimetro e versioni delle metriche. Le figure per la presentazione indicano origine, popolazione e configurazione dei probe. [Metriche e figure](VALIDATION.md#metriche-del-corpus)
 
 ## Indici per scopo
 
-Il [mapping esatto attuale](../config/mapping.json) usa un documento per colonna, valori `keyword` e campi accessori come intestazione e conteggi. Il disegno obiettivo separa le appartenenze valore–colonna dagli indici di scoperta. Tutti gli indici identificano la generazione da cui derivano.
+Il [mapping esatto attuale](../../config/mapping.json) usa un documento per colonna, valori `keyword` e campi accessori come intestazione e conteggi. Il disegno obiettivo separa le appartenenze valore–colonna dagli indici di scoperta. Tutti gli indici identificano la generazione da cui derivano.
 
 | Indice | Documenti e campi | Utilizzo |
 |---|---|---|
@@ -96,7 +96,7 @@ Registrare hash di input e Parquet, versioni di schema, normalizzazione, mapping
 | Tabelle candidate per join | Snapshot, selezione di colonne o tabelle e modalità | Una scheda per tabella con le coppie candidate. Lessicale ordina per copertura media, Semantica aggrega i ranghi kNN per colonna e Ibrida fonde le due liste di tabelle con RRF. |
 | Esplorazione semantica | Snapshot e ID della tabella o della colonna sorgente | Tabelle ordinate per affinità con la sorgente. Ogni tabella proposta da una colonna è rappresentata dalla colonna più alta nel ranking. Il recupero ammette candidati senza overlap. |
 
-Il punteggio di navigazione del catalogo resta separato da quello di join. La ricerca esatta usa Elasticsearch per le posting logiche con query esatte paginate in una vista coerente. Verifica l'identità di indice e artefatti. Retry e cursori preservano completezza e unicità. Brute Force resta un oracolo indipendente. Le eventuali viste aggregate per tabella dichiarano il proprio ordinamento separatamente. [Manifest dell'indice](../results/benchmarks/mentor-m3-full-v1-index.json)
+Il punteggio di navigazione del catalogo resta separato da quello di join. La ricerca esatta usa Elasticsearch per le posting logiche con query esatte paginate in una vista coerente. Verifica l'identità di indice e artefatti. Retry e cursori preservano completezza e unicità. Brute Force resta un oracolo indipendente. Le eventuali viste aggregate per tabella dichiarano il proprio ordinamento separatamente. [Manifest dell'indice](../../results/benchmarks/mentor-m3-full-v1-index.json)
 
 Una query senza distinti validi viene rifiutata prima del recupero delle posting. Una ricerca completa può restituire zero risultati. Se un timeout o una pagina incompleta impedisce il conteggio completo, il backend restituisce un errore e scarta il ranking parziale.
 
@@ -160,13 +160,13 @@ Il prompt usa contesto, intestazioni, tipi, flag di chiave, estremi temporali e 
 
 Il launcher avvia un worker Docker remoto via SSH. SQLite conserva i checkpoint per tabella. Il Parquet dei profili LLM viene pubblicato con rinomina atomica e comprende le sole descrizioni validate. Il report conserva identità, hash e conteggi distinti per descritte, saltate e pendenti. Per le saltate conserva anche il motivo e la misura di copertura. Una run è completa quando tutte le candidate sono descritte oppure saltate per copertura. Per gli embedding registrare anche l'identità dell'encoder e il fingerprint del profilo. Se l'indice usa profili da metadati, registrarli con origine esplicita.
 
-Il manifest di selezione congela il full oppure il campione rappresentativo dimensionato dalla calibrazione e stratificato per righe, colonne e presenza di contesto. Nello sviluppo dell'indice semantico, usare gli ID di questa generazione come perimetro dei candidati e mostrarlo nella UI. [Procedura operativa](README.md#5-generare-le-descrizioni-con-ollama) · [Protocollo di validazione](VALIDATION.md#pilot-ollama-e-budget)
+Il manifest di selezione congela il full oppure il campione rappresentativo dimensionato dalla calibrazione e stratificato per righe, colonne e presenza di contesto. Nello sviluppo dell'indice semantico, usare gli ID di questa generazione come perimetro dei candidati e mostrarlo nella UI. [Procedura operativa](OPERATIONS_20261219.md#5-generare-le-descrizioni-con-ollama) · [Protocollo di validazione](VALIDATION.md#pilot-ollama-e-budget)
 
 ### Encoder e recupero ibrido
 
 Il generatore Ollama produce i profili. L’encoder OpenAI `text-embedding-3-large` produce vettori da 256 dimensioni. La rappresentazione versionata usa descrizione, titolo e intestazioni per la tabella e, per la colonna, intestazione reale, etichetta, tipo e contesto. Le richieste Batch usano sequenze di token già contate localmente. Gli ID del catalogo, la provenienza e gli hash del profilo e dell’input sono conservati nei documenti locali.
 
-SQLite registra i batch inviati e il loro stato. Ogni batch concluso, anche parzialmente, produce un frammento Parquet con vettori float32, ID e checksum. La pipeline può completare l’importazione di un frammento già scaricato dopo un riavvio. I due indici Elasticsearch sono fisici, versionati e separati per tabelle e colonne. La pubblicazione collega entrambi allo snapshot lessicale, all’encoder e all’export dei profili dopo verifica di conteggi, mapping e UUID e blocco in scrittura. [Procedura operativa](README.md#6-generare-gli-embedding-e-attivare-la-ricerca-semantica)
+SQLite registra i batch inviati e il loro stato. Ogni batch concluso, anche parzialmente, produce un frammento Parquet con vettori float32, ID e checksum. La pipeline può completare l’importazione di un frammento già scaricato dopo un riavvio. I due indici Elasticsearch sono fisici, versionati e separati per tabelle e colonne. La pubblicazione collega entrambi allo snapshot lessicale, all’encoder e all’export dei profili dopo verifica di conteggi, mapping e UUID e blocco in scrittura. [Procedura operativa](OPERATIONS_20261219.md#6-generare-gli-embedding-e-attivare-la-ricerca-semantica)
 
 La Home avvia le ricerche testuali con `POST /search-results`. Lessicale recupera tutte le tabelle BM25 con PIT e `search_after`, riordina i primi 50 candidati tramite KG e conserva l’ordine BM25 per la coda. Semantica usa la finestra kNN di 50 candidati sull’indice vettoriale delle tabelle. Ibrida fonde con RRF il ramo lessicale completo con quello vettoriale, deduplicando per ID tabella. Se il ramo semantico è indisponibile, la risposta restituisce `effective_mode=catalog` e la causa in `fallback`. Le chiamate top-k a `GET /home` continuano a usare la finestra `max(50, 4 × limit)`.
 
@@ -196,18 +196,18 @@ La risposta contiene schema ordinato, esempi senza match, con match singolo e mu
 
 | Area | Base esistente |
 |---|---|
-| Interfaccia e catalogo | L’[Explorer V2](../demo/explorer.py) usa direttamente il [lettore Parquet](../src/tables/table_catalog.py). |
-| Build | Il [builder Parquet V2](../src/tables/full_tables.py) e l’[indicizzazione M3](../src/index/m3.py) hanno ingressi separati. |
-| Ricerca esatta | [Servizio di query](../src/query/service.py), [MergeList](../src/search/mergelist.py) e [Brute Force](../src/search/brute_force.py). |
-| Integrazione | [Piano left join](../src/join/left_join.py) a chiave singola con iterazione, anteprima ed export CSV nel codice attuale. L'obiettivo è la sola anteprima con chiave singola o composta. |
+| Interfaccia e catalogo | L’[Explorer V2](../../demo/explorer.py) usa direttamente il [lettore Parquet](../../src/tables/table_catalog.py). |
+| Build | Il [builder Parquet V2](../../src/tables/full_tables.py) e l’[indicizzazione M3](../../src/index/m3.py) hanno ingressi separati. |
+| Ricerca esatta | [Servizio di query](../../src/query/service.py), [MergeList](../../src/search/mergelist.py) e [Brute Force](../../src/search/brute_force.py). |
+| Integrazione | [Piano left join](../../src/join/left_join.py) a chiave singola con iterazione, anteprima ed export CSV nel codice attuale. L'obiettivo è la sola anteprima con chiave singola o composta. |
 
 Verificare offline con una fixture dichiarata: avvio da checkout pulito, riuso, archivio assente o corrotto, spazio insufficiente, indicizzazione interrotta e ripristino. Provare una ricerca seguita da un cambio di snapshot prima dell'anteprima. Verificare anche la navigazione con indice indisponibile e i casi di anteprima definiti nel PRD. Separare la prova sul full con servizi reali e misurare tempi, risorse e copertura. Conservare generazioni e configurazioni di riferimento per confrontare qualità, copertura e prestazioni delle rigenerazioni.
 
-Verificare il ranking esatto con attesi manuali, pari merito e posting multipagina, confrontando le liste ordinate con l'oracolo. Eseguire i controlli live separatamente su un indice esplicitamente autorizzato. Nei confronti di efficienza usare le stesse query, corpus, k e ranking, dichiarare warm-up, ripetizioni, cache e ambiente e registrare latenza, volumi letti, memoria ed errori. Per l'efficacia fissare il protocollo prima della campagna e documentare giudizi mancanti e copertura delle annotazioni. [Verifica MergeList](../results/validation/m4-summary.json) · [Preparazione campagna](../results/validation/m5-preparation-summary.json)
+Verificare il ranking esatto con attesi manuali, pari merito e posting multipagina, confrontando le liste ordinate con l'oracolo. Eseguire i controlli live separatamente su un indice esplicitamente autorizzato. Nei confronti di efficienza usare le stesse query, corpus, k e ranking, dichiarare warm-up, ripetizioni, cache e ambiente e registrare latenza, volumi letti, memoria ed errori. Per l'efficacia fissare il protocollo prima della campagna e documentare giudizi mancanti e copertura delle annotazioni. [Verifica MergeList](../../results/validation/m4-summary.json) · [Preparazione campagna](../../results/validation/m5-preparation-summary.json)
 
 ## Implementazione della pipeline lessicale
 
-La [build lessicale](../src/lexical/generation.py) usa una lettura del JSONL per
+La [build lessicale](../../src/lexical/generation.py) usa una lettura del JSONL per
 produrre registro, catalogo, celle e distinti. La compattazione in DuckDB esclude
 gli ID duplicati e calcola le frequenze nello stesso scope. Il registro conserva
 linea, offset, digest e cause di scarto. Le celle sono ordinate per tabella
@@ -216,7 +216,7 @@ row group e frequenze. Parquet conserva la rappresentazione autorevole e il test
 integrale. L’audit opzionale confronta le celle persistite con i distinti derivati.
 L’archivio, quando usato, richiede l’hash atteso esplicito.
 
-La stessa generazione alimenta due [indici fisici](../src/lexical/indexes.py).
+La stessa generazione alimenta due [indici fisici](../../src/lexical/indexes.py).
 L’indice esatto codifica i termini e usa il digest per quelli sovralimite, con
 verifica di appartenenza sui distinti integrali. Durante la build si riconciliano
 tutti i documenti caricati, il mapping e probe di posting per fasce di frequenza.
@@ -225,7 +225,7 @@ L’indice della home usa BM25 sui campi testuali con indizi per campo. Mentor
 fornisce contesto e fonte come descrittori quando manca un titolo esplicito.
 L’indice lessicale copre il ramo testuale del recupero ibrido previsto dal PRD.
 
-Il [backend](../src/lexical/api.py) risolve la generazione attiva e dà HTTP 409 se
+Il [backend](../../src/lexical/api.py) risolve la generazione attiva e dà HTTP 409 se
 la richiesta porta uno snapshot superato o se la generazione cambia prima della risposta.
 `GET /home` con `stats=true` restituisce
 il totale esatto dei risultati testuali e i millisecondi di elaborazione. `GET /viewport`
@@ -250,12 +250,12 @@ dati per ricerca. `/exact` mantiene il contratto JOIN-1 per il ranking per colon
 complete sulle righe e restituisce perimetro e limiti di scansione. Se la parte candidata
 è incompleta, un match osservato singolo o nullo su una chiave completa resta indeterminato.
 
-La [UI Explorer](../demo/web.py) serve Home, Risultati, Knowledge Graph e Cluster. La pagina diagnostica resta accessibile direttamente su `/stato`.
+La [UI Explorer](../../demo/web.py) serve Home, Risultati, Knowledge Graph e Cluster. La pagina diagnostica resta accessibile direttamente su `/stato`.
 Le schede di ricerca per colonna mostrano overlap ed esempi. Quelle di ricerca per tabella
 mostrano copertura media, abbinamenti ed evidenze consultabili. Il proxy del sito inoltra
 `POST /exact` e `POST /matches`. Il componente tabella riusa `/viewport`
 per le schede, la proiezione della query e la vista a schermo intero.
-La baseline V2 resta accessibile per i confronti. [Avvio e ripristino](README.md#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
+La baseline V2 resta accessibile per i confronti. [Avvio e ripristino](OPERATIONS_20261219.md#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
 
 ### Campione Cluster
 

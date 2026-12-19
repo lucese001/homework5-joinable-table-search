@@ -1,6 +1,6 @@
 # Validazione di Source Discovery
 
-Il protocollo distingue correttezza, efficacia ed efficienza. Per l'Homework 5, le prove principali riguardano MergeList e Mentor Tables. Recupero semantico e join composto hanno evidenze dedicate. [Requisiti accademici](PRD.md)
+Il protocollo distingue correttezza, efficacia ed efficienza. Per l'Homework 5, le prove principali riguardano MergeList e Mentor Tables. Recupero semantico e join composto hanno evidenze dedicate. [Requisiti accademici](../PRD.md)
 
 ## Qualità del corpus
 
@@ -8,7 +8,7 @@ Per ogni generazione registrare hash del raw, configurazione, versione degli sch
 
 ## Correttezza con attesi verificabili
 
-Costruire fixture piccole con risultati calcolati a mano per valori nulli, duplicati, pari merito, query senza risultati e posting multipagina. Confrontare automaticamente le liste ordinate di MergeList e Brute Force a parità di input, normalizzazione e k. Verificare che l'anteprima applichi l'uguaglianza dichiarata: due chiavi semanticamente affini possono produrre zero match e una chiave ripetuta può produrre più righe. Eseguire i test di integrazione Elasticsearch separatamente. [Verifica MergeList esistente](../results/validation/m4-summary.json)
+Costruire fixture piccole con risultati calcolati a mano per valori nulli, duplicati, pari merito, query senza risultati e posting multipagina. Confrontare automaticamente le liste ordinate di MergeList e Brute Force a parità di input, normalizzazione e k. Verificare che l'anteprima applichi l'uguaglianza dichiarata: due chiavi semanticamente affini possono produrre zero match e una chiave ripetuta può produrre più righe. Eseguire i test di integrazione Elasticsearch separatamente. [Verifica MergeList esistente](../../results/validation/m4-summary.json)
 
 Per la chiave composta, usare una sorgente con `(San Pietro, RM)` e tre righe candidate `(San Pietro, MI)`, `(Altro, RM)` e `(San Pietro, RM)`. Il join per città trova due righe. Il join composto trova solo la terza. Rimuovendo la terza, resta una sola riga sorgente senza match, anche se ciascuna componente compare nella candidata. Aggiungere una chiave incompleta e un caso con due righe per lato sulla stessa tupla, che deve produrre quattro abbinamenti. Verificare anche la distinzione tra zero match accertati e assenza di match nel campione.
 
@@ -44,11 +44,11 @@ Il ricollaudo della paginazione su `8503` ha verificato il passaggio da tastiera
 | Campioni Mentor | Il pool uniforme si riproduce e i casi mirati sono tracciabili. Entrambi attraversano la stessa pipeline con scarti spiegati, parità con Brute Force sul proprio indice e risorse misurate. | Manifest distinti, report di build e ricerca, controllo di un piccolo insieme di descrizioni e anteprime. |
 | Full | La nuova generazione supera le riconciliazioni prima dell'attivazione. Le prove finali seguono query, k, configurazioni e criteri di giudizio congelati. | Manifest full, report di validazione, configurazioni e risultati della campagna finale. |
 
-Nel sintetico, gli attesi manuali devono restare indipendenti dagli output e da Brute Force. Il confronto differenziale copre query aggiuntive. Per i test offline di ranking semantico usare profili e vettori controllati, con casi di recupero senza overlap e falsi positivi dal grafo. L'inferenza locale ha una verifica separata di fedeltà delle descrizioni e qualità del recupero. [Matrice delle fixture](../data/synthetic/README.md)
+Nel sintetico, gli attesi manuali devono restare indipendenti dagli output e da Brute Force. Il confronto differenziale copre query aggiuntive. Per i test offline di ranking semantico usare profili e vettori controllati, con casi di recupero senza overlap e falsi positivi dal grafo. L'inferenza locale ha una verifica separata di fedeltà delle descrizioni e qualità del recupero. [Matrice delle fixture](../../data/synthetic/README.md)
 
 ### Estrazione e verifica dei campioni
 
-**Pool uniforme.** Selezionare 200 record raw con seed 42 mediante reservoir sampling in una scansione completa. Riutilizzare il [campionatore esistente](../src/data/discovery.py) se supera i controlli del protocollo. Applicare le regole ordinarie di accettazione dopo il prelievo. Riportare gli scarti e mantenere la selezione originale. Una scansione di prefisso è un test del lettore e non soddisfa il protocollo del pool.
+**Pool uniforme.** Selezionare 200 record raw con seed 42 mediante reservoir sampling in una scansione completa. Riutilizzare il [campionatore esistente](../../src/data/discovery.py) se supera i controlli del protocollo. Applicare le regole ordinarie di accettazione dopo il prelievo. Riportare gli scarti e mantenere la selezione originale. Una scansione di prefisso è un test del lettore e non soddisfa il protocollo del pool.
 
 **Casi mirati.** Partire dall'inventario del corpus e indicare ID e motivo della scelta. Coprire anomalie strutturali, coppie di colonne con overlap, chiavi ripetute e link risolvibili. Includere entrambe le tabelle quando lo scenario richiede una coppia. Riportare gli esiti separatamente dal pool uniforme.
 
@@ -58,7 +58,7 @@ Registrare tempi, memoria, scarti e copertura dei profili. Controllare le corris
 
 ## Nuovo benchmark di join: riferimento operativo
 
-La campagna lessicale/semantica/ibrida segue la [roadmap](ROADMAP.md), il [diagramma](EVALUATION_FLOW.md), il [disegno binario](EVALUATION_DESIGN.md) e l’[allegato matematico](02_allegato_matematico_v2_1.md). Prima del pilot confrontare numero e dimensioni dei cluster e dei sottocluster, con criteri fissati senza etichette di test. Le query sono manuali (20 test, di cui 2 numeriche; 6 pilot disgiunte). Sono ammessi ranking corti o vuoti con contributo zero nelle posizioni mancanti; ogni query deve avere almeno 430 candidate valide distinte nell’unione delle fonti; il pool annotato ne contiene 400. H0 unisce i top-30 e H1 è esterno a tutta questa unione: top-500, strati disgiunti e quote motori/ausiliarie/residuo 75/20/5. Unico giudice gpt-6.1-terra low, pilot 0/10 few-shot entro 2 USD, UI prima dei giudizi umani e ablation finale del contesto testuale a vettori invariati.
+La campagna lessicale/semantica/ibrida segue la [roadmap](../ROADMAP.md), il [diagramma](../ROADMAP.md#processo-di-valutazione), il [disegno binario](../EVALUATION_DESIGN.md) e l’[allegato matematico](02_allegato_matematico_v2_1.md). Prima del pilot confrontare numero e dimensioni dei cluster e dei sottocluster, con criteri fissati senza etichette di test. Le query sono manuali (20 test, di cui 2 numeriche; 6 pilot disgiunte). Sono ammessi ranking corti o vuoti con contributo zero nelle posizioni mancanti; ogni query deve avere almeno 430 candidate valide distinte nell’unione delle fonti; il pool annotato ne contiene 400. H0 unisce i top-30 e H1 è esterno a tutta questa unione: top-500, strati disgiunti e quote motori/ausiliarie/residuo 75/20/5. Unico giudice gpt-6.1-terra low, pilot 0/10 few-shot entro 2 USD, UI prima dei giudizi umani e ablation finale del contesto testuale a vettori invariati.
 
 La rubrica di questo benchmark è binaria, l’audit è probabilistico sui quattro gruppi globali e le stime usano HT/PPI con IC ipergeometrici simultanei. Le procedure graduate storiche sotto non sostituiscono questo disegno e non vanno mescolate con la nuova baseline. La correttezza esatta contro Brute Force resta una verifica separata. Il setup documentale non attesta esecuzioni full o giudizi già acquisiti.
 
@@ -110,7 +110,7 @@ Precisione e nDCG richiedono giudizi di pertinenza per le query provate.
 1. Sul PC locale, eseguire una fixture e poi lo stesso campione deterministico di 2.000 tabelle per `qwen2.5:1.5b-instruct-q4_K_M` e `qwen3:4b-instruct-2507-q4_K_M`, in directory di output distinte. Registrare token, throughput effettivo, numero di richieste per tabella e picco RAM/VRAM durante la prova. Revisionare 200 tabelle, incluse tabelle larghe e con metadati scarsi. Usare come soglie iniziali il 95% di profili fedeli e il 99% di risultati validi al primo tentativo. Confrontare entrambi i modelli con il riferimento di soli metadati sulle stesse query annotate. Fissare il digest del modello più veloce che supera la verifica.
 2. Sul server, confrontare 1, 2, 4 e 8 richieste concorrenti sullo stesso modello GPU. Se la stima GPU resta sopra il budget, provare anche una seconda istanza CPU, con quattro richieste aggiuntive e un limite di 24 CPU logiche. Usare il throughput aggregato di profili validi salvati, comprensivo di scansione Parquet e scritture. Le misure sul PC servono a stimare la durata e a verificare la qualità. La scelta dello scope si basa sulla prova sul server.
 3. Per 550.271 tabelle servono 12,74 tabelle/s nell'intera finestra di 12 ore. Con 30 minuti di calibrazione e il 20% di margine servono circa 16,80 tabelle/s se la calibrazione non produce profili riutilizzabili. Il launcher usa il tempo effettivo residuo dopo le verifiche di input, il caricamento del modello e la calibrazione. Un campione usa la stessa selezione al riavvio. I profili già validi si riusano nella stessa generazione.
-4. Verificare che disconnessione SSH, riavvio e risposta non valida lascino una run recuperabile. Confrontare gli ID selezionati con gli ID salvati nel Parquet prima di usare la generazione. Riportare separatamente il costo di embedding e indicizzazione. [Procedura operativa](README.md#5-generare-le-descrizioni-con-ollama)
+4. Verificare che disconnessione SSH, riavvio e risposta non valida lascino una run recuperabile. Confrontare gli ID selezionati con gli ID salvati nel Parquet prima di usare la generazione. Riportare separatamente il costo di embedding e indicizzazione. [Procedura operativa](OPERATIONS_20261219.md#5-generare-le-descrizioni-con-ollama)
 
 La prova locale su una fixture di due tabelle ha prodotto due descrizioni valide con Qwen2.5 su Docker in WSL 2, usando la CPU. Il test con un endpoint Ollama simulato verifica che il retry recuperi la sola tabella mancante e conservi selezione e profili validi.
 
@@ -133,7 +133,7 @@ Costruire sottoinsiemi annidati con selezione deterministica per ID e seed regis
 
 Separare build, ricerca e anteprima. Per la build registrare tempi di preprocessing, profiling e indicizzazione, copertura, fallback, picco di memoria e spazio. Per la ricerca rilevare p50 e p95 con numero di osservazioni, tempi per fase, posting lette, richieste fisiche e picco di memoria. Per l'anteprima rilevare latenza, celle esaminate e raggiungimento dei limiti. Distinguere prove a cache fredda e calda e documentare quali cache si sono potute controllare. Dichiarare hardware, configurazione, warm-up, ripetizioni ed errori. Interpretare le curve con le distribuzioni del corpus. Il pilot fissa il carico di annotazione e supporta eventuali soglie. ProbeSet resta un confronto facoltativo.
 
-Conservare manifest, query, pool, rubriche, giudizi e configurazioni dei run. Il verbale finale distingue prove eseguite, limiti e prove ancora aperte. [Preparazione campagna esistente](../results/validation/m5-preparation-summary.json)
+Conservare manifest, query, pool, rubriche, giudizi e configurazioni dei run. Il verbale finale distingue prove eseguite, limiti e prove ancora aperte. [Preparazione campagna esistente](../../results/validation/m5-preparation-summary.json)
 
 Per la pipeline semantica riportare p50 e p95 per encoding, lookup lessicale e vettoriale, espansione, reranking leggero e risposta completa. Registrare ampiezza delle shortlist, memoria, dimensioni degli indici, tempo di build e costo incrementale del grafo. Selezionare sul pilot il profilo più economico fra quelli che soddisfano i criteri congelati e verificarne la qualità sul set finale. [Pipeline Qwen e grafo](ARCHITECTURE.md)
 
@@ -154,7 +154,7 @@ Avviare la fixture su una radice e porte dedicate, con Elasticsearch 8.19 del pr
 3. Selezionare `Reference` da **Survey reference** per mostrare un esito valido senza corrispondenze. Poi selezionarla insieme a `City` di **City population** con Ctrl o Cmd e scegliere **Lessicale** nel pannello **Cerca tabelle per join**. **City services** mostra una copertura media di 37,5%. Aprire **Colonne abbinate** per vedere la coppia che contribuisce al punteggio.
 4. Aprire **Stato** e identificare lo snapshot. Sul corpus reale, passare all'Explorer del full attivo e mostrare il catalogo con `population` o la ricerca esatta sulla colonna `UN continental region`.
 
-Gli attesi manuali e i dati della fixture sono documentati accanto al JSONL. Le cardinalità di 9 righe con chiave singola e 6 con chiave composta fanno parte delle prove dell'API locale. [Fixture di demo](../data/synthetic/README.md)
+Gli attesi manuali e i dati della fixture sono documentati accanto al JSONL. Le cardinalità di 9 righe con chiave singola e 6 con chiave composta fanno parte delle prove dell'API locale. [Fixture di demo](../../data/synthetic/README.md)
 
 ## Verificare la pipeline lessicale
 
@@ -210,7 +210,7 @@ query, anteprima, apertura del grafo dalla scheda e overlay a scorrimento nei du
 
 ### Verifica delle ricerche web, dell'API locale e del launcher
 
-- **Offline.** 260 test superati e 6 integrazioni deselezionate. La fixture di demo verifica gli attesi del join singolo e composto sull'API locale e il rifiuto di un piano con snapshot superato. Il test del proxy verifica l'inoltro delle due ricerche e il rifiuto della richiesta di anteprima dal sito. [Comando ordinario](README.md#4-verifiche-offline)
+- **Offline.** 260 test superati e 6 integrazioni deselezionate. La fixture di demo verifica gli attesi del join singolo e composto sull'API locale e il rifiuto di un piano con snapshot superato. Il test del proxy verifica l'inoltro delle due ricerche e il rifiuto della richiesta di anteprima dal sito. [Comando ordinario](OPERATIONS_20261219.md#4-verifiche-offline)
 - **Elasticsearch 8.19.0 isolato.** Con `-m integration`, 5 test superati e 1 saltato perché richiede il Parquet storico del campione M2. La pipeline lessicale è stata verificata contro Brute Force su posting multipagina, compresi ricerca interrotta e cambio di snapshot durante il ranking.
 - **Launcher Windows.** Provata la creazione di `.venv` da un checkout separato, seguita da build e avvio della fixture. Verificati riuso, archivio locale valido, rifiuto di archivio assente o corrotto, spazio insufficiente e indice incompleto simulato con un indice fisico privo di manifest finale. Il rollback tra due fixture rifiuta con HTTP 409 un piano della generazione precedente. Con Elasticsearch irraggiungibile, catalogo e anteprima risultano disponibili.
 - **Chrome.** Sulla fixture, confrontati ordine testuale e grafo, ripetuta una query dopo un errore simulato, provati gli esiti senza risultati e la ricerca da due fonti. Sul campione uniforme di 200 record con seed 42 è stata verificata la ricerca esatta. Sul full esistente `mentor-full-02` sono stati verificati entrambi i percorsi di ricerca, le rispettive schede e la checklist in sola lettura.
@@ -241,3 +241,37 @@ Su `mentor-full-02`, il pilot parte dalle prime 4.096 tabelle ordinate per SHA-2
 | Embedding | 4.037 tabelle, 59 senza vettore di tabella, 16.944 colonne proiettate | 16, da 70 a 396 tabelle | 10,38 s | 581 MiB | 3,8 kB |
 
 Due build consecutive con lo stesso input hanno prodotto gli stessi digest SQLite. Sul sottoinsieme deterministico di 1.024 vettori, la silhouette coseno è stata 0,0913 con `k = 16`, 0,0906 con `k = 24` e 0,0903 con `k = 32`. La separazione è debole e i gruppi si prestano all’esplorazione. L’esecuzione locale su Windows e Python 3.12 ha usato quattro thread. Le misure si riferiscono al campione e la silhouette è una misura interna sugli embedding.
+
+
+## Metriche del corpus
+
+Metodologia conservata da DATA_ANALYSIS.md. I probe con seed appartengono
+alla campagna storica; le query della nuova campagna sono scelte manualmente.
+
+Le figure per la presentazione spiegano come forma, qualità e contenuto del corpus condizionano la ricerca di colonne e il join. Le descrittive riguardano il full. I probe sono query reali selezionate con un protocollo ripetibile. Gli esempi illustrativi riportano la propria origine. [Figure di riferimento](../../results/figures/overview/index.html)
+
+### Domande a cui rispondono i grafici
+
+| Domanda | Misura e denominatore | Grafico e lettura |
+|---|---|---|
+| **Che forma hanno le tabelle?** | Conteggi, media, mediana, p90, p95, p99 e massimo di righe e colonne per tabella accettata. Confrontare dimensioni dichiarate, coordinate osservate e celle dati presenti. La densità fisica usa coordinate osservate distinte divise per posizioni dichiarate, con denominatore positivo. | Istogrammi con intervalli espliciti e mappa di densità righe × colonne. Mostrare sia la forma tipica sia la coda. La densità aiuta a capire il costo di materializzare una griglia. |
+| **Dove si perdono dati tra raw e indice?** | Record accettati e scartati per motivo sul totale letto. Colonne indicizzabili sul totale fisico delle tabelle accettate. Nella griglia distinguere posizioni assenti, header, testo mancante o nullo, vuoti dopo il trim e celle dati valide. Contare le posizioni osservate una sola volta. | Barre per passaggi con la stessa unità e barre impilate per stato. Annotare conteggio assoluto e denominatore. Se più motivi concorrono allo stesso scarto, distinguere categorie esclusive da conteggi per motivo. |
+| **Quali colonne sembrano chiavi utili?** | Unicità = distinti diviso celle dati valide. Copertura = righe dati con valore diviso righe dati eleggibili. Le posizioni header della colonna non entrano nella popolazione delle righe eleggibili. Colonne vuote e denominatori zero hanno una categoria esplicita. | Mappa di densità copertura × unicità. Distinguere colonne costanti, quasi univoche e molto ripetitive. Dichiarare le soglie delle fasce. L'unicità è un indizio da verificare. |
+| **Pochi valori dominano il lavoro?** | Frequenza di un valore = numero di colonne distinte che lo contengono. La quota cumulativa delle appartenenze è la somma delle frequenze dei primi valori divisa per la somma di tutte le frequenze. Il volume atteso per una query è la somma delle frequenze dei distinti interrogati. | Curva cumulativa di concentrazione e istogramma delle lunghezze delle posting. Per ogni probe, barre dei contributi principali al volume atteso. |
+| **Una query breve può costare più di una lunga?** | Distinti della query, volume atteso e osservato delle posting, numero di candidati, overlap del primo risultato e latenza per regime di cache. L'unità è la query o la sua ripetizione, dichiarata nel grafico. | Dispersione posting lette × latenza, colore per fascia di cardinalità. Collegare i casi estremi alle misure del probe. La dispersione mostra un'associazione osservata. |
+| **Overlap alto significa join utile?** | Copertura dei distinti = overlap diviso distinti della query. Quota di righe abbinate = righe sorgente con almeno un match diviso righe sorgente. Fattore di moltiplicazione = righe prodotte diviso righe sorgente. Contare i candidati a pari merito nel perimetro osservato. Separare le misure complete dalle misure sul campione. | Dispersione copertura × moltiplicazione sulle coppie verificate. Confronto affiancato tra chiave singola e composta quando entrambe sono confermate e misurate sulle stesse tabelle. |
+| **Quanto contesto di provenienza abbiamo?** | Tabelle con articolo o link sul totale accettato, link risolti sul totale dei link osservati, tabelle per articolo. Nei probe semantici con giudizi, contare candidati pertinenti aggiunti e falsi positivi introdotti dal grafo. | Barre di copertura e distribuzione delle dimensioni dei gruppi per articolo. Mostrare separatamente disponibilità del segnale e utilità osservata. |
+
+Per istogrammi e mappe dichiarare estremi delle classi, trattamento della coda e valori mancanti. Indicare il metodo dei percentili e se la misura è esatta, approssimata o campionaria. Visualizzare i rapporti con denominatore zero come non applicabili. Le risposte testuali descrivono i dati misurati e il segmento selezionato. Se i dati mancano, indicare ciò che serve per ottenere la misura.
+
+### Produzione e riproducibilità
+
+Le frequenze globali contano le appartenenze ai distinti normalizzati per colonna. Il volume atteso delle posting si basa su queste frequenze logiche. Nei probe con valori lunghi, distinguere appartenenze confermate e candidati grezzi da digest, che possono richiedere verifiche aggiuntive. Unicità e frequenze di riga hanno denominatori diversi. Per la moltiplicazione del join, calcolare le frequenze di riga sulle colonne delle sole coppie verificate e dichiarare il perimetro osservato. [Contratto dati e indici](ARCHITECTURE.md)
+
+1. **Descrittive full.** Partire da una generazione validata. Usare scansioni streaming per le riconciliazioni con il raw e aggregazioni DuckDB sui Parquet per colonne, frequenze e segmenti. Conservare separatamente unità di tabella, colonna, cella, valore, query e coppia verificata.
+2. **Probe reali.** Selezionare colonne con seed 42 per fasce dichiarate di cardinalità e costo atteso delle posting. Registrare snapshot, algoritmo di selezione, fasce e ID delle colonne. Usare il pilot per fissare il numero di query per fascia, k, ripetizioni e regime di cache. Congelare poi il manifest ed eseguire tutte le varianti confrontate sulle stesse query. I casi illustrativi vengono registrati separatamente. [Protocollo sperimentale](VALIDATION.md)
+3. **Pubblicazione.** Un comando esplicito, dato uno snapshot validato e una configurazione, produce un manifest e aggregati versionati per indicatori, distribuzioni, segmenti e probe. Registrare hash del raw, snapshot, revisione del codice, configurazione delle metriche e ambiente di misura. Le figure statiche usano questi aggregati. Selezioni e aggregati deterministici si riconciliano a parità di input. Per latenza e risorse si riproduce la procedura di misura.
+
+### Verifiche prima del full
+
+Usare fixture con attesi manuali per riconciliazioni, estremi delle classi, percentuali, casi vuoti e segmenti. Eseguire due selezioni con lo stesso seed e confrontare gli ID e l'ordine. Verificare che gli aggregati si riconcilino con il manifest e che le figure riportino gli stessi valori.

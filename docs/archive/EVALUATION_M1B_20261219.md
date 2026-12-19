@@ -2,7 +2,7 @@
 
 Checkpoint del 19 dicembre 2026, successivo a M1a (`80dad56`).
 **M1b completata; M1 chiusa con zero difetti bloccanti.**
-[Roadmap](ROADMAP.md) · [Attestazione aggregata](../results/validation/evaluation-m1b-20261219.json).
+[Roadmap](../ROADMAP.md) · [Attestazione aggregata](../../results/validation/evaluation-m1b-20261219.json).
 
 ## Verificatore e perimetro
 

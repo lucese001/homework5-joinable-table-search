@@ -1,7 +1,12 @@
-# Source Discovery · Homework 5
+# Source Discovery - valutazione Joinable Table Search
 
-Un sistema per trovare tabelle da cui arricchire i propri dati. L'Explorer usa MergeList ed Elasticsearch per cercare singole colonne oppure ordinare le tabelle candidate rispetto a una selezione di colonne del corpus Mentor Tables.
+Campagna sul corpus Mentor Tables: ricerca lessicale, semantica e ibrida.
 
-Consegna del 13 dicembre 2026, ore 18:00. [Requisiti e visione di prodotto](docs/PRD.md)
+- [Guida operativa alle milestone](docs/README.md).
+- [Stato, dipendenze e diagramma](docs/ROADMAP.md).
+- [Metodo della valutazione](docs/EVALUATION_DESIGN.md).
+- [Requisiti del prodotto](docs/PRD.md), per i task pertinenti.
 
-Per configurare l'ambiente, trasferire gli artefatti e aprire l'Explorer, segui [avvio e stato](docs/README.md).
+Le regole del progetto sono in `AGENTS.md`. La documentazione storica in
+`docs/archive/` e i file esterni a `docs/` si consultano solo quando servono
+al task specifico; non sono prerequisiti generali.

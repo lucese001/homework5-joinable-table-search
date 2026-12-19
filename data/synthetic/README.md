@@ -23,7 +23,7 @@ I risultati sono verificati in `tests/test_discovery.py`, `tests/test_pipeline.p
 
 `m4_ground_truth.json` separa sei colonne sintetiche da 11 query con risultati e numero di posting attesi scritti a mano. Copre pareggi al confine k, esclusione della sola colonna sorgente o esplicita dell'intera tabella, matching multi-parola esatto, maiuscole, letterali `0`/`2026`/`NA`/`null`/`—`, header escluso, query vuota e assente. I risultati attesi non vengono generati da MergeList o Brute Force.
 
-La fixture `m4_large_columns` in `tests/conftest.py` genera in modo deterministico 10.020 colonne sintetiche senza salvare un corpus voluminoso: tutte contengono `common`, le prime due anche `New York`, la prima un valore di 10.922 simboli euro (32.766 byte UTF-8). Le posting sono verificate sia offline sia su un nuovo indice Elasticsearch isolato. Dettagli e limiti in `docs/ARCHITECTURE.md`.
+La fixture `m4_large_columns` in `tests/conftest.py` genera in modo deterministico 10.020 colonne sintetiche senza salvare un corpus voluminoso: tutte contengono `common`, le prime due anche `New York`, la prima un valore di 10.922 simboli euro (32.766 byte UTF-8). Le posting sono verificate sia offline sia su un nuovo indice Elasticsearch isolato. Dettagli e limiti in `docs/archive/ARCHITECTURE.md`.
 
 ## Corpus di riferimento da costruire
 
@@ -36,4 +36,4 @@ Il corpus di riferimento sarà un piccolo JSONL Mentor scritto a mano, accompagn
 | Semantica e grafo | Nomi di paesi contro codici, link risolvibile, link irrisolto e fonte collegata ma fuori tema. Usare profili e vettori controllati nelle prove offline. | Candidati recuperati senza overlap, relazione mostrata, priorità tra candidati ed evidenza distinta sull'uguaglianza dei valori. |
 | Join composto | Omonimi con province diverse, componenti presenti su righe diverse, chiavi incomplete e duplicati su entrambi i lati. | Righe attese per chiave singola e composta, righe sorgente senza match e cardinalità risultante. |
 
-I generatori di stress restano separati. Coprono posting oltre una pagina con `k=1`, griglie sparse molto larghe e moltiplicazione delle righe. Registrare versione, seed e parametri. I file precedenti possono essere sostituiti quando i test che li usano passano sui nuovi dati e la matrice dimostra la copertura trasferita. [Protocollo di validazione](../../docs/VALIDATION.md)
+I generatori di stress restano separati. Coprono posting oltre una pagina con `k=1`, griglie sparse molto larghe e moltiplicazione delle righe. Registrare versione, seed e parametri. I file precedenti possono essere sostituiti quando i test che li usano passano sui nuovi dati e la matrice dimostra la copertura trasferita. [Protocollo di validazione](../../docs/archive/VALIDATION.md)

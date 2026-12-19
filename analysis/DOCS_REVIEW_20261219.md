@@ -1,5 +1,10 @@
 # Proposta di pulizia di docs · 19 dicembre 2026
 
+Aggiornamento: proposta approvata con le modifiche richieste dal gruppo.
+Architettura, validazione, fonti didattiche, allegato e report sono ora in
+`docs/archive/`; in `docs/` restano quattro documenti correnti. Il testo sotto
+conserva la proposta originaria, non stabilisce obblighi di consultazione.
+
 **Solo proposta: nessun documento eliminato o spostato.** Esaminati i documenti
 attuali, le intestazioni e i riferimenti da AGENTS, README, contratti e roadmap,
 dopo l'integrazione della PR #6 di Forest con il lavoro M1/M2a.
