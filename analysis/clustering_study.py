@@ -1,6 +1,7 @@
 """Run M2a against immutable local inputs; never publish or activate maps."""
 
 import argparse
+import gc
 from contextlib import closing
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -22,7 +23,7 @@ from threadpoolctl import threadpool_limits
 
 from src.clustering.algorithms import unit
 from src.clustering.full import kg_edges
-from src.clustering.study import Budget, choose, sizes, stability, sweep
+from src.clustering.study import Budget, choose, heldout_split, preflight, sizes, stability, sweep
 from src.data.pipeline import sha256_file
 from src.evaluation.inventory import load, readonly
 from src.lexical.generation import generation_path, read_manifest
@@ -46,7 +47,7 @@ def split(n, fraction, seed):
     return permutation[len(evaluation):], evaluation
 
 
-def read_vectors(work, public, ids, budget):
+def read_vectors(work, public, ids, budget, *, all_tables=False):
     plan = load(work / "plan/manifest.json")
     if any(plan[key] != public[key] for key in ("identity", "counts", "run", "coverage")):
         raise ValueError("Archive/publication mismatch")
@@ -65,7 +66,9 @@ def read_vectors(work, public, ids, budget):
                     or metadata.get(b"run", b"").decode() != public["run"]):
                     raise ValueError("Invalid fragment identity/schema")
                 for batch in file.iter_batches(batch_size=2048, columns=["role", "table_id", "vector"]):
-                    mask = pc.and_(pc.equal(batch.column("role"), "tables"), pc.is_in(batch.column("table_id"), value_set=selected))
+                    mask = pc.equal(batch.column("role"), "tables")
+                    if not all_tables:
+                        mask = pc.and_(mask, pc.is_in(batch.column("table_id"), value_set=selected))
                     found = batch.filter(mask)
                     if not found.num_rows:
                         continue
@@ -143,9 +146,19 @@ def graph_sweep(graph, weights, active_tables, n, evaluation, plan, budget):
     return results, assignments, best
 
 
-def run(root, config, output):
+def run(root, config, output, *, full=False):
     plan = load(config)
-    if plan["full_run_authorized"] or not 1 < plan["sample_size"] <= 8192:
+    if full:
+        if not plan["full_run_authorized"] or plan["sample_size"] is not None:
+            raise ValueError("Expected an explicitly frozen full configuration")
+        experiments = root / "data/processed/clusters" / plan["generation"] / "experiments"
+        if not output.resolve().is_relative_to(experiments.resolve()) or output.resolve() == experiments.resolve():
+            raise ValueError("Full outputs must be a new generation under the experiments directory")
+        gate = preflight(plan["resources"], minimum_ram=plan["minimum_available_ram_bytes"],
+                         minimum_disk=plan["minimum_available_disk_bytes"], path=root)
+        if gate["status"] != "ready":
+            raise RuntimeError("Full preflight blocked; original inputs and output directory untouched")
+    elif plan["full_run_authorized"] or not 1 < plan["sample_size"] <= 8192:
         raise ValueError("This command is limited to the frozen M2a sample scope")
     budget = Budget(plan["resources"])
     output.mkdir(parents=True, exist_ok=False)
@@ -182,15 +195,21 @@ def run(root, config, output):
         if sha256_file(path) != m1["offline"]["artifacts"][key]["sha256"]:
             raise ValueError("Sampling/archive input changed since M1")
     with readonly(snapshot / "lookup.sqlite") as db:
+        rows = (row[0] for row in db.execute("SELECT table_id FROM catalog"))
         key = lambda oid: (sha256(f"{plan['sampling_seed']}:{oid}".encode()).digest(), oid)
-        ids = sorted(nsmallest(plan["sample_size"], (row[0] for row in db.execute("SELECT table_id FROM catalog")), key=key))
-    save(output / "catalog-sample-ids.json", ids)
+        ids = sorted(rows if full else nsmallest(plan["sample_size"], rows, key=key))
+    if full and len(ids) != manifest["totals"]["accepted_tables"]:
+        raise ValueError("Full catalog coverage mismatch")
+    save(output / ("catalog-full-ids.json" if full else "catalog-sample-ids.json"), ids)
     with budget.measure() as extraction_resources:
-        vector_ids, matrix, fragment_hashes = read_vectors(semantic / "embeddings", public, ids, budget)
-    training, evaluation = split(len(matrix), plan["evaluation_fraction"], plan["sampling_seed"])
-    np.savez_compressed(output / "sample-vectors.npz", ids=np.asarray(vector_ids), vectors=matrix,
+        vector_ids, matrix, fragment_hashes = read_vectors(semantic / "embeddings", public, ids, budget, all_tables=full)
+    if full and len(matrix) != public["counts"]["tables"]:
+        raise ValueError("Full table vector coverage mismatch")
+    training, evaluation = (heldout_split(len(matrix), plan["evaluation_fraction"], plan["sampling_seed"], plan["evaluation_parent_cap"])
+                            if full else split(len(matrix), plan["evaluation_fraction"], plan["sampling_seed"]))
+    np.savez_compressed(output / ("full-vectors.npz" if full else "sample-vectors.npz"), ids=np.asarray(vector_ids), vectors=matrix,
                         training=training, evaluation=evaluation)
-    report = {"version": plan["version"], "stage": "M2a", "m2_complete": False,
+    report = {"version": plan["version"], "stage": "M2b" if full else "M2a", "m2_complete": False,
         "created_at_utc": datetime.now(timezone.utc).isoformat(), "snapshot_sha256": snapshot_hash,
         "generation": plan["generation"], "config_sha256": config_hash,
         "driver_sha256": sha256_file(Path(__file__)),
@@ -213,8 +232,8 @@ def run(root, config, output):
         save(output / "parent-results.json", report["embedding_parents"])
         if best:
             reference = assignments[best["k"]][plan["parent_seed_for_children"]]
-            parent_names = [f"sample-k{best['k']}-g{i}" for i in sorted(set(reference))]
-            report["children_parent_source"] = "selected_sample_model_seed_42"
+            parent_names = [f"{'full' if full else 'sample'}-k{best['k']}-g{i}" for i in sorted(set(reference))]
+            report["children_parent_source"] = "selected_full_model_seed_42" if full else "selected_sample_model_seed_42"
         else:
             with readonly(parent_path) as db:
                 membership = dict(db.execute("SELECT id,cluster FROM tables"))
@@ -226,8 +245,12 @@ def run(root, config, output):
         train_set = set(training.tolist())
         for group, name in enumerate(parent_names):
             selected = np.flatnonzero(reference == group)
-            local_training = np.asarray([i for i, global_i in enumerate(selected) if global_i in train_set], dtype=int)
-            local_evaluation = np.asarray([i for i, global_i in enumerate(selected) if global_i not in train_set], dtype=int)
+            if full and len(selected):
+                local_training, local_evaluation = heldout_split(len(selected), plan["evaluation_fraction"],
+                    plan["sampling_seed"], plan["evaluation_child_cap"])
+            else:
+                local_training = np.asarray([i for i, global_i in enumerate(selected) if global_i in train_set], dtype=int)
+                local_evaluation = np.asarray([i for i, global_i in enumerate(selected) if global_i not in train_set], dtype=int)
             print(f"Children {group + 1}/{len(parent_names)}: {len(selected)} tables", flush=True)
             candidates, child_assignments = sweep(matrix[selected], local_training, local_evaluation, plan["child_k"], plan["seeds"],
                 plan["child_constraints"], plan["kmeans"], budget)
@@ -247,11 +270,18 @@ def run(root, config, output):
             for seed, labels in by_seed.items():
                 saved_assignments[f"parent_k{k}_seed{seed}"] = labels
         np.savez_compressed(output / "embedding-assignments.npz", **saved_assignments)
+        if full:
+            # The graph phase does not need vectors or the embedding partitions in RAM.
+            del matrix, assignments, saved_assignments, reference
+            if not best:
+                del membership
+            gc.collect()
         with budget.measure() as graph_resources:
             _, anchors, left, right, weights, kinds, observed = kg_edges(snapshot, manifest, ids)
             graph, weights, active_tables, graph_info = bipartite_graph(len(ids), left, right, weights)
             del anchors, left, right, kinds
-        _, kg_evaluation = split(len(ids), plan["evaluation_fraction"], plan["sampling_seed"])
+        _, kg_evaluation = (heldout_split(len(ids), plan["evaluation_fraction"], plan["sampling_seed"], plan["evaluation_parent_cap"])
+                            if full else split(len(ids), plan["evaluation_fraction"], plan["sampling_seed"]))
         kg_results, kg_assignments, kg_best = graph_sweep(graph, weights, active_tables, len(ids), kg_evaluation, plan, budget)
         report["kg"] = {"graph": graph_info, "observed_relations": observed, "extraction_resources": graph_resources,
             "evaluation_ids_sha256": digest_ids(np.asarray(ids)[np.intersect1d(active_tables, kg_evaluation)]),
@@ -263,11 +293,19 @@ def run(root, config, output):
     if sha256_file(config) != config_hash or any((p.stat().st_size, p.stat().st_mtime_ns) != stamp for p, stamp in stamps.items()):
         raise ValueError("Configuration or immutable input changed during study")
     report["input_stamps_unchanged"] = True
-    report["status"] = "sample_study_complete"
+    report["scope"] = "full" if full else "sample"
+    if full:
+        report["population"] = report.pop("sample")
+        report["kg"]["graph"]["population_tables"] = report["kg"]["graph"].pop("sample_tables")
+    report["status"] = "full_study_complete" if full else "sample_study_complete"
+    report["m2_complete"] = full
     report["resources"] = {"elapsed_seconds": perf_counter() - budget.started, "peak_rss_bytes": budget.peak,
         "system_peak_wset_bytes": getattr(budget.process.memory_info(), "peak_wset", None)}
     report["artifacts"] = {p.name: {"sha256": sha256_file(p), "bytes": p.stat().st_size} for p in output.iterdir() if p.is_file()}
     if sum(a["bytes"] for a in report["artifacts"].values()) > plan["resources"]["max_output_bytes"]:
+        raise RuntimeError("Output budget exceeded")
+    # Include the final report itself in the output budget check.
+    if sum(a["bytes"] for a in report["artifacts"].values()) + len(json.dumps(report, ensure_ascii=False).encode()) > plan["resources"]["max_output_bytes"]:
         raise RuntimeError("Output budget exceeded")
     save(output / "report.json", report)
     return report

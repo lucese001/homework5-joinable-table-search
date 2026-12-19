@@ -1,6 +1,7 @@
 """Offline development study: fixed held-out IDs, three seeds, no activation."""
 
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from itertools import combinations
 from math import ceil
 import threading
@@ -13,6 +14,29 @@ from sklearn.metrics import adjusted_rand_score, silhouette_score
 from sklearn.metrics.pairwise import cosine_distances
 
 from src.clustering.algorithms import unit
+
+
+def preflight(resources, *, minimum_ram, minimum_disk, path, available_ram=None, available_disk=None):
+    available_ram = psutil.virtual_memory().available if available_ram is None else available_ram
+    available_disk = psutil.disk_usage(str(path)).free if available_disk is None else available_disk
+    reasons = []
+    if available_ram < minimum_ram:
+        reasons.append("insufficient_available_ram")
+    if available_disk < minimum_disk:
+        reasons.append("insufficient_available_disk")
+    return {"created_at_utc": datetime.now(timezone.utc).isoformat(), "status": "blocked" if reasons else "ready",
+            "available_ram_bytes": available_ram, "required_available_ram_bytes": minimum_ram,
+            "available_disk_bytes": available_disk, "required_available_disk_bytes": minimum_disk,
+            "resources": resources, "reasons": reasons}
+
+
+def heldout_split(n, fraction, seed, cap):
+    """Fixed IDs before each grid, with bounded quadratic scoring memory."""
+    if n < 1 or not 0 < fraction < 1 or cap < 1:
+        raise ValueError("Invalid held-out split")
+    permutation = np.random.default_rng(seed).permutation(n)
+    count = min(cap, max(1, int(n * fraction)))
+    return permutation[count:], permutation[:count]
 
 
 class Budget:

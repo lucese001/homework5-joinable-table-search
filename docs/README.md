@@ -9,7 +9,7 @@ al task. Lo [storico](archive/README.md) non è un prerequisito automatico.
 ## Stato da cui ripartire
 
 - M1 conclusa: identità e integrità degli input e verifica separata dei quattro indici.
-- M2a conclusa sul campione; M2b full da concordare. Budget proposto nella roadmap.
+- M2a conclusa sul campione; M2b preparata, bloccata dal preflight RAM (2,89 GiB disponibili, 10 richiesti).
 - M3 e milestone successive non ancora avviate; le query sono scelte manualmente dal gruppo.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
@@ -70,9 +70,25 @@ Lo studio su campione riusa gli embedding e non attiva mappe:
 ```
 
 Usare una directory nuova. Il comando è limitato al campione da 8.192 tabelle;
-non esegue M2b. Per il full concordare prima perimetro, griglia, tempo, RAM e
-disco indicati nella roadmap. I risultati M2a restano nello storico e negli
+non esegue M2b. I risultati M2a restano nello storico e negli
 aggregati originali; nessun esito sul campione autorizza un'attivazione full.
+
+Per M2b il piano è congelato in `config/clustering_study_full.json`: due thread,
+8 GiB RSS, due ore, 2 GiB output; servono almeno 10 GiB di RAM disponibile e
+3 GiB di disco libero. Il comando controlla le risorse prima di leggere i dati
+e sorveglia il processo di lavoro ogni 0,2 secondi. I limiti possono essere
+superati brevemente fra due osservazioni. Non chiudere applicazioni dell'utente.
+
+```powershell
+.\.venv\Scripts\python.exe -m analysis.clustering_full_study --output data/processed/clusters/mentor-full-02/experiments/m2b-nuovo-full --preflight-output results/validation/local/evaluation/m2b-nuovo-preflight.json
+```
+
+Usare percorsi nuovi e creare prima la directory dei checkpoint come in M1.
+Un preflight bloccato non crea la generazione. Se il worker parte, richiedere
+sia `report.json` completo sia il checkpoint `*-monitor.json` con stato `passed`;
+`RUN_INVALID.json` segnala una generazione non valida. Nessuna mappa viene attivata.
+Il preflight del 19 dicembre è [conservato](../results/validation/evaluation-m2b-preflight-20261219.json):
+M2 resta aperta finché lo studio full non termina entro i vincoli.
 
 ## M3–M11 · proseguire una milestone alla volta
 

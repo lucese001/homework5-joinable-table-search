@@ -31,9 +31,9 @@ con quella storica senza dichiarare il cambio di metodo.
 | M1 | Verificare identità e copertura degli input (M1a + M1b) | Tutte le fonti usate riconciliate con snapshot/manifest/indici; ID colonna e tabella risolvibili; difetti bloccanti = 0 | [Attestazione M1](archive/EVALUATION_M1B_20261219.md), inventario e verifica live separata: zero difetti bloccanti | completato |
 | M1a | Configurazione, contratti e inventario locale in sola lettura | Coerenza manifest/snapshot, conteggi Parquet/SQLite, riferimenti indici/KG/cluster/gerarchia; controlli su fixture prima dei dati reali | [Esito M1a](archive/EVALUATION_M1A_20261218.md): 49 controlli metadati passati, 16 test mirati passati | completato |
 | M1b | Completare M1 prima di M2 | Hash completi, archivio embedding e risoluzione ID tra fonti verificati; identità UUID/mapping/conteggi live dei 4 indici attestata separatamente | [Esito M1b](archive/EVALUATION_M1B_20261219.md): 79 controlli full, 49 metadati ripetuti, 20 controlli live passati; 143 frammenti embedding verificati | completato |
-| M2 | Cercare granularità ottimali di cluster e sottocluster, dopo M1 | Tutte le configurazioni della griglia confrontate con campione fisso, almeno 3 seed; report dimensioni e qualità per livello; scelta o rifiuto motivato per ogni padre | [M2a conclusa](archive/EVALUATION_M2A_20261219.md); M2b full da concordare prima dell'esecuzione | in corso |
+| M2 | Cercare granularità ottimali di cluster e sottocluster, dopo M1 | Tutte le configurazioni della griglia confrontate con campione fisso, almeno 3 seed; report dimensioni e qualità per livello; scelta o rifiuto motivato per ogni padre | [M2a conclusa](archive/EVALUATION_M2A_20261219.md); M2b pronta ma bloccata dal preflight RAM | in corso |
 | M2a | Studio su campione deterministico, senza attivazione | 6 k padri, 2–8 figli per padre quando ammissibili, 4 risoluzioni KG, 3 seed e tutte le coppie ARI; dimensioni/qualità/costi e rifiuti tracciati | [Piano](../analysis/M2_PLAN_20261219.md), [report](archive/EVALUATION_M2A_20261219.md), aggregato e grafici; 12 fixture passate | completato |
-| M2b | Concordare ed eseguire lo studio full, dopo M2a | Perimetro/tempo/RAM/disco concordati; valutazione a ID fissi separata dal training con cap esplicito; generazione separata validata senza attivazione automatica | [Proposta corrente](#proposta-m2b-da-concordare): 8 GiB RSS, 2 ore, 2 GiB output, due thread; preflight 10 GiB RAM libera | da fare |
+| M2b | Concordare ed eseguire lo studio full, dopo M2a | Perimetro/tempo/RAM/disco concordati; valutazione a ID fissi separata dal training con cap esplicito; generazione separata validata senza attivazione automatica | [Piano congelato](#piano-m2b-e-preflight): 8 GiB RSS, 2 ore, 2 GiB output, due thread; [preflight](../results/validation/evaluation-m2b-preflight-20261219.json) con 2,89 GiB RAM disponibile contro 10 richiesti | bloccato |
 | M3 | Scelta manuale delle query e screening, dopo M2 | 6 pilot + 20 test disgiunte; 2 test numeriche; 5 query per fascia di hit 0 / 1–99 / 100–999 / ≥1000; ranking corti ammessi; unione fonti ≥430 ID validi distinti per query; tutte le proposte/scarti tracciati | Registro query, report screening | da fare |
 | M4 | Allineare motori e costruire pool pilot | 3 motori definiti; esclusione intera tabella sorgente; lessicale ordinato uguale a Brute Force sulle fixture; 400 coppie/query; H0∩H1 vuoto; top-500 e strati H1 disgiunti 75/20/5; tutti i top-30 disponibili in H0 | Fixture, ranking e manifest pool | da fare |
 | M4u | UI prima dei giudizi umani di pilot | App locale; Luca/Forest/Dragos; 2 colonne affiancate, tabelle apribili internamente, soli voti 0/1; salvataggio e ripresa verificati | Fixture e test UI/persistenza | da fare |
@@ -146,22 +146,35 @@ una generazione separata e validarla prima di qualsiasi attivazione. La scelta
 deve precedere il test e non massimizzare i risultati di retrieval sulle etichette
 di test. Eventuali affinamenti della griglia sono sviluppo e vanno registrati.
 
-### Proposta M2b da concordare
+### Piano M2b e preflight
 
 Stesso snapshot `mentor-full-02`: 541.945 tabelle con vettore per Embedding e
 550.271 tabelle per KG. Griglia padri 8/16/24/32/48/64, figli 2–8 quando
 ammissibili, KG resolution 0,5/1/1,5/2, seed 42/43/44. Soglie invariate e
 taglie minime calcolate sulla popolazione full. Silhouette su ID fissi esclusi
 dal training: massimo 2.048 al livello padre e 1.024 per ciascun padre nello
-studio dei figli, selezionati prima della rispettiva griglia. Il piano full
-deve congelare questo cap prima delle misure.
+studio dei figli, selezionati prima della rispettiva griglia. Questi cap sono
+congelati in `config/clustering_study_full.json` prima delle misure. Per ogni
+padre il full usa una separazione indipendente training/valutazione con seed 42;
+M2a ereditava la separazione globale del campione. È valutazione di sviluppo
+condizionata al padre, non una misura di efficacia retrieval o un test indipendente.
 
-Budget proposto, non ancora autorizzato: due thread, massimo 8 GiB RSS,
-2 ore e 2 GiB di nuovi artefatti; preflight di almeno 10 GiB di RAM libera.
+La richiesta di eseguire la prossima milestone autorizza il perimetro proposto:
+due thread, massimo 8 GiB RSS, 2 ore e 2 GiB di nuovi artefatti; preflight di
+almeno 10 GiB di RAM disponibile e 3 GiB di disco libero.
 Sono limiti operativi, non costi già misurati sul full. Generazione sperimentale
 separata, nessuna attivazione automatica e nessuna nuova query o etichetta.
 Se si supera il budget, interrompere conservando i checkpoint. Non chiudere
 programmi dell'utente per liberare risorse.
+
+Il 19 dicembre il preflight reale ha rilevato 3.103.260.672 byte di RAM disponibile
+(2,89 GiB) e 622.887.923.712 byte di disco libero: blocco per sola RAM. Nessun
+worker full avviato e nessuna generazione creata. Comando e condizioni di ripresa
+nel [README](README.md#m2--studiare-cluster-e-sottocluster). Il controller osserva
+RSS dell'albero del worker, tempo e output ogni 0,2 s; non è un limite imposto
+dal sistema operativo e può intervenire dopo un breve superamento. Per validare
+il full servono report completo e monitor passato; in caso di errore conserva
+i checkpoint e scrive `RUN_INVALID.json`. M2 non è conclusa e M3 non è avviata.
 
 ## Query manuali: struttura e diversità
 
@@ -281,3 +294,6 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-19 | Proposta di pulizia documentale | [Revisione di docs](../analysis/DOCS_REVIEW_20261219.md): tre file da assorbire e quattro report da archiviare; otto documenti operativi proposti | Nessun documento eliminato/spostato e nessun file locale incluso; preservare contenuti unici, evidenze, formule e legami con la consegna. Aggiornati solo i riferimenti allo stato M1/M2a in README e VALIDATION | Attuare la pulizia soltanto dopo la scelta del gruppo |
 | 2026-12-19 | Checkpoint Git integrazione | Commit `d159178`, push atomico e SHA verificati uguali per `origin/main` e `origin/analisi-dataset`; entrambi i branch locali allineati | 322 test offline e 20 controlli live passati; lavoro locale preservato. I nuovi task ripartono da questa base | Riorganizzazione documentale approvata dal gruppo |
 | 2026-12-19 | Pulizia e consultazione documentale | `AGENTS.md` aggiornato: nessuna lettura generale obbligatoria fuori da docs, storico solo per task pertinenti. Quattro documenti correnti: README, roadmap con Mermaid, PRD e disegno | Archiviati architettura, validazione, fonti, matematica e tutti i report conclusi; metriche del corpus assorbite nella validazione storica, trasferimento nel README con dettagli conservati nello storico. Vecchi README operativi preservati; risultati originali invariati. Controllo di testi, percorsi/ancore Markdown e 2 test bootstrap passati; nessuna nuova esecuzione scientifica | Riprendere le milestone dal README; M2b full resta da concordare. Commit e push su analisi-dataset dopo verifica, SHA/esito al checkpoint successivo |
+| 2026-12-19 | Checkpoint Git documentazione | Commit `9cdbde0`, push verificato su `origin/analisi-dataset` | Base della preparazione M2b; nessun ulteriore pull o merge | Eseguire esclusivamente la prossima milestone richiesta |
+| 2026-12-19 | M2b preparata, bloccata per risorse | Configurazione full congelata, driver con copertura full e heldout limitato, controller con preflight e monitor indipendente del worker; [checkpoint reale](../results/validation/evaluation-m2b-preflight-20261219.json) | 2,89 GiB RAM disponibile contro 10 richiesti, disco sufficiente: worker non avviato, nessuna generazione creata. Otto nuovi casi sintetici su soglie, split, monitor, blocco e driver full; 20 test mirati passati. La fixture di due tabelle verifica il percorso e la conservazione degli input, non qualità o prestazioni full | Liberare risorse fino ad almeno 10 GiB di RAM disponibile, poi rilanciare il comando README con percorsi nuovi e gli stessi vincoli; M2 resta aperta, M3 non avviata |
+| 2026-12-19 | Verifica preparazione M2b | Suite offline: `.venv/Scripts/python.exe -m pytest -m "not integration" --tb=short -q` | 330 passati, 7 deselezionati, 100,64 s; warning Starlette/httpx preesistente. Link dei due documenti correnti modificati e `git diff --check` verificati; hash dei cinque file locali originali invariati. Nessun servizio, modello, rebuild o attivazione. Commit dei soli file M2b e push su `analisi-dataset` dopo verifica; SHA/esito al checkpoint successivo | Fermarsi al riepilogo del blocco; non ridurre automaticamente le soglie né chiudere applicazioni dell'utente |
