@@ -91,14 +91,60 @@ Registrare hash di input e Parquet, versioni di schema, normalizzazione, mapping
 
 | Servizio | Ingresso | Risultato e responsabilità |
 |---|---|---|
-| Catalogo ibrido | Richiesta testuale e snapshot | Tabelle ordinate con segnali BM25 e vettoriali. L’API codifica la query con OpenAI e fonde le due graduatorie di Elasticsearch. |
-| Join esatto | Snapshot, ID della tabella e della colonna, k | ID di colonne diverse dalla colonna interrogata, overlap positivo, denominatore della copertura ed esempi. MergeList legge le posting complete e incrementa una volta per valore distinto condiviso. Ordina per overlap decrescente e ID in caso di parità. k limita solo il risultato finale. |
-| Join semantico | Snapshot e ID della colonna sorgente | Coppie candidate con posizione lessicale, coseno approssimato e verifica dei valori distinti su richiesta. L’anteprima usa la coppia confermata e gli attributi selezionati. |
+| Catalogo | Richiesta testuale, modalità e snapshot | Tabelle ordinate per BM25 con reranking KG, per kNN o per fusione dei due rami. |
+| Join esatto per colonna | Snapshot, ID della colonna e k | MergeList legge tutte le posting e conta i valori distinti condivisi. Ordina per overlap, poi per somma degli IDF dei valori condivisi, poi per ID colonna. k limita il risultato finale. |
+| Tabelle candidate per join | Snapshot, selezione di colonne o tabelle e modalità | Una scheda per tabella con le coppie candidate. Lessicale ordina per copertura media, Semantica aggrega i ranghi kNN per colonna e Ibrida fonde le due liste di tabelle con RRF. |
 | Esplorazione semantica | Snapshot e ID della tabella o della colonna sorgente | Tabelle ordinate per affinità con la sorgente. Ogni tabella proposta da una colonna è rappresentata dalla colonna più alta nel ranking. Il recupero ammette candidati senza overlap. |
 
 Il punteggio di navigazione del catalogo resta separato da quello di join. La ricerca esatta usa Elasticsearch per le posting logiche con query esatte paginate in una vista coerente. Verifica l'identità di indice e artefatti. Retry e cursori preservano completezza e unicità. Brute Force resta un oracolo indipendente. Le eventuali viste aggregate per tabella dichiarano il proprio ordinamento separatamente. [Manifest dell'indice](../results/benchmarks/mentor-m3-full-v1-index.json)
 
 Una query senza distinti validi viene rifiutata prima del recupero delle posting. Una ricerca completa può restituire zero risultati. Se un timeout o una pagina incompleta impedisce il conteggio completo, il backend restituisce un errore e scarta il ranking parziale.
+
+Lo spareggio di `POST /exact` legge `frequencies.parquet` della generazione attiva e somma `log(N / df)` sui valori esatti distinti condivisi da ciascuna coppia. `N` conta le colonne non vuote e `df` le colonne che contengono l'intero valore normalizzato. Se l'artefatto manca o non è compatibile, il servizio scioglie le parità per ID colonna e restituisce `tie_breaker=column_id`.
+
+`POST /matches` accetta `mode=lexical|semantic|hybrid` con default `lexical`. Le modalità ammettono copertura parziale ed escludono le tabelle sorgenti. Il ramo semantico conserva, per ogni colonna sorgente e tabella candidata, il miglior candidato e ordina per media di `1 / (60 + rango)` sull'intera selezione. Una colonna senza abbinamento contribuisce zero. I profili mancanti sono segnalati. Se il ramo semantico è indisponibile, Ibrida ripiega su Lessicale. L'anteprima verifica i valori della coppia confermata sullo stesso snapshot.
+
+`POST /search-results` prepara una graduatoria in background. `GET /search-results` riceve ID, snapshot e pagina, segnala la preparazione in corso e, a completamento, restituisce 12 schede con il totale. Il servizio conserva i ranghi in un archivio SQLite temporaneo e legge i dettagli delle sole schede della pagina. L’archivio segue lo snapshot e scade dopo 30 minuti di inattività o al riavvio del servizio. I contratti top-k restano disponibili per gli altri chiamanti.
+
+### Diagramma di attività della ricerca
+
+```mermaid
+flowchart TD
+    Start((Avvio)) --> Entry{Ingresso}
+    Entry -->|Testo nell'header| Text{Modalità}
+    Text -->|Lessicale o Ibrida| BM25[Catalogo BM25 e spareggio per ID]
+    BM25 --> KG{KG disponibile}
+    KG -->|Sì| Rerank[Reranking KG]
+    KG -->|No| CatalogFallback[Ordine BM25 e avviso]
+    Text -->|Semantica o Ibrida| TableKNN[Vettore del testo e kNN sulle tabelle]
+    Rerank --> TextOut{Modalità dell'header}
+    CatalogFallback --> TextOut
+    TextOut -->|Lessicale| Tables[Graduatoria di tabelle del catalogo]
+    TextOut -->|Ibrida| TextFusion[RRF oppure ramo lessicale con avviso]
+    TableKNN -->|Ibrida| TextFusion
+    TableKNN -->|Semantica| Tables
+    TextFusion --> Tables
+    Entry -->|Trova colonne per un join esatto| Exact[MergeList su posting complete]
+    Exact --> DF{Frequenze compatibili}
+    DF -->|Sì| IDF[Overlap, somma IDF, ID colonna]
+    DF -->|No| ColumnFallback[Overlap e ID colonna con avviso]
+    IDF --> Columns[Graduatoria delle colonne candidate]
+    ColumnFallback --> Columns
+    Entry -->|Selezione di colonne o tabelle| Join{Modalità di join}
+    Join -->|Lessicale o Ibrida| Coverage[MergeList e copertura media]
+    Join -->|Semantica o Ibrida| ColumnKNN[kNN per sorgente e aggregazione per tabella]
+    Coverage -->|Lessicale| Candidates[Tabelle candidate e colonne abbinate]
+    ColumnKNN -->|Semantica| Candidates
+    Coverage -->|Ibrida| JoinFusion[RRF oppure ramo esatto con avviso]
+    ColumnKNN -->|Ibrida| JoinFusion
+    JoinFusion --> Candidates
+    Entry -->|Icona tabelle simili| Similar[Vettore sorgente e ricerca per affinità]
+    Similar --> Tables
+    Tables --> Pages[Graduatoria temporanea e pagine da 12]
+    Columns --> Pages
+    Candidates --> Pages
+    Pages -->|Risultato di join| Evidence[Verifica dei valori condivisi]
+```
 
 Per la consegna il gruppo ha confermato il 5 dicembre 2026 l'uso di Elasticsearch, che incorpora Lucene. La scelta del modello semantico e il modo di combinare i segnali del catalogo si validano su richieste e coppie annotate, con misure di pertinenza, latenza e risorse.
 
@@ -122,7 +168,7 @@ Il generatore Ollama produce i profili. L’encoder OpenAI `text-embedding-3-lar
 
 SQLite registra i batch inviati e il loro stato. Ogni batch concluso, anche parzialmente, produce un frammento Parquet con vettori float32, ID e checksum. La pipeline può completare l’importazione di un frammento già scaricato dopo un riavvio. I due indici Elasticsearch sono fisici, versionati e separati per tabelle e colonne. La pubblicazione collega entrambi allo snapshot lessicale, all’encoder e all’export dei profili dopo verifica di conteggi, mapping e UUID e blocco in scrittura. [Procedura operativa](README.md#6-generare-gli-embedding-e-attivare-la-ricerca-semantica)
 
-La Home invia `GET /home` con `mode=hybrid` per una nuova query testuale. Il tag Lessicale usa `mode=catalog&kg=false` sul catalogo e il tag Semantica usa `mode=semantic` sull’indice vettoriale delle tabelle. Il default HTTP resta `catalog` per le chiamate senza modalità. Le due modalità che cercano per significato codificano la query con il modello e le dimensioni della pubblicazione attiva. In Ibrida, il backend fonde con RRF fino a `max(50, 4 × limit)` candidati per graduatoria, anche se alcune tabelle hanno solo evidenza lessicale. Il limite si applica al risultato fuso. In Semantica, il recupero usa il solo ranking kNN. La risposta indica la copertura vettoriale e, in caso di ripiego dalla modalità Ibrida, restituisce `effective_mode=catalog` e la causa in `fallback`.
+La Home avvia le ricerche testuali con `POST /search-results`. Lessicale recupera tutte le tabelle BM25 con PIT e `search_after`, riordina i primi 50 candidati tramite KG e conserva l’ordine BM25 per la coda. Semantica usa la finestra kNN di 50 candidati sull’indice vettoriale delle tabelle. Ibrida fonde con RRF il ramo lessicale completo con quello vettoriale, deduplicando per ID tabella. Se il ramo semantico è indisponibile, la risposta restituisce `effective_mode=catalog` e la causa in `fallback`. Le chiamate top-k a `GET /home` continuano a usare la finestra `max(50, 4 × limit)`.
 
 La Home codifica la query con lo stesso modello. L’esplorazione a partire da una tabella o colonna usa il vettore indicizzato della sorgente. L’API fonde shortlist BM25 e coseno approssimato su `int8_hnsw` con *Reciprocal Rank Fusion* (RRF, costante 60 e parità risolta per ID). L’overlap viene misurato sui distinti locali per la coppia scelta. I conteggi dell’anteprima derivano dalle righe e dichiarano se la scansione è completa o campionata. [DeepJoin](https://www.vldb.org/pvldb/vol16/p2458-dong.pdf) · [WarpGate](https://www.vldb.org/cidrdb/papers/2023/p75-cong.pdf)
 
@@ -134,9 +180,9 @@ La Home codifica la query con lo stesso modello. L’esplorazione a partire da u
 
 ### Contratto di reranking
 
-1. Per una query testuale, Elasticsearch recupera fino a `max(50, 4 × limit)` candidati. Il KG confronta ciascun candidato con le prime cinque tabelle dell'ordine lessicale, escludendo l'autocollegamento. Valuta link verso l'articolo dell'altra tabella in entrambe le direzioni, articolo condiviso e intestazione condivisa presente in 2–50 tabelle dello snapshot.
+1. Per una query testuale paginata, il KG confronta i primi 50 candidati BM25 con le prime cinque tabelle dell'ordine lessicale, escludendo l'autocollegamento. Nelle chiamate top-k la finestra può crescere fino a `max(50, 4 × limit)`. Valuta link verso l'articolo dell'altra tabella in entrambe le direzioni, articolo condiviso e intestazione condivisa presente in 2–50 tabelle dello snapshot.
 2. Ogni evidenza distinta per tipo e nodo contribuisce una volta. I tre pesi iniziali sono rispettivamente 1, 0,5 e 0,25, divisi per `max(1, log2(grado))`. Il punteggio finale è `score lessicale / massimo lessicale + 0,15 × min(1, somma dei contributi)`. Con massimo nullo la base vale zero. I pari merito mantengono l'ordine lessicale. Il taglio a `limit` avviene dopo il riordino.
-3. `/home` accetta `kg=true|false` e restituisce lo stato del contributo. Con KG attivo, ogni risultato riporta rango lessicale, bonus e relazioni con la tabella di riferimento. Se l'artefatto manca o non è utilizzabile, la ricerca restituisce l'ordine lessicale. Le ricerche esatte e l'anteprima mantengono i propri contratti.
+3. `/home` accetta `kg=true|false` e restituisce lo stato del contributo. Con KG attivo, ogni risultato del ramo lessicale riporta rango prima e dopo il reranking, bonus e relazioni con la tabella di riferimento. Se l'artefatto manca o non è utilizzabile, la ricerca restituisce l'ordine BM25.
 
 Il recupero semantico usa profili e vettori per trovare candidati per significato. Il KG implementato riceve una lista ordinata con punteggi base e usa le relazioni osservate per riordinarla. Il suo ingresso attuale è il catalogo lessicale. Espansione dei candidati, archi inferiti e integrazione con il recupero semantico sono evoluzioni da valutare separatamente. [Protocollo di validazione](VALIDATION.md)
 

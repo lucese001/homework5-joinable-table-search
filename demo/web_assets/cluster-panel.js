@@ -117,12 +117,14 @@ export function clusterPanel(onClose) {
   });
   dialog.addEventListener('click', event => { if (event.target === dialog) onClose(); });
 
-  function cluster(data, {onTable, loadMembers, onError, focus}) {
+  function cluster(data, {onTable, onExpandTable, loadMembers, onError, focus}) {
     const controller = new AbortController();
     const current = controller.signal;
-    const render = item => node('button', {type: 'button', title: item.title,
-      onclick: event => onTable(item, event.currentTarget)},
-    node('span', {class: 'cluster-member-title'}, item.title), node('span', {'aria-hidden': 'true'}, '↗'));
+    const render = item => node('div', {class: 'cluster-member-actions'},
+      node('button', {type: 'button', title: item.title, onclick: event => onTable(item, event.currentTarget)},
+        node('span', {class: 'cluster-member-title'}, item.title), node('span', {'aria-hidden': 'true'}, '↗')),
+      onExpandTable && iconButton('expand', `Apri tabella a schermo intero · ${item.title}`,
+        event => onExpandTable(item, event.currentTarget), {class: 'cluster-expand-table'}));
     const rows = list(data.items, render);
     const more = node('button', {type: 'button', class: 'cluster-back', onclick: () => load()}, 'Carica altre tabelle');
     const feedback = node('div', {'aria-live': 'polite'});
@@ -152,7 +154,7 @@ export function clusterPanel(onClose) {
         rows.append(...additions);
         offset = additions.length ? offset + additions.length : data.count;
         more.hidden = offset >= data.count;
-        if (retainFocus) additions[0]?.firstElementChild.focus({preventScroll: true});
+        if (retainFocus) additions[0]?.querySelector('button').focus({preventScroll: true});
       } catch (error) {
         if (current.aborted) return;
         failed = true;

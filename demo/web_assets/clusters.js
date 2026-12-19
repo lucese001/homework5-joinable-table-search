@@ -15,7 +15,7 @@ function pagination(data, count, load) {
   action('Successiva', () => load(data.offset + data.page_size), {disabled: page >= pages}));
 }
 
-export function clusterView(snapshot, {signal, goGraph, refresh, tableId}) {
+export function clusterView(snapshot, {signal, goGraph, refresh, tableId, expandTable}) {
   const stage = clusterMap();
   const panel = clusterPanel(closePanel);
   const root = node('section', {class: 'cluster-page', 'aria-label': 'Esplorazione dei cluster'});
@@ -345,8 +345,26 @@ export function clusterView(snapshot, {signal, goGraph, refresh, tableId}) {
     const fields = data.parent
       ? {cluster: data.parent, child: data.id, hierarchy: data.hierarchy, build: data.build}
       : {cluster: data.id, build: data.build, ...(data.hierarchy ? {hierarchy: data.hierarchy} : {})};
-    panel.cluster(data, {onTable: pickTable, focus, onError: errorMessage,
+    panel.cluster(data, {onTable: pickTable, onExpandTable: mode === 'embedding' && openTableOverlay,
+      focus, onError: errorMessage,
       loadMembers: (offset, current) => call('clusters/detail', {...fields, offset}, AbortSignal.any([signal, current]))});
+  }
+
+  async function openTableOverlay(item, trigger) {
+    if (trigger.getAttribute('aria-disabled') === 'true') return;
+    trigger.setAttribute('aria-disabled', 'true');
+    try {
+      const {table: record} = await call('table', {table_id: item.id, column_limit: 1}, signal);
+      if (!signal.aborted && mode === 'embedding' && panel.dialog.open && trigger.isConnected) {
+        stateMessage.replaceChildren();
+        expandTable(record, trigger, isFullscreen() ? board : undefined);
+      }
+    } catch (error) {
+      const issue = errorMessage(error, signal, () => openTableOverlay(item, trigger));
+      if (issue) stateMessage.replaceChildren(issue);
+    } finally {
+      trigger.removeAttribute('aria-disabled');
+    }
   }
 
   function pickTable(item, trigger) {

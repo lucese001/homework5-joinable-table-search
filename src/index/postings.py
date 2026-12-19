@@ -38,8 +38,9 @@ class ElasticSession:
                     raise TimeoutError("Exact search deadline exceeded")
                 client = client.options(request_timeout=remaining)
                 kwargs["timeout"] = f"{max(1, int(remaining * 1000))}ms"
+            kwargs.setdefault("track_total_hits", False)
             response = client.search(pit={"id":self.pit,"keep_alive":self.keep_alive},
-                allow_partial_search_results=False, track_total_hits=False, **kwargs)
+                allow_partial_search_results=False, **kwargs)
             self.pit = response.get("pit_id", self.pit)
             require_complete(response)
             for hit in response.get("hits", {}).get("hits", []):
@@ -52,6 +53,30 @@ class ElasticSession:
         finally:
             if posting:
                 self.metrics.retrieval_time_ms += (time.perf_counter()-started)*1000
+
+    def ranked_pages(self, request):
+        """Page a stable search order and verify the full hit count."""
+        cursor = None
+        seen = 0
+        total = None
+        while total is None or seen < total:
+            response = self._search(posting=False, size=self.page_size, track_total_hits=total is None,
+                                    **request, **({"search_after": cursor} if cursor is not None else {}))
+            found = response["hits"]
+            if total is None:
+                if found["total"]["relation"] != "eq":
+                    raise RuntimeError("Incomplete ranked search hit count")
+                total = found["total"]["value"]
+            page = found["hits"]
+            if not page:
+                if seen != total:
+                    raise RuntimeError("Ranked search ended before its hit count")
+                return
+            seen += len(page)
+            if seen > total or page[-1]["sort"] == cursor:
+                raise RuntimeError("Invalid ranked search cursor")
+            cursor = page[-1]["sort"]
+            yield page
 
     def posting_pages(self, value: str):
         query = {"bool": {"filter": [{"term": {"values": value}}]}}

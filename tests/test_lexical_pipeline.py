@@ -80,6 +80,9 @@ def test_generation_snapshot_and_composite_join(tmp_path, lexical_raw):
     write_json(root / "active.json", {"generation": "fixture"})
     with TestClient(create_app(root, client=object())) as client:
         status = client.get("/status").json()
+        health = client.get("/health").json()
+        assert status["service_version"] == health["service_version"] == 14
+        assert status["api_version"] == health["api_version"] == 2
         assert status["capabilities"]["browse"] == status["capabilities"]["preview"] == "ready"
         assert status["capabilities"]["exact"] == "missing"
         assert status["capability_details"]["exact"]["action"]
@@ -150,6 +153,13 @@ def test_web_proxy_searches_and_local_preview_contract(tmp_path, monkeypatch):
     with TestClient(web.app()) as client:
         assert client.get("/stato").status_code == 200
         assert client.get("/cluster").status_code == 200
+        version = client.get("/health").json()["explorer_version"]
+        prefix = f"/assets/v{version}"
+        assert f'{prefix}/app.js' in client.get("/").text
+        assert client.get(f"{prefix}/semantic.js").status_code == 200
+        asset = client.get(f"{prefix}/app.js")
+        cached = client.get(f"{prefix}/app.js", headers={"If-None-Match": asset.headers["etag"]})
+        assert cached.status_code == 304 and cached.headers["cache-control"] == "no-cache"
         sample = client.get("/api/clusters", params={"snapshot": "join-demo", "view": "kg"})
         assert sample.status_code == 503 and sample.json()["code"] == "missing"
         columns = client.post("/api/exact", json={"snapshot": "join-demo", "column_id": "mentor:join-demo-source:0"})

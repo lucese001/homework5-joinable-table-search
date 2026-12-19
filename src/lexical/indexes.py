@@ -257,19 +257,26 @@ class VerifiedSession:
         self.batch_size = batch_size
 
     def matching_pages(self, values):
+        yield from self._matching_pages(values, attributed=False)
+
+    def attributed_pages(self, values):
+        yield from self._matching_pages(values, attributed=True)
+
+    def _matching_pages(self, values, *, attributed):
         direct = []
         for value in values:
             if self.batch_size == 1 or encode(value)[1]:
-                yield from self.posting_pages(value)
+                for page in self.posting_pages(value):
+                    yield [(oid, value) for oid in page] if attributed else page
             else:
                 direct.append(value)
                 if len(direct) == self.batch_size:
-                    yield from self.direct_pages(direct)
+                    yield from self.direct_pages(direct, attributed=attributed)
                     direct.clear()
         if direct:
-            yield from self.direct_pages(direct)
+            yield from self.direct_pages(direct, attributed=attributed)
 
-    def direct_pages(self, values):
+    def direct_pages(self, values, *, attributed=False):
         terms = [encode(value)[0] for value in values]
         expected = [self.store.frequency(value) for value in values]
         observed = [0 for _ in terms]
@@ -281,9 +288,11 @@ class VerifiedSession:
                     not 0 <= index < len(terms) for index in indexes
                 ):
                     raise RuntimeError("Invalid exact matches in batched posting")
+                if attributed:
+                    indexes = sorted(indexes)
                 for index in indexes:
                     observed[index] += 1
-                    contributions.append(oid)
+                    contributions.append((oid, values[index]) if attributed else oid)
             yield contributions
         self.check_deadline()
         if observed != expected:
