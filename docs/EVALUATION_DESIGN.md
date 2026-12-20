@@ -302,6 +302,33 @@ Le quote sono indicative. Se un gruppo contiene meno unità della quota, censirl
 
 ## 7. Stime, intervalli e report
 
+### Aggiornamento IC approvato: famiglie separate e sensibilità normale
+
+La Precision@10 usa ora una famiglia esatta separata per rubrica: solo
+G1/G2 hanno peso non nullo, quindi alpha=0,05 viene ripartito in due
+(0,025 per gruppo). I limiti ipergeometrici pesati garantiscono almeno
+95% simultaneo sui tre motori di questa metrica. NDCG mantiene la famiglia
+originale G1-G4, con una propria copertura almeno 95%. Non si dichiara
+95% congiunto sulle due metriche o sulle due rubriche. Gli IC degli errori
+mantengono la famiglia originale; gli IC precedenti restano nel JSON.
+La modifica è approvata dopo l'esame dei risultati, senza garanzia
+selettiva rispetto ad altre possibili scelte post hoc.
+
+Solo per Precision si affianca una sensibilità **normale marginale
+approssimata al 95%**, con residui `z_i=a_i*(Y_i-f_i)` e varianza
+`sum_g M_g^2*(1-m_g/M_g)*s_g^2/m_g`, divisa per `(Q*10)^2`.
+`s_g^2` include tutte le osservazioni audit dello strato, anche gli zeri
+fuori dominio. Punti, denominatori, audit e probabilità restano invariati.
+Servono condizioni asintotiche per popolazioni finite e residui adeguati;
+non si assumono errori omogenei tra query. Non è una copertura esatta o
+simultanea. In G2 dell'ibrido/joinabilità i residui osservati sono tutti
+zero: l'IC normale può sottostimare l'incertezza. È una deroga limitata
+alla sensibilità rispetto alla cautela dell'allegato matematico; gli IC
+esatti rimangono principali. Nessuna approssimazione normale su NDCG.
+
+[Report e fonti](archive/EVALUATION_M8_CI_FAMILIES_20261220.md),
+[confronto CSV](../results/validation/evaluation-m8-ci-families-20261220/precision.csv).
+
 ### Decisione corrente: Precision@10 e NDCG@10
 
 Il gruppo sceglie come metriche correnti **Precision@10 ordinaria** e
@@ -320,8 +347,8 @@ cambiano; non si restringono o ricampionano gli strati dopo l'esclusione.
 Il confronto con la Precision sulle venti query rimane negli artefatti.
 
 La Precision si calcola con lo stimatore per differenza sul dominio top-10
-delle query ammesse, diviso per Q*10. I suoi IC usano i limiti pesati dello
-stesso evento umano di M8. NDCG conserva punti raw, proiezioni separate e
+delle query ammesse, diviso per Q*10. I suoi IC usano ora i limiti pesati
+della famiglia G1/G2 descritta sopra. NDCG conserva punti raw, proiezioni separate e
 IC originali; per joinabilità il PPI raw rimane non definito a causa di T08,
 mentre il punto proiettato è descrittivo e potenzialmente distorto.
 
@@ -379,6 +406,10 @@ loro top-k: il denominatore è esattamente k. Sono conseguenze deterministiche
 dello stesso evento, utili per non perdere informazione aggregando per query.
 
 ### Estensione M8 autorizzata il 20 dicembre 2026
+
+Questa sezione conserva il protocollo originale M8. La separazione
+successiva delle famiglie e l'analisi normale di sensibilità sono
+descritte nell'aggiornamento IC all'inizio della sezione 7.
 
 Si valutano separatamente joinabilità (`label`, predittore Terra) e rilevanza
 semantica (`semantic_label`, predittore Luna), con gli stessi pool, ranking,

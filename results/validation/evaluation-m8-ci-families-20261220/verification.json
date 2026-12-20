@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "independent_numeric_comparisons": 90,
+  "unchanged_input_files": 104,
+  "baseline_input_files": 102,
+  "reproduction": "identical excluding timestamp",
+  "points_errors_ndcg": "unchanged",
+  "exact_verification": "integer combinatorial hypergeometric tails; domain count allocation",
+  "normal_verification": "Fraction sample variance including all audited zeros; stdlib normal quantile",
+  "finite_sample_normal_coverage_claim": false
+}

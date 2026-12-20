@@ -15,3 +15,4 @@
 /validation/evaluation-m8-20261220/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /validation/evaluation-m8-normalized-20261220/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /validation/evaluation-m8-selected-20261220/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/validation/evaluation-m8-ci-families-20261220/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

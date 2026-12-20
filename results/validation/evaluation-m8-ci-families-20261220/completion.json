@@ -1,0 +1,60 @@
+{
+  "stage": "M8-precision-confidence-families",
+  "status": "complete",
+  "universe": 8000,
+  "audit_pairs": 420,
+  "code_commit_base": "ff9b552d2449ce9d5b7166937d69110195fe4d71",
+  "exact_families": {
+    "precision": [
+      "G1",
+      "G2"
+    ],
+    "ndcg": [
+      "G1",
+      "G2",
+      "G3",
+      "G4"
+    ]
+  },
+  "coverage": "At least 95% simultaneous across the three engines within each exact metric/rubric family. No joint 95% claim across metrics or rubrics; error intervals retain the historical four-group family.",
+  "normal_sensitivity": "Precision only: approximate marginal normal 95% PPI intervals with stratified residual variance and FPC; no exact or table-wide coverage guarantee.",
+  "semantic_ppi_assumption": "Four audit examples in Luna prompt. Negligible dependence is an assumption for PPI point estimates, not proven. Human-only design intervals do not depend on Luna.",
+  "points_errors_ndcg": "unchanged",
+  "previous_intervals": "retained in metrics.json",
+  "offline_tests": {
+    "passed": 479,
+    "failures": 0,
+    "errors": 0,
+    "integration_deselected": 7,
+    "new_cases": 12,
+    "seconds": 261.986,
+    "junit_sha256": "2f9ecbda49293bde6d0dd1eebad48600c3f6e411576c606ab9d1ead46e09984c",
+    "warning": "Preexisting Starlette/httpx deprecation"
+  },
+  "independent_numeric_comparisons": 90,
+  "input_files_unchanged": 104,
+  "reproduction": "identical excluding timestamp",
+  "model_calls": 0,
+  "new_human_judgments": 0,
+  "private_generation": "results\\validation\\local\\evaluation\\m8-ci-families-20261220",
+  "private_metrics_sha256": "0feb21cb202ab8234784bb1d6b3ed383575f8624e98b25843dd2c7139b7fea97",
+  "code_sha256": {
+    "src\\evaluation\\precision_intervals.py": "e9d57b0cf5b6753be8d7ff20ee9402ee12e31acfeb6ea159e0d91ac9ba388b65",
+    "analysis\\evaluation_m8\\verify_intervals.py": "8c8dda14a7d1bc92dc3b7a065627ab2a15ee28b5d6b4ad0ee8db33d5c408b98e",
+    "tests\\test_precision_intervals.py": "10df6bf05933882cc47e73eb47f853cf1a9a8b8cf1e2c298977e522469534217"
+  },
+  "artifacts": {
+    "metrics.json": "7811a1a78e54f2b70ec79236e12645fb5cfe550c03b53a2f905f1c0207985d8b",
+    "precision.csv": "585285d7e6338322318a5bb197ab96f993c0e7624892803c0ce01b00938f3963",
+    "verification.json": "bf1cd8c11a45f4d82708c859c62b1e089f122450a254eb8a4e1e952f2f8c13d3"
+  },
+  "limits": [
+    "Separate exact families do not imply joint 95% across metrics or rubrics",
+    "Normal marginal sensitivity is approximate, not simultaneous or finite-sample guaranteed",
+    "Hybrid joinability G2 has zero observed residual variance; other domains also have sparse errors",
+    "Post-result metric/family choices do not have an added selective coverage guarantee",
+    "Four semantic audit examples were used in the Luna prompt; negligible dependence is assumed, not proven",
+    "NDCG joinability raw PPI remains undefined; descriptive projections retained"
+  ],
+  "next_step": "Stop before M9"
+}

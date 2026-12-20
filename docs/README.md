@@ -30,6 +30,9 @@ solo per registrarli, recuperarli o preparare questi materiali.
   dalla sola Precision di joinabilità (19 query), NDCG su tutte le venti.
   Rilevanza semantica su tutte le venti query; FP/FN osservati e stimati
   con HT diretto, coerente con i residui PPI.
+- IC M8 aggiornati: famiglie esatte separate per Precision e NDCG,
+  ciascuna al 95% entro rubrica; sensibilità normale marginale della sola
+  Precision, con diagnostiche per i residui rari. Nessun avvio M9.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
 ## Ambiente
@@ -405,6 +408,23 @@ non legge chiavi, non chiama servizi e non attesta un export finale Luna.
 ```
 
 ## M8 · metriche e intervalli conclusi
+
+**Aggiornamento IC corrente:** famiglie esatte separate per Precision
+(G1/G2) e NDCG (G1-G4), almeno 95% simultaneo sui tre motori entro ciascuna
+metrica/rubrica, senza garanzia congiunta tra famiglie. Si aggiunge la
+sensibilità normale marginale della sola Precision, approssimata e con
+avviso sui residui rari. Punti e NDCG invariati; precedenti IC conservati.
+[Report](archive/EVALUATION_M8_CI_FAMILIES_20261220.md),
+[JSON](../results/validation/evaluation-m8-ci-families-20261220/metrics.json),
+[CSV](../results/validation/evaluation-m8-ci-families-20261220/precision.csv).
+
+Per riprodurre usare due directory nuove, poi il verificatore indipendente:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.precision_intervals --baseline results/validation/local/evaluation/m8-dual-metrics-20261220-v2 --selected results/validation/local/evaluation/m8-selected-metrics-20261220 --output results/validation/local/evaluation/m8-ci-nuova-verifica
+.\.venv\Scripts\python.exe -m src.evaluation.precision_intervals --baseline results/validation/local/evaluation/m8-dual-metrics-20261220-v2 --selected results/validation/local/evaluation/m8-selected-metrics-20261220 --output results/validation/local/evaluation/m8-ci-nuova-riproduzione
+.\.venv\Scripts\python.exe -m analysis.evaluation_m8.verify_intervals --baseline results/validation/local/evaluation/m8-dual-metrics-20261220-v2 --selected results/validation/local/evaluation/m8-selected-metrics-20261220 --run results/validation/local/evaluation/m8-ci-nuova-verifica --reproduction results/validation/local/evaluation/m8-ci-nuova-riproduzione --output results/validation/local/evaluation/m8-ci-nuovi-aggregati
+```
 
 Le **metriche correnti scelte dal gruppo** sono nel
 [report](archive/EVALUATION_M8_SELECTED_20261220.md),
