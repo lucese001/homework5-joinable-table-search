@@ -302,6 +302,48 @@ Le quote sono indicative. Se un gruppo contiene meno unità della quota, censirl
 
 ## 7. Stime, intervalli e report
 
+### Ricalcolo normalizzato richiesto dal gruppo dopo M8
+
+Il gruppo richiede di valutare il massimo recuperabile nei primi k posti,
+considerando le 8.000 coppie come intero universo sperimentale, con 400
+candidate per query. La misura principale aggiunta è la **Capped Recall@k
+macro** di BEIR (Thakur et al., NeurIPS 2021, [appendice G](https://arxiv.org/html/2104.08663v4#A7)):
+`S_qk = T_qk / min(k,R_q)`, media a pari peso sulle query con R_q>0.
+Normalizzando Precision@k rispetto al suo massimo `min(k,R_q)/k` si ottiene
+la stessa formula. Precision normalizzata, capped recall e la loro media
+armonica F1 sono quindi **alias della stessa quantità**, non tre metriche
+indipendenti. NDCG e i risultati ordinari M8 rimangono disponibili invariati.
+Questo è un cambiamento di misura autorizzato dopo l'esame dei risultati;
+non viene descritto come protocollo preregistrato.
+
+Si riusano totali additivi PPI/HT per query e top-k, senza nuove etichette
+o modifiche ai gruppi. Le stime raw sono conservate, anche negative,
+fuori range o non definite. Per un punto descrittivo fisicamente coerente,
+prima si limita R_q a `[positivi osservati, 400-negativi osservati]`, poi
+T_q alla regione compatibile con R_q, risultati effettivi e positivi/negativi
+osservati dentro e fuori dal top-k. I conteggi restano frazionari, senza
+arrotondamento; la proiezione può introdurre bias e non genera pseudo-voti.
+Il censimento LLM-only usa le sue etichette senza proiezione umana.
+Quando il limite umano inferiore certifica R_q>=k, il denominatore è noto
+essere k anche se il totale raw stimato è inferiore: non si ristima una
+quantità già identificata sull'evento simultaneo.
+
+Gli IC riusano lo stesso evento simultaneo umano M8: nessun nuovo test
+ipergeometrico. Da T_q in [L_T,U_T], R_q in [L_R,U_R], per R_q>0:
+`[L_T/min(k,U_R), min(1,U_T/min(k,max(1,L_R)))]`. Il massimo con 1 usa il
+vincolo intero R_q>=1, senza arrotondare le stime puntuali. Se tutte le query
+sono note positive si mediano gli estremi. Query certificate R_q=0 sono
+escluse e riportate separatamente; se la positività è incerta, si prende
+un inviluppo conservativo sulle possibili appartenenze alla media macro.
+Un insieme interamente privo di pertinenti dà misura non definita, mai 100%.
+Le stime raw non definite per query incluse non vengono eliminate dalla media.
+Nel dataset corrente entrambe le rubriche hanno almeno un positivo umano
+in ognuna delle venti query: nessuna esclusione è necessaria.
+Si rafforzano inoltre i limiti con `capped recall macro >= precision macro`
+e, per le query note avere almeno k positivi, con i conteggi aggregati del
+loro top-k: il denominatore è esattamente k. Sono conseguenze deterministiche
+dello stesso evento, utili per non perdere informazione aggregando per query.
+
 ### Estensione M8 autorizzata il 20 dicembre 2026
 
 Si valutano separatamente joinabilità (`label`, predittore Terra) e rilevanza

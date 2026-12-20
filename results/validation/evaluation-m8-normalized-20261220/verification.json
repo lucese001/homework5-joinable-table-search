@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "independent_scalar_comparisons": 5928,
+  "input_files_unchanged": 102,
+  "public_rows": 12,
+  "all_queries_known_positive": true,
+  "private_metrics_sha256": "3b7f877cf72c77a44bb3819b897e535118b67156ed54fe83d6fdde0edb003121",
+  "method": "Independent Fraction point estimates and count-domain interval arithmetic; no estimator calls",
+  "artifacts": {
+    "metrics.json": "eadcbf6ad692decf0aaf06485c03a18702a76a0968f02d24f1141c7ff238e0e1",
+    "metrics.csv": "9e51ef4794ced6a8d6fbc909ac0e4df633fe9e5531d9d29ceef89f50bdb32bc5"
+  }
+}

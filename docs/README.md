@@ -23,6 +23,9 @@ solo per registrarli, recuperarli o preparare questi materiali.
   140 per annotatore; originali e quattro revisioni conservati.
 - M8 conclusa: metriche LLM-only, PPI e HT per entrambe le rubriche,
   k=5,10 e IC simultanei separati per rubrica. Prossimo passo M9.
+- Ricalcolo M8 richiesto dal gruppo concluso: Capped Recall macro,
+  equivalente a precision normalizzata e F1 normalizzata; risultati
+  ordinari precedenti conservati. Nessun avvio M9.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
 ## Ambiente
@@ -398,6 +401,25 @@ non legge chiavi, non chiama servizi e non attesta un export finale Luna.
 ```
 
 ## M8 · metriche e intervalli conclusi
+
+Il **ricalcolo normalizzato corrente** è nel
+[report dedicato](archive/EVALUATION_M8_NORMALIZED_20261220.md),
+[JSON](../results/validation/evaluation-m8-normalized-20261220/metrics.json) e
+[CSV](../results/validation/evaluation-m8-normalized-20261220/metrics.csv).
+Le tre etichette precision normalizzata, Capped Recall e F1 normalizzata
+sono alias di una sola misura macro; NDCG resta invariata. Punti raw e
+proiettati sono distinti; gli IC non dipendono dalla proiezione.
+
+Generazione privata corrente: `results/validation/local/evaluation/m8-normalized-20261220-v2/`.
+Per ripetere offline usare una directory nuova:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.normalized_metrics --baseline results/validation/local/evaluation/m8-dual-metrics-20261220-v2 --output results/validation/local/evaluation/m8-normalized-nuova-verifica
+.\.venv\Scripts\python.exe -m analysis.evaluation_m8.verify_normalized --run results/validation/local/evaluation/m8-normalized-nuova-verifica --output results/validation/local/evaluation/m8-normalized-nuovi-aggregati
+```
+
+Segue la baseline ordinaria originale, conservata per confronto e
+provenienza. Il ricalcolo cambia la misura, senza modificare dati o ranking.
 
 [Report e limiti](archive/EVALUATION_M8_20261220.md),
 [metriche JSON aggregate](../results/validation/evaluation-m8-20261220/metrics.json),

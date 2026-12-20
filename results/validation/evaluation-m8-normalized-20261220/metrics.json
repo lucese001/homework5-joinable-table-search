@@ -1,0 +1,1724 @@
+{
+  "stage": "M8-normalized",
+  "status": "complete",
+  "created_at_utc": "2026-12-20T18:20:46.241280+00:00",
+  "code_commit_base": "5387bbd4e68734983b9c74033e51c69d33b969ea",
+  "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+  "population": 8000,
+  "queries": 20,
+  "audit_pairs": 420,
+  "previous_metrics_sha256": "28cc60d40a114bb19c3bb2be22eaab0fbae35bd7f1221e4dc92e78b1902004c1",
+  "conventions": {
+    "universe": "Frozen 8000 query/candidate pairs; 400 candidates per query; no inference outside pool",
+    "primary_k": 10,
+    "secondary_k": 5,
+    "aggregation": "Equal-weight macro over queries with at least one relevant candidate",
+    "normalized_score": "mean_q T_qk/min(k,R_q)",
+    "aliases": {
+      "precision_normalized": "normalized_score",
+      "capped_recall": "normalized_score",
+      "f1_normalized": "normalized_score"
+    },
+    "f1": "Harmonic mean of equal normalized precision and capped recall equals their common value; not an independent metric",
+    "empty_queries": "Certified zero-relevance queries excluded and reported separately; possibly-empty membership bounded conservatively",
+    "estimates": "Raw plug-ins preserved. Projected plug-ins clip R then T to the physical region consistent with observed positives/negatives inside and outside top-k; no rounding",
+    "projection_bias": "Projected points are descriptive and may be biased; confidence bounds never use projection",
+    "intervals": "Same four human hypergeometric intervals per rubric; per-query capped denominators and macro endpoints propagated deterministically",
+    "coverage": "At least 95% simultaneously per rubric, conditional on frozen queries/pools and correct human labels; no joint 95% claim across rubrics",
+    "semantic_ppi": "Four audit examples in Luna prompt. Negligible dependence is an assumption for PPI point estimates, not proven. Human-only design intervals do not depend on Luna.",
+    "ndcg": "Unchanged from original M8, including raw/projected points and simultaneous intervals",
+    "method_change": "User-requested after inspecting original M8 results; original protocol and outputs preserved",
+    "reference": "Thakur et al., BEIR (NeurIPS 2021), Appendix G, https://arxiv.org/html/2104.08663v4#A7",
+    "model_calls": 0,
+    "new_human_judgments": 0
+  },
+  "rubrics": {
+    "joinability": {
+      "base_intervals": [
+        {
+          "group": "G1",
+          "M": 357,
+          "m": 117,
+          "x": 86,
+          "L": 229,
+          "U": 290,
+          "rho": 0.3277310924369748,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G2",
+          "M": 124,
+          "m": 94,
+          "x": 14,
+          "L": 14,
+          "U": 25,
+          "rho": 0.7580645161290323,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G3",
+          "M": 2598,
+          "m": 93,
+          "x": 56,
+          "L": 1221,
+          "U": 1882,
+          "rho": 0.03579676674364896,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G4",
+          "M": 4921,
+          "m": 116,
+          "x": 7,
+          "L": 94,
+          "U": 677,
+          "rho": 0.023572444625076204,
+          "alpha": 0.0125
+        }
+      ],
+      "pool_total": {
+        "llm": 2955.0,
+        "ppi": 2142.222334842557,
+        "ht": 2142.222334842557,
+        "ci95": [
+          1558.0,
+          2874.0
+        ]
+      },
+      "engines": {
+        "hybrid": {
+          "5": {
+            "k": 5,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.19,
+              0.765
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.7666666666666667,
+                "normalized_projected": 0.7666666666666667,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.7627766886157498,
+                "ndcg_projected": 0.7627766886157498
+              },
+              "ppi": {
+                "normalized_raw": 0.5775665298556865,
+                "normalized_projected": 0.6394871794871795,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 3,
+                "unstable_queries": 3,
+                "ndcg_raw": 0.6027691281115685,
+                "ndcg_projected": 0.6583481379573162
+              },
+              "ht": {
+                "normalized_raw": 0.5797435897435897,
+                "normalized_projected": 0.40307692307692305,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 6,
+                "unstable_queries": 6,
+                "ndcg_raw": 0.6015211960871476,
+                "ndcg_projected": 0.46611367510161184
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.19713719871763663,
+              0.767504273312017
+            ],
+            "previous_ordinary_metrics": {
+              "k": 5,
+              "queries": 20,
+              "returned": 100,
+              "positions": 100,
+              "R_ci": [
+                1558.0,
+                2874.0
+              ],
+              "T_ci": [
+                19.0,
+                76.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.19,
+                  0.76
+                ],
+                "pooled_recall": [
+                  0.006610995128740431,
+                  0.04878048780487805
+                ],
+                "f1": [
+                  0.012777404169468728,
+                  0.09167671893848009
+                ],
+                "ndcg": [
+                  0.19713719871763663,
+                  0.767504273312017
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 2955.0,
+                  "T_raw": 76.0,
+                  "precision": 0.76,
+                  "pooled_recall": 0.02571912013536379,
+                  "f1": 0.049754500818330605,
+                  "ndcg": 0.7627766886157498,
+                  "projected": {
+                    "precision": 0.76,
+                    "pooled_recall": 0.02571912013536379,
+                    "f1": 0.049754500818330605,
+                    "ndcg": 0.7627766886157498
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 63.794871794871796,
+                  "precision": 0.637948717948718,
+                  "pooled_recall": 0.029779762239086363,
+                  "f1": 0.056903252459441146,
+                  "ndcg": 0.6027691281115685,
+                  "projected": {
+                    "precision": 0.637948717948718,
+                    "pooled_recall": 0.029779762239086363,
+                    "f1": 0.056903252459441146,
+                    "ndcg": 0.6583481379573162
+                  },
+                  "unstable_queries": 4
+                },
+                "ht": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 57.97435897435897,
+                  "precision": 0.5797435897435897,
+                  "pooled_recall": 0.027062718015504125,
+                  "f1": 0.05171151680498248,
+                  "ndcg": 0.6015211960871476,
+                  "projected": {
+                    "precision": 0.5797435897435897,
+                    "pooled_recall": 0.027062718015504125,
+                    "f1": 0.05171151680498248,
+                    "ndcg": 0.46611367510161184
+                  },
+                  "unstable_queries": 6
+                }
+              }
+            }
+          },
+          "10": {
+            "k": 10,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.18,
+              0.8823809523809523
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.7316666666666667,
+                "normalized_projected": 0.7316666666666667,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.7386910552026464,
+                "ndcg_projected": 0.7386910552026464
+              },
+              "ppi": {
+                "normalized_raw": null,
+                "normalized_projected": 0.5726414449004811,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 1,
+                "projected_queries": 3,
+                "unstable_queries": 3,
+                "ndcg_raw": null,
+                "ndcg_projected": 0.5749987989324952
+              },
+              "ht": {
+                "normalized_raw": 0.5382051282051281,
+                "normalized_projected": 0.5183333333333333,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 7,
+                "unstable_queries": 7,
+                "ndcg_raw": 0.5474576219113629,
+                "ndcg_projected": 0.49760724134170325
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.17708935134923826,
+              0.8488136062217609
+            ],
+            "previous_ordinary_metrics": {
+              "k": 10,
+              "queries": 20,
+              "returned": 200,
+              "positions": 200,
+              "R_ci": [
+                1558.0,
+                2874.0
+              ],
+              "T_ci": [
+                36.0,
+                144.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.18,
+                  0.72
+                ],
+                "pooled_recall": [
+                  0.012526096033402923,
+                  0.09242618741976893
+                ],
+                "f1": [
+                  0.02342225113858165,
+                  0.16382252559726962
+                ],
+                "ndcg": [
+                  0.17708935134923826,
+                  0.8488136062217609
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 2955.0,
+                  "T_raw": 144.0,
+                  "precision": 0.72,
+                  "pooled_recall": 0.048730964467005075,
+                  "f1": 0.09128367670364501,
+                  "ndcg": 0.7386910552026464,
+                  "projected": {
+                    "precision": 0.72,
+                    "pooled_recall": 0.048730964467005075,
+                    "f1": 0.09128367670364501,
+                    "ndcg": 0.7386910552026464
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 108.7037643207856,
+                  "precision": 0.543518821603928,
+                  "pooled_recall": 0.05074345578082809,
+                  "f1": 0.09282104666472034,
+                  "ndcg": null,
+                  "projected": {
+                    "precision": 0.543518821603928,
+                    "pooled_recall": 0.05074345578082809,
+                    "f1": 0.09282104666472034,
+                    "ndcg": 0.5749987989324952
+                  },
+                  "unstable_queries": 2
+                },
+                "ht": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 98.96017457719586,
+                  "precision": 0.4948008728859793,
+                  "pooled_recall": 0.0461950998118358,
+                  "f1": 0.08450109377327572,
+                  "ndcg": 0.5474576219113629,
+                  "projected": {
+                    "precision": 0.4948008728859793,
+                    "pooled_recall": 0.0461950998118358,
+                    "f1": 0.08450109377327572,
+                    "ndcg": 0.49760724134170325
+                  },
+                  "unstable_queries": 3
+                }
+              }
+            }
+          }
+        },
+        "lexical": {
+          "5": {
+            "k": 5,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.19,
+              0.8574999999999999
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.8699999999999999,
+                "normalized_projected": 0.8699999999999999,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.8800084987798173,
+                "ndcg_projected": 0.8800084987798173
+              },
+              "ppi": {
+                "normalized_raw": 0.6258974358974358,
+                "normalized_projected": 0.6474358974358975,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 2,
+                "unstable_queries": 2,
+                "ndcg_raw": 0.6638057920434018,
+                "ndcg_projected": 0.6682132717292195
+              },
+              "ht": {
+                "normalized_raw": 0.5797435897435897,
+                "normalized_projected": 0.4735897435897436,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 6,
+                "unstable_queries": 6,
+                "ndcg_raw": 0.6210455777946228,
+                "ndcg_projected": 0.4610825611758832
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.20353594566378397,
+              0.8425912935610969
+            ],
+            "previous_ordinary_metrics": {
+              "k": 5,
+              "queries": 20,
+              "returned": 100,
+              "positions": 100,
+              "R_ci": [
+                1558.0,
+                2874.0
+              ],
+              "T_ci": [
+                19.0,
+                80.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.19,
+                  0.8
+                ],
+                "pooled_recall": [
+                  0.006610995128740431,
+                  0.051347881899871634
+                ],
+                "f1": [
+                  0.012777404169468728,
+                  0.09650180940892641
+                ],
+                "ndcg": [
+                  0.20353594566378397,
+                  0.8425912935610969
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 2955.0,
+                  "T_raw": 87.0,
+                  "precision": 0.87,
+                  "pooled_recall": 0.029441624365482234,
+                  "f1": 0.05695581014729951,
+                  "ndcg": 0.8800084987798173,
+                  "projected": {
+                    "precision": 0.87,
+                    "pooled_recall": 0.029441624365482234,
+                    "f1": 0.05695581014729951,
+                    "ndcg": 0.8800084987798173
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 62.58974358974359,
+                  "precision": 0.625897435897436,
+                  "pooled_recall": 0.029217202421868895,
+                  "f1": 0.055828311597064244,
+                  "ndcg": 0.6638057920434018,
+                  "projected": {
+                    "precision": 0.625897435897436,
+                    "pooled_recall": 0.029217202421868895,
+                    "f1": 0.055828311597064244,
+                    "ndcg": 0.6682132717292195
+                  },
+                  "unstable_queries": 3
+                },
+                "ht": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 57.97435897435897,
+                  "precision": 0.5797435897435897,
+                  "pooled_recall": 0.027062718015504125,
+                  "f1": 0.05171151680498248,
+                  "ndcg": 0.6210455777946228,
+                  "projected": {
+                    "precision": 0.5797435897435897,
+                    "pooled_recall": 0.027062718015504125,
+                    "f1": 0.05171151680498248,
+                    "ndcg": 0.4610825611758832
+                  },
+                  "unstable_queries": 5
+                }
+              }
+            }
+          },
+          "10": {
+            "k": 10,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.325,
+              0.9678571428571429
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.8699999999999999,
+                "normalized_projected": 0.8699999999999999,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.8769037412752286,
+                "ndcg_projected": 0.8769037412752286
+              },
+              "ppi": {
+                "normalized_raw": null,
+                "normalized_projected": 0.6634478996181123,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 1,
+                "projected_queries": 3,
+                "unstable_queries": 3,
+                "ndcg_raw": null,
+                "ndcg_projected": 0.6759674855861705
+              },
+              "ht": {
+                "normalized_raw": 0.6453000545553736,
+                "normalized_projected": 0.5654282596835788,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 5,
+                "unstable_queries": 5,
+                "ndcg_raw": 0.651120611292582,
+                "ndcg_projected": 0.5640045930609714
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.21888459480169037,
+              0.9347394425197276
+            ],
+            "previous_ordinary_metrics": {
+              "k": 10,
+              "queries": 20,
+              "returned": 200,
+              "positions": 200,
+              "R_ci": [
+                1558.0,
+                2874.0
+              ],
+              "T_ci": [
+                65.0,
+                166.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.325,
+                  0.83
+                ],
+                "pooled_recall": [
+                  0.022616562282533056,
+                  0.10654685494223363
+                ],
+                "f1": [
+                  0.04229017566688354,
+                  0.18885096700796358
+                ],
+                "ndcg": [
+                  0.21888459480169037,
+                  0.9347394425197276
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 2955.0,
+                  "T_raw": 174.0,
+                  "precision": 0.87,
+                  "pooled_recall": 0.05888324873096447,
+                  "f1": 0.11030110935023772,
+                  "ndcg": 0.8769037412752286,
+                  "projected": {
+                    "precision": 0.87,
+                    "pooled_recall": 0.05888324873096447,
+                    "f1": 0.11030110935023772,
+                    "ndcg": 0.8769037412752286
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 132.18821603927987,
+                  "precision": 0.6609410801963993,
+                  "pooled_recall": 0.061706114201724574,
+                  "f1": 0.11287418284154095,
+                  "ndcg": null,
+                  "projected": {
+                    "precision": 0.6609410801963993,
+                    "pooled_recall": 0.061706114201724574,
+                    "f1": 0.11287418284154095,
+                    "ndcg": 0.6759674855861705
+                  },
+                  "unstable_queries": 1
+                },
+                "ht": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 129.06001091107473,
+                  "precision": 0.6453000545553736,
+                  "pooled_recall": 0.06024585254852178,
+                  "f1": 0.11020304007112978,
+                  "ndcg": 0.651120611292582,
+                  "projected": {
+                    "precision": 0.6453000545553736,
+                    "pooled_recall": 0.06024585254852178,
+                    "f1": 0.11020304007112978,
+                    "ndcg": 0.5640045930609714
+                  },
+                  "unstable_queries": 4
+                }
+              }
+            }
+          }
+        },
+        "semantic": {
+          "5": {
+            "k": 5,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.26,
+              0.86
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.7566666666666666,
+                "normalized_projected": 0.7566666666666666,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.801492847334303,
+                "ndcg_projected": 0.801492847334303
+              },
+              "ppi": {
+                "normalized_raw": 0.6723548625176413,
+                "normalized_projected": 0.7184106756697118,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 6,
+                "unstable_queries": 6,
+                "ndcg_raw": 0.6869063024909241,
+                "ndcg_projected": 0.7422442018339049
+              },
+              "ht": {
+                "normalized_raw": 0.7435351882160393,
+                "normalized_projected": 0.547363127606779,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 8,
+                "unstable_queries": 8,
+                "ndcg_raw": 0.8338086033899493,
+                "ndcg_projected": 0.5885879376397778
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.2884875039116578,
+              0.8511801790120395
+            ],
+            "previous_ordinary_metrics": {
+              "k": 5,
+              "queries": 20,
+              "returned": 100,
+              "positions": 100,
+              "R_ci": [
+                1558.0,
+                2874.0
+              ],
+              "T_ci": [
+                26.0,
+                81.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.26,
+                  0.81
+                ],
+                "pooled_recall": [
+                  0.009046624913013222,
+                  0.051989730423620026
+                ],
+                "f1": [
+                  0.017484868863483525,
+                  0.097708082026538
+                ],
+                "ndcg": [
+                  0.2884875039116578,
+                  0.8511801790120395
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 2955.0,
+                  "T_raw": 75.0,
+                  "precision": 0.75,
+                  "pooled_recall": 0.025380710659898477,
+                  "f1": 0.049099836333878884,
+                  "ndcg": 0.801492847334303,
+                  "projected": {
+                    "precision": 0.75,
+                    "pooled_recall": 0.025380710659898477,
+                    "f1": 0.049099836333878884,
+                    "ndcg": 0.801492847334303
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 69.39061647572287,
+                  "precision": 0.6939061647572287,
+                  "pooled_recall": 0.03239188358141301,
+                  "f1": 0.061894501180762965,
+                  "ndcg": 0.6869063024909241,
+                  "projected": {
+                    "precision": 0.6939061647572287,
+                    "pooled_recall": 0.03239188358141301,
+                    "f1": 0.061894501180762965,
+                    "ndcg": 0.7422442018339049
+                  },
+                  "unstable_queries": 4
+                },
+                "ht": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 70.67266775777414,
+                  "precision": 0.7067266775777413,
+                  "pooled_recall": 0.032990351472069884,
+                  "f1": 0.06303805528967456,
+                  "ndcg": 0.8338086033899493,
+                  "projected": {
+                    "precision": 0.7067266775777413,
+                    "pooled_recall": 0.032990351472069884,
+                    "f1": 0.06303805528967456,
+                    "ndcg": 0.5885879376397778
+                  },
+                  "unstable_queries": 8
+                }
+              }
+            }
+          },
+          "10": {
+            "k": 10,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.25,
+              0.9405555555555555
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.7166666666666667,
+                "normalized_projected": 0.7166666666666667,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.7605696202631269,
+                "ndcg_projected": 0.7605696202631269
+              },
+              "ppi": {
+                "normalized_raw": null,
+                "normalized_projected": 0.6845654310797864,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 1,
+                "projected_queries": 6,
+                "unstable_queries": 6,
+                "ndcg_raw": null,
+                "ndcg_projected": 0.7018651883357628
+              },
+              "ht": {
+                "normalized_raw": 0.7109574468085106,
+                "normalized_projected": 0.6239770867430441,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 5,
+                "unstable_queries": 5,
+                "ndcg_raw": 0.7714982273937048,
+                "ndcg_projected": 0.6220720898696055
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.2718218952953826,
+              0.9138807028075663
+            ],
+            "previous_ordinary_metrics": {
+              "k": 10,
+              "queries": 20,
+              "returned": 200,
+              "positions": 200,
+              "R_ci": [
+                1558.0,
+                2874.0
+              ],
+              "T_ci": [
+                50.0,
+                155.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.25,
+                  0.775
+                ],
+                "pooled_recall": [
+                  0.017397355601948505,
+                  0.09948652118100128
+                ],
+                "f1": [
+                  0.03253090435914118,
+                  0.17633674630261661
+                ],
+                "ndcg": [
+                  0.2718218952953826,
+                  0.9138807028075663
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 2955.0,
+                  "T_raw": 141.0,
+                  "precision": 0.705,
+                  "pooled_recall": 0.047715736040609136,
+                  "f1": 0.08938193343898573,
+                  "ndcg": 0.7605696202631269,
+                  "projected": {
+                    "precision": 0.705,
+                    "pooled_recall": 0.047715736040609136,
+                    "f1": 0.08938193343898573,
+                    "ndcg": 0.7605696202631269
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 131.10038188761592,
+                  "precision": 0.6555019094380796,
+                  "pooled_recall": 0.06119830782982252,
+                  "f1": 0.11194529224436624,
+                  "ndcg": null,
+                  "projected": {
+                    "precision": 0.6555019094380796,
+                    "pooled_recall": 0.06119830782982252,
+                    "f1": 0.11194529224436624,
+                    "ndcg": 0.7018651883357628
+                  },
+                  "unstable_queries": 2
+                },
+                "ht": {
+                  "R_raw": 2142.222334842557,
+                  "T_raw": 133.51063829787233,
+                  "precision": 0.6675531914893617,
+                  "pooled_recall": 0.06232342746425745,
+                  "f1": 0.11400338585435517,
+                  "ndcg": 0.7714982273937048,
+                  "projected": {
+                    "precision": 0.6675531914893617,
+                    "pooled_recall": 0.06232342746425745,
+                    "f1": 0.11400338585435517,
+                    "ndcg": 0.6220720898696055
+                  },
+                  "unstable_queries": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "semantic_relevance": {
+      "base_intervals": [
+        {
+          "group": "G1",
+          "M": 357,
+          "m": 117,
+          "x": 101,
+          "L": 280,
+          "U": 328,
+          "rho": 0.3277310924369748,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G2",
+          "M": 124,
+          "m": 94,
+          "x": 51,
+          "L": 59,
+          "U": 75,
+          "rho": 0.7580645161290323,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G3",
+          "M": 2598,
+          "m": 93,
+          "x": 70,
+          "L": 1630,
+          "U": 2217,
+          "rho": 0.03579676674364896,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G4",
+          "M": 4921,
+          "m": 116,
+          "x": 40,
+          "L": 1179,
+          "U": 2275,
+          "rho": 0.023572444625076204,
+          "alpha": 0.0125
+        }
+      ],
+      "pool_total": {
+        "llm": 4026.0,
+        "ppi": 3764.244334494228,
+        "ht": 4027.836505616048,
+        "ci95": [
+          3148.0,
+          4895.0
+        ]
+      },
+      "engines": {
+        "hybrid": {
+          "5": {
+            "k": 5,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.29000000000000004,
+              0.86
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.79,
+                "normalized_projected": 0.79,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.796604104255409,
+                "ndcg_projected": 0.796604104255409
+              },
+              "ppi": {
+                "normalized_raw": 0.8073213311511184,
+                "normalized_projected": 0.8,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 5,
+                "unstable_queries": 5,
+                "ndcg_raw": 0.8109624793594925,
+                "ndcg_projected": 0.8082564138918839
+              },
+              "ht": {
+                "normalized_raw": 0.7636224768139661,
+                "normalized_projected": 0.5468685215493726,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 7,
+                "unstable_queries": 7,
+                "ndcg_raw": 0.7874814775116193,
+                "ndcg_projected": 0.6414128153878564
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.29609247825245577,
+              0.8626180644929496
+            ],
+            "previous_ordinary_metrics": {
+              "k": 5,
+              "queries": 20,
+              "returned": 100,
+              "positions": 100,
+              "R_ci": [
+                3148.0,
+                4895.0
+              ],
+              "T_ci": [
+                29.0,
+                86.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.29,
+                  0.86
+                ],
+                "pooled_recall": [
+                  0.005924412665985699,
+                  0.027318932655654382
+                ],
+                "f1": [
+                  0.011611611611611611,
+                  0.05295566502463054
+                ],
+                "ndcg": [
+                  0.29609247825245577,
+                  0.8626180644929496
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 4026.0,
+                  "T_raw": 79.0,
+                  "precision": 0.79,
+                  "pooled_recall": 0.019622454048683558,
+                  "f1": 0.03829374697043141,
+                  "ndcg": 0.796604104255409,
+                  "projected": {
+                    "precision": 0.79,
+                    "pooled_recall": 0.019622454048683558,
+                    "f1": 0.03829374697043141,
+                    "ndcg": 0.796604104255409
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 3764.244334494228,
+                  "T_raw": 80.73213311511184,
+                  "precision": 0.8073213311511184,
+                  "pooled_recall": 0.021447102244482538,
+                  "f1": 0.041784176220150154,
+                  "ndcg": 0.8109624793594925,
+                  "projected": {
+                    "precision": 0.8073213311511184,
+                    "pooled_recall": 0.021447102244482538,
+                    "f1": 0.041784176220150154,
+                    "ndcg": 0.8082564138918839
+                  },
+                  "unstable_queries": 2
+                },
+                "ht": {
+                  "R_raw": 4027.836505616048,
+                  "T_raw": 76.36224768139661,
+                  "precision": 0.7636224768139661,
+                  "pooled_recall": 0.018958626442489426,
+                  "f1": 0.03699867840090248,
+                  "ndcg": 0.7874814775116193,
+                  "projected": {
+                    "precision": 0.7636224768139661,
+                    "pooled_recall": 0.018958626442489426,
+                    "f1": 0.03699867840090248,
+                    "ndcg": 0.6414128153878564
+                  },
+                  "unstable_queries": 7
+                }
+              }
+            }
+          },
+          "10": {
+            "k": 10,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.48,
+              0.8830158730158729
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.79,
+                "normalized_projected": 0.79,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.7942318675081145,
+                "ndcg_projected": 0.7942318675081145
+              },
+              "ppi": {
+                "normalized_raw": 0.7681478450627387,
+                "normalized_projected": 0.7694871794871795,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 3,
+                "unstable_queries": 3,
+                "ndcg_raw": 0.7822758250604134,
+                "ndcg_projected": 0.7822758250604134
+              },
+              "ht": {
+                "normalized_raw": 0.7223840698308783,
+                "normalized_projected": 0.6607855973813421,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 8,
+                "unstable_queries": 8,
+                "ndcg_raw": 0.7483115159588571,
+                "ndcg_projected": 0.6838741199579862
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.28924106975211744,
+              0.8755653707070012
+            ],
+            "previous_ordinary_metrics": {
+              "k": 10,
+              "queries": 20,
+              "returned": 200,
+              "positions": 200,
+              "R_ci": [
+                3148.0,
+                4895.0
+              ],
+              "T_ci": [
+                96.0,
+                173.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.48,
+                  0.865
+                ],
+                "pooled_recall": [
+                  0.01961184882533197,
+                  0.054955527318932655
+                ],
+                "f1": [
+                  0.03768400392541708,
+                  0.1033452807646356
+                ],
+                "ndcg": [
+                  0.28924106975211744,
+                  0.8755653707070012
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 4026.0,
+                  "T_raw": 158.0,
+                  "precision": 0.79,
+                  "pooled_recall": 0.039244908097367116,
+                  "f1": 0.07477520113582584,
+                  "ndcg": 0.7942318675081145,
+                  "projected": {
+                    "precision": 0.79,
+                    "pooled_recall": 0.039244908097367116,
+                    "f1": 0.07477520113582584,
+                    "ndcg": 0.7942318675081145
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 3764.244334494228,
+                  "T_raw": 153.62956901254773,
+                  "precision": 0.7681478450627387,
+                  "pooled_recall": 0.04081285787023433,
+                  "f1": 0.07750761862772433,
+                  "ndcg": 0.7822758250604134,
+                  "projected": {
+                    "precision": 0.7681478450627387,
+                    "pooled_recall": 0.04081285787023433,
+                    "f1": 0.07750761862772433,
+                    "ndcg": 0.7822758250604134
+                  },
+                  "unstable_queries": 1
+                },
+                "ht": {
+                  "R_raw": 4027.836505616048,
+                  "T_raw": 144.47681396617565,
+                  "precision": 0.7223840698308783,
+                  "pooled_recall": 0.03586958253264013,
+                  "f1": 0.06834550663170624,
+                  "ndcg": 0.7483115159588571,
+                  "projected": {
+                    "precision": 0.7223840698308783,
+                    "pooled_recall": 0.03586958253264013,
+                    "f1": 0.06834550663170624,
+                    "ndcg": 0.6838741199579862
+                  },
+                  "unstable_queries": 4
+                }
+              }
+            }
+          }
+        },
+        "lexical": {
+          "5": {
+            "k": 5,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.28,
+              0.89
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.8800000000000001,
+                "normalized_projected": 0.8800000000000001,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.8798776316052932,
+                "ndcg_projected": 0.8798776316052932
+              },
+              "ppi": {
+                "normalized_raw": 0.8321658483360611,
+                "normalized_projected": 0.8257828696126568,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 3,
+                "unstable_queries": 3,
+                "ndcg_raw": 0.8440175214624498,
+                "ndcg_projected": 0.8440175214624498
+              },
+              "ht": {
+                "normalized_raw": 0.7850736497545008,
+                "normalized_projected": 0.6299727223131478,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 8,
+                "unstable_queries": 8,
+                "ndcg_raw": 0.8216347625047169,
+                "ndcg_projected": 0.5949661634422106
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.2909178811708343,
+              0.9038375025124467
+            ],
+            "previous_ordinary_metrics": {
+              "k": 5,
+              "queries": 20,
+              "returned": 100,
+              "positions": 100,
+              "R_ci": [
+                3148.0,
+                4895.0
+              ],
+              "T_ci": [
+                28.0,
+                89.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.28,
+                  0.89
+                ],
+                "pooled_recall": [
+                  0.005720122574055159,
+                  0.028271918678526048
+                ],
+                "f1": [
+                  0.01121121121121121,
+                  0.05480295566502463
+                ],
+                "ndcg": [
+                  0.2909178811708343,
+                  0.9038375025124467
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 4026.0,
+                  "T_raw": 88.0,
+                  "precision": 0.88,
+                  "pooled_recall": 0.02185792349726776,
+                  "f1": 0.04265632573921473,
+                  "ndcg": 0.8798776316052932,
+                  "projected": {
+                    "precision": 0.88,
+                    "pooled_recall": 0.02185792349726776,
+                    "f1": 0.04265632573921473,
+                    "ndcg": 0.8798776316052932
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 3764.244334494228,
+                  "T_raw": 83.2165848336061,
+                  "precision": 0.8321658483360611,
+                  "pooled_recall": 0.02210711564895993,
+                  "f1": 0.043070043004668296,
+                  "ndcg": 0.8440175214624498,
+                  "projected": {
+                    "precision": 0.8321658483360611,
+                    "pooled_recall": 0.02210711564895993,
+                    "f1": 0.043070043004668296,
+                    "ndcg": 0.8440175214624498
+                  },
+                  "unstable_queries": 1
+                },
+                "ht": {
+                  "R_raw": 4027.836505616048,
+                  "T_raw": 78.50736497545009,
+                  "precision": 0.7850736497545009,
+                  "pooled_recall": 0.0194911995226188,
+                  "f1": 0.03803802057985505,
+                  "ndcg": 0.8216347625047169,
+                  "projected": {
+                    "precision": 0.7850736497545009,
+                    "pooled_recall": 0.0194911995226188,
+                    "f1": 0.03803802057985505,
+                    "ndcg": 0.5949661634422106
+                  },
+                  "unstable_queries": 7
+                }
+              }
+            }
+          },
+          "10": {
+            "k": 10,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.56,
+              0.9222222222222222
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.86,
+                "normalized_projected": 0.86,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.8661146317150135,
+                "ndcg_projected": 0.8661146317150135
+              },
+              "ppi": {
+                "normalized_raw": 0.7816530278232406,
+                "normalized_projected": 0.7800572831423895,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 2,
+                "unstable_queries": 2,
+                "ndcg_raw": 0.8046667775664709,
+                "ndcg_projected": 0.8046667775664709
+              },
+              "ht": {
+                "normalized_raw": 0.7698172394980906,
+                "normalized_projected": 0.6381069285324604,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 6,
+                "unstable_queries": 6,
+                "ndcg_raw": 0.7975986066144608,
+                "ndcg_projected": 0.6414746274734103
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.2829421620686735,
+              0.922979321884727
+            ],
+            "previous_ordinary_metrics": {
+              "k": 10,
+              "queries": 20,
+              "returned": 200,
+              "positions": 200,
+              "R_ci": [
+                3148.0,
+                4895.0
+              ],
+              "T_ci": [
+                112.0,
+                177.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.56,
+                  0.885
+                ],
+                "pooled_recall": [
+                  0.022880490296220635,
+                  0.05622617534942821
+                ],
+                "f1": [
+                  0.04396467124631992,
+                  0.1057347670250896
+                ],
+                "ndcg": [
+                  0.2829421620686735,
+                  0.922979321884727
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 4026.0,
+                  "T_raw": 172.0,
+                  "precision": 0.86,
+                  "pooled_recall": 0.04272230501738698,
+                  "f1": 0.08140085186938002,
+                  "ndcg": 0.8661146317150135,
+                  "projected": {
+                    "precision": 0.86,
+                    "pooled_recall": 0.04272230501738698,
+                    "f1": 0.08140085186938002,
+                    "ndcg": 0.8661146317150135
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 3764.244334494228,
+                  "T_raw": 156.33060556464812,
+                  "precision": 0.7816530278232406,
+                  "pooled_recall": 0.041530408675145965,
+                  "f1": 0.07887031795914433,
+                  "ndcg": 0.8046667775664709,
+                  "projected": {
+                    "precision": 0.7816530278232406,
+                    "pooled_recall": 0.041530408675145965,
+                    "f1": 0.07887031795914433,
+                    "ndcg": 0.8046667775664709
+                  },
+                  "unstable_queries": 1
+                },
+                "ht": {
+                  "R_raw": 4027.836505616048,
+                  "T_raw": 153.9634478996181,
+                  "precision": 0.7698172394980906,
+                  "pooled_recall": 0.03822485040913292,
+                  "f1": 0.07283320804629069,
+                  "ndcg": 0.7975986066144608,
+                  "projected": {
+                    "precision": 0.7698172394980906,
+                    "pooled_recall": 0.03822485040913292,
+                    "f1": 0.07283320804629069,
+                    "ndcg": 0.6414746274734103
+                  },
+                  "unstable_queries": 7
+                }
+              }
+            }
+          }
+        },
+        "semantic": {
+          "5": {
+            "k": 5,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.39,
+              0.9400000000000001
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.9400000000000001,
+                "normalized_projected": 0.9400000000000001,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.9550130901521516,
+                "ndcg_projected": 0.9550130901521516
+              },
+              "ppi": {
+                "normalized_raw": 0.8962956901254774,
+                "normalized_projected": 0.8799127114020731,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 4,
+                "unstable_queries": 4,
+                "ndcg_raw": 0.897654619635919,
+                "ndcg_projected": 0.8805795523758727
+              },
+              "ht": {
+                "normalized_raw": 0.9128587015821058,
+                "normalized_projected": 0.6986088379705401,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 9,
+                "unstable_queries": 9,
+                "ndcg_raw": 1.0057942063587453,
+                "ndcg_projected": 0.723033398936561
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.40477236979391795,
+              0.9443837961505229
+            ],
+            "previous_ordinary_metrics": {
+              "k": 5,
+              "queries": 20,
+              "returned": 100,
+              "positions": 100,
+              "R_ci": [
+                3148.0,
+                4895.0
+              ],
+              "T_ci": [
+                39.0,
+                94.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.39,
+                  0.94
+                ],
+                "pooled_recall": [
+                  0.007967313585291113,
+                  0.02986022871664549
+                ],
+                "f1": [
+                  0.015615615615615615,
+                  0.05788177339901478
+                ],
+                "ndcg": [
+                  0.40477236979391795,
+                  0.9443837961505229
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 4026.0,
+                  "T_raw": 94.0,
+                  "precision": 0.94,
+                  "pooled_recall": 0.02334823646299056,
+                  "f1": 0.045564711585070285,
+                  "ndcg": 0.9550130901521516,
+                  "projected": {
+                    "precision": 0.94,
+                    "pooled_recall": 0.02334823646299056,
+                    "f1": 0.045564711585070285,
+                    "ndcg": 0.9550130901521516
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 3764.244334494228,
+                  "T_raw": 89.62956901254773,
+                  "precision": 0.8962956901254774,
+                  "pooled_recall": 0.023810773437636202,
+                  "f1": 0.04638918311270755,
+                  "ndcg": 0.897654619635919,
+                  "projected": {
+                    "precision": 0.8962956901254774,
+                    "pooled_recall": 0.023810773437636202,
+                    "f1": 0.04638918311270755,
+                    "ndcg": 0.8805795523758727
+                  },
+                  "unstable_queries": 3
+                },
+                "ht": {
+                  "R_raw": 4027.836505616048,
+                  "T_raw": 91.28587015821057,
+                  "precision": 0.9128587015821057,
+                  "pooled_recall": 0.022663747654834022,
+                  "f1": 0.04422940202889013,
+                  "ndcg": 1.0057942063587453,
+                  "projected": {
+                    "precision": 0.9128587015821057,
+                    "pooled_recall": 0.022663747654834022,
+                    "f1": 0.04422940202889013,
+                    "ndcg": 0.723033398936561
+                  },
+                  "unstable_queries": 10
+                }
+              }
+            }
+          },
+          "10": {
+            "k": 10,
+            "queries": 20,
+            "known_positive_queries": 20,
+            "known_empty_queries": 0,
+            "possibly_empty_queries": 0,
+            "normalized_ci95_simultaneous": [
+              0.555,
+              0.9550000000000001
+            ],
+            "possible_all_queries_empty": false,
+            "estimates": {
+              "llm": {
+                "normalized_raw": 0.9349999999999999,
+                "normalized_projected": 0.9349999999999999,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 0,
+                "unstable_queries": 0,
+                "ndcg_raw": 0.9454684079276854,
+                "ndcg_projected": 0.9454684079276854
+              },
+              "ppi": {
+                "normalized_raw": 0.8826350245499182,
+                "normalized_projected": 0.876252045826514,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 4,
+                "unstable_queries": 4,
+                "ndcg_raw": 0.8859196729216553,
+                "ndcg_projected": 0.8812374963534589
+              },
+              "ht": {
+                "normalized_raw": 0.8868767048554282,
+                "normalized_projected": 0.7723567921440262,
+                "raw_eligible_queries": 20,
+                "projected_eligible_queries": 20,
+                "unresolved_raw_queries": 0,
+                "projected_queries": 9,
+                "unstable_queries": 9,
+                "ndcg_raw": 0.9546499461610856,
+                "ndcg_projected": 0.7822833091882445
+              }
+            },
+            "ndcg_ci95_simultaneous": [
+              0.39886034741017645,
+              0.9526791349615598
+            ],
+            "previous_ordinary_metrics": {
+              "k": 10,
+              "queries": 20,
+              "returned": 200,
+              "positions": 200,
+              "R_ci": [
+                3148.0,
+                4895.0
+              ],
+              "T_ci": [
+                111.0,
+                187.0
+              ],
+              "ci95_simultaneous": {
+                "precision": [
+                  0.555,
+                  0.935
+                ],
+                "pooled_recall": [
+                  0.022676200204290092,
+                  0.05940279542566709
+                ],
+                "f1": [
+                  0.04357212953876349,
+                  0.11170848267622462
+                ],
+                "ndcg": [
+                  0.39886034741017645,
+                  0.9526791349615598
+                ]
+              },
+              "estimates": {
+                "llm": {
+                  "R_raw": 4026.0,
+                  "T_raw": 187.0,
+                  "precision": 0.935,
+                  "pooled_recall": 0.04644808743169399,
+                  "f1": 0.08849976336961665,
+                  "ndcg": 0.9454684079276854,
+                  "projected": {
+                    "precision": 0.935,
+                    "pooled_recall": 0.04644808743169399,
+                    "f1": 0.08849976336961665,
+                    "ndcg": 0.9454684079276854
+                  },
+                  "unstable_queries": 0
+                },
+                "ppi": {
+                  "R_raw": 3764.244334494228,
+                  "T_raw": 176.52700490998365,
+                  "precision": 0.8826350245499183,
+                  "pooled_recall": 0.04689573503301884,
+                  "f1": 0.08905959876083448,
+                  "ndcg": 0.8859196729216553,
+                  "projected": {
+                    "precision": 0.8826350245499183,
+                    "pooled_recall": 0.04689573503301884,
+                    "f1": 0.08905959876083448,
+                    "ndcg": 0.8812374963534589
+                  },
+                  "unstable_queries": 4
+                },
+                "ht": {
+                  "R_raw": 4027.836505616048,
+                  "T_raw": 177.37534097108565,
+                  "precision": 0.8868767048554282,
+                  "pooled_recall": 0.04403737359343401,
+                  "f1": 0.08390832556342663,
+                  "ndcg": 0.9546499461610856,
+                  "projected": {
+                    "precision": 0.8868767048554282,
+                    "pooled_recall": 0.04403737359343401,
+                    "f1": 0.08390832556342663,
+                    "ndcg": 0.7822833091882445
+                  },
+                  "unstable_queries": 8
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "code_sha256": {
+    "src\\evaluation\\normalized_estimators.py": "ab6b89924feef000970fe83f97dc1aea6eda02a7e5db7b10da4fecb12ed638a5",
+    "src\\evaluation\\normalized_metrics.py": "c4f4b489c29a4ed9551fcecdd0e915874305631b2fe3f8661d51993cb1683ae9"
+  },
+  "private_metrics_sha256": "3b7f877cf72c77a44bb3819b897e535118b67156ed54fe83d6fdde0edb003121"
+}

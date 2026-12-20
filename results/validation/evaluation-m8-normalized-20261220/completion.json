@@ -1,0 +1,59 @@
+{
+  "stage": "M8-normalized",
+  "status": "complete",
+  "population": 8000,
+  "queries": 20,
+  "candidates_per_query": 400,
+  "human_pairs": 420,
+  "base_intervals_per_rubric": 4,
+  "base_intervals_total": 8,
+  "model_calls": 0,
+  "new_human_judgments": 0,
+  "definition": "Macro mean of T_qk/min(k,R_q) over queries with at least one relevant candidate",
+  "aliases": [
+    "precision_normalized",
+    "capped_recall",
+    "f1_normalized"
+  ],
+  "independent_metric_dimensions": 2,
+  "other_dimension": "NDCG unchanged from original M8",
+  "method_change": "User-requested after original results; original M8 preserved",
+  "points": "Raw and physical projections both retained; projections can introduce bias",
+  "coverage": "At least 95% simultaneously per rubric separately; same human base intervals; independent of point projection",
+  "semantic_ppi_assumption": "Four audit examples in Luna prompt. Negligible dependence is an assumption for PPI point estimates, not proven. Human-only design intervals do not depend on Luna.",
+  "offline_tests": {
+    "passed": 456,
+    "failures": 0,
+    "errors": 0,
+    "integration_deselected": 7,
+    "new_cases": 22,
+    "seconds": 179.638,
+    "junit_sha256": "72c56b08300e05c08b33a24b7451de1a845a36d578d2223610bbd56fd239fc9d"
+  },
+  "independent_scalar_comparisons": 5928,
+  "input_files_unchanged": 102,
+  "all_twenty_queries_have_observed_positive_human_label_in_both_rubrics": true,
+  "raw_ppi_undefined_at_k10_joinability": "One query denominator per engine; not dropped from macro mean",
+  "reproduction": {
+    "status": "identical",
+    "compared": "All metrics and metadata except created_at_utc",
+    "excluded": [
+      "created_at_utc"
+    ]
+  },
+  "private_generation": "results/validation/local/evaluation/m8-normalized-20261220-v2",
+  "private_metrics_sha256": "3b7f877cf72c77a44bb3819b897e535118b67156ed54fe83d6fdde0edb003121",
+  "baseline_metrics_sha256": "28cc60d40a114bb19c3bb2be22eaab0fbae35bd7f1221e4dc92e78b1902004c1",
+  "code_sha256": {
+    "src\\evaluation\\normalized_estimators.py": "ab6b89924feef000970fe83f97dc1aea6eda02a7e5db7b10da4fecb12ed638a5",
+    "src\\evaluation\\normalized_metrics.py": "c4f4b489c29a4ed9551fcecdd0e915874305631b2fe3f8661d51993cb1683ae9",
+    "tests\\test_normalized_metrics.py": "27f0ab5cc30d19f6c6a8374adf7db41a6681930566a562781508ee7f4c424e13",
+    "analysis\\evaluation_m8\\verify_normalized.py": "71df85f3c4da4fa563d228d90fb34338ba11030a58896a7ba8b14e2ccf97993a"
+  },
+  "artifacts": {
+    "metrics.csv": "9e51ef4794ced6a8d6fbc909ac0e4df633fe9e5531d9d29ceef89f50bdb32bc5",
+    "metrics.json": "eadcbf6ad692decf0aaf06485c03a18702a76a0968f02d24f1141c7ff238e0e1",
+    "verification.json": "0d233363130540f77c65e2177ae675108c67ab5859eddfefecc3cff2e8e67871"
+  },
+  "next_step": "M9 not started"
+}
