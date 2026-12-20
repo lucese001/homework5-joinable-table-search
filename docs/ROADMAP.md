@@ -7,14 +7,21 @@ Le cifre di pianificazione non sono risultati sperimentali. Configurazione appro
 
 ## Stato e regole di avanzamento
 
+**M8 conclusa il 20 dicembre:** entrambe le rubriche, tre motori e quattro
+metriche a k=5,10; stime LLM-only/PPI/HT, raw, proiezioni esplicite e IC
+simultanei separati per rubrica. [Risultati JSON](../results/validation/evaluation-m8-20261220/metrics.json),
+[CSV](../results/validation/evaluation-m8-20261220/metrics.csv) e
+[report di chiusura](archive/EVALUATION_M8_20261220.md).
+434 test offline passati, 2.376 confronti indipendenti, 97 input invariati
+e ripetizione offline identica. Prossimo passo M9, non avviato.
+
 **M7 conclusa il 20 dicembre:** 420/420 coppie, 140 per annotatore, ognuna
 con joinabilità e rilevanza semantica binarie. Importati i 140 originali e
 la revisione di Forest; tre revisioni locali e tutti gli originali di Luca
 e Dragos conservati. [Report di chiusura](archive/EVALUATION_M7_COMPLETE_20261220.md)
 e [attestazione aggregata](../results/validation/evaluation-m7-completion-20261220.json).
 407 test offline passati, 424 ricevute delle evidenze e 50 artefatti congelati
-verificati; la ripetizione dell'importazione non aggiunge righe. Prossimo
-passo M8, non avviato in questo checkpoint.
+verificati; la ripetizione dell'importazione non aggiunge righe.
 
 La ripetizione del pilot a due dimensioni è conclusa, 50/50 coppie
 (Luca 17, Forest 17, Dragos 16). Task e avvio dedicati ritirati; database
@@ -27,7 +34,7 @@ sono 631 su 654, con la stessa riserva residua di 23 correzioni.
 zero voti attivi iniziali; due etichette indipendenti per coppia (joinabilità
 e rilevanza semantica). I precedenti 101 voti M7 e 3 revisioni sono archiviati
 localmente ed esclusi dal riferimento corrente. Terra e pilot M5 conservati;
-Luna tematico mantiene output locali da validare e consolidare separatamente:
+Luna tematico mantiene output locali validati e consolidati durante M8:
 [pacchetto e verifiche](LUNA_SEMANTIC.md).
 Le [evidenze aggregate](../results/validation/evaluation-luna-semantic-preparation-20261219.json)
 attestano la preparazione originaria di 8.000 coppie, quattro esempi e zero
@@ -78,7 +85,7 @@ con quella storica senza dichiarare il cambio di metodo.
 | M6 | Campagna iniziale: ranking e annotazioni di test, dopo M5 | 5 pool ×400 =2.000 coppie; predizioni binarie complete al 100%; duplicati =0; ranking immutati; originali conservati | [Report M6](archive/EVALUATION_M6_20261219.md), [attestazione](../results/validation/evaluation-m6-20261219.json); 982 positivi/1.018 negativi automatici, 1,5289 USD, 368 test offline | completato |
 | M3–M6 estensione | Aggiungere le 15 query approvate conservando la baseline | 20 pool da 400, 6.000 nuove predizioni, riuso esatto delle 2.000 precedenti; zero duplicati/irrisolti | [Report](archive/EVALUATION_M7_20261219.md): 24 job Batch, costo aggiuntivo 4,548068 USD, 375 test offline | completato |
 | M7 | Audit umano cieco sulle 20 query, dopo Terra completo | 4 gruppi esaustivi/disgiunti; quote e assegnazioni conservate; 420 coppie, 140 a testa, ciascuna con joinabilità e rilevanza semantica; originali e revisioni append-only, budget verificato | [Chiusura](archive/EVALUATION_M7_COMPLETE_20261220.md), [attestazione](../results/validation/evaluation-m7-completion-20261220.json): 420/420 coppie, 840 etichette binarie, quattro revisioni; 424 ricevute, 50 artefatti congelati e idempotenza verificati; 407 test offline | completato |
-| M8 | Stime e verifica matematica | Censimento coincide con vero valore; casi zero/tutti successi; limiti pesati verificati per enumerazione sintetica; al massimo 4 IC di base; 3 motori ×4 metriche a k=5,10 | Test statistici e `metrics.json`, stime raw e IC simultanei | da fare |
+| M8 | Stime e verifica matematica, entrambe le rubriche | Censimento contro oracolo; casi zero/tutti successi; limiti pesati e metriche verificati per enumerazione; quattro IC di base per rubrica, otto totali; 3 motori ×4 metriche a k=5,10 | [Report](archive/EVALUATION_M8_20261220.md), [metriche](../results/validation/evaluation-m8-20261220/metrics.json), [verifica](../results/validation/evaluation-m8-20261220/completion.json); 27 nuovi test, 434 offline, 2.376 confronti indipendenti, ripetizione identica | completato |
 | M9 | Report della campagna, dopo M8 | Confronti appaiati, pooled recall dichiarata; risultati per categorie descrittivi; selezione manuale e unica query di misura numerica dichiarate come limiti; costi/deficit/IC ampi riportati | Report con manifest e limiti | da fare |
 | M9a | Ablation contesto, dopo valutazione principale | 20 query approvate prima dei rispettivi giudizi, almeno 10 risultati per i due motori di base; ranking nel medesimo pool da 400; titolo/descrizione esclusi solo dal ramo testuale; embedding e giudizi riusati | Metriche appaiate e IC con audit originale | da fare |
 | M10 | PPT finale, ultimo passo dopo M9 e M9a | Slide su matematica, valutazione ed evidenze effettive; numeri rintracciabili; nessun risultato inventato | `demo/valutazione/valutazione.pptx` e sorgente riproducibile | da fare |
@@ -112,8 +119,9 @@ flowchart TD
     EP --> EL[Terra sulle sole 6.000 nuove coppie, prompt M5 congelato]
     EL --> G[Quattro gruppi su 8.000 coppie: top-10 sì o no, predizione 1 o 0]
     G --> A[Audit cieco SRS: 420 coppie, 140 a testa, 27 correzioni di riserva]
-    A --> T[HT e correzione PPI per totali e somme pesate]
-    T --> CI[Quattro IC ipergeometrici e Bonferroni: copertura simultanea almeno 95%]
+    A --> LUNA[Luna semantico: 8.000 etichette; quattro esempi audit, dipendenza assunta trascurabile per il punto PPI]
+    LUNA --> T[HT e PPI per entrambe le rubriche, gruppi Terra originali]
+    T --> CI[Quattro IC umani ipergeometrici per rubrica e Bonferroni: almeno 95% simultaneo separatamente]
     CI --> M[Precision, pooled Recall, F1 micro e NDCG macro a k 5 e 10]
     M --> REPORT[Report: stime raw e corrette, IC, costi, categorie e limiti]
     REPORT --> AB[Ablation contesto nel ramo testuale: 20 query e pool esteso]
@@ -385,3 +393,4 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-19 | Riavvio M7 a due dimensioni richiesto dal gruppo | [Attestazione](../results/validation/evaluation-m7-human-restart-20261219.json): 101 giudizi e 3 revisioni esclusi dalla raccolta attiva, backup SQLite verificato; stesse 420 assegnazioni e probabilità, inizialmente 0/140 per annotatore. UI con quattro pulsanti e salvataggio atomico di joinabilità e rilevanza semantica, storico e revisioni per entrambe | 13 test mirati; 376 offline passati, 7 deselezionati, 156,71 s, warning Starlette preesistente. Browser Edge su fixture: selezione obbligatoria di entrambi i voti, salvataggio, precedente, correzione solo semantica, originale e ripresa. Quattro hash sorgente Terra e manifest audit invariati, nessun voto reale scritto dai controlli. Vecchio budget 500 sostituito dal riavvio con 604 invii cumulativi | M7 in corso, Luna non avviato; nessun pull/merge. Commit e push esplicitamente richiesti per questo task; SHA/esito al checkpoint successivo |
 | 2026-12-19 | Preparazione offline Luna tematico autorizzata, invio rinviato al prossimo prompt | [Pacchetto](LUNA_SEMANTIC.md), [attestazione](../results/validation/evaluation-luna-semantic-preparation-20261219.json): 8.000 coppie/20 query, 2+/2− esempi umani semantici da 3 righe, contesti fino a 30 righe e tutte le colonne. 1.600 richieste, cinque candidate della stessa query per richiesta, 16 file JSONL; nessuna chiamata API o unione dei giudizi | 22 test mirati passati, 73,68 s, warning Starlette preesistente. Tutti gli ID e le prime 2.000 coppie riconciliati; 18.132 posizioni di cella in 30 tabelle verificate indipendentemente sui Parquet, quattro hash Terra invariati. 53 tabelle senza riassunto indicate esplicitamente, 18 con righe ridotte, fino a 1.000 colonne conservate. Preventivo con riserva 20% 1,019721 USD; consumo RAM osservato circa 357 MiB. Quattro casi few-shot marcati come già visti | Preparazione conclusa, M7 resta in corso; invio Luna soltanto al prossimo prompt. Nessun pull/merge o push del sottotask |
 | 2026-12-20 | M7 conclusa: importazione dei giudizi Forest a due dimensioni | [Report](archive/EVALUATION_M7_COMPLETE_20261220.md), [attestazione](../results/validation/evaluation-m7-completion-20261220.json); export originale e backup SQLite coerente locali fuori da Git | 140 originali e una revisione Forest integrati in transazione; ID rimappati, timestamp e due etichette conservati. Totale 420 coppie/840 etichette, 140 per annotatore e quattro revisioni. Tutte le 424 ricevute e 50 file congelati verificati; originali Luca/Dragos e report semantico locale invariati. Importazione ripetuta senza nuove righe. 407 test offline passati, 7 integrazioni deselezionate; registro coda 581/604, cumulativo con pilot ripetuto 631/654 | Fermarsi prima di M8; metriche e intervalli non calcolati. Nessun pull/merge, chiamata a modelli o modifica ai ranking. Commit con roadmap ed evidenze; push a milestone conclusa |
+| 2026-12-20 | M8 conclusa: joinabilità e rilevanza semantica | [Report](archive/EVALUATION_M8_20261220.md), [JSON](../results/validation/evaluation-m8-20261220/metrics.json), [CSV](../results/validation/evaluation-m8-20261220/metrics.csv), [attestazione](../results/validation/evaluation-m8-20261220/completion.json) | 8.000 coppie, 420 audit finali; tre motori, quattro metriche a k=5,10; LLM-only/PPI/HT raw e proiezioni separate. Quattro IC umani per rubrica, copertura simultanea almeno 95% separata; PPI semantica con assunzione esplicita sui quattro esempi. Luna consolidato dopo un solo recupero Responses di cinque coppie. 27 nuovi test, 434 offline passati, sette integrazioni deselezionate; 2.376 confronti indipendenti, 424 ricevute e 97 input invariati; riproduzione offline identica | Fermarsi prima di M9. IC ampi e instabilità NDCG conservati; niente ablation, nuove annotazioni, rigenerazioni, pull o merge. Commit e push della milestone verificata |

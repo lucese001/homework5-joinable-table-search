@@ -20,7 +20,9 @@ solo per registrarli, recuperarli o preparare questi materiali.
 - M5 conclusa: Terra Batch low, quattro esempi (2+/2−) scelti dal gruppo e configurazione congelata.
 - M6 iniziale ed estensione concluse: 8.000/8.000 giudizi, riusando i 2.000 originali.
 - M7 conclusa: 420 coppie sulle 20 query, due etichette complete per coppia,
-  140 per annotatore; originali e quattro revisioni conservati. Prossimo passo M8.
+  140 per annotatore; originali e quattro revisioni conservati.
+- M8 conclusa: metriche LLM-only, PPI e HT per entrambe le rubriche,
+  k=5,10 e IC simultanei separati per rubrica. Prossimo passo M9.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
 ## Ambiente
@@ -387,13 +389,34 @@ non etichette della nuova raccolta.
 
 La [preparazione Luna per la rilevanza semantica](LUNA_SEMANTIC.md) mantiene
 separati pool originali, giudizi Terra, giudizi umani ed eventuali output Luna.
-Gli output Luna successivi restano da validare e consolidare come descritto
+Gli output Luna sono stati validati e consolidati durante M8 come descritto
 nel documento dedicato. Il comando seguente verifica soltanto la preparazione:
 non legge chiavi, non chiama servizi e non attesta un export finale Luna.
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.evaluation.semantic_prepare verify --run results/validation/local/evaluation/luna-semantic-twenty-20261219
 ```
+
+## M8 · metriche e intervalli conclusi
+
+[Report e limiti](archive/EVALUATION_M8_20261220.md),
+[metriche JSON aggregate](../results/validation/evaluation-m8-20261220/metrics.json),
+[CSV](../results/validation/evaluation-m8-20261220/metrics.csv).
+Generazione privata completa: `results/validation/local/evaluation/m8-dual-metrics-20261220-v2/`.
+Il primo checkpoint senza suffisso è superato; entrambi sono conservati.
+
+Per riprodurre **offline** in una directory nuova, senza invii API né scritture
+su pool, ranking o coda umana:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.metrics --generation results/validation/local/evaluation/m7-twenty-query-pools-20261219 --queue results/validation/local/evaluation/m7-audit-twenty-20261219/queue.sqlite --predictions results/validation/local/evaluation/m6-terra-fourshot-20261219 results/validation/local/evaluation/m6-extension-fifteen-terra-20261219 --semantic-run results/validation/local/evaluation/luna-semantic-twenty-20261219 --output results/validation/local/evaluation/m8-nuova-verifica
+.\.venv\Scripts\python.exe -m analysis.evaluation_m8.verify_and_export --run results/validation/local/evaluation/m8-nuova-verifica --output results/validation/local/evaluation/m8-nuovi-aggregati
+```
+
+Quattro IC di base per rubrica, otto totali; non si promette 95% congiunto
+sulle due rubriche. La PPI semantica assume trascurabile la dipendenza dai
+quattro esempi umani nel prompt; gli intervalli del disegno umano non usano
+Luna. NDCG raw non definita resta `null`, con proiezione separata e flag.
 
 La roadmap stabilisce dipendenze, criteri di completamento e prossimo passo.
 EVALUATION_DESIGN governa query manuali, pool, pilot, audit e metriche. Per ora

@@ -10,3 +10,6 @@
 
 # Matplotlib SVG path separators are intentional and covered by the original hashes.
 /analysis/analisi-full-02-20261211-r03/*.svg -whitespace
+
+# M8 aggregates have recorded file hashes, including CSV line endings.
+/validation/evaluation-m8-20261220/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

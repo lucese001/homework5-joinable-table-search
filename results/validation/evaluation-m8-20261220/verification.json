@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "independent_scalar_comparisons": 2376,
+  "input_files_unchanged": 97,
+  "public_rows": 12,
+  "private_metrics_sha256": "28cc60d40a114bb19c3bb2be22eaab0fbae35bd7f1221e4dc92e78b1902004c1",
+  "public_artifacts": {
+    "metrics.json": "bf17b9f8839a004b2af7cf7d8e7de3a7298449487633b7966c91f73f33e47218",
+    "metrics.csv": "7dfcbf10d31c7ca35b2f3325c64e50f05f0aec05d5e3b182a9c51625319d2c65"
+  },
+  "method": "Independent scalar Fraction arithmetic from original pool, predictions and final SQLite labels; no estimator calls"
+}

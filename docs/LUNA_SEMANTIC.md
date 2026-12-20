@@ -1,10 +1,22 @@
 # Preparazione della rilevanza tematica con Luna
 
-Aggiornamento del 20 dicembre: dopo l'autorizzazione del gruppo, il runner
-Responses ha salvato 1.600 risposte locali, di cui una contiene un errore.
-La raccolta deve ancora essere validata e consolidata: non rappresenta
-8.000 giudizi finali verificati. Le sezioni seguenti documentano la precedente
-preparazione offline. Nessun output grezzo o credenziale viene pubblicato.
+Aggiornamento M8 del 20 dicembre: raccolta validata e consolidata su
+**8.000/8.000 etichette semantiche binarie**, 1.600 richieste riuscite.
+Un errore `transport_exhausted` su cinque coppie è stato recuperato con una
+sola nuova richiesta Responses identica, salvata separatamente senza
+sovrascrivere l'errore originale. Nessun caso irrisolto convertito in zero.
+Uso registrato delle risposte riuscite: 13.060.938 token input, 184.024 output,
+zero cached. Il vecchio preventivo Batch non è il costo effettivo Responses;
+l'errore di trasporto non ha una ricevuta di usage e l'eventuale costo remoto
+di quel tentativo non è ricostruibile da questi file.
+
+Il consolidato con provenienza per coppia resta privato nella generazione
+`results/validation/local/evaluation/m8-dual-metrics-20261220-v2/`:
+`judgments_semantic_llm.parquet`, omonimo JSONL e `semantic-consolidation.json`.
+[Risultati aggregati M8](../results/validation/evaluation-m8-20261220/metrics.json)
+e [contratto aggiornato](EVALUATION_DESIGN.md#estensione-m8-autorizzata-il-20-dicembre-2026).
+Le sezioni seguenti documentano la precedente preparazione offline.
+Nessun output grezzo o credenziale viene pubblicato.
 I primi tentativi Batch usavano erroneamente `/v1/embeddings`: la loro
 risposta `model_not_found` non dimostra l'indisponibilità di Luna in Batch.
 Il runner ora specifica `/v1/responses`; nessun nuovo invio è stato eseguito

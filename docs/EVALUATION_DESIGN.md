@@ -302,6 +302,39 @@ Le quote sono indicative. Se un gruppo contiene meno unità della quota, censirl
 
 ## 7. Stime, intervalli e report
 
+### Estensione M8 autorizzata il 20 dicembre 2026
+
+Si valutano separatamente joinabilità (`label`, predittore Terra) e rilevanza
+semantica (`semantic_label`, predittore Luna), con gli stessi pool, ranking,
+420 giudizi finali e probabilità M7. Per entrambe si conservano stime LLM-only,
+HT umano e PPI per differenza. I gruppi restano quelli originali incrociati con
+Terra: **non si ricampiona né si riclassifica l'audit in base a Luna**.
+Il totale PPI di joinabilità coincide con HT; per Luna, non costante entro
+gruppo, anche il totale del pool richiede la formula PPI generica.
+
+Quattro esempi nel prompt Luna provengono dall'audit corrente. Il gruppo ha
+autorizzato la PPI semantica assumendo trascurabile questa dipendenza: non è
+una proprietà dimostrata e non si rivendica non distorsione design-based per
+quel punto stimato. Non vengono rimossi casi dall'audit, alterate le probabilità
+o inventate nuove etichette. I quattro casi restano marcati `used_as_fewshot`.
+
+Gli intervalli implementati sono costruiti esclusivamente sulle **etichette
+umane e sul disegno SRSWOR originale**, senza residui Luna e senza centrarli
+sulla stima PPI. Si costruiscono quattro IC ipergeometrici per rubrica,
+Bonferroni separato con α=0,05, e si propagano i limiti pesati a tutte le
+metriche. La copertura simultanea almeno 95% riguarda ciascuna rubrica
+separatamente e resta una garanzia del disegno umano anche per il target
+semantico; non dipende dall'indipendenza del predittore Luna. Non si dichiara
+95% congiunto sulle due rubriche, né una garanzia di non distorsione dei
+rapporti plug-in. Un punto PPI non deve necessariamente appartenere al suo IC.
+
+La prescrizione storica «al massimo quattro IC» si applica quindi a ciascuna
+rubrica, per otto IC di base totali. Le sezioni seguenti descrivono il target
+primario di joinabilità, salvo questa estensione esplicita. Per NDCG si
+conservano il valore raw (anche `null` se il plug-in non è definito), i totali
+per query, gli indicatori di instabilità e una proiezione descrittiva separata
+secondo l'allegato matematico. `null` non diventa zero nella media raw.
+
 Riferimento per l'implementazione statistica: [allegato matematico](archive/02_allegato_matematico_v2_1.md). Una sola formula di stima per differenza (HT + PPI) a popolazione finita per totali additivi. Per il totale dei rilevanti, dato che f è costante entro ogni gruppo, coincide con HT stratificato sulle vere etichette umane. Per top-10, DCG e altri domini utilizzare la formula pesata generica, senza applicare un unico tasso di errore a ciascuna query.
 
 Costruire **quattro intervalli ipergeometrici di base** sui veri rilevanti dei gruppi G1–G4 (meno se gruppi vuoti/censiti). Bonferroni con α=0,05, distribuito fra i gruppi non censiti, per una copertura simultanea ≥95%. Per derivare limiti su top-k, query e DCG, utilizzare i conteggi veri già auditati, il minimo/massimo di rilevanti ancora sconosciuti e i pesi di appartenenza/posizione. Non generare centinaia di intervalli separati né assumere errori costanti all'interno dei gruppi. Le formule esatte e lo pseudocodice sono nell'allegato. Nessun secondo passaggio ipergeometrico per risalire al corpus, niente bootstrap, niente inferenza bayesiana.

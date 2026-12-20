@@ -1,0 +1,73 @@
+{
+  "stage": "M8",
+  "status": "complete",
+  "population": 8000,
+  "queries": 20,
+  "human_pairs": 420,
+  "rubrics": 2,
+  "engines": 3,
+  "k": [
+    5,
+    10
+  ],
+  "metrics": [
+    "precision",
+    "pooled_recall",
+    "f1",
+    "ndcg"
+  ],
+  "base_intervals_per_rubric": 4,
+  "base_intervals_total": 8,
+  "simultaneous_coverage": "At least 95% separately per rubric; no joint 95% claim",
+  "new_semantic_requests": 1,
+  "semantic_final_labels": 8000,
+  "semantic_unresolved": 0,
+  "semantic_ppi_assumption": "Negligible dependence from four audit examples in Luna prompt; not proven unbiased. Human design intervals do not depend on Luna.",
+  "offline_tests": {
+    "passed": 434,
+    "failures": 0,
+    "errors": 0,
+    "integration_deselected": 7,
+    "new_cases": 27,
+    "seconds": 189.274,
+    "junit_sha256": "3ac607f455a1fb5b5bf6573ae2eda7a28f7ba45c95041b78d644ed6fe2f48ce1"
+  },
+  "independent_scalar_comparisons": 2376,
+  "verified_evidence_receipts": 424,
+  "input_files_unchanged": 97,
+  "reproduction": {
+    "status": "identical",
+    "compared": [
+      "rubrics",
+      "inputs_sha256",
+      "code_sha256",
+      "conventions",
+      "snapshot_sha256"
+    ],
+    "excluded": [
+      "created_at_utc"
+    ]
+  },
+  "private_generation": "results/validation/local/evaluation/m8-dual-metrics-20261220-v2",
+  "private_metrics_sha256": "28cc60d40a114bb19c3bb2be22eaab0fbae35bd7f1221e4dc92e78b1902004c1",
+  "code_sha256": {
+    "src\\evaluation\\estimators.py": "ba614c6bd1407b50250ac7959e40ce17b184c321ba7f526043988b5b6a6eaedb",
+    "src\\evaluation\\metrics.py": "023d20c28af51fe830dedbf8cf3bfb41757ce593506f9a1ee466ec647c3d79bc",
+    "src\\evaluation\\semantic_results.py": "2e9b5109bf483ff5b8ac2a78505d6e57241f2d7b06770f95bd1ae6fb698be8d8",
+    "tests\\test_evaluation_estimators.py": "08de2cceb9669305d9e7ce4768770700ec89ccee9524613fc46a8d16c5330f7f",
+    "analysis\\evaluation_m8\\verify_and_export.py": "1b4361b8acab3e7e544988a3497eadc954c884661f9ec0f0a5ea5e8761dbd703"
+  },
+  "artifacts": {
+    "metrics.csv": "7dfcbf10d31c7ca35b2f3325c64e50f05f0aec05d5e3b182a9c51625319d2c65",
+    "metrics.json": "bf17b9f8839a004b2af7cf7d8e7de3a7298449487633b7966c91f73f33e47218",
+    "verification.json": "ee18b33d41e6104352f0d40b867d500ea7577d0c5af76ad5b8f9f983d468cf90"
+  },
+  "limits": [
+    "Fixed manually selected queries and finite candidate pool only",
+    "Human labels assumed correct",
+    "Wide conservative intervals",
+    "Raw NDCG undefined cases and unstable plug-ins retained; projections separately labeled",
+    "Responses costs not reconstructed from the old Batch estimate"
+  ],
+  "next_step": "M9 not started"
+}
