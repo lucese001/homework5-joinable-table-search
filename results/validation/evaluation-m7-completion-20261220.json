@@ -1,0 +1,98 @@
+{
+  "version": "evaluation-m7-completion-v1",
+  "stage": "M7",
+  "status": "complete",
+  "created_at_utc": "2026-12-20T16:58:35.865796+00:00",
+  "generation": "mentor-full-02",
+  "queries": 20,
+  "pairs": 420,
+  "labels_per_pair": 2,
+  "binary_labels": 840,
+  "by_annotator": {
+    "Luca": 140,
+    "Dragos": 140,
+    "Forest": 140
+  },
+  "original_judgments": 420,
+  "revisions": 4,
+  "imported_originals": 140,
+  "imported_revisions": 1,
+  "verified_evidence_receipts": 424,
+  "audit_group_sizes": {
+    "G1": 117,
+    "G2": 94,
+    "G3": 93,
+    "G4": 116
+  },
+  "audit_population_sizes": {
+    "G1": 357,
+    "G2": 124,
+    "G3": 2598,
+    "G4": 4921
+  },
+  "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+  "audit_manifest_sha256": "b4259e26b44b4d4750c12bacf7e296f1f15da0e6e392ab8847a5adfd5e35d448",
+  "source_export_sha256": "b1676bc1c83573ce30696a460e1f6620abb5c4bbbbb35dc9c4d409d12221e645",
+  "private_backup_sha256": "f40340fc8d823c447a66adb871ddb314911dec4b53b9c81e88ebb75a1d6e883b",
+  "private_import_report_sha256": "cbbba907d4c7c53fc10bef401fa0fbf2b2858ead1256b448b6e0cc4aa72b5884",
+  "frozen_files_verified": 50,
+  "human_queue_acts": 581,
+  "human_queue_budget": 604,
+  "separate_repeat_pilot_acts": 50,
+  "cumulative_acts_including_repeat_pilot": 631,
+  "cumulative_authorized_limit_including_repeat_pilot": 654,
+  "checks": [
+    "all 420 pairs have independent binary joinability and semantic relevance labels",
+    "Forest assignments, identities, original timestamps and correction history verified",
+    "all 424 evidence receipts recomputed from original cells and active session",
+    "SQLite integrity and foreign keys passed",
+    "all other annotators original rows and revisions unchanged",
+    "assignments and probabilities unchanged",
+    "50 frozen pool/ranking/prediction files unchanged",
+    "original export and coherent SQLite backup preserved outside Git",
+    "no model calls or fabricated labels",
+    "preexisting modified semantic report unchanged"
+  ],
+  "offline_tests": {
+    "passed": 407,
+    "failures": 0,
+    "errors": 0,
+    "integration_deselected": 7,
+    "seconds": 187.694,
+    "junit_sha256": "54f78bb49e52f93ab432417299aca82fcdd952df8c65f889b6ac3ca95d8b3f54",
+    "importer_cases": 20
+  },
+  "limits": [
+    "This closes human annotation M7 only; no retrieval metrics or confidence intervals computed.",
+    "Luna outputs remain a separate validation task.",
+    "The repeated 50-pair pilot is accounted for separately from the active queue ledger."
+  ],
+  "idempotent_reimport": {
+    "inserted_originals": 0,
+    "inserted_revisions": 0,
+    "queue_sha256_unchanged": true
+  },
+  "live_ui_readback": {
+    "status": "passed",
+    "progress": {
+      "Luca": {
+        "done": 140,
+        "total": 140
+      },
+      "Forest": {
+        "done": 140,
+        "total": 140
+      },
+      "Dragos": {
+        "done": 140,
+        "total": 140
+      }
+    },
+    "method": "GET only; no votes or revisions submitted"
+  },
+  "code_commit_base": "4933a818dc49ef5054886ae902f41ec771b9a132",
+  "code_sha256": {
+    "src/evaluation/import_human.py": "652bd3964b256da2e7be128fd88163151b1c4b4d4c18a3a6dda286f0eae4f604",
+    "tests/test_import_human.py": "c69e547a0f805b5ca605ad2a870f5deac26ef99a93abd697244fdc62b3a1b8fe"
+  }
+}

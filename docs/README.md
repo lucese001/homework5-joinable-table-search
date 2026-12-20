@@ -19,7 +19,8 @@ solo per registrarli, recuperarli o preparare questi materiali.
 - Le 50 coppie sono annotate; tre rettifiche autorizzate conservano gli originali.
 - M5 conclusa: Terra Batch low, quattro esempi (2+/2−) scelti dal gruppo e configurazione congelata.
 - M6 iniziale ed estensione concluse: 8.000/8.000 giudizi, riusando i 2.000 originali.
-- M7: coda locale pronta sulle 20 query, 420 coppie da annotare; storico e correzione dei propri voti disponibili.
+- M7 conclusa: 420 coppie sulle 20 query, due etichette complete per coppia,
+  140 per annotatore; originali e quattro revisioni conservati. Prossimo passo M8.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
 ## Ambiente
@@ -304,9 +305,12 @@ La coda M7 è già preparata sulle 8.000 predizioni binarie verificate. Campiona
 fuori dall'interfaccia. La raccolta è stata azzerata su richiesta del gruppo:
 101 giudizi e 3 correzioni M7 sono nel solo backup storico locale. Si rifanno
 le stesse 420 coppie, con due voti indipendenti (joinabilità e rilevanza
-semantica). Ogni annotatore riparte da 0/140. Il nuovo massimo cumulativo è
-604 invii di coppia, includendo il consumo storico e 27 correzioni di riserva;
-il limite precedente di 500 è superato dalla ripetizione autorizzata.
+semantica). Al riavvio ogni annotatore ripartiva da 0/140. Il registro della
+coda ha un massimo di 604 invii, incluso lo storico e 27 correzioni di
+riserva; il limite precedente di 500 è superato dal riavvio autorizzato.
+Il successivo pilot ripetuto aggiunge separatamente 50 invii: totale
+autorizzato 654. Alla chiusura sono 581/604 nella coda e 631/654 includendo
+il pilot ripetuto; restano 23 correzioni disponibili.
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.evaluation.audit --generation results/validation/local/evaluation/m7-twenty-query-pools-20261219 --predictions results/validation/local/evaluation/m6-terra-fourshot-20261219 results/validation/local/evaluation/m6-extension-fifteen-terra-20261219 --output results/validation/local/evaluation/m7-audit-twenty-20261219
@@ -324,13 +328,18 @@ soltanto le proprie coppie già annotate; **Riprendi da valutare** torna alla
 prima non votata. Selezionare un voto per la joinabilità e uno per la rilevanza
 semantica, poi **Salva entrambi i giudizi**. Le due decisioni sono visibili
 durante la revisione: modificarle e salvarle registra una correzione senza
-cancellare l'originale. I voti Terra restano nascosti; Luna non è ancora avviato.
+cancellare l'originale. I giudizi automatici restano nascosti agli annotatori.
 Non è possibile saltare avanti alle coppie non ancora valutate. Gli errori
 di caricamento bloccano anche la correzione. A riserva esaurita resta possibile
 consultare lo storico; le ulteriori modifiche vengono bloccate.
 
-`ready.json` attesta la preparazione, non la raccolta dei giudizi. M7 resta
-in corso fino alle **420 valutazioni umane reali** e al loro controllo finale.
+`ready.json` attesta la preparazione, non la raccolta dei giudizi.
+**M7 è conclusa:** 420 valutazioni umane reali, 140 a testa, entrambe le
+etichette complete e quattro revisioni. L'export di Forest è archiviato in
+`results/validation/local/evaluation/m7-audit-twenty-20261219/imports/forest-20261220/source/`;
+backup e report dell'importazione sono nella sottocartella `applied/`.
+[Report di chiusura](archive/EVALUATION_M7_COMPLETE_20261220.md) e
+[attestazione aggregata](../results/validation/evaluation-m7-completion-20261220.json).
 Coda, manifest dettagliati, risposte Terra e giudizi restano fuori da Git;
 si versionano codice, documentazione e attestazioni aggregate.
 
@@ -344,9 +353,27 @@ Non rigenera dati o assegnazioni e conserva voti e revisioni. Un successivo
 avvio riprende la stessa copia; `--lexical PERCORSO` permette un corpus fuori
 dalla posizione standard. Per restituire un backup SQLite coerente usare
 `--export`: il file originale del pacchetto e la coda principale restano intatti.
-Le copie non si sincronizzano: alla restituzione occorre verificare la sessione
-e integrare soltanto i voti e le revisioni di Forest, controllando conflitti e
-budget globale; l'importazione automatica non è ancora implementata.
+Le copie non si sincronizzano. Per un export JSON a due etichette,
+`src.evaluation.import_human` verifica sessione, snapshot, manifest, tutte le
+assegnazioni dell'annotatore, ricevute delle celle originali, catena delle
+revisioni e budget. L'importazione conserva timestamp e originali e rimappa
+gli ID delle revisioni locali al PC dell'annotatore: non sovrascrive i voti
+degli altri. Una ripetizione identica non aggiunge righe né consuma altri atti.
+
+Verifica in sola lettura (non crea cartelle):
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.import_human --queue results/validation/local/evaluation/m7-audit-twenty-20261219/queue.sqlite --input PERCORSO_EXPORT.json
+```
+
+Per applicare aggiungere `--apply --output NUOVA_CARTELLA_LOCALE`. La cartella
+di output deve essere nuova e stare fuori da Git, per esempio sotto
+`results/validation/local/evaluation/m7-audit-twenty-20261219/imports/`.
+Contiene copia byte per byte dell'export, backup SQLite verificato e report
+con la corrispondenza degli ID. La scrittura è una sola transazione: un
+conflitto o una modifica concorrente della coda annulla l'intera importazione.
+Le righe `final_judgments` espongono i due valori finali derivati dagli
+originali e dalle revisioni; non si importa quella proiezione come nuovi voti.
 
 Il riavvio è già stato eseguito: **non ripeterlo**. Il backup della precedente
 raccolta è `results/validation/local/evaluation/m7-audit-twenty-20261219/queue-before-dual-labels-20261219.sqlite`.
@@ -360,8 +387,9 @@ non etichette della nuova raccolta.
 
 La [preparazione Luna per la rilevanza semantica](LUNA_SEMANTIC.md) mantiene
 separati pool originali, giudizi Terra, giudizi umani ed eventuali output Luna.
-Le richieste sono preparate offline; l'invio API è rinviato al prossimo prompt.
-Il comando di verifica non legge chiavi e non chiama servizi:
+Gli output Luna successivi restano da validare e consolidare come descritto
+nel documento dedicato. Il comando seguente verifica soltanto la preparazione:
+non legge chiavi, non chiama servizi e non attesta un export finale Luna.
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.evaluation.semantic_prepare verify --run results/validation/local/evaluation/luna-semantic-twenty-20261219
