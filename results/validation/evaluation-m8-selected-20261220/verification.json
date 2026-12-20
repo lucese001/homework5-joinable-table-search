@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "independent_scalar_comparisons": 182,
+  "input_files_unchanged": 102,
+  "metric_rows": 6,
+  "error_rows": 8,
+  "method": "Independent Fraction residual counts and domain-count interval arithmetic; shared source loader, no estimator calls",
+  "artifacts": {
+    "metrics.json": "333ab685e3a9f7d66db0afb2b444252e2369cce749b95be5e740820e5be5045f",
+    "metrics.csv": "0ab297c8fb1e6bafdd18b9e305dfb1e05f2ac4a47b2e4e014cad061ba290394f",
+    "errors.csv": "53e0fae552869fb8cc3979fb4fbcf575f53bc1c4afbc14f29b11a384d2a22827"
+  }
+}

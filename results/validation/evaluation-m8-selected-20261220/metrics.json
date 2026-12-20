@@ -1,0 +1,954 @@
+{
+  "stage": "M8-selected-metrics",
+  "status": "complete",
+  "created_at_utc": "2026-12-20T19:42:50.702604+00:00",
+  "code_commit_base": "047930d2559784a48fe6a0f5e8d4933d228f2c9b",
+  "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+  "universe": 8000,
+  "audit_pairs": 420,
+  "conventions": {
+    "metrics": [
+      "precision_at_10",
+      "ndcg_at_10"
+    ],
+    "precision": "Ordinary macro precision; fixed ten positions/query; missing results zero",
+    "precision_exclusions": {
+      "joinability": [
+        "T07"
+      ],
+      "semantic_relevance": []
+    },
+    "exclusion_reason": "T07 North American Numbering Plan has about one expected joinable candidate; excluded only from joinability P@10",
+    "exclusion_stage": "Explicit user choice after inspecting results, not preregistered; original audits/groups/probabilities unchanged",
+    "ndcg": "Original macro binary NDCG@10 on all 20 queries, including T07; raw and projected estimates retained",
+    "error_scope": "Whole 8000-pair pool and all 420 human audit pairs; separately, each precision top-10 domain",
+    "error_estimator": "Direct HT of false-positive and false-negative indicators; same residual correction as PPI",
+    "previous_error_estimator": "Earlier chat used known predicted positives minus HT true positives for Luna FP. That alternative gives different point estimates; direct HT is used consistently here.",
+    "coverage": "At least 95% simultaneously per rubric, conditional on frozen queries/pools and correct human labels; no joint 95% claim across rubrics",
+    "semantic_ppi": "Four audit examples in Luna prompt. Negligible dependence is an assumption for PPI point estimates, not proven. Human-only design intervals do not depend on Luna.",
+    "intervals": "Original four human base intervals per rubric, deterministically propagated; no new tests",
+    "model_calls": 0,
+    "new_human_judgments": 0
+  },
+  "rubrics": {
+    "joinability": {
+      "base_intervals": [
+        {
+          "group": "G1",
+          "M": 357,
+          "m": 117,
+          "x": 86,
+          "L": 229,
+          "U": 290,
+          "rho": 0.3277310924369748,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G2",
+          "M": 124,
+          "m": 94,
+          "x": 14,
+          "L": 14,
+          "U": 25,
+          "rho": 0.7580645161290323,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G3",
+          "M": 2598,
+          "m": 93,
+          "x": 56,
+          "L": 1221,
+          "U": 1882,
+          "rho": 0.03579676674364896,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G4",
+          "M": 4921,
+          "m": 116,
+          "x": 7,
+          "L": 94,
+          "U": 677,
+          "rho": 0.023572444625076204,
+          "alpha": 0.0125
+        }
+      ],
+      "pool_total": {
+        "llm": 2955.0,
+        "ppi": 2142.222334842557,
+        "ht": 2142.222334842557,
+        "ci95": [
+          1558.0,
+          2874.0
+        ]
+      },
+      "judge_errors": {
+        "population": 8000,
+        "audited": 420,
+        "observed": {
+          "TP": 142,
+          "FP": 68,
+          "FN": 21,
+          "TN": 189
+        },
+        "observed_disagreements": 89,
+        "observed_error_rate": 0.2119047619047619,
+        "ht_false_positives": 1128.20264681555,
+        "ht_false_negatives": 315.42498165810713,
+        "ht_error_total": 1443.627628473657,
+        "false_positives_ci95": [
+          783.0,
+          1505.0
+        ],
+        "false_negatives_ci95": [
+          108.0,
+          702.0
+        ],
+        "error_total_ci95": [
+          891.0,
+          2207.0
+        ],
+        "ht_error_rate": 0.18045345355920714,
+        "error_rate_ci95": [
+          0.111375,
+          0.275875
+        ],
+        "ht_accuracy": 0.8195465464407928,
+        "accuracy_ci95": [
+          0.724125,
+          0.888625
+        ],
+        "predicted_positive": 2955.0,
+        "ppi_positive_from_errors": 2142.2223348425573,
+        "complement_of_ht_true_positives": 1128.20264681555,
+        "method": "FP=sum_audit w*f*(1-Y)/rho; FN=sum_audit w*(1-f)*Y/rho; true-positive PPI correction = known predicted positives-FP+FN"
+      },
+      "engines": {
+        "lexical": {
+          "precision_at_10": {
+            "k": 10,
+            "eligible_queries": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T08",
+              "T09",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T17",
+              "T18",
+              "T19",
+              "T20"
+            ],
+            "excluded_queries": [
+              "T07"
+            ],
+            "positions": 190,
+            "returned": 190,
+            "relevant_total_ci95": [
+              65.0,
+              164.0
+            ],
+            "ci95_simultaneous": [
+              0.34210526315789475,
+              0.8631578947368421
+            ],
+            "estimates": {
+              "llm": {
+                "relevant_total_raw": 174.0,
+                "precision_raw": 0.9157894736842105
+              },
+              "ppi": {
+                "relevant_total_raw": 132.18821603927987,
+                "precision_raw": 0.695727452838315
+              },
+              "ht": {
+                "relevant_total_raw": 129.06001091107473,
+                "precision_raw": 0.679263215321446
+              }
+            }
+          },
+          "ndcg_at_10": {
+            "k": 10,
+            "queries": 20,
+            "excluded_queries": [],
+            "ci95_simultaneous": [
+              0.21888459480169037,
+              0.9347394425197276
+            ],
+            "estimates": {
+              "llm": {
+                "raw": 0.8769037412752286,
+                "projected": 0.8769037412752286,
+                "unstable_queries": 0
+              },
+              "ppi": {
+                "raw": null,
+                "projected": 0.6759674855861705,
+                "unstable_queries": 1
+              },
+              "ht": {
+                "raw": 0.651120611292582,
+                "projected": 0.5640045930609714,
+                "unstable_queries": 4
+              }
+            }
+          },
+          "top10_judge_errors": {
+            "population": 190,
+            "audited": 70,
+            "observed": {
+              "TP": 41,
+              "FP": 15,
+              "FN": 3,
+              "TN": 11
+            },
+            "observed_disagreements": 18,
+            "observed_error_rate": 0.2571428571428571,
+            "ht_false_positives": 45.76923076923077,
+            "ht_false_negatives": 3.957446808510638,
+            "ht_error_total": 49.726677577741405,
+            "false_positives_ci95": [
+              15.0,
+              112.0
+            ],
+            "false_negatives_ci95": [
+              3.0,
+              5.0
+            ],
+            "error_total_ci95": [
+              18.0,
+              117.0
+            ],
+            "ht_error_rate": 0.2617193556723232,
+            "error_rate_ci95": [
+              0.09473684210526316,
+              0.6157894736842106
+            ],
+            "ht_accuracy": 0.7382806443276768,
+            "accuracy_ci95": [
+              0.38421052631578945,
+              0.9052631578947369
+            ],
+            "predicted_positive": 174.0,
+            "ppi_positive_from_errors": 132.18821603927987,
+            "complement_of_ht_true_positives": 48.89743589743591,
+            "method": "FP=sum_audit w*f*(1-Y)/rho; FN=sum_audit w*(1-f)*Y/rho; true-positive PPI correction = known predicted positives-FP+FN"
+          },
+          "previous_all_queries_precision": 0.6609410801963993
+        },
+        "semantic": {
+          "precision_at_10": {
+            "k": 10,
+            "eligible_queries": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T08",
+              "T09",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T17",
+              "T18",
+              "T19",
+              "T20"
+            ],
+            "excluded_queries": [
+              "T07"
+            ],
+            "positions": 190,
+            "returned": 190,
+            "relevant_total_ci95": [
+              49.0,
+              154.0
+            ],
+            "ci95_simultaneous": [
+              0.2578947368421053,
+              0.8105263157894737
+            ],
+            "estimates": {
+              "llm": {
+                "relevant_total_raw": 140.0,
+                "precision_raw": 0.7368421052631579
+              },
+              "ppi": {
+                "relevant_total_raw": 131.83251500272777,
+                "precision_raw": 0.6938553421196199
+              },
+              "ht": {
+                "relevant_total_raw": 132.1914893617021,
+                "precision_raw": 0.6957446808510638
+              }
+            }
+          },
+          "ndcg_at_10": {
+            "k": 10,
+            "queries": 20,
+            "excluded_queries": [],
+            "ci95_simultaneous": [
+              0.2718218952953826,
+              0.9138807028075663
+            ],
+            "estimates": {
+              "llm": {
+                "raw": 0.7605696202631269,
+                "projected": 0.7605696202631269,
+                "unstable_queries": 0
+              },
+              "ppi": {
+                "raw": null,
+                "projected": 0.7018651883357628,
+                "unstable_queries": 2
+              },
+              "ht": {
+                "raw": 0.7714982273937048,
+                "projected": 0.6220720898696055,
+                "unstable_queries": 5
+              }
+            }
+          },
+          "top10_judge_errors": {
+            "population": 190,
+            "audited": 82,
+            "observed": {
+              "TP": 39,
+              "FP": 7,
+              "FN": 10,
+              "TN": 26
+            },
+            "observed_disagreements": 17,
+            "observed_error_rate": 0.2073170731707317,
+            "ht_false_positives": 21.358974358974358,
+            "ht_false_negatives": 13.191489361702125,
+            "ht_error_total": 34.55046372067648,
+            "false_positives_ci95": [
+              7.0,
+              101.0
+            ],
+            "false_negatives_ci95": [
+              10.0,
+              21.0
+            ],
+            "error_total_ci95": [
+              17.0,
+              122.0
+            ],
+            "ht_error_rate": 0.18184454589829727,
+            "error_rate_ci95": [
+              0.08947368421052632,
+              0.6421052631578947
+            ],
+            "ht_accuracy": 0.8181554541017028,
+            "accuracy_ci95": [
+              0.35789473684210527,
+              0.9105263157894736
+            ],
+            "predicted_positive": 140.0,
+            "ppi_positive_from_errors": 131.83251500272775,
+            "complement_of_ht_true_positives": 21.0,
+            "method": "FP=sum_audit w*f*(1-Y)/rho; FN=sum_audit w*(1-f)*Y/rho; true-positive PPI correction = known predicted positives-FP+FN"
+          },
+          "previous_all_queries_precision": 0.6555019094380796
+        },
+        "hybrid": {
+          "precision_at_10": {
+            "k": 10,
+            "eligible_queries": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T08",
+              "T09",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T17",
+              "T18",
+              "T19",
+              "T20"
+            ],
+            "excluded_queries": [
+              "T07"
+            ],
+            "positions": 190,
+            "returned": 190,
+            "relevant_total_ci95": [
+              35.0,
+              143.0
+            ],
+            "ci95_simultaneous": [
+              0.18421052631578946,
+              0.7526315789473684
+            ],
+            "estimates": {
+              "llm": {
+                "relevant_total_raw": 143.0,
+                "precision_raw": 0.7526315789473684
+              },
+              "ppi": {
+                "relevant_total_raw": 109.43589743589743,
+                "precision_raw": 0.5759784075573549
+              },
+              "ht": {
+                "relevant_total_raw": 97.64102564102564,
+                "precision_raw": 0.5139001349527665
+              }
+            }
+          },
+          "ndcg_at_10": {
+            "k": 10,
+            "queries": 20,
+            "excluded_queries": [],
+            "ci95_simultaneous": [
+              0.17708935134923826,
+              0.8488136062217609
+            ],
+            "estimates": {
+              "llm": {
+                "raw": 0.7386910552026464,
+                "projected": 0.7386910552026464,
+                "unstable_queries": 0
+              },
+              "ppi": {
+                "raw": null,
+                "projected": 0.5749987989324952,
+                "unstable_queries": 2
+              },
+              "ht": {
+                "raw": 0.5474576219113629,
+                "projected": 0.49760724134170325,
+                "unstable_queries": 3
+              }
+            }
+          },
+          "top10_judge_errors": {
+            "population": 190,
+            "audited": 75,
+            "observed": {
+              "TP": 32,
+              "FP": 11,
+              "FN": 0,
+              "TN": 32
+            },
+            "observed_disagreements": 11,
+            "observed_error_rate": 0.14666666666666667,
+            "ht_false_positives": 33.56410256410256,
+            "ht_false_negatives": 0.0,
+            "ht_error_total": 33.56410256410256,
+            "false_positives_ci95": [
+              11.0,
+              108.0
+            ],
+            "false_negatives_ci95": [
+              0.0,
+              11.0
+            ],
+            "error_total_ci95": [
+              11.0,
+              119.0
+            ],
+            "ht_error_rate": 0.1766531713900135,
+            "error_rate_ci95": [
+              0.05789473684210526,
+              0.6263157894736842
+            ],
+            "ht_accuracy": 0.8233468286099865,
+            "accuracy_ci95": [
+              0.37368421052631584,
+              0.9421052631578948
+            ],
+            "predicted_positive": 143.0,
+            "ppi_positive_from_errors": 109.43589743589743,
+            "complement_of_ht_true_positives": 45.358974358974365,
+            "method": "FP=sum_audit w*f*(1-Y)/rho; FN=sum_audit w*(1-f)*Y/rho; true-positive PPI correction = known predicted positives-FP+FN"
+          },
+          "previous_all_queries_precision": 0.543518821603928
+        }
+      }
+    },
+    "semantic_relevance": {
+      "base_intervals": [
+        {
+          "group": "G1",
+          "M": 357,
+          "m": 117,
+          "x": 101,
+          "L": 280,
+          "U": 328,
+          "rho": 0.3277310924369748,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G2",
+          "M": 124,
+          "m": 94,
+          "x": 51,
+          "L": 59,
+          "U": 75,
+          "rho": 0.7580645161290323,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G3",
+          "M": 2598,
+          "m": 93,
+          "x": 70,
+          "L": 1630,
+          "U": 2217,
+          "rho": 0.03579676674364896,
+          "alpha": 0.0125
+        },
+        {
+          "group": "G4",
+          "M": 4921,
+          "m": 116,
+          "x": 40,
+          "L": 1179,
+          "U": 2275,
+          "rho": 0.023572444625076204,
+          "alpha": 0.0125
+        }
+      ],
+      "pool_total": {
+        "llm": 4026.0,
+        "ppi": 3764.244334494228,
+        "ht": 4027.836505616048,
+        "ci95": [
+          3148.0,
+          4895.0
+        ]
+      },
+      "judge_errors": {
+        "population": 8000,
+        "audited": 420,
+        "observed": {
+          "TP": 225,
+          "FP": 53,
+          "FN": 37,
+          "TN": 105
+        },
+        "observed_disagreements": 90,
+        "observed_error_rate": 0.21428571428571427,
+        "ht_false_positives": 1065.3912230173914,
+        "ht_false_negatives": 803.6355575116196,
+        "ht_error_total": 1869.026780529011,
+        "false_positives_ci95": [
+          53.0,
+          2505.0
+        ],
+        "false_negatives_ci95": [
+          37.0,
+          2725.0
+        ],
+        "error_total_ci95": [
+          90.0,
+          5230.0
+        ],
+        "ht_error_rate": 0.23362834756612635,
+        "error_rate_ci95": [
+          0.01125,
+          0.65375
+        ],
+        "ht_accuracy": 0.7663716524338736,
+        "accuracy_ci95": [
+          0.34624999999999995,
+          0.98875
+        ],
+        "predicted_positive": 4026.0,
+        "ppi_positive_from_errors": 3764.244334494228,
+        "complement_of_ht_true_positives": 801.7990518955721,
+        "method": "FP=sum_audit w*f*(1-Y)/rho; FN=sum_audit w*(1-f)*Y/rho; true-positive PPI correction = known predicted positives-FP+FN"
+      },
+      "engines": {
+        "lexical": {
+          "precision_at_10": {
+            "k": 10,
+            "eligible_queries": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T07",
+              "T08",
+              "T09",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T17",
+              "T18",
+              "T19",
+              "T20"
+            ],
+            "excluded_queries": [],
+            "positions": 200,
+            "returned": 200,
+            "relevant_total_ci95": [
+              112.0,
+              177.0
+            ],
+            "ci95_simultaneous": [
+              0.56,
+              0.885
+            ],
+            "estimates": {
+              "llm": {
+                "relevant_total_raw": 172.0,
+                "precision_raw": 0.86
+              },
+              "ppi": {
+                "relevant_total_raw": 156.33060556464812,
+                "precision_raw": 0.7816530278232406
+              },
+              "ht": {
+                "relevant_total_raw": 153.9634478996181,
+                "precision_raw": 0.7698172394980906
+              }
+            }
+          },
+          "ndcg_at_10": {
+            "k": 10,
+            "queries": 20,
+            "excluded_queries": [],
+            "ci95_simultaneous": [
+              0.2829421620686735,
+              0.922979321884727
+            ],
+            "estimates": {
+              "llm": {
+                "raw": 0.8661146317150135,
+                "projected": 0.8661146317150135,
+                "unstable_queries": 0
+              },
+              "ppi": {
+                "raw": 0.8046667775664709,
+                "projected": 0.8046667775664709,
+                "unstable_queries": 1
+              },
+              "ht": {
+                "raw": 0.7975986066144608,
+                "projected": 0.6414746274734103,
+                "unstable_queries": 7
+              }
+            }
+          },
+          "top10_judge_errors": {
+            "population": 200,
+            "audited": 78,
+            "observed": {
+              "TP": 51,
+              "FP": 8,
+              "FN": 4,
+              "TN": 15
+            },
+            "observed_disagreements": 12,
+            "observed_error_rate": 0.15384615384615385,
+            "ht_false_positives": 20.94599018003273,
+            "ht_false_negatives": 5.276595744680851,
+            "ht_error_total": 26.22258592471358,
+            "false_positives_ci95": [
+              8.0,
+              70.0
+            ],
+            "false_negatives_ci95": [
+              4.0,
+              13.0
+            ],
+            "error_total_ci95": [
+              12.0,
+              83.0
+            ],
+            "ht_error_rate": 0.1311129296235679,
+            "error_rate_ci95": [
+              0.06,
+              0.415
+            ],
+            "ht_accuracy": 0.8688870703764321,
+            "accuracy_ci95": [
+              0.585,
+              0.94
+            ],
+            "predicted_positive": 172.0,
+            "ppi_positive_from_errors": 156.33060556464812,
+            "complement_of_ht_true_positives": 23.31314784506276,
+            "method": "FP=sum_audit w*f*(1-Y)/rho; FN=sum_audit w*(1-f)*Y/rho; true-positive PPI correction = known predicted positives-FP+FN"
+          },
+          "previous_all_queries_precision": 0.7816530278232406
+        },
+        "semantic": {
+          "precision_at_10": {
+            "k": 10,
+            "eligible_queries": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T07",
+              "T08",
+              "T09",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T17",
+              "T18",
+              "T19",
+              "T20"
+            ],
+            "excluded_queries": [],
+            "positions": 200,
+            "returned": 200,
+            "relevant_total_ci95": [
+              111.0,
+              187.0
+            ],
+            "ci95_simultaneous": [
+              0.555,
+              0.935
+            ],
+            "estimates": {
+              "llm": {
+                "relevant_total_raw": 187.0,
+                "precision_raw": 0.935
+              },
+              "ppi": {
+                "relevant_total_raw": 176.52700490998365,
+                "precision_raw": 0.8826350245499183
+              },
+              "ht": {
+                "relevant_total_raw": 177.37534097108565,
+                "precision_raw": 0.8868767048554282
+              }
+            }
+          },
+          "ndcg_at_10": {
+            "k": 10,
+            "queries": 20,
+            "excluded_queries": [],
+            "ci95_simultaneous": [
+              0.39886034741017645,
+              0.9526791349615598
+            ],
+            "estimates": {
+              "llm": {
+                "raw": 0.9454684079276854,
+                "projected": 0.9454684079276854,
+                "unstable_queries": 0
+              },
+              "ppi": {
+                "raw": 0.8859196729216553,
+                "projected": 0.8812374963534589,
+                "unstable_queries": 4
+              },
+              "ht": {
+                "raw": 0.9546499461610856,
+                "projected": 0.7822833091882445,
+                "unstable_queries": 8
+              }
+            }
+          },
+          "top10_judge_errors": {
+            "population": 200,
+            "audited": 91,
+            "observed": {
+              "TP": 70,
+              "FP": 12,
+              "FN": 8,
+              "TN": 1
+            },
+            "observed_disagreements": 20,
+            "observed_error_rate": 0.21978021978021978,
+            "ht_false_positives": 22.758319694489906,
+            "ht_false_negatives": 12.28532460447354,
+            "ht_error_total": 35.04364429896344,
+            "false_positives_ci95": [
+              12.0,
+              88.0
+            ],
+            "false_negatives_ci95": [
+              8.0,
+              12.0
+            ],
+            "error_total_ci95": [
+              20.0,
+              100.0
+            ],
+            "ht_error_rate": 0.17521822149481722,
+            "error_rate_ci95": [
+              0.1,
+              0.5
+            ],
+            "ht_accuracy": 0.8247817785051827,
+            "accuracy_ci95": [
+              0.5,
+              0.9
+            ],
+            "predicted_positive": 187.0,
+            "ppi_positive_from_errors": 176.52700490998365,
+            "complement_of_ht_true_positives": 21.909983633387895,
+            "method": "FP=sum_audit w*f*(1-Y)/rho; FN=sum_audit w*(1-f)*Y/rho; true-positive PPI correction = known predicted positives-FP+FN"
+          },
+          "previous_all_queries_precision": 0.8826350245499183
+        },
+        "hybrid": {
+          "precision_at_10": {
+            "k": 10,
+            "eligible_queries": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T07",
+              "T08",
+              "T09",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T17",
+              "T18",
+              "T19",
+              "T20"
+            ],
+            "excluded_queries": [],
+            "positions": 200,
+            "returned": 200,
+            "relevant_total_ci95": [
+              96.0,
+              173.0
+            ],
+            "ci95_simultaneous": [
+              0.48,
+              0.865
+            ],
+            "estimates": {
+              "llm": {
+                "relevant_total_raw": 158.0,
+                "precision_raw": 0.79
+              },
+              "ppi": {
+                "relevant_total_raw": 153.62956901254773,
+                "precision_raw": 0.7681478450627387
+              },
+              "ht": {
+                "relevant_total_raw": 144.47681396617565,
+                "precision_raw": 0.7223840698308783
+              }
+            }
+          },
+          "ndcg_at_10": {
+            "k": 10,
+            "queries": 20,
+            "excluded_queries": [],
+            "ci95_simultaneous": [
+              0.28924106975211744,
+              0.8755653707070012
+            ],
+            "estimates": {
+              "llm": {
+                "raw": 0.7942318675081145,
+                "projected": 0.7942318675081145,
+                "unstable_queries": 0
+              },
+              "ppi": {
+                "raw": 0.7822758250604134,
+                "projected": 0.7822758250604134,
+                "unstable_queries": 1
+              },
+              "ht": {
+                "raw": 0.7483115159588571,
+                "projected": 0.6838741199579862,
+                "unstable_queries": 4
+              }
+            }
+          },
+          "top10_judge_errors": {
+            "population": 200,
+            "audited": 84,
+            "observed": {
+              "TP": 51,
+              "FP": 8,
+              "FN": 6,
+              "TN": 19
+            },
+            "observed_disagreements": 14,
+            "observed_error_rate": 0.16666666666666666,
+            "ht_false_positives": 15.749590834697216,
+            "ht_false_negatives": 11.379159847244953,
+            "ht_error_total": 27.12875068194217,
+            "false_positives_ci95": [
+              8.0,
+              78.0
+            ],
+            "false_negatives_ci95": [
+              6.0,
+              23.0
+            ],
+            "error_total_ci95": [
+              14.0,
+              101.0
+            ],
+            "ht_error_rate": 0.13564375340971085,
+            "error_rate_ci95": [
+              0.07,
+              0.505
+            ],
+            "ht_accuracy": 0.8643562465902892,
+            "accuracy_ci95": [
+              0.495,
+              0.9299999999999999
+            ],
+            "predicted_positive": 158.0,
+            "ppi_positive_from_errors": 153.62956901254773,
+            "complement_of_ht_true_positives": 24.902345881069294,
+            "method": "FP=sum_audit w*f*(1-Y)/rho; FN=sum_audit w*(1-f)*Y/rho; true-positive PPI correction = known predicted positives-FP+FN"
+          },
+          "previous_all_queries_precision": 0.7681478450627387
+        }
+      }
+    }
+  },
+  "code_sha256": {
+    "src\\evaluation\\final_metrics.py": "ffdc8d435ae45d690577dc75b24c5c0a3e13bfa63cdbaeb6c8f0159a02c348e8"
+  },
+  "private_metrics_sha256": "f55aeacca9f4b2044c25c28a8fa67db5825a0c5abd22728bd263b84cc18bfb06"
+}

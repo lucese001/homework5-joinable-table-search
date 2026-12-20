@@ -1,0 +1,62 @@
+{
+  "stage": "M8-selected-metrics",
+  "status": "complete",
+  "metrics": [
+    "ordinary_precision_at_10",
+    "ndcg_at_10"
+  ],
+  "universe": 8000,
+  "audit_pairs": 420,
+  "precision_exclusions": {
+    "joinability": [
+      "T07"
+    ],
+    "semantic_relevance": []
+  },
+  "precision_positions": {
+    "joinability": 190,
+    "semantic_relevance": 200
+  },
+  "ndcg_queries": 20,
+  "selection_stage": "Explicit user decision after inspecting results, disclosed as post hoc",
+  "error_estimator": "Direct HT of FP and FN indicators, consistent with PPI residual correction; earlier complement-of-HT-TP estimate separately documented",
+  "semantic_ppi_assumption": "Four audit examples in Luna prompt. Negligible dependence is an assumption for PPI point estimates, not proven. Human-only design intervals do not depend on Luna.",
+  "coverage": "At least 95% simultaneously per rubric, conditional on frozen queries/pools and correct human labels; no joint 95% claim across rubrics",
+  "offline_tests": {
+    "passed": 467,
+    "failures": 0,
+    "errors": 0,
+    "integration_deselected": 7,
+    "new_cases": 11,
+    "seconds": 135.312,
+    "junit_sha256": "0d0f01b2162051895a56b5e66137191fe381089dfb02944e4b771c175c2511d9"
+  },
+  "independent_scalar_comparisons": 182,
+  "input_files_unchanged": 102,
+  "model_calls": 0,
+  "new_human_judgments": 0,
+  "reproduction": {
+    "status": "identical",
+    "compared": "All values and metadata except created_at_utc"
+  },
+  "private_generation": "results/validation/local/evaluation/m8-selected-metrics-20261220",
+  "private_metrics_sha256": "f55aeacca9f4b2044c25c28a8fa67db5825a0c5abd22728bd263b84cc18bfb06",
+  "code_sha256": {
+    "src\\evaluation\\final_metrics.py": "ffdc8d435ae45d690577dc75b24c5c0a3e13bfa63cdbaeb6c8f0159a02c348e8",
+    "tests\\test_selected_metrics.py": "a67b53b42f48489c9cd883317aaf40bf9c5863d0e864ceadf3243d7bfb742d3d",
+    "analysis\\evaluation_m8\\verify_selected.py": "f338debf19a7bc05762875f348bd1b9b2760d898b0ead95722c9afd8bc2b775c"
+  },
+  "artifacts": {
+    "errors.csv": "53e0fae552869fb8cc3979fb4fbcf575f53bc1c4afbc14f29b11a384d2a22827",
+    "metrics.csv": "0ab297c8fb1e6bafdd18b9e305dfb1e05f2ac4a47b2e4e014cad061ba290394f",
+    "metrics.json": "333ab685e3a9f7d66db0afb2b444252e2369cce749b95be5e740820e5be5045f",
+    "verification.json": "d424ed35dc8ba2da842de195aca9bcf63f522f58c32b69f54e953f7d3e03f834"
+  },
+  "limits": [
+    "Wide simultaneous confidence bounds",
+    "NDCG joinability PPI raw undefined; projected descriptive points retained separately",
+    "No generalization outside the fixed pools/queries",
+    "Luna uses four examples from the human audit"
+  ],
+  "next_step": "M9 not started"
+}

@@ -302,6 +302,40 @@ Le quote sono indicative. Se un gruppo contiene meno unità della quota, censirl
 
 ## 7. Stime, intervalli e report
 
+### Decisione corrente: Precision@10 e NDCG@10
+
+Il gruppo sceglie come metriche correnti **Precision@10 ordinaria** e
+**NDCG@10 macro binaria**. Le normalizzazioni precedenti restano archiviate,
+senza essere presentate come metriche principali.
+
+Per la Precision di **joinabilità** si esclude esplicitamente la query
+T07 (North American Numbering Plan, Area codes), con circa un candidato
+joinabile atteso: 19 query, denominatore fisso 190. L'esclusione riguarda
+l'intera query e tutte le sue dieci posizioni, non un singolo candidato.
+Per la Precision **semantica** restano 20 query e 200 posizioni: T07 non è
+scarsa secondo questa rubrica. NDCG resta sulle 20 query per entrambe.
+Il pool di 8.000 coppie, gli audit, i gruppi, le probabilità e i voti non
+cambiano; non si restringono o ricampionano gli strati dopo l'esclusione.
+È una scelta esplicita successiva all'esame dei risultati, non preregistrata.
+Il confronto con la Precision sulle venti query rimane negli artefatti.
+
+La Precision si calcola con lo stimatore per differenza sul dominio top-10
+delle query ammesse, diviso per Q*10. I suoi IC usano i limiti pesati dello
+stesso evento umano di M8. NDCG conserva punti raw, proiezioni separate e
+IC originali; per joinabilità il PPI raw rimane non definito a causa di T08,
+mentre il punto proiettato è descrittivo e potenzialmente distorto.
+
+Gli errori dei giudici vengono riportati come FP/FN osservati nell'audit
+e come stime dirette HT degli indicatori di errore sul pool:
+`FP_hat=sum_S f*(1-Y)/rho`, `FN_hat=sum_S (1-f)*Y/rho`.
+La relazione `sum_C f - FP_hat + FN_hat = R_hat_PPI` viene verificata.
+Gli errori globali mantengono tutte le 420 osservazioni; sono salvati
+separatamente anche quelli nel dominio della Precision di ogni motore.
+Gli IC FP/FN derivano dagli stessi quattro IC umani per rubrica.
+Per Luna questa scelta differisce dal precedente riepilogo in chat, che
+stimava FP come `sum_C f - HT(sum f*Y)`: è uno stimatore alternativo,
+non il conteggio HT diretto dei residui PPI. Si conserva la distinzione.
+
 ### Ricalcolo normalizzato richiesto dal gruppo dopo M8
 
 Il gruppo richiede di valutare il massimo recuperabile nei primi k posti,

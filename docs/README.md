@@ -26,6 +26,10 @@ solo per registrarli, recuperarli o preparare questi materiali.
 - Ricalcolo M8 richiesto dal gruppo concluso: Capped Recall macro,
   equivalente a precision normalizzata e F1 normalizzata; risultati
   ordinari precedenti conservati. Nessun avvio M9.
+- Decisione M8 corrente: Precision@10 ordinaria e NDCG@10; T07 esclusa
+  dalla sola Precision di joinabilità (19 query), NDCG su tutte le venti.
+  Rilevanza semantica su tutte le venti query; FP/FN osservati e stimati
+  con HT diretto, coerente con i residui PPI.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
 ## Ambiente
@@ -402,7 +406,23 @@ non legge chiavi, non chiama servizi e non attesta un export finale Luna.
 
 ## M8 · metriche e intervalli conclusi
 
-Il **ricalcolo normalizzato corrente** è nel
+Le **metriche correnti scelte dal gruppo** sono nel
+[report](archive/EVALUATION_M8_SELECTED_20261220.md),
+[JSON](../results/validation/evaluation-m8-selected-20261220/metrics.json),
+[CSV metriche](../results/validation/evaluation-m8-selected-20261220/metrics.csv) e
+[CSV errori](../results/validation/evaluation-m8-selected-20261220/errors.csv).
+Precision@10 ordinaria: joinabilità su 19 query escludendo T07, semantica
+su venti. NDCG@10 resta su venti per entrambe. I riepiloghi successivi
+in questa pagina sono baseline storiche conservate.
+
+Riproduzione offline in cartelle nuove:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.final_metrics --baseline results/validation/local/evaluation/m8-dual-metrics-20261220-v2 --output results/validation/local/evaluation/m8-selected-nuova-verifica
+.\.venv\Scripts\python.exe -m analysis.evaluation_m8.verify_selected --baseline results/validation/local/evaluation/m8-dual-metrics-20261220-v2 --run results/validation/local/evaluation/m8-selected-nuova-verifica --output results/validation/local/evaluation/m8-selected-nuovi-aggregati
+```
+
+Il **precedente ricalcolo normalizzato**, ora storico, è nel
 [report dedicato](archive/EVALUATION_M8_NORMALIZED_20261220.md),
 [JSON](../results/validation/evaluation-m8-normalized-20261220/metrics.json) e
 [CSV](../results/validation/evaluation-m8-normalized-20261220/metrics.csv).
