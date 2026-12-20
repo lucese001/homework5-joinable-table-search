@@ -334,6 +334,20 @@ in corso fino alle **420 valutazioni umane reali** e al loro controllo finale.
 Coda, manifest dettagliati, risposte Terra e giudizi restano fuori da Git;
 si versionano codice, documentazione e attestazioni aggregate.
 
+Per passare una copia della coda a Forest su un altro PC già dotato dello stesso
+corpus, il pacchetto locale include `portable_m7.py`, `queue.sqlite` e
+`handoff.json`. Dalla root della repository, eseguire il launcher del pacchetto
+oppure `python PERCORSO_PACCHETTO/portable_m7.py --repo .`.
+Lo script verifica gli hash del manifest e dei tre artefatti letti dalla UI,
+poi adatta percorso e timestamp soltanto nella copia `queue-Forest.sqlite`.
+Non rigenera dati o assegnazioni e conserva voti e revisioni. Un successivo
+avvio riprende la stessa copia; `--lexical PERCORSO` permette un corpus fuori
+dalla posizione standard. Per restituire un backup SQLite coerente usare
+`--export`: il file originale del pacchetto e la coda principale restano intatti.
+Le copie non si sincronizzano: alla restituzione occorre verificare la sessione
+e integrare soltanto i voti e le revisioni di Forest, controllando conflitti e
+budget globale; l'importazione automatica non è ancora implementata.
+
 Il riavvio è già stato eseguito: **non ripeterlo**. Il backup della precedente
 raccolta è `results/validation/local/evaluation/m7-audit-twenty-20261219/queue-before-dual-labels-20261219.sqlite`.
 Il comando dedicato è `python -m src.evaluation.restart_human --queue PATH --backup NUOVO_PATH`:
