@@ -1,0 +1,31 @@
+{
+  "tables": 550271,
+  "articleBins": [193987, 37160, 22568, 13768],
+  "columns": 2469387,
+  "rowBins": [
+    82976,
+    218574,
+    215965,
+    32756
+  ],
+  "columnBins": [
+    485421,
+    50921,
+    13081,
+    848
+  ],
+  "sourceArticles": 267483,
+  "multiTableArticles": 73496,
+  "multiArticlePct": 27.476886381564437,
+  "tablesWithSource": 550271,
+  "tablesWithParsedArticle": 550268,
+  "tablesWithTitle": 550271,
+  "tablesWithHeader": 511422,
+  "tablesWithLinks": 550185,
+  "tablesWithHeaderLinks": 117381,
+  "tablesWithBodyLinks": 544591,
+  "vocabulary": 9357185,
+  "oneColumnValues": 7390943,
+  "top1000Memberships": 5298794,
+  "memberships": 25174440
+}

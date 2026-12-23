@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "presentation_url": "https://docs.google.com/presentation/d/1bgNFr7GEmvKiP20XxIqF5sXq-_VAm3ZqA6Bq0qbiqZw",
+  "presentation_id": "1bgNFr7GEmvKiP20XxIqF5sXq-_VAm3ZqA6Bq0qbiqZw",
+  "revision_id": "rrbouQe29u2nDQ",
+  "logical_topics": 4,
+  "physical_pages": 5,
+  "slide_ids": [
+    "dset01",
+    "dset02",
+    "dset03a",
+    "dset03b",
+    "dset04"
+  ],
+  "editable_native_content": true,
+  "visual_review": "All five final PDF pages inspected; first-slide illustration repaired and re-rendered",
+  "estimated_seconds": 275,
+  "evidence": {
+    "sparse_table": "5a70cf51c868a712fd78f60a",
+    "columns": {
+      "Via": {
+        "nonempty": 59,
+        "total_data_rows": 59
+      },
+      "To": {
+        "nonempty": 59,
+        "total_data_rows": 59
+      },
+      "Notes": {
+        "blank": 58,
+        "nonempty": 1,
+        "total_data_rows": 59
+      }
+    },
+    "homonym": {
+      "query": "T13",
+      "source_column": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column": "mentor:5a70a1a1c868a712fd74ec1a:2",
+      "shared_value": "Cancer",
+      "exact_overlap": 1,
+      "lexical_rank": 449,
+      "automatically_evaluated": true,
+      "human_judgment_asserted": false
+    },
+    "provenance": {
+      "total_tables": 550271,
+      "source_uri_present": 550271,
+      "recognized_source_article": 550268
+    },
+    "title_proxy": {
+      "field": "reference_context",
+      "nonempty": 550271,
+      "total": 550271,
+      "independent_table_title_claimed": false
+    }
+  },
+  "render": {
+    "status": "complete",
+    "presentationId": "1bgNFr7GEmvKiP20XxIqF5sXq-_VAm3ZqA6Bq0qbiqZw",
+    "connectorTool": "mcp__codex_apps__google_drive_fetch",
+    "pdf": {
+      "path": "/c/development/universita/data_engineering/homework5-joinable-table-search-main/demo/dataset-draft-20261220/output-render-final/presentation.pdf",
+      "bytes": 51113,
+      "sha256": "41659e8685184d0e164f7bf7339c124cc25dabb54d7ad45b5c45aa9c9449ff5f"
+    },
+    "dpi": 120,
+    "pageCount": 5,
+    "designSystemPath": "/c/development/universita/data_engineering/homework5-joinable-table-search-main/demo/dataset-draft-20261220/output-design-system.json",
+    "images": [
+      {
+        "page": 1,
+        "path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\demo\\dataset-draft-20261220\\output-render-final\\slide-01.png",
+        "slideIndex": 0,
+        "slideObjectId": "dset01",
+        "titlePreview": null,
+        "layoutId": "p18",
+        "isSkipped": false
+      },
+      {
+        "page": 2,
+        "path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\demo\\dataset-draft-20261220\\output-render-final\\slide-02.png",
+        "slideIndex": 1,
+        "slideObjectId": "dset02",
+        "titlePreview": null,
+        "layoutId": "p18",
+        "isSkipped": false
+      },
+      {
+        "page": 3,
+        "path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\demo\\dataset-draft-20261220\\output-render-final\\slide-03.png",
+        "slideIndex": 2,
+        "slideObjectId": "dset03a",
+        "titlePreview": null,
+        "layoutId": "p18",
+        "isSkipped": false
+      },
+      {
+        "page": 4,
+        "path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\demo\\dataset-draft-20261220\\output-render-final\\slide-04.png",
+        "slideIndex": 3,
+        "slideObjectId": "dset03b",
+        "titlePreview": null,
+        "layoutId": "p18",
+        "isSkipped": false
+      },
+      {
+        "page": 5,
+        "path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\demo\\dataset-draft-20261220\\output-render-final\\slide-05.png",
+        "slideIndex": 4,
+        "slideObjectId": "dset04",
+        "titlePreview": null,
+        "layoutId": "p18",
+        "isSkipped": false
+      }
+    ]
+  },
+  "baseline_local_changes_preserved": [
+    "data/processed/semantic/mentor-full-02/report.json",
+    "demo/valutazione/~$valutazione.pptx"
+  ]
+}

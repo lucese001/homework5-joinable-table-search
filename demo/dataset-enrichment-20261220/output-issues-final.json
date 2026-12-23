@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presentation": {
+    "id": "1bgNFr7GEmvKiP20XxIqF5sXq-_VAm3ZqA6Bq0qbiqZw",
+    "title": "HW5 ",
+    "revisionId": "kAlZiXjshC6kYQ",
+    "slideCount": 5
+  },
+  "snapshotSha256": "534c87c8b06182ce1e8d6faeabfcc093103c3fd5c22cf6314ca5d2010558648a",
+  "summary": {
+    "totalIssues": 0,
+    "reportedIssues": 0,
+    "truncated": false,
+    "bySeverity": {},
+    "byCode": {}
+  },
+  "issues": []
+}

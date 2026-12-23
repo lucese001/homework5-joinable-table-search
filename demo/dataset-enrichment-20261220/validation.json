@@ -1,0 +1,83 @@
+{
+  "presentation_url": "https://docs.google.com/presentation/d/1bgNFr7GEmvKiP20XxIqF5sXq-_VAm3ZqA6Bq0qbiqZw",
+  "revision": "kAlZiXjshC6kYQ",
+  "slideOrder": [
+    "dset01",
+    "dset02",
+    "dset03a",
+    "dset03b",
+    "dset04"
+  ],
+  "unchangedSlides": [
+    {
+      "slide": 1,
+      "same": true
+    },
+    {
+      "slide": 4,
+      "same": true
+    },
+    {
+      "slide": 5,
+      "same": true
+    }
+  ],
+  "checks": [
+    "Full corpus catalog SHA256 matches analysis manifest",
+    "78,061 header-position table flags independently recounted from catalog",
+    "Top10 native text and counts match complete full aggregates",
+    "No issues in native object checker",
+    "All five final rendered slides visually inspected; no clipping or overlap",
+    "One repair pass for UTF-8 accented text"
+  ],
+  "render": {
+    "status": "complete",
+    "presentationId": "1bgNFr7GEmvKiP20XxIqF5sXq-_VAm3ZqA6Bq0qbiqZw",
+    "connectorTool": "mcp__codex_apps__google_drive_fetch",
+    "pdf": {
+      "path": "/c/development/universita/data_engineering/homework5-joinable-table-search-main/demo/dataset-enrichment-20261220/render-final/presentation.pdf",
+      "bytes": 192234,
+      "sha256": "19ee3c9fc71b103df3d9f100804a1986273302fec79ce05d047df46c146d294a"
+    },
+    "dpi": 120,
+    "pageCount": 5,
+    "designSystemPath": "/c/development/universita/data_engineering/homework5-joinable-table-search-main/demo/dataset-enrichment-20261220/design-after.json",
+    "images": [
+      {
+        "page": 1,
+        "path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\demo\\dataset-enrichment-20261220\\render-final\\slide-01.png",
+        "slideIndex": 0,
+        "slideObjectId": "dset01"
+      },
+      {
+        "page": 2,
+        "path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\demo\\dataset-enrichment-20261220\\render-final\\slide-02.png",
+        "slideIndex": 1,
+        "slideObjectId": "dset02"
+      },
+      {
+        "page": 3,
+        "path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\demo\\dataset-enrichment-20261220\\render-final\\slide-03.png",
+        "slideIndex": 2,
+        "slideObjectId": "dset03a"
+      },
+      {
+        "page": 4,
+        "path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\demo\\dataset-enrichment-20261220\\render-final\\slide-04.png",
+        "slideIndex": 3,
+        "slideObjectId": "dset03b"
+      },
+      {
+        "page": 5,
+        "path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\demo\\dataset-enrichment-20261220\\render-final\\slide-05.png",
+        "slideIndex": 4,
+        "slideObjectId": "dset04"
+      }
+    ]
+  },
+  "limits": [
+    "Header-position count includes valid multi-row headers; it is not a verified count of incorrect header cells.",
+    "Only slides 2 and 3 changed. Slides 1 and 5 remain proposals.",
+    "No raw data, models, indexes, baselines, or source artifacts regenerated."
+  ]
+}

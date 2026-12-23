@@ -1,0 +1,32 @@
+SPIEGAZIONE PASSO PER PASSO — IC PRINCIPALI DEL DISEGNO UMANO
+
+1. HT E PPI
+Lo stimatore si chiama Horvitz–Thompson (HT): ogni unità auditata contribuisce divisa per la propria probabilità di inclusione rho. Con estrazione SRSWOR negli strati e probabilità note positive, HT è non distorto per i totali finiti, inclusi positivi e indicatori FP/FN. PPI per differenza somma le predizioni sull'intero pool e i residui umani pesati: positivi_LLM - FP_HT + FN_HT. Con predittore fissato rispetto all'audit è non distorto per i totali. Non si trasferisce automaticamente questa proprietà ai rapporti Recall/F1/NDCG o alle proiezioni fisiche. Per Luna quattro esempi few-shot derivano dall'audit: l'indipendenza non è dimostrata e il gruppo ha autorizzato l'ipotesi di dipendenza trascurabile per il punto PPI. Gli IC qui descritti usano soltanto etichette umane e disegno originale e non richiedono quell'assunzione sul predittore.
+
+2. DATI UMANI DI JOINABILITÀ
+Le 8.000 coppie sono suddivise nella testa interamente censita e nella coda. Testa: 481 coppie, 325 positivi umani, nessuna incertezza di campionamento. G3, coda con predizione Terra positiva: M=2.598, m=93, x=56 positivi umani. G4, coda con predizione Terra negativa: M=4.921, m=116, x=7 positivi umani. Totale giudizi: 481+93+116=690. G3/G4 mantengono le probabilità dell'audit originario. Il completamento della testa non viene trattato come nuova estrazione casuale della coda. Gli strati restano quelli Terra anche per la rubrica semantica.
+
+3. IPERGEOMETRICA E BONFERRONI
+In ciascuno strato estraiamo casualmente senza reinserimento. Se il totale vero di positivi fosse K, il numero osservato X nel campione avrebbe distribuzione ipergeometrica(M,K,m). Invertiamo i test sulle due code per conservare i K compatibili con x osservato. Nel codice si accettano K con entrambe le probabilità di coda almeno alpha_g/2.
+Ci sono due strati incerti: alpha complessivo=.05, alpha_g=.025 ciascuno; ciascun IC ha copertura almeno97,5%. Bonferroni garantisce copertura congiunta almeno95% per la rubrica. Non serve indipendenza. La discrezione può rendere la copertura conservativa. Le parti censite contribuiscono conteggi esatti, senza spendere alpha.
+Non è una probabilità a posteriori che K sia nel particolare intervallo: la garanzia riguarda la copertura della procedura su ripetizioni del campionamento.
+
+4. RISULTATI NUMERICI
+G3: K3 in[1.255,1.852]. G4: K4 in[107,634].
+P=325+K3+K4, quindi P in[325+1255+107,325+1852+634]=[1.687,2.811].
+Il punto PPI è2.186,343993325918. Questo punto coincide con HT per il totale della joinabilità perché Terra è costante entro ciascuno strato. Esempio equivalente: 2.955 positivi Terra -1.088,612903225806 FP stimati +319,9568965517241 FN stimati=2.186,343993325918.
+Gli estremi dipendono dai giudizi umani e dal disegno, non sono il punto più o meno1,96 errori standard. Un punto PPI non deve necessariamente trovarsi dentro il suo IC.
+
+5. PROPAGAZIONE ALLA RECALL
+Il lessicale recupera152 positivi umani nelle top10 delle20 query: numeratore noto, tutte le coppie della testa sono giudicate. Il denominatore P resta stimato. Recall_hat=152/2186,343993325918=6,952245%.
+La Recall diminuisce al crescere del denominatore: estremi[152/2811,152/1687]=[5,407328%,9,010077%].
+Per domini non censiti si propagano anche i limiti del numeratore. Il codice usa limiti pesati ottenuti distribuendo i positivi non osservati nelle posizioni che minimizzano o massimizzano il totale di interesse, rispettando i conteggi umani e gli IC degli strati; non applica un tasso d'errore uniforme a ogni query.
+
+6. PRECISION E NDCG
+Precision@10 è identificata dai voti umani della testa, con denominatore fisso Q*10. Join:19 query, T07 esclusa dalla sola Precision; semantica:20 query. Recall e NDCG usano tutte20. Nessun IC di campionamento non degenere per la Precision@10.
+NDCG@10: DCG noto perché le prime10 posizioni sono censite. L'IDCG dipende dai positivi disponibili per query. Semantica: tutte le query certificate con almeno10 positivi, quindi ideale noto e NDCG@10 esatta rispetto ai voti umani. Join: tre query T07/T18/T19 hanno ancora ideale incerto; conserviamo l'intervallo. A k20 il numeratore può essere parzialmente stimato.
+Gli IC delle metriche sono conseguenze dello stesso evento simultaneo per rubrica, non centinaia di nuovi test. La copertura non è dichiarata congiunta fra joinabilità e semantica.
+
+7. LIMITI E FONTI
+Garanzia condizionata alle20 query manuali e ai pool congelati, etichette umane assunte corrette rispetto alla rubrica. Non comprende bias umano, variabilità di selezione delle query o positivi esterni al pool/corpus. Gli intervalli gaussiani della slide adiacente sono una sensibilità marginale con limiti specifici; gli IC principali qui spiegati sono ipergeometrici del disegno.
+Fonti: results/validation/evaluation-after-top10-census-20261221/metrics.json; src/evaluation/estimators.py (hypergeom_ci, AuditEstimator.bounds, evaluate); src/evaluation/final_metrics.py (judge_errors); docs/EVALUATION_DESIGN.md. Nessun nuovo giudizio, esperimento o modifica del metodo.

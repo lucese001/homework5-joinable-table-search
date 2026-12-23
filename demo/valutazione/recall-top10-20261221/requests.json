@@ -1,0 +1,1897 @@
+[
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_0120",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_0120",
+      "insertionIndex": 0,
+      "text": "Top 10 · valori in percentuale"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_0124",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_0124",
+      "insertionIndex": 0,
+      "text": "6,25"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_0126",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_0126",
+      "insertionIndex": 0,
+      "text": "12,5"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0127",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 609600,
+        "translateY": 2984500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0128",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.5792,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 3073400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0129",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 5181600,
+        "translateY": 3009900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0130"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0131"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0132",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 609600,
+        "translateY": 3683000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0133",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.545,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 3771900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0134",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 5181600,
+        "translateY": 3708400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0135"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0136"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0137",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 609600,
+        "translateY": 4381500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0138",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4954,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 4470400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0139",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 5181600,
+        "translateY": 4406900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0140"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0141"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_0143",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_0143",
+      "insertionIndex": 0,
+      "text": "Top 10 · valori in percentuale"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_0147",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_0147",
+      "insertionIndex": 0,
+      "text": "6,25"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_0149",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_0149",
+      "insertionIndex": 0,
+      "text": "12,5"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0150",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 6248400,
+        "translateY": 2984500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0151",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.3686,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 3073400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0152",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 10820400,
+        "translateY": 3009900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0153"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0154"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0155",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 6248400,
+        "translateY": 3683000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0156",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.393,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 3771900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0157",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 10820400,
+        "translateY": 3708400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0158"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0159"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0160",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 6248400,
+        "translateY": 4381500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0161",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.3378,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 4470400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_0162",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 10820400,
+        "translateY": 4406900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0163"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_0164"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_tpl_2",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_tpl_2",
+      "insertionIndex": 0,
+      "text": "Recall@10 nel pool"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_tpl_3",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_tpl_3",
+      "insertionIndex": 0,
+      "text": "Tre motori e massimo raggiungibile · nella copia successiva gli intervalli."
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_0165",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_0165",
+      "insertionIndex": 0,
+      "text": "Recall@10 = TP@10 / P     ·     Massima = Σq min(10, Rq) / P"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "prppi_eval_recall_0165",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 20,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_0166",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_0166",
+      "insertionIndex": 0,
+      "text": "P: positivi nel pool, stimati. Massima: ranking ideale, comune ai tre motori."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "prppi_eval_recall_0166",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_0167",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_0167",
+      "insertionIndex": 0,
+      "text": "20 query · Massimo stimato; la Recall sul corpus resta fuori da questo confronto."
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_0127",
+      "objectIds": {
+        "prppi_eval_recall_0127": "eval_recall_max_join_label"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_max_join_label",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 609600,
+        "translateY": 5080000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_max_join_label",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_max_join_label",
+      "insertionIndex": 0,
+      "text": "Massima"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_0128",
+      "objectIds": {
+        "prppi_eval_recall_0128": "eval_recall_max_join_bar"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_max_join_bar",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.7354385242708271,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 5168900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "eval_recall_max_join_bar",
+      "shapeProperties": {
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.55,
+                "green": 0.64,
+                "blue": 0.69
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "shapeBackgroundFill"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_0129",
+      "objectIds": {
+        "prppi_eval_recall_0129": "eval_recall_max_join_value"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_max_join_value",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 5181600,
+        "translateY": 5105400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_max_join_value",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_max_join_value",
+      "insertionIndex": 0,
+      "text": "8,8"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_0150",
+      "objectIds": {
+        "prppi_eval_recall_0150": "eval_recall_max_sem_label"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_max_sem_label",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 6248400,
+        "translateY": 5080000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_max_sem_label",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_max_sem_label",
+      "insertionIndex": 0,
+      "text": "Massima"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_0151",
+      "objectIds": {
+        "prppi_eval_recall_0151": "eval_recall_max_sem_bar"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_max_sem_bar",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.44149712925136686,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 5168900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "eval_recall_max_sem_bar",
+      "shapeProperties": {
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.55,
+                "green": 0.64,
+                "blue": 0.69
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "shapeBackgroundFill"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_0152",
+      "objectIds": {
+        "prppi_eval_recall_0152": "eval_recall_max_sem_value"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_max_sem_value",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 10820400,
+        "translateY": 5105400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_max_sem_value",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_max_sem_value",
+      "insertionIndex": 0,
+      "text": "5,3"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "SLIDES_API2019565305_4",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "SLIDES_API2019565305_4",
+      "insertionIndex": 0,
+      "text": "Recall micro @10 nel pool di 8.000 coppie, tutte le 20 query incluse (T07 compresa). Numeratori dei tre motori censiti, denominatore P stimato con lo stesso PPI precedente. Tolti soltanto i valori @20 da queste due slide. Massimo di un ranking ideale nel pool: sum_q min(10,Rq)/P, identico per tutti i motori. Per il punto descrittivo, usare 10 per le query certificate con almeno 10 positivi; nelle altre limitare la stima PPI di Rq ai limiti umani disponibili prima del cap. T07 join: R_hat=3, T18/T19 superano 10, tutte le altre contribuiscono 10 (T08 ha stima raw negativa ma almeno 20 positivi umani, quindi cap noto 10). Numeratore massimo stimato join193, P_hat2186.343993325918:8.827522%; sem200, P_hat3774.067575083426:5.299322%. La proiezione è descrittiva, non garantita non distorta. Non si sostituiscono le etichette sconosciute. Intervalli conservativi dal medesimo evento simultaneo umano: [sum min(10,L_Rq)/U_P, sum min(10,U_Rq)/L_P]. Join[6.688011%,11.855365%], sem[4.168404%,6.105006%]. Nessun nuovo IC di base o assunzione d'indipendenza; 95% separato per rubrica. Per join il massimo non è noto essere200/P perché T07,T18,T19 non sono certificate >=10. La Recall massima è stimata, non100%, e non è Capped Recall macro. Fonte: results/validation/evaluation-after-top10-census-20261221/metrics.json; massimo e hash archiviati in demo/valutazione/recall-top10-20261221/maximum.json."
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_ci_0169",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_ci_0169",
+      "insertionIndex": 0,
+      "text": "Top 10 · IC 95% dove resta incertezza"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_ci_0173",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_ci_0173",
+      "insertionIndex": 0,
+      "text": "6,25"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_ci_0175",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_ci_0175",
+      "insertionIndex": 0,
+      "text": "12,5"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0176",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 609600,
+        "translateY": 2984500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0177",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.5792,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 3073400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0178",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.3002,
+        "scaleY": 0.0068,
+        "translateX": 3332686.0200000005,
+        "translateY": 3162300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0179",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 3332686.0200000005,
+        "translateY": 3098800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0180",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 4233142.62,
+        "translateY": 3098800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0181",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 5181600,
+        "translateY": 3009900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0182"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0183"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0184"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0185"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0186"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0187",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 609600,
+        "translateY": 3683000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0188",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.545,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 3771900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0189",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.2824,
+        "scaleY": 0.0068,
+        "translateX": 3252663.8200000003,
+        "translateY": 3860800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0190",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 3252663.8200000003,
+        "translateY": 3797300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0191",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 4099803.91,
+        "translateY": 3797300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0192",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 5181600,
+        "translateY": 3708400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0193"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0194"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0195"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0196"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0197"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0198",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 609600,
+        "translateY": 4381500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0199",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4954,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 4470400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0200",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.2568,
+        "scaleY": 0.0068,
+        "translateX": 3137076.2,
+        "translateY": 4559300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0201",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 3137076.2,
+        "translateY": 4495800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0202",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 3907203.5549999997,
+        "translateY": 4495800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0203",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 5181600,
+        "translateY": 4406900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0204"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0205"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0206"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0207"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0208"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_ci_0210",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_ci_0210",
+      "insertionIndex": 0,
+      "text": "Top 10 · IC 95% dove resta incertezza"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_ci_0214",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_ci_0214",
+      "insertionIndex": 0,
+      "text": "6,25"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_ci_0216",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_ci_0216",
+      "insertionIndex": 0,
+      "text": "12,5"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0217",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 6248400,
+        "translateY": 2984500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0218",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.3686,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 3073400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0219",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.1348,
+        "scaleY": 0.0068,
+        "translateX": 8489931.469999999,
+        "translateY": 3162300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0220",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 8489931.469999999,
+        "translateY": 3098800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0221",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 8894093.775,
+        "translateY": 3098800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0222",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 10820400,
+        "translateY": 3009900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0223"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0224"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0225"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0226"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0227"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0228",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 6248400,
+        "translateY": 3683000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0229",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.393,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 3771900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0230",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.1436,
+        "scaleY": 0.0068,
+        "translateX": 8547232.344999999,
+        "translateY": 3860800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0231",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 8547232.344999999,
+        "translateY": 3797300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0232",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 8978016.115,
+        "translateY": 3797300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0233",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 10820400,
+        "translateY": 3708400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0234"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0235"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0236"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0237"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0238"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0239",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 6248400,
+        "translateY": 4381500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0240",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.3378,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 4470400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0241",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.1234,
+        "scaleY": 0.0068,
+        "translateX": 8417003.085,
+        "translateY": 4559300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0242",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 8417003.085,
+        "translateY": 4495800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0243",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 8787283.515,
+        "translateY": 4495800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "prppi_eval_recall_ci_0244",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 10820400,
+        "translateY": 4406900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0245"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0246"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0247"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0248"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "prppi_eval_recall_ci_0249"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_ci_tpl_2",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_ci_tpl_2",
+      "insertionIndex": 0,
+      "text": "Recall@10 nel pool"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_ci_tpl_3",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_ci_tpl_3",
+      "insertionIndex": 0,
+      "text": "Tre motori e massimo raggiungibile · intervalli al 95% per rubrica."
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_ci_0250",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_ci_0250",
+      "insertionIndex": 0,
+      "text": "Recall@10 = TP@10 / P     ·     Massima = Σq min(10, Rq) / P"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "prppi_eval_recall_ci_0250",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 20,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "prppi_eval_recall_ci_0251",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "prppi_eval_recall_ci_0251",
+      "insertionIndex": 0,
+      "text": "P: positivi nel pool, stimati. Massima: ranking ideale, comune ai tre motori."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "prppi_eval_recall_ci_0251",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0176",
+      "objectIds": {
+        "prppi_eval_recall_ci_0176": "eval_recall_ci_max_join_label"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_join_label",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 609600,
+        "translateY": 5080000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_ci_max_join_label",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_ci_max_join_label",
+      "insertionIndex": 0,
+      "text": "Massima"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0177",
+      "objectIds": {
+        "prppi_eval_recall_ci_0177": "eval_recall_ci_max_join_bar"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_join_bar",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.7354385242708271,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 5168900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "eval_recall_ci_max_join_bar",
+      "shapeProperties": {
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.55,
+                "green": 0.64,
+                "blue": 0.69
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "shapeBackgroundFill"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0181",
+      "objectIds": {
+        "prppi_eval_recall_ci_0181": "eval_recall_ci_max_join_value"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_join_value",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 5181600,
+        "translateY": 5105400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_ci_max_join_value",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_ci_max_join_value",
+      "insertionIndex": 0,
+      "text": "8,8"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0178",
+      "objectIds": {
+        "prppi_eval_recall_ci_0178": "eval_recall_ci_max_join_ci"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_join_ci",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.43050252718330495,
+        "scaleY": 0.0068,
+        "translateX": 3652774.813233725,
+        "translateY": 5257800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0179",
+      "objectIds": {
+        "prppi_eval_recall_ci_0179": "eval_recall_ci_max_join_cap0"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_join_cap0",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 3652774.813233725,
+        "translateY": 5194300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0179",
+      "objectIds": {
+        "prppi_eval_recall_ci_0179": "eval_recall_ci_max_join_cap1"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_join_cap1",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 4944282.394783639,
+        "translateY": 5194300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0217",
+      "objectIds": {
+        "prppi_eval_recall_ci_0217": "eval_recall_ci_max_sem_label"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_sem_label",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4403,
+        "scaleY": 0.127,
+        "translateX": 6248400,
+        "translateY": 5080000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_ci_max_sem_label",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_ci_max_sem_label",
+      "insertionIndex": 0,
+      "text": "Massima"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0218",
+      "objectIds": {
+        "prppi_eval_recall_ci_0218": "eval_recall_ci_max_sem_bar"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_sem_bar",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.44149712925136686,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 5168900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "eval_recall_ci_max_sem_bar",
+      "shapeProperties": {
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.55,
+                "green": 0.64,
+                "blue": 0.69
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "shapeBackgroundFill"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0222",
+      "objectIds": {
+        "prppi_eval_recall_ci_0222": "eval_recall_ci_max_sem_value"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_sem_value",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.254,
+        "scaleY": 0.1058,
+        "translateX": 10820400,
+        "translateY": 5105400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_recall_ci_max_sem_value",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_recall_ci_max_sem_value",
+      "insertionIndex": 0,
+      "text": "5,3"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0219",
+      "objectIds": {
+        "prppi_eval_recall_ci_0219": "eval_recall_ci_max_sem_ci"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_sem_ci",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.16134223610672127,
+        "scaleY": 0.0068,
+        "translateX": 8661834.097540641,
+        "translateY": 5257800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0220",
+      "objectIds": {
+        "prppi_eval_recall_ci_0220": "eval_recall_ci_max_sem_cap0"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_sem_cap0",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 8661834.097540641,
+        "translateY": 5194300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "prppi_eval_recall_ci_0220",
+      "objectIds": {
+        "prppi_eval_recall_ci_0220": "eval_recall_ci_max_sem_cap1"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_recall_ci_max_sem_cap1",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0055,
+        "scaleY": 0.0508,
+        "translateX": 9145860.805860806,
+        "translateY": 5194300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "SLIDES_API2019565305_7",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "SLIDES_API2019565305_7",
+      "insertionIndex": 0,
+      "text": "Recall micro @10 nel pool di 8.000 coppie, tutte le 20 query incluse (T07 compresa). Numeratori dei tre motori censiti, denominatore P stimato con lo stesso PPI precedente. Tolti soltanto i valori @20 da queste due slide. Massimo di un ranking ideale nel pool: sum_q min(10,Rq)/P, identico per tutti i motori. Per il punto descrittivo, usare 10 per le query certificate con almeno 10 positivi; nelle altre limitare la stima PPI di Rq ai limiti umani disponibili prima del cap. T07 join: R_hat=3, T18/T19 superano 10, tutte le altre contribuiscono 10 (T08 ha stima raw negativa ma almeno 20 positivi umani, quindi cap noto 10). Numeratore massimo stimato join193, P_hat2186.343993325918:8.827522%; sem200, P_hat3774.067575083426:5.299322%. La proiezione è descrittiva, non garantita non distorta. Non si sostituiscono le etichette sconosciute. Intervalli conservativi dal medesimo evento simultaneo umano: [sum min(10,L_Rq)/U_P, sum min(10,U_Rq)/L_P]. Join[6.688011%,11.855365%], sem[4.168404%,6.105006%]. Nessun nuovo IC di base o assunzione d'indipendenza; 95% separato per rubrica. Per join il massimo non è noto essere200/P perché T07,T18,T19 non sono certificate >=10. La Recall massima è stimata, non100%, e non è Capped Recall macro. Fonte: results/validation/evaluation-after-top10-census-20261221/metrics.json; massimo e hash archiviati in demo/valutazione/recall-top10-20261221/maximum.json."
+    }
+  }
+]

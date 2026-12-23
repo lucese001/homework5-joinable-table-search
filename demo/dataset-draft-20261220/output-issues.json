@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presentation": {
+    "id": "1bgNFr7GEmvKiP20XxIqF5sXq-_VAm3ZqA6Bq0qbiqZw",
+    "title": "HW5 · Il dataset in 5 minuti · Bozza 1",
+    "revisionId": "tVqUIk3KYUCnwQ",
+    "slideCount": 5
+  },
+  "snapshotSha256": "3a70488c54d6b00de18d6952fcf076d43b388792b7853ad5222dc279ece153e5",
+  "summary": {
+    "totalIssues": 0,
+    "reportedIssues": 0,
+    "truncated": false,
+    "bySeverity": {},
+    "byCode": {}
+  },
+  "issues": []
+}

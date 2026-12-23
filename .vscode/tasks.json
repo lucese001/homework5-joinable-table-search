@@ -2,6 +2,20 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Mentor · Valuta top-10 mancanti (Luca)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+        ".\\scripts\\evaluation\\Start-HumanReview.ps1",
+        "-Port", "8506", "-Queue",
+        "results/validation/local/evaluation/top10-completion-20261220/queue.sqlite",
+        "-OpenBrowser"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
       "label": "Mentor · Avvia valutazione umana M7",
       "type": "process",
       "command": "powershell.exe",

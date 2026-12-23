@@ -209,3 +209,97 @@ Registrati il 19 dicembre 2026 come casi aggiuntivi per la demo. Il numero in ch
 | 71 | `Period 5 element · Chemical element` / `Group 7 element · Element` | Colonne non joinabili, ma contenuto indicato come spaziale. | 0 |
 
 Gli hit sono stati calcolati sulle liste complete dei distinti normalizzati del lookup Parquet e non modificano i giudizi M7. Task, nell’ordine: `Pk2PG4Zd5l2VCzfLWV8WY7EP`, `McZrGV9l0-hrd2IUh9cn6l0w`, `F4hAdsg656wXmvaEvkz3HLWK`, `vqX5arUux2cIufwVJHQRCrvk`, `UdqX-_6MO9SZn2ouIAkI8ods`, `jvIf4DNn6sJz222QIzLgKzhn`, `PO81rA494bVlOUyWKuh_vfHf`, `K3RKvkh3ImCUaXnayY5mUn4L`, `DSqhqi9FQm37cdbX2lwjKk82`.
+
+## Segnalazioni Luca del 21 dicembre 2026: coda supplementare top-10
+
+Coda: `results/validation/local/evaluation/top10-completion-20261220/queue.sqlite`.
+I riferimenti in chat sono contatori di completamento: il riferimento n coincide con ordinal=n e assegnazione personale n+1/270. La corrispondenza è stata verificata sui contenuti (antibiotici, costellazioni, astronomi).
+I voti finali sono stati letti in sola lettura il 21 dicembre; nessun giudizio modificato. Le note del gruppo sono conservate separatamente dalle verifiche dei ranking e degli overlap.
+
+### Luca 120 in chat · assegnazione 121/270
+
+**Nota del gruppo:** Becca gli antibiotici perfettamente.
+
+- Query `T18`; task `PsToliOuiWMdRh8kQ7vzg0Ho`; ordinal `120`.
+- Sorgente `mentor:5a70b301c868a712fd768a5d:0`; candidata `mentor:5a708ae4c868a712fd72ae4d:0`.
+- Sorgente: **List_of_antibiotics · Generic name | Generic Name**; distinti 139; esempi: Amikacin; Gentamicin; Kanamycin; Neomycin; Netilmicin; Tobramycin.
+- Candidata: **Quinolone · Drug | Drug**; distinti 6; esempi: Ciprofloxacin; Garenoxacin; Gatifloxacin; Gemifloxacin; Levofloxacin; Moxifloxacin.
+- Ranking congelati: {"lexical": 2, "semantic": 4, "hybrid": 12}. `null` indica assenza dal run registrato, non assenza dal corpus.
+- Voti finali Luca: joinabilità **1**, rilevanza semantica **1**.
+- Overlap esatto sui distinti normalizzati completi: **5**; esempi: Ciprofloxacin; Gatifloxacin; Gemifloxacin; Levofloxacin; Moxifloxacin.
+
+### Luca 137 in chat · assegnazione 138/270
+
+**Nota del gruppo:** Cose che non c'entrano niente.
+
+- Query `T14`; task `WPYGCa-0rtD2kFf2Nf26zvsh`; ordinal `137`.
+- Sorgente `mentor:5a708aeac868a712fd72aeb8:0`; candidata `mentor:5a708e2ac868a712fd72e4a8:0`.
+- Sorgente: **List_of_current_United_States_Senators · State**; distinti 50; esempi: Alabama; Alabama; Alaska; Alaska; Arizona; Arizona.
+- Candidata: **List_of_U.S._state_flowers · State**; distinti 50; esempi: Alabama; Alabama; Alaska; Arizona; Arkansas; California.
+- Ranking congelati: {"lexical": 8, "semantic": null, "hybrid": null}. `null` indica assenza dal run registrato, non assenza dal corpus.
+- Voti finali Luca: joinabilità **1**, rilevanza semantica **0**.
+- Overlap esatto sui distinti normalizzati completi: **50**; esempi: Alabama; Alaska; Arizona; Arkansas; California.
+- Interpretazione: State/State consente il join (voto 1), ma senatori/fiori statali non è pertinente al tema della query (voto semantico 0).
+
+### Luca 138 in chat · assegnazione 139/270
+
+**Nota del gruppo:** Colonne formattate in modo strano, il candidato.
+
+- Query `T08`; task `iHAA9mLwOYPP50Ts75_O7rqr`; ordinal `138`.
+- Sorgente `mentor:5a708c9dc868a712fd72c6ab:2`; candidata `mentor:5a708ac2c868a712fd72ac14:0`.
+- Sorgente: **Period_5_element · Chemical element**; distinti 18; esempi: Rubidium; Strontium; Yttrium; Zirconium; Niobium; Molybdenum.
+- Candidata: **Lanthanide · Chemical element**; distinti 9; esempi: Atomic number; electron configuration above [Xe] core; E° Ln/Ln; E° Ln/Ln; E° Ln/Ln; 1st Ionisation energy (kJ·mol).
+- Ranking congelati: {"lexical": null, "semantic": 16, "hybrid": 3}. `null` indica assenza dal run registrato, non assenza dal corpus.
+- Voti finali Luca: joinabilità **0**, rilevanza semantica **1**.
+- Overlap esatto sui distinti normalizzati completi: **0**; esempi: nessuno.
+
+### Luca 145 in chat · assegnazione 146/270
+
+**Nota del gruppo:** Becca l'inglese!
+
+- Query `T13`; task `EFFCRK2bB4wxOWyH9RBkdOHd`; ordinal `145`.
+- Sorgente `mentor:5a70d51ac868a712fd796f0b:7`; candidata `mentor:5a70b80ac868a712fd76e71b:2`.
+- Sorgente: **88_modern_constellations_in_different_languages · French**; distinti 89; esempi: constellation; Andromède; Machine Pneumatique; Oiseau de Paradis; Aigle; Verseau.
+- Candidata: **Cosmic_Call · Constellation**; distinti 7; esempi: Cygnus; Sagitta; Sagitta; Cygnus; Cassiopeia; Orion.
+- Ranking congelati: {"lexical": 59, "semantic": 8, "hybrid": 22}. `null` indica assenza dal run registrato, non assenza dal corpus.
+- Voti finali Luca: joinabilità **1**, rilevanza semantica **1**.
+- Overlap esatto sui distinti normalizzati completi: **2**; esempi: Cancer; Orion.
+
+### Luca 154 in chat · assegnazione 155/270
+
+**Nota del gruppo:** Pure questo riconosce l'inglese.
+
+- Query `T13`; task `JVKq2AOHy0OvSRwYpkOcjaji`; ordinal `154`.
+- Sorgente `mentor:5a70d51ac868a712fd796f0b:7`; candidata `mentor:5a708f9cc868a712fd7300ea:4`.
+- Sorgente: **88_modern_constellations_in_different_languages · French**; distinti 89; esempi: constellation; Andromède; Machine Pneumatique; Oiseau de Paradis; Aigle; Verseau.
+- Candidata: **List_of_Messier_objects · Constellation | Constellation**; distinti 34; esempi: Taurus; Aquarius; Canes Venatici; Scorpius; Serpens; Scorpius.
+- Ranking congelati: {"lexical": 8, "semantic": 404, "hybrid": null}. `null` indica assenza dal run registrato, non assenza dal corpus.
+- Voti finali Luca: joinabilità **1**, rilevanza semantica **1**.
+- Overlap esatto sui distinti normalizzati completi: **3**; esempi: Cancer; Ophiuchus; Orion.
+- Verifica: esempio multilingue pertinente, ma recuperato dal lessicale in top-10; il semantico lo colloca a 404. Non attribuire la riuscita al motore semantico.
+
+### Luca 191 in chat · assegnazione 192/270
+
+**Nota del gruppo:** Esempio semantico: individua astronomi senza corrispondenze.
+
+- Query `T19`; task `6kkhEHRbCXDVU7zHvTJBnqJj`; ordinal `191`.
+- Sorgente `mentor:5a708babc868a712fd72bb9e:0`; candidata `mentor:5a709ea0c868a712fd74989c:1`.
+- Sorgente: **List_of_astronomers · Name**; distinti 844; esempi: Aryabhata; Marc Aaronson; Paul G. Abel; Marcelo Gleiser; Paulo R. Holvorcem; Luís Cruls.
+- Candidata: **Chinese_star_maps · Creator**; distinti 66; esempi: ; Wu Xian; ; Gan De; Shi Shen; .
+- Ranking congelati: {"lexical": 5, "semantic": null, "hybrid": null}. `null` indica assenza dal run registrato, non assenza dal corpus.
+- Voti finali Luca: joinabilità **1**, rilevanza semantica **1**.
+- Overlap esatto sui distinti normalizzati completi: **7**; esempi: Gan De; Gautama Siddha; Guo Shoujing; Shi Shen; Su Song.
+- Verifica: il recupero nei run congelati è lessicale, non semantico; non usare questo caso per dimostrare recupero semantico senza overlap. La nota originale resta conservata.
+
+### Luca 243 in chat · assegnazione 244/270
+
+**Nota del gruppo:** Astronomi pure senza corrispondenze.
+
+- Query `T19`; task `NFTxr4QuJUe1JfcHNk7FaF1O`; ordinal `243`.
+- Sorgente `mentor:5a708babc868a712fd72bb9e:0`; candidata `mentor:5a708f21c868a712fd72f70d:2`.
+- Sorgente: **List_of_astronomers · Name**; distinti 844; esempi: Aryabhata; Marc Aaronson; Paul G. Abel; Marcelo Gleiser; Paulo R. Holvorcem; Luís Cruls.
+- Candidata: **List_of_scientific_laws_named_after_people · Person(s) Named After**; distinti 166; esempi: Niels Henrik Abel; Gene Amdahl; André-Marie Ampère; Gus Archie; Archimedes; Svante Arrhenius.
+- Ranking congelati: {"lexical": 3, "semantic": null, "hybrid": null}. `null` indica assenza dal run registrato, non assenza dal corpus.
+- Voti finali Luca: joinabilità **1**, rilevanza semantica **1**.
+- Overlap esatto sui distinti normalizzati completi: **10**; esempi: Albert Einstein; Frank Drake; Isaac Newton; Johann Heinrich Lambert; Johannes Kepler.
+- Verifica: il recupero nei run congelati è lessicale, non semantico; non usare questo caso per dimostrare recupero semantico senza overlap. La nota originale resta conservata.

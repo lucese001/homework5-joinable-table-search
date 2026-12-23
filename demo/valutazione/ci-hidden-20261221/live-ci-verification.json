@@ -1,0 +1,541 @@
+{
+  "status": "pass",
+  "presentation_id": "1RQLIFHAOmZOsV5YT2WL00F_MW1aE7tlsnL4Nt6t7bh8",
+  "revision": "-xTN8TDUY2283g",
+  "compared": 32,
+  "displayed_nondegenerate": 23,
+  "exact_quantities": 9,
+  "checks": [
+    {
+      "metric": "ndcg",
+      "rubric": "joinability",
+      "engine": "lexical",
+      "k": 10,
+      "expected": [
+        0.76260160021762,
+        0.7693590637286561
+      ],
+      "live_caps": [
+        0.7626016004097049,
+        0.7693590639203638
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "joinability",
+      "engine": "lexical",
+      "k": 20,
+      "expected": [
+        0.5086639526079361,
+        0.9261340986958666
+      ],
+      "live_caps": [
+        0.5086639523718073,
+        0.926134098329172
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "joinability",
+      "engine": "semantic",
+      "k": 10,
+      "expected": [
+        0.7416973449210371,
+        0.7647969970549899
+      ],
+      "live_caps": [
+        0.7416973449202995,
+        0.7647969968311887
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "joinability",
+      "engine": "semantic",
+      "k": 20,
+      "expected": [
+        0.5047856107402565,
+        0.9144304215634369
+      ],
+      "live_caps": [
+        0.5047856107163432,
+        0.9144304213878753
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "joinability",
+      "engine": "hybrid",
+      "k": 10,
+      "expected": [
+        0.656920666788422,
+        0.6713774130050576
+      ],
+      "live_caps": [
+        0.656920666890724,
+        0.6713774126176302
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "joinability",
+      "engine": "hybrid",
+      "k": 20,
+      "expected": [
+        0.5123314242519361,
+        0.8017859263875657
+      ],
+      "live_caps": [
+        0.5123314240445553,
+        0.8017859259970551
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "semantic_relevance",
+      "engine": "lexical",
+      "k": 10,
+      "expected": [
+        0.8516816719496344,
+        0.8516816719496344
+      ],
+      "live_caps": [],
+      "degenerate": true
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "semantic_relevance",
+      "engine": "lexical",
+      "k": 20,
+      "expected": [
+        0.5680609737245761,
+        0.9210115591943155
+      ],
+      "live_caps": [
+        0.5680609740093465,
+        0.9210115589590937
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "semantic_relevance",
+      "engine": "semantic",
+      "k": 10,
+      "expected": [
+        0.8967234441446637,
+        0.8967234441446637
+      ],
+      "live_caps": [],
+      "degenerate": true
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "semantic_relevance",
+      "engine": "semantic",
+      "k": 20,
+      "expected": [
+        0.6131078853985474,
+        0.955096185741491
+      ],
+      "live_caps": [
+        0.6131078852186159,
+        0.955096185423469
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "semantic_relevance",
+      "engine": "hybrid",
+      "k": 10,
+      "expected": [
+        0.7803578335177087,
+        0.7803578335177087
+      ],
+      "live_caps": [],
+      "degenerate": true
+    },
+    {
+      "metric": "ndcg",
+      "rubric": "semantic_relevance",
+      "engine": "hybrid",
+      "k": 20,
+      "expected": [
+        0.6290779133674789,
+        0.8612448326388487
+      ],
+      "live_caps": [
+        0.6290779135458674,
+        0.8612448322770633
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "precision",
+      "rubric": "joinability",
+      "engine": "lexical",
+      "k": 10,
+      "expected": [
+        0.8,
+        0.8
+      ],
+      "live_caps": [],
+      "degenerate": true
+    },
+    {
+      "metric": "precision",
+      "rubric": "joinability",
+      "engine": "lexical",
+      "k": 20,
+      "expected": [
+        0.4236842105263158,
+        0.8789473684210526
+      ],
+      "live_caps": [
+        0.4236842103578518,
+        0.8789473681262401
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "precision",
+      "rubric": "joinability",
+      "engine": "semantic",
+      "k": 10,
+      "expected": [
+        0.7473684210526316,
+        0.7473684210526316
+      ],
+      "live_caps": [],
+      "degenerate": true
+    },
+    {
+      "metric": "precision",
+      "rubric": "joinability",
+      "engine": "semantic",
+      "k": 20,
+      "expected": [
+        0.4131578947368421,
+        0.8526315789473684
+      ],
+      "live_caps": [
+        0.4131578948210741,
+        0.8526315792842969
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "precision",
+      "rubric": "joinability",
+      "engine": "hybrid",
+      "k": 10,
+      "expected": [
+        0.6789473684210526,
+        0.6789473684210526
+      ],
+      "live_caps": [],
+      "degenerate": true
+    },
+    {
+      "metric": "precision",
+      "rubric": "joinability",
+      "engine": "hybrid",
+      "k": 20,
+      "expected": [
+        0.4710526315789474,
+        0.7657894736842106
+      ],
+      "live_caps": [
+        0.4710526318737595,
+        0.7657894733051663
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "precision",
+      "rubric": "semantic_relevance",
+      "engine": "lexical",
+      "k": 10,
+      "expected": [
+        0.835,
+        0.835
+      ],
+      "live_caps": [],
+      "degenerate": true
+    },
+    {
+      "metric": "precision",
+      "rubric": "semantic_relevance",
+      "engine": "lexical",
+      "k": 20,
+      "expected": [
+        0.4425,
+        0.9
+      ],
+      "live_caps": [
+        0.44250000000000006,
+        0.8999999999999999
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "precision",
+      "rubric": "semantic_relevance",
+      "engine": "semantic",
+      "k": 10,
+      "expected": [
+        0.89,
+        0.89
+      ],
+      "live_caps": [],
+      "degenerate": true
+    },
+    {
+      "metric": "precision",
+      "rubric": "semantic_relevance",
+      "engine": "semantic",
+      "k": 20,
+      "expected": [
+        0.495,
+        0.9375
+      ],
+      "live_caps": [
+        0.49499999999999994,
+        0.9375
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "precision",
+      "rubric": "semantic_relevance",
+      "engine": "hybrid",
+      "k": 10,
+      "expected": [
+        0.765,
+        0.765
+      ],
+      "live_caps": [],
+      "degenerate": true
+    },
+    {
+      "metric": "precision",
+      "rubric": "semantic_relevance",
+      "engine": "hybrid",
+      "k": 20,
+      "expected": [
+        0.56,
+        0.85
+      ],
+      "live_caps": [
+        0.5599999999999999,
+        0.8500000000000001
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "recall",
+      "rubric": "joinability",
+      "engine": "lexical",
+      "k": 10,
+      "expected": [
+        0.05407328352899324,
+        0.09010077059869591
+      ],
+      "live_caps": [
+        0.05407328356059152,
+        0.09010077059727292
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "recall",
+      "rubric": "joinability",
+      "engine": "semantic",
+      "k": 10,
+      "expected": [
+        0.05087157595161864,
+        0.08476585655008892
+      ],
+      "live_caps": [
+        0.05087157592343642,
+        0.08476585645925358
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "recall",
+      "rubric": "joinability",
+      "engine": "hybrid",
+      "k": 10,
+      "expected": [
+        0.04624688722874422,
+        0.07705986959098993
+      ],
+      "live_caps": [
+        0.04624688720312398,
+        0.07705986952659882
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "recall",
+      "rubric": "semantic_relevance",
+      "engine": "lexical",
+      "k": 10,
+      "expected": [
+        0.03480616923718216,
+        0.050976800976800976
+      ],
+      "live_caps": [
+        0.034806169179309926,
+        0.05097680106107168
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "recall",
+      "rubric": "semantic_relevance",
+      "engine": "semantic",
+      "k": 10,
+      "expected": [
+        0.037098791162984576,
+        0.054334554334554336
+      ],
+      "live_caps": [
+        0.03709879109051913,
+        0.05433455424588697
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "recall",
+      "rubric": "semantic_relevance",
+      "engine": "hybrid",
+      "k": 10,
+      "expected": [
+        0.0318882867861609,
+        0.046703296703296704
+      ],
+      "live_caps": [
+        0.03188828680142113,
+        0.046703296643940864
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "maximum_recall",
+      "rubric": "joinability",
+      "k": 10,
+      "expected": [
+        0.06688011383849164,
+        0.11855364552459988
+      ],
+      "live_caps": [
+        0.06688011380913512,
+        0.1185536455332565
+      ],
+      "degenerate": false
+    },
+    {
+      "metric": "maximum_recall",
+      "rubric": "semantic_relevance",
+      "k": 10,
+      "expected": [
+        0.041684035014589414,
+        0.06105006105006105
+      ],
+      "live_caps": [
+        0.041684035012963305,
+        0.06105006101561996
+      ],
+      "degenerate": false
+    }
+  ],
+  "normal_precision20_sensitivity": [
+    {
+      "rubric": "joinability",
+      "engine": "lexical",
+      "point": 0.7736842105263158,
+      "normal_ci": [
+        0.7736842105263158,
+        0.7736842105263158
+      ],
+      "design_ci": [
+        0.4236842105263158,
+        0.8789473684210526
+      ]
+    },
+    {
+      "rubric": "joinability",
+      "engine": "semantic",
+      "point": 0.6736842105263158,
+      "normal_ci": [
+        0.6736842105263158,
+        0.6736842105263158
+      ],
+      "design_ci": [
+        0.4131578947368421,
+        0.8526315789473684
+      ]
+    },
+    {
+      "rubric": "joinability",
+      "engine": "hybrid",
+      "point": 0.6657894736842105,
+      "normal_ci": [
+        0.6657894736842105,
+        0.6657894736842105
+      ],
+      "design_ci": [
+        0.4710526315789474,
+        0.7657894736842106
+      ]
+    },
+    {
+      "rubric": "semantic_relevance",
+      "engine": "lexical",
+      "point": 0.7575,
+      "normal_ci": [
+        0.7575,
+        0.7575
+      ],
+      "design_ci": [
+        0.4425,
+        0.9
+      ]
+    },
+    {
+      "rubric": "semantic_relevance",
+      "engine": "semantic",
+      "point": 0.88,
+      "normal_ci": [
+        0.88,
+        0.88
+      ],
+      "design_ci": [
+        0.495,
+        0.9375
+      ]
+    },
+    {
+      "rubric": "semantic_relevance",
+      "engine": "hybrid",
+      "point": 0.75,
+      "normal_ci": [
+        0.75,
+        0.75
+      ],
+      "design_ci": [
+        0.56,
+        0.85
+      ]
+    }
+  ]
+}

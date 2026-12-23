@@ -1,0 +1,8543 @@
+[
+  {
+    "deleteText": {
+      "objectId": "dset01_i25",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_i25",
+      "insertionIndex": 0,
+      "text": "Dataset e statistiche"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_i25",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 13.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset01_i26",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 16
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_i26",
+      "insertionIndex": 0,
+      "text": "Un grande corpus di piccole tabelle"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_i26",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 35
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 36.7,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset01_i37",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_i37",
+      "insertionIndex": 0,
+      "text": "01 / 04"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_i37",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 12.8,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset02_i25",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_i25",
+      "insertionIndex": 0,
+      "text": "Dataset e statistiche"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_i25",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 13.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset02_i26",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 16
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_i26",
+      "insertionIndex": 0,
+      "text": "Completezza dei dati e intestazioni"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_i26",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 35
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 36.7,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset02_i37",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_i37",
+      "insertionIndex": 0,
+      "text": "02 / 04"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_i37",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 12.8,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03a_i48",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_i48",
+      "insertionIndex": 0,
+      "text": "Dataset e statistiche"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_i48",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 13.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03a_i49",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 38
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_i49",
+      "insertionIndex": 0,
+      "text": "Valori condivisi: frequenza e ambiguità"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_i49",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 39
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 36.7,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03a_i59",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_i59",
+      "insertionIndex": 0,
+      "text": "03 / 04"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_i59",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 12.8,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03b_i48",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_i48",
+      "insertionIndex": 0,
+      "text": "Dataset e statistiche"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_i48",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 13.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03b_i49",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 38
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_i49",
+      "insertionIndex": 0,
+      "text": "Valori condivisi: frequenza e ambiguità"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_i49",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 39
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 36.7,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03b_i59",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_i59",
+      "insertionIndex": 0,
+      "text": "03 / 04"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_i59",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 12.8,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i92",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 24
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i92",
+      "insertionIndex": 0,
+      "text": "Dataset e statistiche"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i92",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 13.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i93",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 39
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i93",
+      "insertionIndex": 0,
+      "text": "I metadati danno contesto alle tabelle"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i93",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 38
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 36.7,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i98",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i98",
+      "insertionIndex": 0,
+      "text": "04 / 04"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i98",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 12.8,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset01_i27",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 38
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_i27",
+      "insertionIndex": 0,
+      "text": "Molte tabelle, ciascuna generalmente piccola"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_i27",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 44
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 21.7,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset01_i29",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_i29",
+      "insertionIndex": 0,
+      "text": "550.271"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_i29",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 34.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset01_i30",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_i30",
+      "insertionIndex": 0,
+      "text": "tabelle"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_i30",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset01_i31",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 9
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_i31",
+      "insertionIndex": 0,
+      "text": "2.469.387"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_i31",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 9
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 34.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset01_i32",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_i32",
+      "insertionIndex": 0,
+      "text": "colonne"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_i32",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset01_i33",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 10
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_i33",
+      "insertionIndex": 0,
+      "text": "10 × 4"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_i33",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 6
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 34.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset01_i34",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 16
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_i34",
+      "insertionIndex": 0,
+      "text": "righe × colonne\nmediane"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_i34",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 23
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset01_i34",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.016,
+        "scaleY": 0.2032,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 5219700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "dset01_i35"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset01_grid_title",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset01",
+        "size": {
+          "width": {
+            "magnitude": 360,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 32,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 425,
+          "translateY": 154,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_grid_title",
+      "insertionIndex": 0,
+      "text": "Dimensioni mediane"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_grid_title",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 18
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 22,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset01_grid_title",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createTable": {
+      "objectId": "dset01_grid",
+      "rows": 10,
+      "columns": 4,
+      "elementProperties": {
+        "pageObjectId": "dset01",
+        "size": {
+          "width": {
+            "magnitude": 240,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 230,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 475,
+          "translateY": 196,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateTableRowProperties": {
+      "objectId": "dset01_grid",
+      "rowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "tableRowProperties": {
+        "minRowHeight": {
+          "magnitude": 23,
+          "unit": "PT"
+        }
+      },
+      "fields": "minRowHeight"
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "dset01_grid",
+      "columnIndices": [
+        0
+      ],
+      "tableColumnProperties": {
+        "columnWidth": {
+          "magnitude": 60,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "dset01_grid",
+      "columnIndices": [
+        1
+      ],
+      "tableColumnProperties": {
+        "columnWidth": {
+          "magnitude": 60,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "dset01_grid",
+      "columnIndices": [
+        2
+      ],
+      "tableColumnProperties": {
+        "columnWidth": {
+          "magnitude": 60,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "dset01_grid",
+      "columnIndices": [
+        3
+      ],
+      "tableColumnProperties": {
+        "columnWidth": {
+          "magnitude": 60,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 3
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 3
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 3
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 3
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 3
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 5,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 5,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 5,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 5,
+          "columnIndex": 3
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 6,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 6,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 6,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 6,
+          "columnIndex": 3
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 7,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 7,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 7,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 7,
+          "columnIndex": 3
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 8,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 8,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 8,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 8,
+          "columnIndex": 3
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 9,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 9,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 9,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset01_grid",
+      "tableRange": {
+        "location": {
+          "rowIndex": 9,
+          "columnIndex": 3
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableBorderProperties": {
+      "objectId": "dset01_grid",
+      "borderPosition": "ALL",
+      "tableBorderProperties": {
+        "tableBorderFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.7803921568627451,
+                "green": 0.8509803921568627,
+                "blue": 0.8823529411764706
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "weight": {
+          "magnitude": 0.7,
+          "unit": "PT"
+        }
+      },
+      "fields": "tableBorderFill,weight"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset01_grid_rows",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset01",
+        "size": {
+          "width": {
+            "magnitude": 90,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 65,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 735,
+          "translateY": 282,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_grid_rows",
+      "insertionIndex": 0,
+      "text": "10\nrighe"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_grid_rows",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 8
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 21,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset01_grid_rows",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset01_grid_cols",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset01",
+        "size": {
+          "width": {
+            "magnitude": 240,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 32,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 475,
+          "translateY": 434,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_grid_cols",
+      "insertionIndex": 0,
+      "text": "4 colonne"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_grid_cols",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 9
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 21,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset01_grid_cols",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset01_note",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset01",
+        "size": {
+          "width": {
+            "magnitude": 480,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 22,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 355,
+          "translateY": 476,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset01_note",
+      "insertionIndex": 0,
+      "text": "Schema illustrativo. Mediane calcolate separatamente; le righe includono gli header."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset01_note",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 84
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 12.8,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset01_note",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset02_i27",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 38
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_i27",
+      "insertionIndex": 0,
+      "text": "Tre misure, tre unità di osservazione"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_i27",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 37
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 21.7,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset02_i29",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_i29",
+      "insertionIndex": 0,
+      "text": "4,6%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_i29",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 4
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 34.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset02_i29",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.9313333333333333,
+        "scaleY": 0.18203333333333332,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 2222500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset02_i30",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_i30",
+      "insertionIndex": 0,
+      "text": "colonne senza\nvalori dati"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_i30",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 25
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset02_i30",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.9525,
+        "scaleY": 0.19896666666666665,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 2781300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset02_i31",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 9
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_i31",
+      "insertionIndex": 0,
+      "text": "46,8%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_i31",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 5
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 34.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset02_i31",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.9313333333333333,
+        "scaleY": 0.18203333333333332,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 3530600,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset02_i32",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_i32",
+      "insertionIndex": 0,
+      "text": "tabelle con almeno\nun dato mancante"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_i32",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 35
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset02_i32",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.9525,
+        "scaleY": 0.19896666666666665,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 4089400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset02_i33",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 10
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_i33",
+      "insertionIndex": 0,
+      "text": "1,1%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_i33",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 4
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 34.5,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset02_i33",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.9313333333333333,
+        "scaleY": 0.18203333333333332,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 4838700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset02_i34",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 16
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_i34",
+      "insertionIndex": 0,
+      "text": "celle header\nsenza testo"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_i34",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 24
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset02_i34",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.9525,
+        "scaleY": 0.19896666666666665,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 5397500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "dset02_i35"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset02_table_title",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset02",
+        "size": {
+          "width": {
+            "magnitude": 620,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 53,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 292,
+          "translateY": 158,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_table_title",
+      "insertionIndex": 0,
+      "text": "List of county routes in Schoharie County, New York"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_table_title",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 51
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 19,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset02_table_title",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createTable": {
+      "objectId": "dset02_sparse_table",
+      "rows": 6,
+      "columns": 3,
+      "elementProperties": {
+        "pageObjectId": "dset02",
+        "size": {
+          "width": {
+            "magnitude": 620,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 210,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 292,
+          "translateY": 222,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateTableRowProperties": {
+      "objectId": "dset02_sparse_table",
+      "rowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tableRowProperties": {
+        "minRowHeight": {
+          "magnitude": 35,
+          "unit": "PT"
+        }
+      },
+      "fields": "minRowHeight"
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "dset02_sparse_table",
+      "columnIndices": [
+        0
+      ],
+      "tableColumnProperties": {
+        "columnWidth": {
+          "magnitude": 235,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "dset02_sparse_table",
+      "columnIndices": [
+        1
+      ],
+      "tableColumnProperties": {
+        "columnWidth": {
+          "magnitude": 180,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "dset02_sparse_table",
+      "columnIndices": [
+        2
+      ],
+      "tableColumnProperties": {
+        "columnWidth": {
+          "magnitude": 205,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Via"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 3
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 1
+      },
+      "insertionIndex": 0,
+      "text": "To"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 2
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 1
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 2
+      },
+      "insertionIndex": 0,
+      "text": "Notes"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 5
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 2
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Blenheim Hill Road"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 18
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 1
+      },
+      "insertionIndex": 0,
+      "text": "CR 2 in Blenheim"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 16
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 1
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Shew Hollow and Stryker roads"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 29
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 1
+      },
+      "insertionIndex": 0,
+      "text": "NY 990V in Gilboa"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 17
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 1
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "South Gilboa Road in Gilboa"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 27
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 1
+      },
+      "insertionIndex": 0,
+      "text": "NY 30"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 5
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 1
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.9137254901960784,
+                "blue": 0.9372549019607843
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 2
+      },
+      "insertionIndex": 0,
+      "text": "Formerly part of NY 342"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 23
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 2
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Moxley Street Road in Jefferson"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 31
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 1
+      },
+      "insertionIndex": 0,
+      "text": "NY 10"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 5
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 1
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 5,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 5,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Wharton Hollow"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 14
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 5,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 5,
+          "columnIndex": 1
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_table",
+      "cellLocation": {
+        "rowIndex": 5,
+        "columnIndex": 1
+      },
+      "insertionIndex": 0,
+      "text": "NY 10 in Summit"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 15
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 5,
+        "columnIndex": 1
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset02_sparse_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 5,
+          "columnIndex": 2
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableBorderProperties": {
+      "objectId": "dset02_sparse_table",
+      "borderPosition": "ALL",
+      "tableBorderProperties": {
+        "tableBorderFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.7803921568627451,
+                "green": 0.8509803921568627,
+                "blue": 0.8823529411764706
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "weight": {
+          "magnitude": 0.7,
+          "unit": "PT"
+        }
+      },
+      "fields": "tableBorderFill,weight"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset02_sparse_note",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset02",
+        "size": {
+          "width": {
+            "magnitude": 620,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 27,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 292,
+          "translateY": 444,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_sparse_note",
+      "insertionIndex": 0,
+      "text": "Notes: 58 vuoti su 59 righe dati. Via e To: 59 valori su 59."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_sparse_note",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 60
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 15,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset02_sparse_note",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset02_headers_note",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset02",
+        "size": {
+          "width": {
+            "magnitude": 770,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 23,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 477,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset02_headers_note",
+      "insertionIndex": 0,
+      "text": "Header: 14,0% delle tabelle su più righe; 7,0% senza alcuna cella header."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset02_headers_note",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 73
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14.2,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset02_headers_note",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "dset03a_i50"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03a_i52",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 18
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_i52",
+      "insertionIndex": 0,
+      "text": "Valori presenti in\nalmeno 100 colonne"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_i52",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 37
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 21,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03a_i52",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.2488333333333332,
+        "scaleY": 0.2286,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 7835900,
+        "translateY": 1765300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03a_i53",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 5
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_i53",
+      "insertionIndex": 0,
+      "text": "0,14%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_i53",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 5
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 50.3,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03a_i53",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.2276666666666667,
+        "scaleY": 0.27093333333333336,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 7835900,
+        "translateY": 2527300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03a_i54",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 33
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_i54",
+      "insertionIndex": 0,
+      "text": "dei valori diversi"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_i54",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 18
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03a_i54",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.2276666666666667,
+        "scaleY": 0.127,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 7835900,
+        "translateY": 3365500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03a_i55",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 6
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_i55",
+      "insertionIndex": 0,
+      "text": "31,8%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_i55",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 5
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 50.3,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03a_i55",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.2276666666666667,
+        "scaleY": 0.27093333333333336,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 7835900,
+        "translateY": 3975100,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03a_i56",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 30
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_i56",
+      "insertionIndex": 0,
+      "text": "delle associazioni tra\nvalori e colonne"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_i56",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 39
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03a_i56",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.2276666666666667,
+        "scaleY": 0.22436666666666666,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 7835900,
+        "translateY": 4813300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03a_i57",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 41
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_i57",
+      "insertionIndex": 0,
+      "text": "Un valore conta una volta\nper ogni colonna che lo contiene."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_i57",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 59
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03a_i57",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.2276666666666667,
+        "scaleY": 0.19896666666666665,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 7835900,
+        "translateY": 5549900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_bar_title",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 500,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 33,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 146,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_bar_title",
+      "insertionIndex": 0,
+      "text": "I cinque valori più diffusi"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_bar_title",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 27
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 22,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_bar_title",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_label0",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 136,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 28,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 196,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_label0",
+      "insertionIndex": 0,
+      "text": "Turnout"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_label0",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_label0",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_bar0",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 265,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 23,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 194,
+          "translateY": 199,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "dset03a_bar0",
+      "shapeProperties": {
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "shapeBackgroundFill,outline"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_count0",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 105,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 29,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 197,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_count0",
+      "insertionIndex": 0,
+      "text": "341.216"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_count0",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_count0",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_label1",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 136,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 28,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 239,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_label1",
+      "insertionIndex": 0,
+      "text": "Majority"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_label1",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 8
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_label1",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_bar1",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 181.07380662102597,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 23,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 194,
+          "translateY": 242,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "dset03a_bar1",
+      "shapeProperties": {
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.16470588235294117,
+                "green": 0.5058823529411764,
+                "blue": 0.5843137254901961
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "shapeBackgroundFill,outline"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_count1",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 105,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 29,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 240,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_count1",
+      "insertionIndex": 0,
+      "text": "233.152"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_count1",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_count1",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_label2",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 136,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 28,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 282,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_label2",
+      "insertionIndex": 0,
+      "text": "Swing"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_label2",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 5
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_label2",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_bar2",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 86.39433672512426,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 23,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 194,
+          "translateY": 285,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "dset03a_bar2",
+      "shapeProperties": {
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.16470588235294117,
+                "green": 0.5058823529411764,
+                "blue": 0.5843137254901961
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "shapeBackgroundFill,outline"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_count2",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 105,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 29,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 283,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_count2",
+      "insertionIndex": 0,
+      "text": "111.242"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_count2",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_count2",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_label3",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 136,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 28,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 325,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_label3",
+      "insertionIndex": 0,
+      "text": "1"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_label3",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 1
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_label3",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_bar3",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 63.08133264559692,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 23,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 194,
+          "translateY": 328,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "dset03a_bar3",
+      "shapeProperties": {
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.16470588235294117,
+                "green": 0.5058823529411764,
+                "blue": 0.5843137254901961
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "shapeBackgroundFill,outline"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_count3",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 105,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 29,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 326,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_count3",
+      "insertionIndex": 0,
+      "text": "81.224"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_count3",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 6
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_count3",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_label4",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 136,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 28,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 368,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_label4",
+      "insertionIndex": 0,
+      "text": "Conservative"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_label4",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 12
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_label4",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_bar4",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 57.72721677764231,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 23,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 194,
+          "translateY": 371,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "dset03a_bar4",
+      "shapeProperties": {
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.16470588235294117,
+                "green": 0.5058823529411764,
+                "blue": 0.5843137254901961
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "shapeBackgroundFill,outline"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_count4",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 105,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 29,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 369,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_count4",
+      "insertionIndex": 0,
+      "text": "74.330"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_count4",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 6
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_count4",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_bar_axis",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 520,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 27,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 424,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_bar_axis",
+      "insertionIndex": 0,
+      "text": "Numero di colonne che contengono il valore"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_bar_axis",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 42
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 15,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_bar_axis",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03a_base",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03a",
+        "size": {
+          "width": {
+            "magnitude": 770,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 23,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 479,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03a_base",
+      "insertionIndex": 0,
+      "text": "Base: 9.357.185 valori diversi e 25.174.440 associazioni tra valori e colonne."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03a_base",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 78
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 12.8,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03a_base",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "dset03b_i50"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "dset03b_i54"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "dset03b_i56"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03b_i51",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.00635,
+        "scaleY": 1.1853333333333333,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 6096000,
+        "translateY": 1917700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03b_i53",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 5
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_i53",
+      "insertionIndex": 0,
+      "text": "CANDIDATA"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_i53",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 9
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03b_i53",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.6298333333333332,
+        "scaleY": 0.09736666666666667,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 6692900,
+        "translateY": 1651000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03b_i52",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 18
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_i52",
+      "insertionIndex": 0,
+      "text": "List of deaths in rock and roll"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_i52",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 31
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 21,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03b_i52",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.6298333333333332,
+        "scaleY": 0.20743333333333333,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 6692900,
+        "translateY": 1955800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03b_i55",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 6
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_i55",
+      "insertionIndex": 0,
+      "text": "Stessa stringa, significati diversi"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_i55",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 35
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 25,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03b_i55",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 3.6576,
+        "scaleY": 0.16086666666666666,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 5676900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset03b_i57",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 41
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_i57",
+      "insertionIndex": 0,
+      "text": "T13 · 1 corrispondenza esatta · posto 449 nel ranking lessicale. Selezione illustrativa dei valori."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_i57",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 99
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 12.8,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset03b_i57",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 3.2596666666666665,
+        "scaleY": 0.1016,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 6134100,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03b_source_kicker",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03b",
+        "size": {
+          "width": {
+            "magnitude": 396,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 23,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 130,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_source_kicker",
+      "insertionIndex": 0,
+      "text": "SORGENTE"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_source_kicker",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 8
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03b_source_kicker",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset03b_source_title",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset03b",
+        "size": {
+          "width": {
+            "magnitude": 396,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 49,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 154,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_source_title",
+      "insertionIndex": 0,
+      "text": "88 modern constellations in different languages"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_source_title",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 47
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 21,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset03b_source_title",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createTable": {
+      "objectId": "dset03b_source_table",
+      "rows": 6,
+      "columns": 1,
+      "elementProperties": {
+        "pageObjectId": "dset03b",
+        "size": {
+          "width": {
+            "magnitude": 396,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 210,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 215,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateTableRowProperties": {
+      "objectId": "dset03b_source_table",
+      "rowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tableRowProperties": {
+        "minRowHeight": {
+          "magnitude": 35,
+          "unit": "PT"
+        }
+      },
+      "fields": "minRowHeight"
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "dset03b_source_table",
+      "columnIndices": [
+        0
+      ],
+      "tableColumnProperties": {
+        "columnWidth": {
+          "magnitude": 396,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_source_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_source_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "French"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_source_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 6
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_source_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_source_table",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Grand Chien"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_source_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 11
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_source_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_source_table",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Petit Chien"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_source_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 11
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_source_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.9137254901960784,
+                "blue": 0.9372549019607843
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_source_table",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Cancer"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_source_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 6
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_source_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_source_table",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Colombe"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_source_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_source_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 5,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_source_table",
+      "cellLocation": {
+        "rowIndex": 5,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Chevelure de Bérénice"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_source_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 5,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableBorderProperties": {
+      "objectId": "dset03b_source_table",
+      "borderPosition": "ALL",
+      "tableBorderProperties": {
+        "tableBorderFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.7803921568627451,
+                "green": 0.8509803921568627,
+                "blue": 0.8823529411764706
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "weight": {
+          "magnitude": 0.7,
+          "unit": "PT"
+        }
+      },
+      "fields": "tableBorderFill,weight"
+    }
+  },
+  {
+    "createTable": {
+      "objectId": "dset03b_candidate_table",
+      "rows": 6,
+      "columns": 1,
+      "elementProperties": {
+        "pageObjectId": "dset03b",
+        "size": {
+          "width": {
+            "magnitude": 385,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 210,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 527,
+          "translateY": 215,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateTableRowProperties": {
+      "objectId": "dset03b_candidate_table",
+      "rowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tableRowProperties": {
+        "minRowHeight": {
+          "magnitude": 35,
+          "unit": "PT"
+        }
+      },
+      "fields": "minRowHeight"
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "dset03b_candidate_table",
+      "columnIndices": [
+        0
+      ],
+      "tableColumnProperties": {
+        "columnWidth": {
+          "magnitude": 385,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_candidate_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_candidate_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Cause of death"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_candidate_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 14
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_candidate_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_candidate_table",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Heart attack"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_candidate_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 12
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_candidate_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_candidate_table",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Brain aneurysm"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_candidate_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 14
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_candidate_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.9137254901960784,
+                "blue": 0.9372549019607843
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_candidate_table",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Cancer"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_candidate_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 6
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_candidate_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 1
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_candidate_table",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Liver cancer"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_candidate_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 12
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "dset03b_candidate_table",
+      "tableRange": {
+        "location": {
+          "rowIndex": 5,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9490196078431372,
+                "green": 0.9686274509803922,
+                "blue": 0.9764705882352941
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset03b_candidate_table",
+      "cellLocation": {
+        "rowIndex": 5,
+        "columnIndex": 0
+      },
+      "insertionIndex": 0,
+      "text": "Natural causes"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset03b_candidate_table",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 14
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor",
+      "cellLocation": {
+        "rowIndex": 5,
+        "columnIndex": 0
+      }
+    }
+  },
+  {
+    "updateTableBorderProperties": {
+      "objectId": "dset03b_candidate_table",
+      "borderPosition": "ALL",
+      "tableBorderProperties": {
+        "tableBorderFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.7803921568627451,
+                "green": 0.8509803921568627,
+                "blue": 0.8823529411764706
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "weight": {
+          "magnitude": 0.7,
+          "unit": "PT"
+        }
+      },
+      "fields": "tableBorderFill,weight"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i94",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 8
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i94",
+      "insertionIndex": 0,
+      "text": "Una tabella conserva più livelli di informazione"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i94",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 48
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i94",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 3.6576,
+        "scaleY": 0.11853333333333334,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 1676400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i95",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 11
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i95",
+      "insertionIndex": 0,
+      "text": "La fonte dell'articolo e i link nelle celle sono metadati diversi."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i95",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 66
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.03529411764705882,
+              "green": 0.43137254901960786,
+              "blue": 0.5019607843137255
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i95",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 3.6576,
+        "scaleY": 0.11853333333333334,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 5727700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i96",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 3.6576,
+        "scaleY": 0.005926666666666667,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 6159500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i90",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 14
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i90",
+      "insertionIndex": 0,
+      "text": "Titolo / contesto\n100% presente"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i90",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 31
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 22,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i90",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.0583333333333333,
+        "scaleY": 0.381,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 2286000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i87",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 22
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i87",
+      "insertionIndex": 0,
+      "text": "Tabella"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i87",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 27,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i87",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.9101666666666667,
+        "scaleY": 0.34713333333333335,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 4699000,
+        "translateY": 3403600,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i88",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 20
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i88",
+      "insertionIndex": 0,
+      "text": "Articolo di provenienza\nTutte meno 3"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i88",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 36
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 21,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i88",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.1091333333333333,
+        "scaleY": 0.381,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 8255000,
+        "translateY": 2286000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i85",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 21
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i85",
+      "insertionIndex": 0,
+      "text": "Intestazioni\nnomi delle colonne"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i85",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 31
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 20,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i85",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.0583333333333333,
+        "scaleY": 0.3090333333333333,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 609600,
+        "translateY": 4584700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i82",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 28
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i82",
+      "insertionIndex": 0,
+      "text": "Testo delle celle"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i82",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 17
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 19,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i82",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.9101666666666667,
+        "scaleY": 0.1778,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 4699000,
+        "translateY": 4978400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "dset04_i83",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 25
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_i83",
+      "insertionIndex": 0,
+      "text": "Link nelle celle\nriferimenti ad altre risorse"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i83",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 45
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 19,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i83",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.1091333333333333,
+        "scaleY": 0.3090333333333333,
+        "shearX": 0,
+        "shearY": 0,
+        "translateX": 8255000,
+        "translateY": 4584700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "dset04_i87",
+      "shapeProperties": {
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "shapeBackgroundFill"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_i87",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 7
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 27,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i89",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": -0.3048,
+        "shearY": -0.2624666666666667,
+        "shearX": 0,
+        "scaleY": 0,
+        "translateX": 4699000,
+        "translateY": 3644900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i86",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.27516666666666667,
+        "shearY": -0.2624666666666667,
+        "shearX": 0,
+        "scaleY": 0,
+        "translateX": 7429500,
+        "translateY": 3644900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i84",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": -0.3048,
+        "shearY": 0.30056666666666665,
+        "shearX": 0,
+        "scaleY": 0,
+        "translateX": 4699000,
+        "translateY": 4140200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "dset04_i81",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.27516666666666667,
+        "shearY": 0.30056666666666665,
+        "shearX": 0,
+        "scaleY": 0,
+        "translateX": 7429500,
+        "translateY": 4140200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "createLine": {
+      "objectId": "dset04_line_text",
+      "lineCategory": "STRAIGHT",
+      "elementProperties": {
+        "pageObjectId": "dset04",
+        "size": {
+          "width": {
+            "magnitude": 3000000,
+            "unit": "EMU"
+          },
+          "height": {
+            "magnitude": 3000000,
+            "unit": "EMU"
+          }
+        },
+        "transform": {
+          "scaleX": 0,
+          "shearY": 0.1778,
+          "shearX": 0,
+          "scaleY": 0,
+          "translateX": 6064250,
+          "translateY": 4445000,
+          "unit": "EMU"
+        }
+      }
+    }
+  },
+  {
+    "updateLineProperties": {
+      "objectId": "dset04_line_text",
+      "lineProperties": {
+        "lineFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "weight": {
+          "magnitude": 1.6,
+          "unit": "PT"
+        },
+        "endArrow": "FILL_ARROW"
+      },
+      "fields": "lineFill,weight,endArrow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset04_definition",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset04",
+        "size": {
+          "width": {
+            "magnitude": 770,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 18,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 493,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_definition",
+      "insertionIndex": 0,
+      "text": "Titolo/contesto = reference_context non vuoto. Articolo fonte riconosciuto: 550.268 su 550.271."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_definition",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 95
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 12.8,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset04_definition",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "dset04_definition2",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "dset04",
+        "size": {
+          "width": {
+            "magnitude": 770,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 513,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "dset04_definition2",
+      "insertionIndex": 0,
+      "text": "Le URI di provenienza sono tutte presenti; le 3 eccezioni riguardano il riconoscimento dell'articolo."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "dset04_definition2",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 0,
+        "endIndex": 101
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 12.8,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "dset04_definition2",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START",
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        }
+      },
+      "fields": "alignment,spaceAbove,spaceBelow"
+    }
+  }
+]

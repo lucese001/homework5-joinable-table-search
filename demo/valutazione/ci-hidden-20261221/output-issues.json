@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presentation": {
+    "id": "1RQLIFHAOmZOsV5YT2WL00F_MW1aE7tlsnL4Nt6t7bh8",
+    "title": "HW5 · Misurazioni e risultati · 21 dicembre 2026",
+    "revisionId": "wD0zYicL4sYC9w",
+    "slideCount": 45
+  },
+  "snapshotSha256": "66196979e112622f72f6eb1f63e4fc38af15aab863cc130dd54bf1ced82e70cd",
+  "summary": {
+    "totalIssues": 0,
+    "reportedIssues": 0,
+    "truncated": false,
+    "bySeverity": {},
+    "byCode": {}
+  },
+  "issues": []
+}

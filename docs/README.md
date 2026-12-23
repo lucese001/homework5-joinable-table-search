@@ -35,6 +35,69 @@ solo per registrarli, recuperarli o preparare questi materiali.
   Precision, con diagnostiche per i residui rari. Nessun avvio M9.
 - Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
 
+## Completamento umano delle top-10
+
+**Raccolta conclusa il 21 dicembre:** 270/270 coppie con entrambi i voti,
+una revisione; 690 coppie umane totali, di cui tutte le 481 nell'unione
+top-10. Il [ricalcolo a k=10,20](../results/validation/evaluation-after-top10-census-20261221/metrics.csv)
+conserva gli intervalli dove rimangono quantità stimate: Recall/F1,
+top-20 e NDCG@10 di joinabilità per tre query con ideale incerto.
+Precision@10 e NDCG@10 semantica sono esatte rispetto ai giudizi umani.
+Gli IC principali sono quelli del disegno umano; le diagnostiche normali
+della Precision@20 osservano residui tutti nulli nella coda e non attestano
+assenza di errori nelle coppie non auditate.
+
+Su richiesta del gruppo si valutano anche tutte le coppie mancanti
+nell'unione delle top-10 dei tre motori, sulle venti query congelate.
+Deduplicazione per `(query_id, candidate_column_id)`: 481 coppie complessive,
+211 già valutate nell'audit M7 e **270 nuove**, tutte assegnate a **Luca**.
+La stessa candidata recuperata da più motori compare una volta per query;
+la stessa candidata associata a query diverse costituisce coppie distinte.
+
+La coda supplementare è già preparata. Per avviarla o riprenderla:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\evaluation\Start-HumanReview.ps1 -Port 8506 -Queue results/validation/local/evaluation/top10-completion-20261220/queue.sqlite -OpenBrowser
+```
+
+In VS Code è disponibile **Mentor · Valuta top-10 mancanti (Luca)**.
+Aprire <http://127.0.0.1:8506>, scegliere Luca e assegnare entrambi i voti.
+Persistenza, revisione append-only e tabelle originali usano la UI esistente.
+Il conteggio iniziale è 0/270; le 211 coppie precedenti non vanno rivalutate.
+La coda M7 su 8504 e tutti i suoi originali restano separati.
+
+`ready.json` attesta solo la preparazione, non giudizi già raccolti.
+`census_manifest.parquet` conserva appartenenze ai ranking, hash e scope;
+i metadati dei ranking non vengono esposti nell'interfaccia.
+Si riusa la riserva residua di 23 correzioni della campagna, condivisa con M7:
+non è una nuova riserva. Il massimo M7 passa da 604 a 874 atti, più i 50 del
+pilot ripetuto separato (924 cumulativi); i 270 nuovi invii sono autorizzati
+dalla richiesta di completare le top-10.
+
+Solo per una **nuova** preparazione, su directory inesistente:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.top10_completion --generation results/validation/local/evaluation/m7-twenty-query-pools-20261219 --audit results/validation/local/evaluation/m7-audit-twenty-20261219/queue.sqlite --output results/validation/local/evaluation/top10-completion-nuova --annotator Luca
+```
+
+Non rigenerare una coda per riprenderla. Il comando verifica gli artefatti
+congelati, l'identità di pool e audit, gli stamp del corpus già attestato,
+l'unicità e le evidenze originali; crea zero giudizi. Le nuove coppie non
+sono un'estensione casuale dell'audit M7: nessuna probabilità originale
+viene modificata e nessuna metrica è ricalcolata automaticamente.
+
+Ricalcolo offline, conservando i risultati storici e usando un output nuovo:
+
+```powershell
+.\.venv\Scripts\python.exe -m analysis.evaluation_m8.after_top10_census --baseline results/validation/local/evaluation/m8-dual-metrics-20261220-v2 --queue results/validation/local/evaluation/top10-completion-20261220/queue.sqlite --output results/validation/evaluation-after-top10-census-nuovo
+```
+
+La Precision di joinabilità esclude T07 anche a k=20; NDCG, Recall e F1
+mantengono tutte le venti query. Le posizioni mancanti contano zero:
+il lessicale restituisce 394 posizioni su 400 a k=20 (T18 ha 14 hit).
+I punti PPI raw e proiettati, il confronto HT/LLM e tutte le diagnostiche
+rimangono nel JSON; i limiti umani non sono centrati sui punti proiettati.
+
 ## Ambiente
 
 Comandi dalla root, con Python 3.12 e l'ambiente `.venv` già disponibile.

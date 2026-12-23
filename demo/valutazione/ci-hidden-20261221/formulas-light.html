@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="katex/katex.min.css">
+<style>html,body{margin:0;background:transparent;color:#112a41;width:1236px;height:620px}
+.line{position:absolute;left:2px;font-size:34px;line-height:1.55}.katex{font-size:1.15em}</style>
+<body><script src="katex/katex.min.js"></script><script>
+const lines=[[0, "Y_i\\in\\{0,1\\},\\qquad R=\\sum_{i\\in C}Y_i"], [132, "\\widehat R_{\\mathrm{HT}}=\\sum_{i\\in S}\\frac{Y_i}{\\pi_i}"], [216, "\\widehat R_{\\mathrm{PPI}}=\\sum_{i\\in C}f_i+\\sum_{i\\in S}\\frac{Y_i-f_i}{\\pi_i}"], [402, "\\Pr(\\text{tutti gli IC corretti})\\geq1-\\sum_h\\alpha_h=95\\%"], [524, "\\mathrm{Recall}@10\\in\\left[\\frac{T}{U},\\frac{T}{L}\\right],\\qquad L>0"]];
+for(const [y,tex] of lines){const d=document.createElement('div');d.className='line';d.style.top=y+'px';
+document.body.append(d);katex.render(tex,d,{displayMode:false,throwOnError:true})}
+document.fonts.ready.then(()=>document.title='ready');
+</script>

@@ -1,0 +1,1516 @@
+{
+  "slides": [
+    {
+      "id": "dset02",
+      "role": "Data completeness and declared header positions",
+      "exemplar": "existing dset02",
+      "method": "edit in place; duplicate metric and note objects; keep native example table"
+    },
+    {
+      "id": "dset03a",
+      "role": "Ten most widespread values by column membership",
+      "exemplar": "existing dset03a",
+      "method": "edit in place; duplicate native bars, labels and counts; keep right-side statistics"
+    }
+  ],
+  "facts": {
+    "header_tables_after_first_row": 78061,
+    "tables": 550271,
+    "percentage": 14.185919301580494,
+    "interpretation": "Tables with any is_header cell at row_index > 0, including multi-row headers; not independently verified errors.",
+    "top10": [
+      {
+        "value": "Turnout",
+        "document_frequency": 341216
+      },
+      {
+        "value": "Majority",
+        "document_frequency": 233152
+      },
+      {
+        "value": "Swing",
+        "document_frequency": 111242
+      },
+      {
+        "value": "1",
+        "document_frequency": 81224
+      },
+      {
+        "value": "Conservative",
+        "document_frequency": 74330
+      },
+      {
+        "value": "Informal votes",
+        "document_frequency": 67973
+      },
+      {
+        "value": "Labour",
+        "document_frequency": 67967
+      },
+      {
+        "value": "2",
+        "document_frequency": 67733
+      },
+      {
+        "value": "Total formal votes",
+        "document_frequency": 66603
+      },
+      {
+        "value": "0",
+        "document_frequency": 60776
+      }
+    ]
+  },
+  "sources": [
+    "results/analysis/analisi-full-02-20261211-r03/full_summary.json",
+    "results/analysis/analisi-full-02-20261211-r03/full_aggregates.json",
+    "src/data/discovery.py"
+  ],
+  "unchanged_slides": [
+    "dset01",
+    "dset03b",
+    "dset04"
+  ],
+  "requests": [
+    {
+      "deleteText": {
+        "objectId": "dset02_i27",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 37
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset02_i27",
+        "insertionIndex": 0,
+        "text": "Completezza dei dati e posizione degli header"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset02_i29",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.9525,
+          "scaleY": 0.16086666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 170,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset02_i30",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.9525,
+          "scaleY": 0.1905,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 207,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset02_i29",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 30,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset02_i30",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset02_i31",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.9525,
+          "scaleY": 0.16086666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 254,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset02_i32",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.9525,
+          "scaleY": 0.1905,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 291,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset02_i31",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 30,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset02_i32",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset02_i33",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.9525,
+          "scaleY": 0.16086666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 338,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset02_i34",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.9525,
+          "scaleY": 0.1905,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 375,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset02_i33",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 30,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset02_i34",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset02_i29",
+        "objectIds": {
+          "dset02_i29": "enrich02_header_count"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset02_i30",
+        "objectIds": {
+          "dset02_i30": "enrich02_header_label"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "enrich02_header_count",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 4
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "enrich02_header_count",
+        "insertionIndex": 0,
+        "text": "78.061"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "enrich02_header_label",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 25
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "enrich02_header_label",
+        "insertionIndex": 0,
+        "text": "tabelle (14,19%) con header\ndopo la prima riga"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "enrich02_header_count",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.9525,
+          "scaleY": 0.16086666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 422,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "enrich02_header_label",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.9525,
+          "scaleY": 0.18203333333333332,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 459,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "enrich02_header_count",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 30,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "enrich02_header_label",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset02_sparse_note",
+        "objectIds": {
+          "dset02_sparse_note": "enrich02_header_note"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "enrich02_header_note",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 59
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "enrich02_header_note",
+        "insertionIndex": 0,
+        "text": "Il conteggio include le intestazioni su più righe."
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "enrich02_header_note",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 2.2225,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 292,
+          "translateY": 477,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "enrich02_header_note",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.29803923,
+                "green": 0.38431373,
+                "blue": 0.4392157
+              }
+            }
+          }
+        },
+        "fields": "bold,foregroundColor"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_bar_title",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 27
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_bar_title",
+        "insertionIndex": 0,
+        "text": "I dieci valori più diffusi"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_label0",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.7535333333333333,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 188,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar0",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.9482666666666666,
+          "scaleY": 0.07196666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 235,
+          "translateY": 193,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_count0",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.4445,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 188,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_label0",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_count0",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_label1",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.7535333333333333,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 217,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar1",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.6479481321704336,
+          "scaleY": 0.07196666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 235,
+          "translateY": 222,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_count1",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.4445,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 217,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_label1",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_count1",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_label2",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.7535333333333333,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 246,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar2",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.309150451717778,
+          "scaleY": 0.07196666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 235,
+          "translateY": 251,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_count2",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.4445,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 246,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_label2",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_count2",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_label3",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.7535333333333333,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 275,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar3",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.2257280190065335,
+          "scaleY": 0.07196666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 235,
+          "translateY": 280,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_count3",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.4445,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 275,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_label3",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_count3",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_label4",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.7535333333333333,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 304,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar4",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.20656903935727905,
+          "scaleY": 0.07196666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 235,
+          "translateY": 309,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_count4",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.4445,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 304,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_label4",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_count4",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_label4",
+        "objectIds": {
+          "dset03a_label4": "dset03a_label5"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_bar4",
+        "objectIds": {
+          "dset03a_bar4": "dset03a_bar5"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_count4",
+        "objectIds": {
+          "dset03a_count4": "dset03a_count5"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_label5",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 12
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_label5",
+        "insertionIndex": 0,
+        "text": "Informal votes"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_count5",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 6
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_count5",
+        "insertionIndex": 0,
+        "text": "67.973"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_label5",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.7535333333333333,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 333,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar5",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.18890242583388037,
+          "scaleY": 0.07196666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 235,
+          "translateY": 338,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_count5",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.4445,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 333,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_label5",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_count5",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_label4",
+        "objectIds": {
+          "dset03a_label4": "dset03a_label6"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_bar4",
+        "objectIds": {
+          "dset03a_bar4": "dset03a_bar6"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_count4",
+        "objectIds": {
+          "dset03a_count4": "dset03a_count6"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_label6",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 12
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_label6",
+        "insertionIndex": 0,
+        "text": "Labour"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_count6",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 6
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_count6",
+        "insertionIndex": 0,
+        "text": "67.967"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_label6",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.7535333333333333,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 362,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar6",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.18888575135202726,
+          "scaleY": 0.07196666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 235,
+          "translateY": 367,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_count6",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.4445,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 362,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_label6",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_count6",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_label4",
+        "objectIds": {
+          "dset03a_label4": "dset03a_label7"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_bar4",
+        "objectIds": {
+          "dset03a_bar4": "dset03a_bar7"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_count4",
+        "objectIds": {
+          "dset03a_count4": "dset03a_count7"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_label7",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 12
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_label7",
+        "insertionIndex": 0,
+        "text": "2"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_count7",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 6
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_count7",
+        "insertionIndex": 0,
+        "text": "67.733"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_label7",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.7535333333333333,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 391,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar7",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.1882354465597549,
+          "scaleY": 0.07196666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 235,
+          "translateY": 396,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_count7",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.4445,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 391,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_label7",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_count7",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_label4",
+        "objectIds": {
+          "dset03a_label4": "dset03a_label8"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_bar4",
+        "objectIds": {
+          "dset03a_bar4": "dset03a_bar8"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_count4",
+        "objectIds": {
+          "dset03a_count4": "dset03a_count8"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_label8",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 12
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_label8",
+        "insertionIndex": 0,
+        "text": "Total formal votes"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_count8",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 6
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_count8",
+        "insertionIndex": 0,
+        "text": "66.603"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_label8",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.7535333333333333,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 420,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar8",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.18509508581074743,
+          "scaleY": 0.07196666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 235,
+          "translateY": 425,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_count8",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.4445,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 420,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_label8",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_count8",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_label4",
+        "objectIds": {
+          "dset03a_label4": "dset03a_label9"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_bar4",
+        "objectIds": {
+          "dset03a_bar4": "dset03a_bar9"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "dset03a_count4",
+        "objectIds": {
+          "dset03a_count4": "dset03a_count9"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_label9",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 12
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_label9",
+        "insertionIndex": 0,
+        "text": "0"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "dset03a_count9",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 6
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "dset03a_count9",
+        "insertionIndex": 0,
+        "text": "60.776"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_label9",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.7535333333333333,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 449,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar9",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.16890138485104253,
+          "scaleY": 0.07196666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 235,
+          "translateY": 454,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_count9",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 0.4445,
+          "scaleY": 0.11006666666666666,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 468,
+          "translateY": 449,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_label9",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 17,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "dset03a_count9",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 16,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "dset03a_bar_axis",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 2.2225,
+          "scaleY": 0.1143,
+          "shearX": 0,
+          "shearY": 0,
+          "translateX": 48,
+          "translateY": 489,
+          "unit": "PT"
+        }
+      }
+    }
+  ]
+}

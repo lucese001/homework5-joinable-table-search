@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "stage": "M8-after-top10-census",
+  "verification": {
+    "supplementary_evidence_receipts": 271,
+    "independent_point_checks": 24,
+    "original_audit_unchanged": true,
+    "all_heads_human": true,
+    "tail_probabilities_unchanged": true
+  },
+  "code_sha256": "4f421d531afb9f15d5c5f91a4d7fbdf23fc1b8d79a8de3d41fd3db4b0b2bc025",
+  "artifacts": {
+    "metrics.json": "5e8aad1af07ee128deabfb5a614d76a9884ef1a6fd70cc4dcaa3fc9c366e5b84",
+    "metrics.csv": "19cc6ea96ec862fa53571fade22c8a11da558855c750623068e746b279d77b0c"
+  }
+}

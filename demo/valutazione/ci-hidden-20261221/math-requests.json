@@ -1,0 +1,473 @@
+[
+  {
+    "deleteText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_t2",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_t2",
+      "insertionIndex": 0,
+      "text": "Stimatori e intervalli: il disegno matematico"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_t2",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 34,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_t3",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_t3",
+      "insertionIndex": 0,
+      "text": "Etichette binarie, campionamento pesato e copertura simultanea per rubrica."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_t3",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 21,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0254",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0254",
+      "insertionIndex": 0,
+      "text": "1   Variabili binarie"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0254",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 19,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0254",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.8509,
+        "scaleY": 0.2159,
+        "translateX": 609600,
+        "translateY": 2006600,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0256",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0256",
+      "insertionIndex": 0,
+      "text": "2   Horvitz–Thompson"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0256",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 19,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0256",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.8509,
+        "scaleY": 0.16086666666666666,
+        "translateX": 609600,
+        "translateY": 2844800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0258",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0258",
+      "insertionIndex": 0,
+      "text": "3   Correzione PPI"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0258",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 19,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0258",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.8509,
+        "scaleY": 0.16086666666666666,
+        "translateX": 609600,
+        "translateY": 3352800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0260",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0260",
+      "insertionIndex": 0,
+      "text": "4   IC ipergeometrici"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0260",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 19,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0260",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.8509,
+        "scaleY": 0.22436666666666666,
+        "translateX": 609600,
+        "translateY": 3886200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0254",
+      "objectIds": {
+        "eval_ci_exact_walkthrough_eval_a01_e0254": "ci_bonferroni_label"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "ci_bonferroni_label",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "ci_bonferroni_label",
+      "insertionIndex": 0,
+      "text": "5   Bonferroni"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "ci_bonferroni_label",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 19,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "ci_bonferroni_label",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.8509,
+        "scaleY": 0.20743333333333333,
+        "translateX": 609600,
+        "translateY": 4749800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0254",
+      "objectIds": {
+        "eval_ci_exact_walkthrough_eval_a01_e0254": "ci_propagation_label"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "ci_propagation_label",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "ci_propagation_label",
+      "insertionIndex": 0,
+      "text": "6   Propagazione"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "ci_propagation_label",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 19,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "ci_propagation_label",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.8509,
+        "scaleY": 0.16086666666666666,
+        "translateX": 609600,
+        "translateY": 5638800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0255"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0257"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0259"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0261"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "eval_ci_exact_walkthrough_r2_eval_a01_e0285"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0262",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0262",
+      "insertionIndex": 0,
+      "text": "Modello binario per Y; l’inferenza del disegno condiziona ai voti realizzati."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0262",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0262",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 3.6576,
+        "scaleY": 0.09736666666666667,
+        "translateX": 609600,
+        "translateY": 6134100,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0263",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0263",
+      "insertionIndex": 0,
+      "text": "Pool e query fissati; copertura entro rubrica. PPI: predittore fissato; limiti di Luna nelle note."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0263",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 12,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ci_exact_walkthrough_eval_a01_e0263",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 3.069166666666667,
+        "scaleY": 0.09313333333333333,
+        "translateX": 609600,
+        "translateY": 6426200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "createImage": {
+      "objectId": "ci_latex_formulas",
+      "url": "C:/development/universita/data_engineering/homework5-joinable-table-search-main/demo/valutazione/ci-hidden-20261221/formulas-katex.png",
+      "elementProperties": {
+        "pageObjectId": "eval_ci_exact_walkthrough",
+        "size": {
+          "width": {
+            "magnitude": 652,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 321.8509090909091,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 260,
+          "translateY": 158,
+          "unit": "PT"
+        }
+      }
+    }
+  }
+]

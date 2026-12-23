@@ -217,6 +217,37 @@ locale ignorato, mai in log, manifest o commit.
 
 ## 6. Audit umano: quattro strati globali
 
+### Estensione autorizzata: censimento delle top-10 mancanti
+
+**Conclusione del 21 dicembre:** 270 coppie completate, con una revisione;
+690 coppie umane distinte, 481 nella testa censita e 209 nell'audit di coda.
+Il ricalcolo separato usa il contributo umano esatto di G1/G2 e mantiene
+SRSWOR e probabilità originali di G3/G4. Per questi due gruppi non censiti
+si assegna alpha=0,025 ciascuno, con copertura almeno 95% simultanea per
+rubrica. Si riportano le quattro metriche a k=10,20; l'esclusione T07
+rimane limitata alla Precision di joinabilità. Nessun aggiornamento dei
+vecchi risultati. Le diagnostiche gaussiane della Precision@20 non sono
+intervalli principali: tutti i residui osservati nel dominio non censito
+sono zero e non consentono di attestare una varianza di popolazione nulla.
+Precision@10 è identificata; l'IDCG@10 semantico è identificato per tutte
+le query, mentre per joinabilità rimane incerto su T07, T18 e T19.
+
+Il 20 dicembre il gruppo richiede il giudizio umano di tutte le coppie
+dell'unione top-10 dei tre motori. Sono 481 coppie distinte per query e
+candidata: 211 hanno già entrambi i voti finali M7; le restanti 270 entrano
+in una coda supplementare separata, assegnata a Luca con ordine casuale
+fissato prima dei nuovi voti. Si mantengono le due rubriche, lo snapshot,
+le query, i ranking, gli originali e le revisioni M7. Nessun voto viene
+copiato come nuova annotazione e nessuna etichetta è inventata.
+
+Questo è un censimento complementare della testa, non una nuova estrazione
+SRSWOR: le probabilità e i risultati storici M8 non cambiano. Quando la
+raccolta sarà completa, il dominio top-10 sarà osservato integralmente;
+il futuro ricalcolo dovrà distinguere questa certezza dai totali di pool
+ancora stimati sulla coda. Non attribuire automaticamente certezza a IDCG
+per query con meno di dieci positivi accertati. Il ricalcolo non fa parte
+della sola preparazione della UI. Avvio e budget nella guida operativa.
+
 ### Sessione corrente: riavvio a due dimensioni autorizzato il 19 dicembre
 
 Il gruppo ha scartato tutti i voti della raccolta M7 precedente e richiesto

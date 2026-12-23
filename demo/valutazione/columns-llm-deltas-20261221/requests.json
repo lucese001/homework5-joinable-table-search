@@ -1,0 +1,4028 @@
+[
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0156",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0025,
+        "scaleY": 0.834,
+        "translateX": 1981200,
+        "translateY": 2870200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0157",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.1863,
+        "scaleY": 0.0931,
+        "translateX": 1748366.6666666665,
+        "translateY": 5410200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0158",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0025,
+        "scaleY": 0.834,
+        "translateX": 3282950,
+        "translateY": 2870200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0159",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.1863,
+        "scaleY": 0.0931,
+        "translateX": 3050116.666666667,
+        "translateY": 5410200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0160",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0025,
+        "scaleY": 0.834,
+        "translateX": 4584700,
+        "translateY": 2870200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0161",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.1863,
+        "scaleY": 0.0931,
+        "translateX": 4351866.666666666,
+        "translateY": 5410200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0163",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.761,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 2971800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0165",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.7220833333333334,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 3263900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0168",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.6600833333333334,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 3810000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0170",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.6249166666666667,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 4102100,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0173",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.6410833333333333,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 4648200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0175",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.6190833333333333,
+        "scaleY": 0.0677,
+        "translateX": 1981200,
+        "translateY": 4940300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0179",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0025,
+        "scaleY": 0.834,
+        "translateX": 7620000,
+        "translateY": 2870200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0180",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.1863,
+        "scaleY": 0.0931,
+        "translateX": 7387166.666666666,
+        "translateY": 5410200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0181",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0025,
+        "scaleY": 0.834,
+        "translateX": 8921750,
+        "translateY": 2870200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0182",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.1863,
+        "scaleY": 0.0931,
+        "translateX": 8688916.666666666,
+        "translateY": 5410200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0183",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.0025,
+        "scaleY": 0.834,
+        "translateX": 10223500,
+        "translateY": 2870200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0184",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.1863,
+        "scaleY": 0.0931,
+        "translateX": 9990666.666666666,
+        "translateY": 5410200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0186",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.7516666666666667,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 2971800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0188",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.6949166666666666,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 3263900,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0191",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.8205,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 3810000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0193",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.7989166666666667,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 4102100,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0196",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.68925,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 4648200,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0198",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.679,
+        "scaleY": 0.0677,
+        "translateX": 7620000,
+        "translateY": 4940300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0164",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 4635500,
+        "translateY": 2908300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0164",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0164": "eval_ndcg_llm_ground_truth_e0164_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0164_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 5270500,
+        "translateY": 2908300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0164_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0164_delta",
+      "insertionIndex": 0,
+      "text": "+11,4"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0164_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0164_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0166",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 4635500,
+        "translateY": 3200400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0166",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0166": "eval_ndcg_llm_ground_truth_e0166_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0166_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 5270500,
+        "translateY": 3200400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0166_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0166_delta",
+      "insertionIndex": 0,
+      "text": "+7,8"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0166_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0166_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0169",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 4635500,
+        "translateY": 3746500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0169",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0169": "eval_ndcg_llm_ground_truth_e0169_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0169_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 5270500,
+        "translateY": 3746500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0169_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0169_delta",
+      "insertionIndex": 0,
+      "text": "+1,3"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0169_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0169_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0171",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 4635500,
+        "translateY": 4038600,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0171",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0171": "eval_ndcg_llm_ground_truth_e0171_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0171_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 5270500,
+        "translateY": 4038600,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0171_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0171_delta",
+      "insertionIndex": 0,
+      "text": "+1,9"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0171_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0171_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0174",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 4635500,
+        "translateY": 4584700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0174",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0174": "eval_ndcg_llm_ground_truth_e0174_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0174_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 5270500,
+        "translateY": 4584700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0174_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0174_delta",
+      "insertionIndex": 0,
+      "text": "+7,8"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0174_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0174_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0176",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 4635500,
+        "translateY": 4876800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0176",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0176": "eval_ndcg_llm_ground_truth_e0176_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0176_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 5270500,
+        "translateY": 4876800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0176_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0176_delta",
+      "insertionIndex": 0,
+      "text": "+5,9"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0176_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0176_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0187",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10274300,
+        "translateY": 2908300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0187",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0187": "eval_ndcg_llm_ground_truth_e0187_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0187_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10909300,
+        "translateY": 2908300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0187_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0187_delta",
+      "insertionIndex": 0,
+      "text": "+1,4"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0187_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0187_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0189",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10274300,
+        "translateY": 3200400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0189",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0189": "eval_ndcg_llm_ground_truth_e0189_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0189_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10909300,
+        "translateY": 3200400,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0189_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0189_delta",
+      "insertionIndex": 0,
+      "text": "+0,7"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0189_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0189_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0192",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10274300,
+        "translateY": 3746500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0192",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0192": "eval_ndcg_llm_ground_truth_e0192_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0192_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10909300,
+        "translateY": 3746500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0192_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0192_delta",
+      "insertionIndex": 0,
+      "text": "+4,9"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0192_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0192_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0194",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10274300,
+        "translateY": 4038600,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0194",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0194": "eval_ndcg_llm_ground_truth_e0194_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0194_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10909300,
+        "translateY": 4038600,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0194_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0194_delta",
+      "insertionIndex": 0,
+      "text": "+3,3"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0194_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0194_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0197",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10274300,
+        "translateY": 4584700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0197",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0197": "eval_ndcg_llm_ground_truth_e0197_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0197_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10909300,
+        "translateY": 4584700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0197_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0197_delta",
+      "insertionIndex": 0,
+      "text": "+1,4"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0197_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0197_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0199",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.18626666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10274300,
+        "translateY": 4876800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0199",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0199": "eval_ndcg_llm_ground_truth_e0199_delta"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0199_delta",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.22436666666666666,
+        "scaleY": 0.10583333333333333,
+        "translateX": 10909300,
+        "translateY": 4876800,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0199_delta",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0199_delta",
+      "insertionIndex": 0,
+      "text": "+1,8"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0199_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0199_delta",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.11,
+              "green": 0.52,
+              "blue": 0.25
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_ndcg_llm_ground_truth_e0200",
+      "objectIds": {
+        "eval_ndcg_llm_ground_truth_e0200": "llm_delta_caption"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "llm_delta_caption",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 3.1326666666666667,
+        "scaleY": 0.09736666666666667,
+        "translateX": 609600,
+        "translateY": 6210300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "llm_delta_caption",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "llm_delta_caption",
+      "insertionIndex": 0,
+      "text": "+ = incremento in punti percentuali rispetto alla valutazione umana."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "llm_delta_caption",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 15,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "llm_delta_caption",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.2980392156862745,
+              "green": 0.3843137254901961,
+              "blue": 0.4392156862745098
+            }
+          }
+        }
+      },
+      "fields": "foregroundColor"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0207",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.0583333333333333,
+        "scaleY": 0.1143,
+        "translateX": 4191000,
+        "translateY": 2171700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0217",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.27,
+        "scaleY": 0.1143,
+        "translateX": 7772400,
+        "translateY": 2171700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0207",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0207",
+      "insertionIndex": 0,
+      "text": "PERSO DA DUE MOTORI"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0207",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0217",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0217",
+      "insertionIndex": 0,
+      "text": "PERSO DA TUTTI E TRE"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0217",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0208",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.0583333333333333,
+        "scaleY": 0.13546666666666668,
+        "translateX": 4191000,
+        "translateY": 2654300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0208",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0208",
+      "insertionIndex": 0,
+      "text": "Cosmic Call"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0208",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 24,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0218",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.27,
+        "scaleY": 0.13546666666666668,
+        "translateX": 7772400,
+        "translateY": 2654300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0218",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0218",
+      "insertionIndex": 0,
+      "text": "Stargate (device)"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0218",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 24,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_07_e0207",
+      "objectIds": {
+        "eval_07_e0207": "omission_source_label"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "omission_source_label",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.0583333333333333,
+        "scaleY": 0.1143,
+        "translateX": 609600,
+        "translateY": 2171700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "omission_source_label",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_source_label",
+      "insertionIndex": 0,
+      "text": "SORGENTE COMUNE"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_source_label",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_07_e0208",
+      "objectIds": {
+        "eval_07_e0208": "omission_source_title"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "omission_source_title",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.0583333333333333,
+        "scaleY": 0.18203333333333332,
+        "translateX": 609600,
+        "translateY": 2578100,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "omission_source_title",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_source_title",
+      "insertionIndex": 0,
+      "text": "88 modern constellations\nin different languages"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_source_title",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 19,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0216",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.004233333333333334,
+        "scaleY": 1.2996333333333334,
+        "translateX": 3962400,
+        "translateY": 2171700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_07_e0216",
+      "objectIds": {
+        "eval_07_e0216": "omission_second_divider"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "omission_second_divider",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.004233333333333334,
+        "scaleY": 1.2996333333333334,
+        "translateX": 7543800,
+        "translateY": 2171700,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0209",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.34854444444444443,
+        "scaleY": 0.1016,
+        "translateX": 4191000,
+        "translateY": 5016500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0209",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0209",
+      "insertionIndex": 0,
+      "text": "Lessicale"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0209",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0210",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.34854444444444443,
+        "scaleY": 0.1016,
+        "translateX": 5249333.333333333,
+        "translateY": 5016500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0210",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0210",
+      "insertionIndex": 0,
+      "text": "Semantico"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0210",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0211",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.34854444444444443,
+        "scaleY": 0.1016,
+        "translateX": 6307666.666666666,
+        "translateY": 5016500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0211",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0211",
+      "insertionIndex": 0,
+      "text": "Ibrido"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0211",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0212",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.34854444444444443,
+        "scaleY": 0.1016,
+        "translateX": 4191000,
+        "translateY": 5334000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0212",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0212",
+      "insertionIndex": 0,
+      "text": "59°"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0212",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0213",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.34854444444444443,
+        "scaleY": 0.1016,
+        "translateX": 5249333.333333333,
+        "translateY": 5334000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0213",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0213",
+      "insertionIndex": 0,
+      "text": "8°"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0213",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0214",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.34854444444444443,
+        "scaleY": 0.1016,
+        "translateX": 6307666.666666666,
+        "translateY": 5334000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0214",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0214",
+      "insertionIndex": 0,
+      "text": "22°"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0214",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0219",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4191,
+        "scaleY": 0.1016,
+        "translateX": 7772400,
+        "translateY": 5016500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0219",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0219",
+      "insertionIndex": 0,
+      "text": "Lessicale"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0219",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0220",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4191,
+        "scaleY": 0.1016,
+        "translateX": 9042400,
+        "translateY": 5016500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0220",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0220",
+      "insertionIndex": 0,
+      "text": "Semantico"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0220",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0221",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4191,
+        "scaleY": 0.1016,
+        "translateX": 10312400,
+        "translateY": 5016500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0221",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0221",
+      "insertionIndex": 0,
+      "text": "Ibrido"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0221",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 16,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0222",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4191,
+        "scaleY": 0.1016,
+        "translateX": 7772400,
+        "translateY": 5334000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0222",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0222",
+      "insertionIndex": 0,
+      "text": "13°"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0222",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0223",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4191,
+        "scaleY": 0.1016,
+        "translateX": 9042400,
+        "translateY": 5334000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0223",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0223",
+      "insertionIndex": 0,
+      "text": "306°"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0223",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0224",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4191,
+        "scaleY": 0.1016,
+        "translateX": 10312400,
+        "translateY": 5334000,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0224",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0224",
+      "insertionIndex": 0,
+      "text": "—"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0224",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0215",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.0583333333333333,
+        "scaleY": 0.18203333333333332,
+        "translateX": 4191000,
+        "translateY": 5702300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0215",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0215",
+      "insertionIndex": 0,
+      "text": "Join 1 · Semantica 1\nTrovata dal semantico."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0215",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "eval_07_e0225",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.27,
+        "scaleY": 0.18203333333333332,
+        "translateX": 7772400,
+        "translateY": 5702300,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "eval_07_e0225",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "eval_07_e0225",
+      "insertionIndex": 0,
+      "text": "Join 1 · Semantica 1\nTrovata nell’audit della coda."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "eval_07_e0225",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_07_e0215",
+      "objectIds": {
+        "eval_07_e0215": "omission_source_expl"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "omission_source_expl",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 1.0583333333333333,
+        "scaleY": 0.27516666666666667,
+        "translateX": 609600,
+        "translateY": 5143500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "omission_source_expl",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_source_expl",
+      "insertionIndex": 0,
+      "text": "Una sorgente, due candidate.\nValori originali in lingue diverse."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_source_expl",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 17,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "eval_07_e0215",
+      "objectIds": {
+        "eval_07_e0215": "omission_sample_note"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "omission_sample_note",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 3.090333333333333,
+        "scaleY": 0.1016,
+        "translateX": 609600,
+        "translateY": 6286500,
+        "unit": "EMU"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "omission_sample_note",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_sample_note",
+      "insertionIndex": 0,
+      "text": "Esempi di celle originali; le righe delle tre colonne non sono abbinate."
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_sample_note",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontSize": {
+          "magnitude": 13,
+          "unit": "PT"
+        }
+      },
+      "fields": "fontSize"
+    }
+  },
+  {
+    "createTable": {
+      "objectId": "omission_french",
+      "rows": 5,
+      "columns": 1,
+      "elementProperties": {
+        "pageObjectId": "eval_07",
+        "size": {
+          "width": {
+            "magnitude": 250,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 130,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 48,
+          "translateY": 250,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "omission_french",
+      "columnIndices": [
+        0
+      ],
+      "columnProperties": {
+        "columnWidth": {
+          "magnitude": 250,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "text": "French",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_french",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "text": "Andromède",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_french",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9411764705882353,
+                "green": 0.9647058823529412,
+                "blue": 0.9725490196078431
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "text": "Machine Pneumatique",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_french",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9803921568627451,
+                "green": 0.9882352941176471,
+                "blue": 0.9921568627450981
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "text": "Oiseau de Paradis",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_french",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9411764705882353,
+                "green": 0.9647058823529412,
+                "blue": 0.9725490196078431
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "text": "Aigle",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_french",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_french",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9803921568627451,
+                "green": 0.9882352941176471,
+                "blue": 0.9921568627450981
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableRowProperties": {
+      "objectId": "omission_french",
+      "rowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "tableRowProperties": {
+        "minRowHeight": {
+          "magnitude": 26,
+          "unit": "PT"
+        }
+      },
+      "fields": "minRowHeight"
+    }
+  },
+  {
+    "createTable": {
+      "objectId": "omission_cosmic",
+      "rows": 5,
+      "columns": 1,
+      "elementProperties": {
+        "pageObjectId": "eval_07",
+        "size": {
+          "width": {
+            "magnitude": 250,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 130,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 330,
+          "translateY": 250,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "omission_cosmic",
+      "columnIndices": [
+        0
+      ],
+      "columnProperties": {
+        "columnWidth": {
+          "magnitude": 250,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "text": "Constellation",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_cosmic",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "text": "Cygnus",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_cosmic",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9411764705882353,
+                "green": 0.9647058823529412,
+                "blue": 0.9725490196078431
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "text": "Sagitta",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_cosmic",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9803921568627451,
+                "green": 0.9882352941176471,
+                "blue": 0.9921568627450981
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "text": "Cassiopeia",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_cosmic",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9411764705882353,
+                "green": 0.9647058823529412,
+                "blue": 0.9725490196078431
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "text": "Orion",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_cosmic",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_cosmic",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9803921568627451,
+                "green": 0.9882352941176471,
+                "blue": 0.9921568627450981
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableRowProperties": {
+      "objectId": "omission_cosmic",
+      "rowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "tableRowProperties": {
+        "minRowHeight": {
+          "magnitude": 26,
+          "unit": "PT"
+        }
+      },
+      "fields": "minRowHeight"
+    }
+  },
+  {
+    "createTable": {
+      "objectId": "omission_stargate",
+      "rows": 5,
+      "columns": 1,
+      "elementProperties": {
+        "pageObjectId": "eval_07",
+        "size": {
+          "width": {
+            "magnitude": 300,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 130,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 612,
+          "translateY": 250,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateTableColumnProperties": {
+      "objectId": "omission_stargate",
+      "columnIndices": [
+        0
+      ],
+      "columnProperties": {
+        "columnWidth": {
+          "magnitude": 300,
+          "unit": "PT"
+        }
+      },
+      "fields": "columnWidth"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "text": "Constellation",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": true,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_stargate",
+      "tableRange": {
+        "location": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.03529411764705882,
+                "green": 0.43137254901960786,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "text": "Taurus",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 1,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_stargate",
+      "tableRange": {
+        "location": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9411764705882353,
+                "green": 0.9647058823529412,
+                "blue": 0.9725490196078431
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "text": "Auriga",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 2,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_stargate",
+      "tableRange": {
+        "location": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9803921568627451,
+                "green": 0.9882352941176471,
+                "blue": 0.9921568627450981
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "text": "Eridanus",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 3,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_stargate",
+      "tableRange": {
+        "location": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9411764705882353,
+                "green": 0.9647058823529412,
+                "blue": 0.9725490196078431
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "text": "Orion",
+      "insertionIndex": 0
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Quattrocento Sans",
+        "fontSize": {
+          "magnitude": 18,
+          "unit": "PT"
+        },
+        "bold": false,
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.06666666666666667,
+              "green": 0.16470588235294117,
+              "blue": 0.2549019607843137
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,bold,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "omission_stargate",
+      "cellLocation": {
+        "rowIndex": 4,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "spaceAbove": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "spaceBelow": {
+          "magnitude": 0,
+          "unit": "PT"
+        },
+        "lineSpacing": 100
+      },
+      "fields": "spaceAbove,spaceBelow,lineSpacing"
+    }
+  },
+  {
+    "updateTableCellProperties": {
+      "objectId": "omission_stargate",
+      "tableRange": {
+        "location": {
+          "rowIndex": 4,
+          "columnIndex": 0
+        },
+        "rowSpan": 1,
+        "columnSpan": 1
+      },
+      "tableCellProperties": {
+        "tableCellBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.9803921568627451,
+                "green": 0.9882352941176471,
+                "blue": 0.9921568627450981
+              }
+            },
+            "alpha": 1
+          }
+        },
+        "contentAlignment": "MIDDLE"
+      },
+      "fields": "tableCellBackgroundFill,contentAlignment"
+    }
+  },
+  {
+    "updateTableRowProperties": {
+      "objectId": "omission_stargate",
+      "rowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "tableRowProperties": {
+        "minRowHeight": {
+          "magnitude": 26,
+          "unit": "PT"
+        }
+      },
+      "fields": "minRowHeight"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "SLIDES_API512384066_25",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "SLIDES_API512384066_25",
+      "insertionIndex": 0,
+      "text": "80 secondi. Vediamo adesso cosa avremmo perso fermandoci alla top dieci. A sinistra torna Cosmic Call: il semantico la trova, mentre lessicale e ibrido la perdono dalle rispettive top dieci. Questo caso da solo non prova che l'unione delle tre teste sia insufficiente, perché uno dei motori la trova. A destra c'è invece una candidata dell'audit originale, Stargate, con una colonna di costellazioni: i voti umani sono positivi su entrambe le dimensioni, ma nessun motore la colloca nella propria top dieci. Il lessicale la mette tredicesima, il semantico trecentoseiesima, e l'ibrido non la restituisce nel run registrato. È un positivo reale che non avremmo osservato valutando soltanto la testa. I titoli restano visibili perché il contesto, anche narrativo, fa parte dell'esempio e non va nascosto.\n\nRIFERIMENTI E LIMITI\n80 s. Caso145 tuttaunionhead perchésem8: non provaomissione tuttiimotori. CasoT13Stargate/deviceConstellation ènell'auditoriginale, top10False, labeljoin1sem1. Candidate mentor:5a709152c868a712fd732457:2. Ranklex13sem306hybridnull. Header/celle da corpus: TaurusAurigaEridanusOrionCanisMinorMonoceros. TitoloStargatecontestonarrativodichiarato; pertinenzareferenzasecondorubricaumana. Non sostenerecheabbiamoesauritotuttalacoda ocheilpoolcopreilcorpus.\n\n\nAggiornamento: tre colonne native, sorgente French comune e candidate Cosmic Call/Stargate (device). Celle verificate nel Parquet originale, coordinate in demo/valutazione/columns-llm-deltas-20261221/source-data.json. Sono esempi indipendenti, non coppie di righe allineate o traduzioni attestate. Nessun giudizio o rank modificato."
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "SLIDES_API1270736500_1",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "SLIDES_API1270736500_1",
+      "insertionIndex": 0,
+      "text": "Scenario controfattuale LLM-only: le predizioni binarie congelate sono trattate come ground truth su tutte le 8.000 coppie (20 query × 400). Terra per joinability; Luna per semantic_relevance. Nessuna nuova chiamata modello, correzione PPI, proiezione umana o nuova annotazione. Fonte: results/validation/evaluation-after-top10-census-20261221/metrics.json, rubrics.<rubrica>.engines.<motore>.<10|20>.estimates.llm.ndcg. NDCG binaria macro, IDCG costruito nel medesimo pool con i positivi LLM; tutte le 20 query incluse, anche T07. Scuro @10, chiaro @20, scala 0–100. I valori sono esatti rispetto alle etichette LLM fissate; l'assenza di IC non significa accuratezza rispetto agli umani. Differenze @10 rispetto ai punti mostrati nella slide umana precedente: join lessicale +11,4302, semantico +1,2643, ibrido +7,7617 punti; semantica lessicale +1,4433, semantico +4,8745, ibrido +1,3874. Le differenze sono descrittive. L'ordine migliore rimane lessicale per join, semantico per rilevanza. Nessun cambiamento a ranking, pool, metodo o risultati originali.\n\n\nAggiornamento: accanto a ciascun punteggio @10/@20 compare in verde la differenza positiva LLM-only meno PPI/umana, in punti percentuali. Calcolo prima dell'arrotondamento da metrics.json corrente, non differenza tra valori già arrotondati. Non è incremento percentuale relativo o risultato di un test di significatività."
+    }
+  }
+]

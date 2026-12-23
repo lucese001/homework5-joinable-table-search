@@ -43,3 +43,7 @@ __pycache__/
 # Raw Pytest reports include local paths/tracebacks; keep compact validation manifests.
 /results/validation/*.xml
 /results/validation/local/
+
+# Keep new Parquet datasets and Office lock files local.
+*.parquet
+~$*

@@ -1,0 +1,79 @@
+[
+  {
+    "duplicateObject": {
+      "objectId": "dset02",
+      "objectIds": {
+        "dset02": "dset02_malformed_column",
+        "dset02_i24": "dset02_malformed_column_dset02_i24",
+        "dset02_i25": "dset02_malformed_column_dset02_i25",
+        "dset02_i26": "dset02_malformed_column_dset02_i26",
+        "dset02_i27": "dset02_malformed_column_dset02_i27",
+        "dset02_i28": "dset02_malformed_column_dset02_i28",
+        "dset02_i29": "dset02_malformed_column_dset02_i29",
+        "dset02_i30": "dset02_malformed_column_dset02_i30",
+        "dset02_i31": "dset02_malformed_column_dset02_i31",
+        "dset02_i32": "dset02_malformed_column_dset02_i32",
+        "dset02_i33": "dset02_malformed_column_dset02_i33",
+        "dset02_i34": "dset02_malformed_column_dset02_i34",
+        "dset02_i36": "dset02_malformed_column_dset02_i36",
+        "dset02_i37": "dset02_malformed_column_dset02_i37",
+        "dset02_table_title": "dset02_malformed_column_dset02_table_title",
+        "dset02_sparse_table": "dset02_malformed_column_dset02_sparse_table",
+        "dset02_sparse_note": "dset02_malformed_column_dset02_sparse_note",
+        "enrich02_header_count": "dset02_malformed_column_enrich02_header_count",
+        "enrich02_header_label": "dset02_malformed_column_enrich02_header_label",
+        "enrich02_header_note": "dset02_malformed_column_enrich02_header_note"
+      }
+    }
+  },
+  {
+    "updateSlideProperties": {
+      "objectId": "dset02_malformed_column",
+      "slideProperties": {
+        "isSkipped": false
+      },
+      "fields": "isSkipped"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "dset02_malformed_column_dset02_table_title"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "dset02_malformed_column_dset02_sparse_table"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "dset02_malformed_column_dset02_sparse_note"
+    }
+  },
+  {
+    "createImage": {
+      "objectId": "dset02_malformed_full_image",
+      "url": "C:/development/universita/data_engineering/homework5-joinable-table-search-main/demo/valutazione/bad-column-20261221/column-full.png",
+      "elementProperties": {
+        "pageObjectId": "dset02_malformed_column",
+        "size": {
+          "width": {
+            "magnitude": 620,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 310,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 292,
+          "translateY": 158,
+          "unit": "PT"
+        }
+      }
+    }
+  }
+]

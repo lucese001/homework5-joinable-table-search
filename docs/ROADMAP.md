@@ -1,11 +1,111 @@
 # Roadmap del progetto · valutazione Joinable Table Search
 
-Aggiornata il 20 dicembre 2026. Sostituisce `01_protocollo_joinable_table_search_v2_1.md`.
+Aggiornata il 21 dicembre 2026. Sostituisce `01_protocollo_joinable_table_search_v2_1.md`.
 I contratti conservati e aggiornati sono in [EVALUATION_DESIGN.md](EVALUATION_DESIGN.md);
 formule e dimostrazioni nello [storico matematico](archive/02_allegato_matematico_v2_1.md), da consultare per i task pertinenti.
 Le cifre di pianificazione non sono risultati sperimentali. Configurazione approvata: [config/evaluation.json](../config/evaluation.json). Giudice unico della joinabilità **gpt-6.1-terra**, reasoning **low**; l'estensione tematica Luna ha configurazione e artefatti separati. Si procede una milestone o parte alla volta, con riepilogo prima di proseguire.
 
 ## Stato e regole di avanzamento
+
+**Esempio di colonna mal formattata:** dopo la slide3 è stata inserita una
+copia della stessa slide, con titolo e statistiche invariati. Su richiesta
+successiva l'immagine è sostituita da una tabella nativa modificabile
+bilanciata di6righe×6colonne:5proprietà e5elementi, intestazioni comprese.
+L'estratto Lanthanide/Chemical element conserva36celle originali verificate.
+[Fonte e verifica visiva](../demo/valutazione/bad-column-20261221/README.md).
+Prossimo passo: revisione della presentazione con il gruppo.
+
+**Revisione matematica dell'approfondimento IC:** la stessa slide nascosta
+ora espone variabili binarie, inclusione casuale, Horvitz–Thompson,
+correzione PPI, IC ipergeometrici, disuguaglianza di Bonferroni e
+propagazione alla Recall. Formule LaTeX come immagine, note complete con
+esempio numerico e limiti. Distinti modello binario delle etichette e
+inferenza del disegno condizionata ai voti realizzati; metodo invariato.
+[Asset e verifica visiva](../demo/valutazione/ci-hidden-20261221/README.md).
+Prossimo passo: revisione della presentazione con il gruppo.
+
+**Approfondimento IC aggiunto il 21 dicembre:** slide nascosta nell'appendice
+Google Slides, subito dopo la derivazione gaussiana, con il percorso umano
+→ ipergeometrica e Bonferroni → totale dei positivi → Recall lessicale.
+Esempio join: P in [1.687; 2.811], Recall@10 6,95% con IC [5,41%; 9,01%].
+Note del relatore con HT/PPI, non distorsione dei totali, limiti dei rapporti,
+dipendenza dei quattro few-shot Luna e copertura separata per rubrica.
+Verificati stato nascosto, contenuti e rendering; nessun nuovo esperimento.
+[Ricevute e note](../demo/valutazione/ci-hidden-20261221/README.md).
+Prossimo passo: revisione della presentazione con il gruppo.
+
+**Esempi e incrementi LLM aggiornati il 21 dicembre:** la slide delle omissioni
+top-10 mostra tre colonne native, French sorgente comune e Constellation di
+Cosmic Call e Stargate (device), con quattro celle originali verificate e
+rank conservati. La slide NDCG LLM-only mostra dodici incrementi verdi
+preceduti da `+`, in punti percentuali rispetto ai corrispondenti punti
+umani/PPI, calcolati prima dell'arrotondamento. Verifiche visive concluse;
+[fonti e ricevute](../demo/valutazione/columns-llm-deltas-20261221/README.md).
+Prossimo passo: revisione della presentazione con il gruppo.
+
+**Revisione grafica Recall del 21 dicembre:** nelle due slide Google Slides
+della Recall rimane solo @10. Sotto i tre motori compare il massimo stimato
+del ranking ideale nel pool, comune ai motori: 8,8% join e 5,3% semantica.
+La copia con intervalli conserva gli IC dei motori e aggiunge limiti
+conservativi del massimo dallo stesso evento umano al 95% per rubrica.
+[Fonti, formula e verifica visiva](../demo/valutazione/recall-top10-20261221/README.md).
+Le metriche originali e gli export precedenti sono conservati; prossimo
+passo: revisione della presentazione con il gruppo.
+
+**Presentazione dei risultati preparata il 21 dicembre:** su richiesta del
+gruppo esclusa l'ablation dal lavoro corrente e dalla presentazione. Sezione da
+circa dieci minuti su diciassette slide consecutive e sette approfondimenti nascosti;
+tre copie query con tabelle native di cinque valori (Naroa Agirre, Megacity,
+Area codes), senza conteggi di distinti; grafico delle provenienze effettive
+del pool; Precision e Recall in slide separate, con lo stesso confronto
+@10/@20 e i pannelli Join/Semantica della NDCG; formule classiche TP/FP/FN
+e copie consecutive che mostrano gli intervalli non degeneri;
+slide PPI con tre punti sul metodo, articolo compatto e copia successiva
+con le due colonne del falso positivo semantico senatori/fiori statali;
+esempi verificati, PPI/FP/FN, NDCG prima metrica, IC presenti dove non nulli
+e derivazione gaussiana con limiti. [Presentazione e verifiche](../demo/valutazione/README.md).
+Il riferimento HW5 e il vecchio PowerPoint sono conservati; consegnate una
+copia Google Slides integrata, ora di 49 slide, verificata anche tramite
+rendering. L'ultima revisione aggiorna soltanto Google Slides; gli export
+PowerPoint precedenti sono conservati. Nessun
+nuovo esperimento o giudizio; questo non completa automaticamente M9/M10.
+
+**Censimento top-10 e ricalcolo conclusi il 21 dicembre:** 270/270 nuove
+coppie, una revisione conservata, 690 coppie umane complessive e 1.380
+etichette finali. Le 481 coppie dell'unione top-10 sono ora tutte censite;
+l'audit casuale originale della coda resta di 209 coppie. Precision@10
+esatta per entrambe le rubriche; NDCG@10 semantica esatta. La NDCG@10
+di joinabilità conserva l'incertezza dell'ideale per T07/T18/T19.
+Ricalcolate le quattro metriche a k=10,20, mantenendo l'esclusione T07
+dalla sola Precision di joinabilità. [CSV](../results/validation/evaluation-after-top10-census-20261221/metrics.csv),
+[JSON e diagnostiche](../results/validation/evaluation-after-top10-census-20261221/metrics.json),
+[attestazione](../results/validation/evaluation-after-top10-census-20261221/complete.json).
+Le vecchie metriche restano conservate. G1/G2 sono censimenti (rho=1);
+G3/G4 mantengono le probabilità M7 e hanno IC ipergeometrici al 97,5%
+ciascuno, almeno 95% simultaneo separato per rubrica. Gli IC gaussiani
+della Precision@20 hanno varianza residua osservata zero nella coda e
+non sono usati come garanzia di certezza. Verificate 271 ricevute originali,
+24 totali PPI indipendenti con frazioni e gli hash degli input invariati;
+54 test pertinenti passati, quattro nuovi casi sul censimento e sull'IDCG.
+Nessuna annotazione simulata sulla coda reale, chiamata LLM o ablation.
+Prossimo passo: consolidare il report e rivedere la presentazione con il
+gruppo. L'ablation del contesto non è più richiesta nel lavoro corrente.
+
+**Completamento umano delle top-10 richiesto dal gruppo il 20 dicembre:**
+preparata e poi completata una coda supplementare con le 270 coppie mancanti, tutte assegnate
+a Luca. L'unione dei tre ranking contiene 481 coppie distinte per
+`(query_id, candidate_column_id)`, 211 già coperte dai giudizi finali M7.
+Le 270 nuove coppie hanno entrambi i voti dal 21 dicembre. Coda e manifest separati in
+`results/validation/local/evaluation/top10-completion-20261220/`;
+[avvio e controlli](README.md#completamento-umano-delle-top-10).
+L'audit probabilistico originale e le metriche M8 restano conservati.
+Questa estensione censisce la testa: non aggiunge estrazioni SRSWOR ai
+quattro gruppi originali. Nessun ricalcolo M8 o avvio dell'ablation in questo task.
+Preparazione verificata: 600 posizioni di ranking, 481 coppie uniche,
+270 mancanti disgiunte dai 420 giudizi finali; hash audit originale invariato,
+evidenze e API a doppia rubrica su porta 8506 funzionanti. Sei nuovi test;
+suite offline **485 passati**, sette integrazioni deselezionate. Nessun voto
+reale scritto dai controlli, nessuna chiamata a modelli o modifica agli indici.
 
 **Aggiornamento IC M8 concluso:** famiglie esatte separate per Precision
 (G1/G2) e NDCG (G1-G4), almeno 95% sui tre motori entro ciascuna
@@ -432,3 +532,24 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-20 | Ricalcolo normalizzato M8 concluso su richiesta esplicita | [Report](archive/EVALUATION_M8_NORMALIZED_20261220.md), [JSON](../results/validation/evaluation-m8-normalized-20261220/metrics.json), [CSV](../results/validation/evaluation-m8-normalized-20261220/metrics.csv), [attestazione](../results/validation/evaluation-m8-normalized-20261220/completion.json) | Universo 8.000 coppie; Capped Recall macro a k=5,10 uguale a precision normalizzata e loro F1; NDCG e baseline ordinaria conservate. Raw/proiezioni separate, quattro IC originali per rubrica; nessuna query esclusa nelle due rubriche. 22 nuovi test, 456 offline passati, sette integrazioni deselezionate; 5.928 confronti indipendenti, 102 input invariati, riproduzione identica | Modifica di misura dichiarata successiva ai risultati, nessuna nuova annotazione/API/ablation. IC ampi e punto raw PPI joinabilità@10 non definito conservati. Fermarsi prima di M9; commit e push della milestone verificata |
 | 2026-12-20 | Decisione finale M8: Precision@10 e NDCG@10 | [Report](archive/EVALUATION_M8_SELECTED_20261220.md), [metriche](../results/validation/evaluation-m8-selected-20261220/metrics.csv), [errori](../results/validation/evaluation-m8-selected-20261220/errors.csv), [attestazione](../results/validation/evaluation-m8-selected-20261220/completion.json) | Precision ordinaria: joinabilita su 19 query senza T07, semantica su venti; NDCG invariata su venti. Errori FP/FN HT diretti verificati contro residui PPI; stima alternativa Luna precedente documentata. Undici nuovi test, 467 offline passati, sette integrazioni deselezionate, 182 confronti indipendenti, 102 input invariati e riproduzione identica | Scelta post hoc esplicita, baseline conservate; nessuna annotazione/API/ablation. Raw NDCG non definito e proiezioni separate dichiarati. Fermarsi prima di M9; commit e push della milestone verificata |
 | 2026-12-20 | Aggiornamento IC M8 approvato: opzioni 1+2 | [Report](archive/EVALUATION_M8_CI_FAMILIES_20261220.md), [CSV](../results/validation/evaluation-m8-ci-families-20261220/precision.csv), [attestazione](../results/validation/evaluation-m8-ci-families-20261220/completion.json) | Famiglie esatte separate per Precision G1/G2 e NDCG G1-G4, almeno 95% entro metrica/rubrica; sensibilita normale marginale della sola Precision con varianza stratificata e FPC. Punti, NDCG, errori, audit e probabilita invariati. Dodici nuovi test, 479 offline passati, sette integrazioni deselezionate; warning Starlette preesistente. 90 confronti numerici indipendenti, 104 input invariati e riproduzione identica | Scelta post hoc esplicita, nessuna copertura congiunta tra famiglie o garanzia esatta per la normale. Residui rari e G2 ibrido/joinabilita a varianza osservata zero dichiarati; controesempio di copertura al 50%. Fermarsi prima di M9, nessuna API/annotazione/ablation. Commit e push della milestone verificata |
+<!-- Aggiornamento presentazione richiesto il 21 dicembre 2026 -->
+La slide nascosta degli intervalli presenta ora l'indipendenza delle estrazioni
+G3/G4 al posto di Bonferroni: copertura congiunta almeno `0.975² = 0.950625`,
+poi somma degli estremi e aggiunta della testa censita. Conservati gli IC
+marginali al 97,5% e i risultati congelati, senza ricalcoli del metodo.
+Evidenze e rendering verificato in
+[demo/valutazione/ci-hidden-20261221](../demo/valutazione/ci-hidden-20261221/README.md).
+Modificata soltanto la slide matematica; resta nascosta. Nessuna nuova campagna
+o milestone scientifica avviata.
+
+<!-- Checkpoint Git richiesto il 23 dicembre 2026 -->
+**Chiusura dello stato locale di `analisi-dataset`:** consolidati codice,
+risultati analizzati del censimento top-10, documentazione e materiali della
+presentazione. Verifica offline: 489 test passati, 7 integrazioni escluse;
+un avviso Starlette/httpx preesistente. Hash del codice di ricalcolo e dei
+file metrics JSON/CSV coerenti con `complete.json`. Il controllo dei file
+pubblicabili non ha rilevato credenziali; nessun nuovo Parquet incluso,
+Parquet storico invariato e file temporanei Office esclusi. Nessuna prova
+live Elasticsearch, nuova analisi, chiamata a modelli, pull o merge.
+Prossimo passo: revisione dei risultati e della presentazione con il gruppo;
+M9/M10 non sono dichiarate concluse da questo checkpoint.

@@ -1,12 +1,13 @@
 param(
     [ValidateRange(1, 65535)][int]$Port = 8504,
+    [string]$Queue = 'results/validation/local/evaluation/m7-audit-twenty-20261219/queue.sqlite',
     [switch]$OpenBrowser
 )
 
 $ErrorActionPreference = 'Stop'
 $taskRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $pythonPath = Join-Path $taskRoot '.venv/Scripts/python.exe'
-$queueRelative = 'results/validation/local/evaluation/m7-audit-twenty-20261219/queue.sqlite'
+$queueRelative = $Queue
 $queuePath = Join-Path $taskRoot $queueRelative
 $appUrl = "http://127.0.0.1:$Port"
 
@@ -14,7 +15,7 @@ if (-not (Test-Path -LiteralPath $pythonPath -PathType Leaf)) {
     throw 'Ambiente Python assente: eseguire il setup della repository.'
 }
 if (-not (Test-Path -LiteralPath $queuePath -PathType Leaf)) {
-    throw 'Coda M7 assente: ripristinare il database locale esistente prima di avviare la valutazione.'
+    throw 'Coda assente: preparare o ripristinare il database locale prima di avviare la valutazione.'
 }
 
 $listeners = @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
@@ -30,7 +31,7 @@ if ($listeners.Count) {
     }
 } else {
     $logRoot = Join-Path $taskRoot 'results/validation/local/evaluation'
-    $logPrefix = 'm7-server'
+    $logPrefix = "human-review-$Port"
     $serverArguments = @('-X', 'utf8', '-m', 'demo.human_review', '--queue', $queueRelative, '--port', "$Port")
     Start-Process -FilePath $pythonPath -ArgumentList $serverArguments -WorkingDirectory $taskRoot `
         -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logRoot "$logPrefix.stdout.log") `
@@ -45,7 +46,7 @@ for ($attempt = 0; $attempt -lt 30; $attempt++) {
     } catch { Start-Sleep -Milliseconds 500 }
 }
 if (-not $ready) {
-    throw 'Interfaccia non pronta. Controllare results/validation/local/evaluation/m7-server.stderr.log.'
+    throw "Interfaccia non pronta. Controllare results/validation/local/evaluation/human-review-$Port.stderr.log."
 }
 
 Write-Host "Valutazione umana pronta: $appUrl"
