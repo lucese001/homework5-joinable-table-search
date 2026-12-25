@@ -1,0 +1,97 @@
+{
+  "stage": "audit_post_terra",
+  "status": "ready_for_human_annotation",
+  "seed": 46,
+  "design": "global_top10_cross_terra_srswor",
+  "pairs": 420,
+  "queries": 20,
+  "groups": {
+    "G1": {
+      "population": 357,
+      "sample": 117,
+      "rho": 0.3277310924369748
+    },
+    "G2": {
+      "population": 124,
+      "sample": 94,
+      "rho": 0.7580645161290323
+    },
+    "G3": {
+      "population": 2598,
+      "sample": 93,
+      "rho": 0.03579676674364896
+    },
+    "G4": {
+      "population": 4921,
+      "sample": 116,
+      "rho": 0.023572444625076204
+    }
+  },
+  "prior_human_acts": 53,
+  "total_human_budget": 500,
+  "correction_reserve": 27,
+  "allow_revisions": true,
+  "annotators": [
+    "Luca",
+    "Forest",
+    "Dragos"
+  ],
+  "assignment": "shuffled_round_robin",
+  "assignment_counts": {
+    "Luca": 140,
+    "Forest": 140,
+    "Dragos": 140
+  },
+  "per_query_counts": {
+    "T01": 19,
+    "T02": 19,
+    "T03": 17,
+    "T04": 17,
+    "T05": 19,
+    "T06": 24,
+    "T07": 29,
+    "T08": 24,
+    "T09": 20,
+    "T10": 20,
+    "T11": 18,
+    "T12": 21,
+    "T13": 21,
+    "T14": 22,
+    "T15": 19,
+    "T16": 22,
+    "T17": 23,
+    "T18": 22,
+    "T19": 26,
+    "T20": 18
+  },
+  "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+  "pool_complete_sha256": "37156ac10d2dfcee0cc27a5a7cfa05d4ac922d7fb127fe9c8e3750efb97d6d5b",
+  "audit_manifest_sha256": "b4259e26b44b4d4750c12bacf7e296f1f15da0e6e392ab8847a5adfd5e35d448",
+  "lexical_path": "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\data\\processed\\lexical\\mentor-full-02",
+  "created_at_utc": "2026-12-19T17:08:40.655079+00:00",
+  "corpus_stamps": {
+    "manifest.json": [
+      3858,
+      1797507908152102700
+    ],
+    "lookup.sqlite": [
+      970199040,
+      1797507908144101800
+    ],
+    "cells.parquet": [
+      648186143,
+      1797507895693358100
+    ],
+    "columns.parquet": [
+      284741648,
+      1797507898532743200
+    ]
+  },
+  "prediction_sources_sha256": {
+    "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\results\\validation\\local\\evaluation\\m6-terra-fourshot-20261219\\judgments_llm.parquet": "d428900e64d183a9d716fe6b3d53ac7141667f6ada4e9bd65e54d13723a0893f",
+    "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\results\\validation\\local\\evaluation\\m6-terra-fourshot-20261219\\complete.json": "a32d45476e6440c12ffa26e6c2b9a6fa5119dbce00052ea94419d897952ba063",
+    "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\results\\validation\\local\\evaluation\\m6-extension-fifteen-terra-20261219\\judgments_llm.parquet": "5cbe343aceb54360d4383b209302d1e23ee34da825b66ad9995ee69e9bf517c1",
+    "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\results\\validation\\local\\evaluation\\m6-extension-fifteen-terra-20261219\\complete.json": "6656a064ca0b61748aa5e7e0342a6ea5935ec3934731e1b4862b5ebd407de3cf"
+  },
+  "human_labels_collected": 0
+}

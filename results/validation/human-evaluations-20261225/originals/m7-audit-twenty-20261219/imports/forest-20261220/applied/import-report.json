@@ -1,0 +1,36 @@
+{
+  "version": "m7-human-import-v1",
+  "status": "imported",
+  "created_at_utc": "2026-12-20T16:57:41.635233+00:00",
+  "source_sha256": "b1676bc1c83573ce30696a460e1f6620abb5c4bbbbb35dc9c4d409d12221e645",
+  "annotator": "Forest",
+  "human_session": "b6fc4351d00fbcd22678723c9489b567",
+  "snapshot_sha256": "c2ed2a4e222dca8813826d05ce9b3d2402146aef743cea6da93e6480397e66eb",
+  "audit_manifest_sha256": "b4259e26b44b4d4750c12bacf7e296f1f15da0e6e392ab8847a5adfd5e35d448",
+  "inserted_originals": 140,
+  "inserted_revisions": 1,
+  "revision_id_map": {
+    "0": 0,
+    "3": 4
+  },
+  "judgments": 420,
+  "by_annotator": {
+    "Luca": 140,
+    "Dragos": 140,
+    "Forest": 140
+  },
+  "revisions": 4,
+  "verified_evidence_receipts": 424,
+  "reserved_human_acts": 581,
+  "human_queue_budget": 604,
+  "complete": true,
+  "queue_before_sha256": "4a7de28013883d72f9d2869b1b51672ce17343ee427e871cdc4ed3966da6bc8d",
+  "frozen_prediction_sources": {
+    "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\results\\validation\\local\\evaluation\\m6-terra-fourshot-20261219\\judgments_llm.parquet": "d428900e64d183a9d716fe6b3d53ac7141667f6ada4e9bd65e54d13723a0893f",
+    "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\results\\validation\\local\\evaluation\\m6-terra-fourshot-20261219\\complete.json": "a32d45476e6440c12ffa26e6c2b9a6fa5119dbce00052ea94419d897952ba063",
+    "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\results\\validation\\local\\evaluation\\m6-extension-fifteen-terra-20261219\\judgments_llm.parquet": "5cbe343aceb54360d4383b209302d1e23ee34da825b66ad9995ee69e9bf517c1",
+    "C:\\development\\universita\\data_engineering\\homework5-joinable-table-search-main\\results\\validation\\local\\evaluation\\m6-extension-fifteen-terra-20261219\\complete.json": "6656a064ca0b61748aa5e7e0342a6ea5935ec3934731e1b4862b5ebd407de3cf"
+  },
+  "backup_sha256": "f40340fc8d823c447a66adb871ddb314911dec4b53b9c81e88ebb75a1d6e883b",
+  "queue_after_sha256": "6896233aa54aa393c516e7e8d8d15dc0b613431dc0369a283736eb4ea637fb1a"
+}

@@ -1,0 +1,2976 @@
+{
+  "source_sha256": "791d68b4512fd15f3c98440e5b94bf2fe51a1b2c1eeed7bee91fd9acc1f02231",
+  "arrow_schema": "query_id: string\nsource_id: string\ncandidate_column_id: string\nannotator: string\nranks: struct<lexical: int32, semantic: int32, hybrid: int32>\n  child 0, lexical: int32\n  child 1, semantic: int32\n  child 2, hybrid: int32",
+  "rows": [
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a708f94c868a712fd72ffd3:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 5,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a709275c868a712fd7341a1:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T20",
+      "source_id": "mentor:5a70c160c868a712fd77abac:2",
+      "candidate_column_id": "mentor:5a709cf9c868a712fd74724f:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70a8c5c868a712fd759380:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a70ad81c868a712fd7606a0:4",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a70b3b3c868a712fd769a43:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 3,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a709c79c868a712fd746750:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 5,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a708f2ec868a712fd72f7fe:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a70b332c868a712fd768f01:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a70966ac868a712fd73cf05:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a708cd9c868a712fd72cb98:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 2,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70a2c4c868a712fd750831:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 4,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a708f04c868a712fd72f4e6:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a708f96c868a712fd730050:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a709002c868a712fd730800:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a70ca7dc868a712fd78785e:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": 8,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a708d36c868a712fd72d1f9:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a70c416c868a712fd77e81a:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 8,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a709091c868a712fd7316c0:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708b1ac868a712fd72b183:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 10
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a709091c868a712fd7316c6:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a709a6bc868a712fd7431d2:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708b35c868a712fd72b37e:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a70ab18c868a712fd75c95e:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a709a7ec868a712fd743558:3",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a70ca7dc868a712fd78785b:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": 4,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T20",
+      "source_id": "mentor:5a70c160c868a712fd77abac:2",
+      "candidate_column_id": "mentor:5a70cd12c868a712fd78bc95:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": 4,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T20",
+      "source_id": "mentor:5a70c160c868a712fd77abac:2",
+      "candidate_column_id": "mentor:5a7091c6c868a712fd732e1e:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": 3,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a70bb46c868a712fd77260b:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 2,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a709275c868a712fd7341a3:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": 9,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a70be5cc868a712fd776955:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a70bb45c868a712fd7725fd:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70c233c868a712fd77be58:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a709ca6c868a712fd746aec:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a709db3c868a712fd747fef:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70b542c868a712fd76b8ef:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 5
+      }
+    },
+    {
+      "query_id": "T07",
+      "source_id": "mentor:5a708d27c868a712fd72d0f0:1",
+      "candidate_column_id": "mentor:5a709c7ec868a712fd746792:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70a2c4c868a712fd75082e:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a70a72ec868a712fd757041:15",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 2,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70a683c868a712fd756481:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 10
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a70a64dc868a712fd756127:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a7092c2c868a712fd7347e8:3",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708b17c868a712fd72b158:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a708a86c868a712fd72a811:3",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70a8c7c868a712fd7593af:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a7093d3c868a712fd73640f:16",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a708b06c868a712fd72b063:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70da23c868a712fd79d33f:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70cf4fc868a712fd78f5cf:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a70a3a9c868a712fd752166:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a70b4a3c868a712fd76ac5c:3",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a70af71c868a712fd76372f:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 2,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a7093fdc868a712fd7367da:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a70bb46c868a712fd77260d:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 4,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a70a3a9c868a712fd75216a:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 8,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a708b63c868a712fd72b5e0:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a70d5dbc868a712fd797f62:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a70ca7dc868a712fd78785c:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": 2,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a70aaa8c868a712fd75bf2b:3",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a7092ccc868a712fd734911:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T19",
+      "source_id": "mentor:5a708babc868a712fd72bb9e:0",
+      "candidate_column_id": "mentor:5a70cf9fc868a712fd78feec:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a708a86c868a712fd72a811:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70ddd3c868a712fd7a1f84:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a70bb46c868a712fd772609:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 9,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T19",
+      "source_id": "mentor:5a708babc868a712fd72bb9e:0",
+      "candidate_column_id": "mentor:5a70bf69c868a712fd777e64:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 5,
+        "hybrid": 10
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a708cd9c868a712fd72cb98:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a708f94c868a712fd72ffd1:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a70c6e4c868a712fd781fe0:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 3,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a70a80dc868a712fd7582e8:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a709a72c868a712fd7432f0:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 4,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a708f9bc868a712fd7300d4:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a70a00bc868a712fd74c224:16",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 4,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a70c2a2c868a712fd77c9b8:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a70a536c868a712fd7548ca:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a7093cbc868a712fd73631b:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a708ee9c868a712fd72f2b4:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70e6a7c868a712fd7af4b1:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70bb51c868a712fd7726e4:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a709994c868a712fd741a89:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 8,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70c518c868a712fd77f6f7:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a70ab6fc868a712fd75d1d7:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 3,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a7094edc868a712fd73829c:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a70c048c868a712fd77923d:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a709091c868a712fd7316c1:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a7094e8c868a712fd73823f:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 3,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708b3bc868a712fd72b3e3:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a708cd9c868a712fd72cb9b:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 5
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a70ab18c868a712fd75c96c:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 4,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a708d33c868a712fd72d1ca:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": null,
+        "hybrid": 10
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a70916fc868a712fd73257c:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708c20c868a712fd72c165:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 4,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a70a158c868a712fd74e075:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a709732c868a712fd73e212:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": 9,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a709756c868a712fd73e7ed:4",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 10
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a708a8ec868a712fd72a8b9:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 8,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a70a627c868a712fd755dbe:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 1,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a709091c868a712fd7316c2:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70a2c4c868a712fd75082e:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a70b40ac868a712fd76a19b:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a709091c868a712fd7316c5:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a70abd6c868a712fd75dac4:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a70e34ac868a712fd7aa231:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a708c92c868a712fd72c5f2:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 2,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a709493c868a712fd737a57:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a708cd9c868a712fd72cb9b:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a70900cc868a712fd730891:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": 5,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708b17c868a712fd72b159:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": 5
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a708ee8c868a712fd72f2b0:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 9,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a70c777c868a712fd782d6f:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a708fa1c868a712fd73013f:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 5
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a70b79bc868a712fd76e032:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a70bb1ec868a712fd77228c:16",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a708f95c868a712fd73003e:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a709821c868a712fd73f9f4:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a70a844c868a712fd75861e:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T19",
+      "source_id": "mentor:5a708babc868a712fd72bb9e:0",
+      "candidate_column_id": "mentor:5a70bf69c868a712fd777e63:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 4,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a70c8aec868a712fd78493d:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a709cf4c868a712fd74719e:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a70bb46c868a712fd77260c:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 3,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a709006c868a712fd730825:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a708ae4c868a712fd72ae4d:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": 4,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70ba24c868a712fd770e95:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T20",
+      "source_id": "mentor:5a70c160c868a712fd77abac:2",
+      "candidate_column_id": "mentor:5a70c3ccc868a712fd77e10c:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": 2,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T19",
+      "source_id": "mentor:5a708babc868a712fd72bb9e:0",
+      "candidate_column_id": "mentor:5a708f9bc868a712fd7300d4:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a708dfdc868a712fd72e158:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a70b088c868a712fd7650ca:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a708b2cc868a712fd72b2df:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a708a8ec868a712fd72a8b6:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 3,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a708afec868a712fd72afec:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a70ca7dc868a712fd78785d:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": 3,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708a76c868a712fd72a6f5:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": null,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a708d84c868a712fd72d82e:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a70acb3c868a712fd75f158:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T19",
+      "source_id": "mentor:5a708babc868a712fd72bb9e:0",
+      "candidate_column_id": "mentor:5a7091b0c868a712fd732b82:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 8,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a708d39c868a712fd72d227:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": 2,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70a2c4c868a712fd750830:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a709022c868a712fd730ac8:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a708e2ac868a712fd72e4a8:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a708ac2c868a712fd72ac14:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70e446c868a712fd7ab4b8:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 9,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a708adac868a712fd72ad99:4",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a70bb46c868a712fd772600:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 1,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a70ab18c868a712fd75c96e:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 5,
+        "hybrid": 10
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70a2c4c868a712fd750830:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 5,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a70b4a3c868a712fd76ac5c:6",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a70b80ac868a712fd76e71b:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 8,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70e736c868a712fd7b025b:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a70ab18c868a712fd75c95c:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 8,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a70d3ffc868a712fd795189:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a709662c868a712fd73ce99:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70a311c868a712fd7513e2:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T20",
+      "source_id": "mentor:5a70c160c868a712fd77abac:2",
+      "candidate_column_id": "mentor:5a709cf9c868a712fd74724d:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a70a38bc868a712fd751e83:3",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a70adc0c868a712fd760cca:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a708f9cc868a712fd7300ea:4",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70cef5c868a712fd78ef2c:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T07",
+      "source_id": "mentor:5a708d27c868a712fd72d0f0:1",
+      "candidate_column_id": "mentor:5a70a898c868a712fd758f55:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a708a8ec868a712fd72a8ce:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T19",
+      "source_id": "mentor:5a708babc868a712fd72bb9e:0",
+      "candidate_column_id": "mentor:5a70b4b0c868a712fd76ad79:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a708e1bc868a712fd72e33c:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": null,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a709017c868a712fd7309a6:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 5
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a70969dc868a712fd73d40f:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a708a8ec868a712fd72a8c0:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 10
+      }
+    },
+    {
+      "query_id": "T19",
+      "source_id": "mentor:5a708babc868a712fd72bb9e:0",
+      "candidate_column_id": "mentor:5a70ac9ac868a712fd75ee7d:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 5
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a70c74ec868a712fd7829e5:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a709a72c868a712fd7432f0:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": 2,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a708d3bc868a712fd72d237:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a708a8ec868a712fd72a8c2:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 9,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a70e1e8c868a712fd7a82e3:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a70d970c868a712fd79cbe1:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 9,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a70d705c868a712fd799c49:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708b19c868a712fd72b16d:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a70ca7ec868a712fd78785f:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": 1,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70c8c8c868a712fd784c49:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a70a28cc868a712fd7501bc:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a70ddf6c868a712fd7a22dd:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a70a3a9c868a712fd75216e:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 4,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a70ac93c868a712fd75ede8:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70b5d7c868a712fd76c586:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T07",
+      "source_id": "mentor:5a708d27c868a712fd72d0f0:1",
+      "candidate_column_id": "mentor:5a708b7fc868a712fd72b833:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 6
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70b6b0c868a712fd76d358:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a708f96c868a712fd730050:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70b936c868a712fd76fc42:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 9,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T19",
+      "source_id": "mentor:5a708babc868a712fd72bb9e:0",
+      "candidate_column_id": "mentor:5a708d33c868a712fd72d1cd:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70c24fc868a712fd77c12d:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": 4,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70b84cc868a712fd76ebac:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a709f3ec868a712fd74a8d1:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a708a86c868a712fd72a811:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70c388c868a712fd77d9e3:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a708a86c868a712fd72a811:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 3,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70c518c868a712fd77f6f7:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T19",
+      "source_id": "mentor:5a708babc868a712fd72bb9e:0",
+      "candidate_column_id": "mentor:5a709ea0c868a712fd74989c:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70bac0c868a712fd771cae:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a70cd49c868a712fd78c45f:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 5,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T08",
+      "source_id": "mentor:5a708c9dc868a712fd72c6ab:2",
+      "candidate_column_id": "mentor:5a708cd9c868a712fd72cb9b:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 1,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a70c272c868a712fd77c494:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 5,
+        "hybrid": 10
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a70a873c868a712fd758bf0:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 9,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70b2c9c868a712fd76859e:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a708a8ec868a712fd72a8bc:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a708ce1c868a712fd72cc56:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 5,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a708a76c868a712fd72a6f4:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 3
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a70a476c868a712fd753660:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a70d970c868a712fd79cbe1:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a709a71c868a712fd7432c6:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a70adc0c868a712fd760cc2:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a709027c868a712fd730b1a:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T20",
+      "source_id": "mentor:5a70c160c868a712fd77abac:2",
+      "candidate_column_id": "mentor:5a70d708c868a712fd799d1d:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70d27dc868a712fd792e7f:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 10,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a70d6a7c868a712fd799170:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 9,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70c859c868a712fd783f16:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70b0e2c868a712fd765918:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a709f5cc868a712fd74ac14:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T20",
+      "source_id": "mentor:5a70c160c868a712fd77abac:2",
+      "candidate_column_id": "mentor:5a70abc3c868a712fd75d8ca:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70adc5c868a712fd760d95:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a70a4cac868a712fd753ef7:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a708a8ec868a712fd72a8e2:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T16",
+      "source_id": "mentor:5a70a54cc868a712fd754b3a:2",
+      "candidate_column_id": "mentor:5a70a3a9c868a712fd752162:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a709258c868a712fd733e9b:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": null,
+        "hybrid": 5
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70a631c868a712fd755ebd:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a708f94c868a712fd72ffd4:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 4,
+        "hybrid": 5
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a70adaec868a712fd760b3e:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70babfc868a712fd771ca4:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a70a1bbc868a712fd74ee91:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a709501c868a712fd738580:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a7094edc868a712fd73829c:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 8,
+        "hybrid": 5
+      }
+    },
+    {
+      "query_id": "T07",
+      "source_id": "mentor:5a708d27c868a712fd72d0f0:1",
+      "candidate_column_id": "mentor:5a70a083c868a712fd74cbd6:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 4,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70c24fc868a712fd77c12c:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": 3,
+        "hybrid": 5
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a70cd27c868a712fd78bf41:4",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T05",
+      "source_id": "mentor:5a70ca36c868a712fd787141:1",
+      "candidate_column_id": "mentor:5a7093cbc868a712fd73631b:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a7093f5c868a712fd736727:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70a4fec868a712fd754413:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 6,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a708a9fc868a712fd72a9f0:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T13",
+      "source_id": "mentor:5a70d51ac868a712fd796f0b:7",
+      "candidate_column_id": "mentor:5a708fcbc868a712fd730326:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70d494c868a712fd796190:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a708ac4c868a712fd72ac30:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70916cc868a712fd732543:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708b19c868a712fd72b16c:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70dca0c868a712fd7a0341:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70c6eec868a712fd7820bc:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70b6d4c868a712fd76d5a9:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70980bc868a712fd73f855:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a70a1d3c868a712fd74f119:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a70bb46c868a712fd772610:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 10,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T19",
+      "source_id": "mentor:5a708babc868a712fd72bb9e:0",
+      "candidate_column_id": "mentor:5a708f21c868a712fd72f70d:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70a2c4c868a712fd750835:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 6,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T17",
+      "source_id": "mentor:5a70bb46c868a712fd7725fe:0",
+      "candidate_column_id": "mentor:5a7094f1c868a712fd73835d:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 9
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a70913bc868a712fd73223a:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 3,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a709c88c868a712fd7468a3:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a708e5ac868a712fd72e8af:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a709146c868a712fd732335:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 1,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70be2bc868a712fd776460:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 7,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T02",
+      "source_id": "mentor:5a70a8c7c868a712fd7593b0:0",
+      "candidate_column_id": "mentor:5a70952bc868a712fd738bad:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 9,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708aa5c868a712fd72aa4b:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 2,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70c388c868a712fd77d9e4:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T04",
+      "source_id": "mentor:5a70a2c4c868a712fd75082f:0",
+      "candidate_column_id": "mentor:5a70a2c4c868a712fd750834:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 3,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T10",
+      "source_id": "mentor:5a708b17c868a712fd72b155:0",
+      "candidate_column_id": "mentor:5a708b1cc868a712fd72b1ae:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T18",
+      "source_id": "mentor:5a70b301c868a712fd768a5d:0",
+      "candidate_column_id": "mentor:5a708cd0c868a712fd72cad8:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 7,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a70d229c868a712fd792789:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 4,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a70adc0c868a712fd760cc3:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a709091c868a712fd7316c7:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 10
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70d38cc868a712fd794212:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 4
+      }
+    },
+    {
+      "query_id": "T06",
+      "source_id": "mentor:5a70a0f7c868a712fd74d6aa:2",
+      "candidate_column_id": "mentor:5a70a438c868a712fd752fef:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 9,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T01",
+      "source_id": "mentor:5a708b2cc868a712fd72b2de:0",
+      "candidate_column_id": "mentor:5a70b770c868a712fd76dd51:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T14",
+      "source_id": "mentor:5a708aeac868a712fd72aeb8:0",
+      "candidate_column_id": "mentor:5a708cf2c868a712fd72cd37:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 5,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T09",
+      "source_id": "mentor:5a708a8ec868a712fd72a8be:1",
+      "candidate_column_id": "mentor:5a709150c868a712fd732413:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": 8,
+        "semantic": null,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T12",
+      "source_id": "mentor:5a708f39c868a712fd72f8f0:3",
+      "candidate_column_id": "mentor:5a708e63c868a712fd72e98d:4",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 2
+      }
+    },
+    {
+      "query_id": "T15",
+      "source_id": "mentor:5a7093fbc868a712fd7367b5:1",
+      "candidate_column_id": "mentor:5a708cd1c868a712fd72cae0:1",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 8
+      }
+    },
+    {
+      "query_id": "T11",
+      "source_id": "mentor:5a708b44c868a712fd72b478:2",
+      "candidate_column_id": "mentor:5a70b4a3c868a712fd76ac5c:4",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 3,
+        "hybrid": null
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70e446c868a712fd7ab4b7:0",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": 2,
+        "hybrid": 7
+      }
+    },
+    {
+      "query_id": "T03",
+      "source_id": "mentor:5a70980bc868a712fd73f858:1",
+      "candidate_column_id": "mentor:5a70cad6c868a712fd787f91:2",
+      "annotator": "Luca",
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "hybrid": 9
+      }
+    }
+  ]
+}

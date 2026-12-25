@@ -1,11 +1,37 @@
 # Roadmap del progetto · valutazione Joinable Table Search
 
-Aggiornata il 21 dicembre 2026. Sostituisce `01_protocollo_joinable_table_search_v2_1.md`.
+Aggiornata il 25 dicembre 2026. Sostituisce `01_protocollo_joinable_table_search_v2_1.md`.
 I contratti conservati e aggiornati sono in [EVALUATION_DESIGN.md](EVALUATION_DESIGN.md);
 formule e dimostrazioni nello [storico matematico](archive/02_allegato_matematico_v2_1.md), da consultare per i task pertinenti.
 Le cifre di pianificazione non sono risultati sperimentali. Configurazione approvata: [config/evaluation.json](../config/evaluation.json). Giudice unico della joinabilità **gpt-6.1-terra**, reasoning **low**; l'estensione tematica Luna ha configurazione e artefatti separati. Si procede una milestone o parte alla volta, con riepilogo prima di proseguire.
 
 ## Stato e regole di avanzamento
+
+**Consolidamento dei branch richiesto il 25 dicembre:** `main` integra la
+versione autorevole `analisi-dataset` al checkpoint `4e97c50` e la cronologia
+del vecchio `analysis/tables-ai-20261211` (`e6cd422`). I risultati di quel
+branch erano già stati importati selettivamente dal commit `d80c8e4`:
+il merge ne conserva tutti i commit senza ripristinare il vecchio codice,
+ranking o protocollo. Gli altri branch locali e remoti sono già antenati
+della versione di riferimento. Nessun branch storico viene cancellato.
+
+Su richiesta esplicita, l'[archivio umano](../results/validation/human-evaluations-20261225/README.md)
+versiona i dati prima conservati soltanto in locale: 420 coppie audit più
+270 top-10, disgiunte, con 1.380 etichette finali; sviluppo e pilot ripetuto
+restano separati. Nove snapshot JSON conservano originali e revisioni,
+incluse le copie precedenti a rettifiche, riavvio e importazione Forest.
+Inclusi export Forest originale, ricevute, assegnazioni e manifest convertiti
+in JSON. Nessun nuovo Parquet, database operativo, chiave API o risposta LLM.
+I database locali sono letti senza modificarli. Verificati tutti i record
+esportati, le catene delle revisioni, 424+271 ricevute sulle celle originali,
+gli hash e la copertura umana di tutte le 481 coppie dell'unione top-10.
+Suite offline: 491 test passati, 7 integrazioni escluse e un avviso
+Starlette/httpx preesistente. Due nuove fixture verificano lettura coerente
+del WAL senza modifiche, conservazione di originali/revisioni e separazione
+dagli store del corpus. Non è stata eseguita una verifica live Elasticsearch.
+Non sono nuove annotazioni né un ricalcolo del metodo o delle metriche.
+Prossimo passo: revisione dei risultati e della presentazione con il gruppo;
+questo consolidamento non conclude M9/M10.
 
 **Esempio di colonna mal formattata:** dopo la slide3 è stata inserita una
 copia della stessa slide, con titolo e statistiche invariati. Su richiesta

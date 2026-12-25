@@ -2,3 +2,6 @@
 docs/archive/AGENTS_BEFORE_CONTEXT_REDUCTION.md -text
 docs/archive/AGENTS_V2.md -text
 docs/archive/CODEX_V2.md -text
+
+# Preserve human archive originals and manifest hashes on every platform.
+results/validation/human-evaluations-20261225/** -text whitespace=cr-at-eol

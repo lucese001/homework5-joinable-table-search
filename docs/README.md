@@ -33,7 +33,8 @@ solo per registrarli, recuperarli o preparare questi materiali.
 - IC M8 aggiornati: famiglie esatte separate per Precision e NDCG,
   ciascuna al 95% entro rubrica; sensibilità normale marginale della sola
   Precision, con diagnostiche per i residui rari. Nessun avvio M9.
-- Branch di lavoro: `analisi-dataset`, ripartito dal merge `d159178` con `main`.
+- Branch principale: `main`, consolidato dalla versione di riferimento
+  `analisi-dataset`; cronologie dei branch precedenti integrate il 25 dicembre.
 
 ## Completamento umano delle top-10
 
@@ -415,8 +416,14 @@ etichette complete e quattro revisioni. L'export di Forest è archiviato in
 backup e report dell'importazione sono nella sottocartella `applied/`.
 [Report di chiusura](archive/EVALUATION_M7_COMPLETE_20261220.md) e
 [attestazione aggregata](../results/validation/evaluation-m7-completion-20261220.json).
-Coda, manifest dettagliati, risposte Terra e giudizi restano fuori da Git;
-si versionano codice, documentazione e attestazioni aggregate.
+Database operativi, manifest Parquet e risposte Terra restano fuori da Git.
+Su richiesta del gruppo del 25 dicembre, l'[archivio umano versionato](../results/validation/human-evaluations-20261225/README.md)
+conserva in JSON i voti originali, le revisioni, nove snapshot storici,
+l'export Forest e le assegnazioni. Le proiezioni finali JSON/CSV distinguono
+le 690 coppie test dallo sviluppo e dal pilot ripetuto. Gli originali locali
+rimangono intatti; per riprodurre l'export in una directory nuova usare
+`scripts/evaluation/export_human_archive.py --output NUOVA_CARTELLA` con
+il Python dell'ambiente del progetto. Nessun Parquet o segreto è pubblicato.
 
 Per passare una copia della coda a Forest su un altro PC già dotato dello stesso
 corpus, il pacchetto locale include `portable_m7.py`, `queue.sqlite` e
