@@ -109,6 +109,20 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+## Interfacce correnti
+
+L'Explorer è `demo/web.py` con asset HTML/CSS/JavaScript in `demo/web_assets/`;
+usare il task **Mentor · Avvia progetto e apri Explorer**, che esegue il launcher
+`scripts/data/Start-LexicalExplorer.ps1`. L'API è sulla porta 8511 e l'Explorer
+sulla 8503. Il Dev Container avvia la stessa UI con Uvicorn; API e corpus devono
+essere configurati separatamente. La UI delle annotazioni è `demo/human_review.py`
+con asset in `demo/human_assets/`, avviata dai comandi delle sezioni M4u/M7.
+
+La presentazione è conservata in [Google Slides](https://docs.google.com/presentation/d/1RQLIFHAOmZOsV5YT2WL00F_MW1aE7tlsnL4Nt6t7bh8/edit).
+Gli export e le prove locali sono stati eliminati su richiesta del gruppo.
+I [dati estratti dalle lavorazioni](../results/analysis/preserved-evidence-20261221/README.md)
+e le [note matematiche](archive/evaluation-notes-20261221/README.md) restano conservati.
+
 ## Verifiche
 
 ```powershell
@@ -471,7 +485,7 @@ non etichette della nuova raccolta.
 
 ## M7–M11 · proseguire una milestone alla volta
 
-La [preparazione Luna per la rilevanza semantica](LUNA_SEMANTIC.md) mantiene
+La [preparazione Luna per la rilevanza semantica](../results/validation/evaluation-luna-semantic-preparation-20261219.json) mantiene
 separati pool originali, giudizi Terra, giudizi umani ed eventuali output Luna.
 Gli output Luna sono stati validati e consolidati durante M8 come descritto
 nel documento dedicato. Il comando seguente verifica soltanto la preparazione:

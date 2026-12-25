@@ -52,10 +52,9 @@ nuova campagna. La cronologia Git da sola non sostituisce un archivio navigabile
 
 ## Sezioni da snellire senza eliminare interi documenti
 
-Nel README tenere in primo piano l'Explorer web corrente e spostare i comandi
-V1/V2 storici in una sezione chiaramente separata o nell'archivio. Farlo solo
-conservando i riferimenti alle implementazioni ancora presenti: il codice
-Streamlit storico non è stato ritirato da questa integrazione.
+Nel README tenere in primo piano l'Explorer web corrente e conservare le
+procedure scientifiche storiche nell'archivio. Le interfacce operative sono
+documentate nella guida corrente.
 
 In VALIDATION distinguere il protocollo corrente dai resoconti datati di pilot
 KG, Ollama e demo. I resoconti possono andare nell'archivio con le proprie

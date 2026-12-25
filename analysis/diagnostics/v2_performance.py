@@ -61,7 +61,7 @@ def main() -> None:
     report = {'created_at_utc': datetime.now(timezone.utc).isoformat(),
               'git_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
               'source_hashes': {str(p.relative_to(ROOT)): sha256_file(p) for p in
-                  [*sorted((ROOT / 'src').rglob('*.py')), ROOT / 'demo/explorer.py', Path(__file__).resolve()]},
+                  [*sorted((ROOT / 'src').rglob('*.py')), Path(__file__).resolve()]},
               'configuration_hashes': {str(p.relative_to(ROOT)): sha256_file(p) for p in
                   [ROOT / 'config/settings.yaml', ROOT / 'config/v2.yaml']},
               'resources_before': resource_snapshot(), 'import_seconds': IMPORT_SECONDS,
@@ -164,16 +164,6 @@ def main() -> None:
                 measure(case, repetition, lambda q=queries, m=mode: execute(catalog, q, 'full', config,
                     settings, root=ROOT, mode=m, k=10), result_digest, lambda r: asdict(r.metrics))
         profile('candidate_common', lambda: execute(catalog, cases[2][1], 'full', config, settings, root=ROOT))
-        # Server-side UI reruns only; no simulated claims about browser paint.
-        from streamlit.testing.v1 import AppTest
-        app = AppTest.from_file(ROOT / 'demo/explorer.py', default_timeout=45)
-        for repetition in range(1, args.repetitions + 1):
-            def rerun():
-                app.run()
-                if app.exception or app.error:
-                    raise ValueError('UI diagnostic produced an exception/error')
-                return [(m.label, m.value) for m in app.metric]
-            measure('ui_server_rerun', repetition, rerun, digest)
         report['status'] = 'ok' if not errors else 'mismatch'
     except Exception as exc:
         report['status'] = 'incomplete'

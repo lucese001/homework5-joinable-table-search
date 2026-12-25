@@ -1,4 +1,5 @@
 # Preserve frozen analysis and evaluation artifacts byte-for-byte on every platform.
+/analysis/preserved-evidence-20261221/** -text whitespace=cr-at-eol
 /analysis/analisi-full-02-20261211-r03/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /benchmarks/synthetic-rich-20261213/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /benchmarks/synthetic-rich-20261213-r02/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

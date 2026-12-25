@@ -230,7 +230,7 @@ try {
         Port = $ExplorerPort; LogName = "ui-$ExplorerPort"
         Expected = @{ explorer_version = 16; api_url = $env:MENTOR_EXPLORER_API }
         Arguments = "-m uvicorn demo.web:app --factory --host 127.0.0.1 --port $ExplorerPort"
-        OwnedCommand = "(?:uvicorn\s+demo\.web:app\s.*--port|streamlit\s+run\s+demo/explorer\.py\s.*--server\.port)\s+$ExplorerPort(?:\s|$)"
+        OwnedCommand = "uvicorn\s+demo\.web:app\s.*--port\s+$ExplorerPort(?:\s|$)"
     }
     Start-ExplorerService @api
     Start-ExplorerService @explorer

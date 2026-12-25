@@ -1,0 +1,10 @@
+{
+  "math-notes.txt": {
+    "source": "demo/valutazione/ci-hidden-20261221/speaker-notes-math.txt",
+    "sha256": "600828082ff33afe314391dec4adad291fed746d9bbd17e5112172107b8923d5"
+  },
+  "confidence-notes.txt": {
+    "source": "demo/valutazione/ci-hidden-20261221/speaker-notes.txt",
+    "sha256": "2259417f02a2973d158cdeb214b0806b2749e6a4bb9eaa5b915d0635b9a19b42"
+  }
+}

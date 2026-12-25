@@ -1,1 +1,0 @@
-https://latex.codecogs.com/png.image?%5Cdpi%7B400%7D%5Ccolor%7Bblack%7D%5Cmathrm%7BNDCG%7D%40k%20%3D%20%5Cfrac%7B1%7D%7BQ%7D%5Csum_%7Bq%3D1%7D%5E%7BQ%7D%5Cfrac%7B%5Cmathrm%7BDCG%7D_%7Bq%7D%40k%7D%7B%5Cmathrm%7BIDCG%7D_%7Bq%7D%40k%7D%5Cqquad%5Cquad%20%5Cmathrm%7BDCG%7D_%7Bq%7D%40k%20%3D%20%5Csum_%7Br%3D1%7D%5E%7Bk%7D%5Cfrac%7By_%7Bqr%7D%7D%7B%5Clog_%7B2%7D%28r%2B1%29%7D

@@ -81,7 +81,7 @@ def viewport_columns(table: dict, summaries: list[dict], offset: int, limit: int
 
 def selected_viewport_cells(table: dict, visible_columns: list[dict], row_offset: int,
                             row_limit: int, coordinates: Iterable[tuple[int, str]]) -> list[tuple[int, int]]:
-    """Translate Streamlit viewport row/name pairs into valid original coordinates."""
+    """Translate viewport row/name pairs into valid original coordinates."""
     names = {f"column_{c['column_index']}": c for c in visible_columns}
     result = []
     physical_rows = preview_row_indices(table, row_offset, row_limit)

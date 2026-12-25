@@ -16,11 +16,26 @@ ranking o protocollo. Gli altri branch locali e remoti sono già antenati
 della versione di riferimento. Su successiva richiesta sono stati eliminati
 i riferimenti dei vecchi branch, conservando tutti i commit in `main`.
 
-**Versione e organizzazione confermate dal gruppo:** il codice applicativo
-di `main` coincide con l'ultimo checkpoint `analisi-dataset`, `4e97c50`.
-Streamlit era già presente in quel checkpoint e non è stato reintrodotto
-dal merge. Il confronto riguarda i contenuti dei file: la cronologia resta
-conservata. Le sole aggiunte operative riguardano l'export umano e i suoi test.
+**Pulizia autorizzata del 25 dicembre:** l'Explorer corrente è `demo/web.py`
+con Starlette/Uvicorn; la UI umana è `demo/human_review.py`. Ritirati i vecchi
+ingressi grafici, i relativi avvii, la dipendenza e gli otto test dedicati;
+conservati catalogo, motori e verifiche scientifiche. Il Dev Container avvia
+l'Explorer web sulla porta 8503. Eliminati materiali di lavorazione ed export
+locali delle presentazioni, incluso il riferimento HW5, come richiesto.
+Otto file di dati e due note matematiche sono conservati con hash originali
+in [evidenze analitiche](../results/analysis/preserved-evidence-20261221/README.md)
+e [note metodologiche](archive/evaluation-notes-20261221/README.md).
+Le statistiche, i risultati originali e i dati umani restano invariati.
+Verifiche della pulizia: 486 test offline passati, 7 integrazioni escluse;
+un avviso Starlette/httpx preesistente. Rimossi soltanto gli otto test delle
+interfacce ritirate. Avvio Uvicorn verificato su porta temporanea: health,
+cinque pagine e asset JS/CSS rispondono correttamente. Verificati invariati
+256 file scientifici preesistenti e gli hash dei dieci file spostati, anche
+nei blob preparati per Git. Rimosse quattro dipendenze dedicate alle interfacce
+ritirate; gli altri package non richiedono i tre pacchetti transitivi rimossi.
+Nessun servizio Elasticsearch o container Linux avviato, nessuna rigenerazione
+di dati o nuova valutazione. I metadati dei report scientifici originali sono
+conservati come provenienza storica, non come istruzioni di avvio.
 
 Su richiesta esplicita, l'[archivio umano](../results/validation/human-evaluations-20261225/README.md)
 versiona i dati prima conservati soltanto in locale: 420 coppie audit più
@@ -46,68 +61,10 @@ Non sono nuove annotazioni né un ricalcolo del metodo o delle metriche.
 Prossimo passo: revisione dei risultati e della presentazione con il gruppo;
 questo consolidamento non conclude M9/M10.
 
-**Esempio di colonna mal formattata:** dopo la slide3 è stata inserita una
-copia della stessa slide, con titolo e statistiche invariati. Su richiesta
-successiva l'immagine è sostituita da una tabella nativa modificabile
-bilanciata di6righe×6colonne:5proprietà e5elementi, intestazioni comprese.
-L'estratto Lanthanide/Chemical element conserva36celle originali verificate.
-[Fonte e verifica visiva](../demo/valutazione/bad-column-20261221/README.md).
-Prossimo passo: revisione della presentazione con il gruppo.
-
-**Revisione matematica dell'approfondimento IC:** la stessa slide nascosta
-ora espone variabili binarie, inclusione casuale, Horvitz–Thompson,
-correzione PPI, IC ipergeometrici, disuguaglianza di Bonferroni e
-propagazione alla Recall. Formule LaTeX come immagine, note complete con
-esempio numerico e limiti. Distinti modello binario delle etichette e
-inferenza del disegno condizionata ai voti realizzati; metodo invariato.
-[Asset e verifica visiva](../demo/valutazione/ci-hidden-20261221/README.md).
-Prossimo passo: revisione della presentazione con il gruppo.
-
-**Approfondimento IC aggiunto il 21 dicembre:** slide nascosta nell'appendice
-Google Slides, subito dopo la derivazione gaussiana, con il percorso umano
-→ ipergeometrica e Bonferroni → totale dei positivi → Recall lessicale.
-Esempio join: P in [1.687; 2.811], Recall@10 6,95% con IC [5,41%; 9,01%].
-Note del relatore con HT/PPI, non distorsione dei totali, limiti dei rapporti,
-dipendenza dei quattro few-shot Luna e copertura separata per rubrica.
-Verificati stato nascosto, contenuti e rendering; nessun nuovo esperimento.
-[Ricevute e note](../demo/valutazione/ci-hidden-20261221/README.md).
-Prossimo passo: revisione della presentazione con il gruppo.
-
-**Esempi e incrementi LLM aggiornati il 21 dicembre:** la slide delle omissioni
-top-10 mostra tre colonne native, French sorgente comune e Constellation di
-Cosmic Call e Stargate (device), con quattro celle originali verificate e
-rank conservati. La slide NDCG LLM-only mostra dodici incrementi verdi
-preceduti da `+`, in punti percentuali rispetto ai corrispondenti punti
-umani/PPI, calcolati prima dell'arrotondamento. Verifiche visive concluse;
-[fonti e ricevute](../demo/valutazione/columns-llm-deltas-20261221/README.md).
-Prossimo passo: revisione della presentazione con il gruppo.
-
-**Revisione grafica Recall del 21 dicembre:** nelle due slide Google Slides
-della Recall rimane solo @10. Sotto i tre motori compare il massimo stimato
-del ranking ideale nel pool, comune ai motori: 8,8% join e 5,3% semantica.
-La copia con intervalli conserva gli IC dei motori e aggiunge limiti
-conservativi del massimo dallo stesso evento umano al 95% per rubrica.
-[Fonti, formula e verifica visiva](../demo/valutazione/recall-top10-20261221/README.md).
-Le metriche originali e gli export precedenti sono conservati; prossimo
-passo: revisione della presentazione con il gruppo.
-
-**Presentazione dei risultati preparata il 21 dicembre:** su richiesta del
-gruppo esclusa l'ablation dal lavoro corrente e dalla presentazione. Sezione da
-circa dieci minuti su diciassette slide consecutive e sette approfondimenti nascosti;
-tre copie query con tabelle native di cinque valori (Naroa Agirre, Megacity,
-Area codes), senza conteggi di distinti; grafico delle provenienze effettive
-del pool; Precision e Recall in slide separate, con lo stesso confronto
-@10/@20 e i pannelli Join/Semantica della NDCG; formule classiche TP/FP/FN
-e copie consecutive che mostrano gli intervalli non degeneri;
-slide PPI con tre punti sul metodo, articolo compatto e copia successiva
-con le due colonne del falso positivo semantico senatori/fiori statali;
-esempi verificati, PPI/FP/FN, NDCG prima metrica, IC presenti dove non nulli
-e derivazione gaussiana con limiti. [Presentazione e verifiche](../demo/valutazione/README.md).
-Il riferimento HW5 e il vecchio PowerPoint sono conservati; consegnate una
-copia Google Slides integrata, ora di 49 slide, verificata anche tramite
-rendering. L'ultima revisione aggiorna soltanto Google Slides; gli export
-PowerPoint precedenti sono conservati. Nessun
-nuovo esperimento o giudizio; questo non completa automaticamente M9/M10.
+**Presentazione corrente:** è disponibile in [Google Slides](https://docs.google.com/presentation/d/1RQLIFHAOmZOsV5YT2WL00F_MW1aE7tlsnL4Nt6t7bh8/edit).
+Le statistiche sottostanti e gli estratti originali sono conservati separatamente
+dai materiali grafici eliminati. Il lavoro sulla presentazione non conclude
+automaticamente M9/M10 e non modifica il metodo della valutazione.
 
 **Censimento top-10 e ricalcolo conclusi il 21 dicembre:** 270/270 nuove
 coppie, una revisione conservata, 690 coppie umane complessive e 1.380
@@ -209,7 +166,7 @@ zero voti attivi iniziali; due etichette indipendenti per coppia (joinabilità
 e rilevanza semantica). I precedenti 101 voti M7 e 3 revisioni sono archiviati
 localmente ed esclusi dal riferimento corrente. Terra e pilot M5 conservati;
 Luna tematico mantiene output locali validati e consolidati durante M8:
-[pacchetto e verifiche](LUNA_SEMANTIC.md).
+[pacchetto e verifiche](../results/validation/evaluation-luna-semantic-preparation-20261219.json).
 Le [evidenze aggregate](../results/validation/evaluation-luna-semantic-preparation-20261219.json)
 attestano la preparazione originaria di 8.000 coppie, quattro esempi e zero
 chiamate API a quel checkpoint; non attestano gli output successivi.
@@ -262,7 +219,7 @@ con quella storica senza dichiarare il cambio di metodo.
 | M8 | Stime e verifica matematica, entrambe le rubriche | Precision@10 ordinaria, T07 esclusa solo per joinabilità; NDCG@10 su venti query. IC esatti separati G1/G2 per Precision, G1-G4 per NDCG, ciascuna famiglia almeno 95%; sensibilità normale marginale della sola Precision con cautela sui residui rari. Errori FP/FN HT diretti invariati; baseline conservate | [Report corrente](archive/EVALUATION_M8_CI_FAMILIES_20261220.md), [metriche](../results/validation/evaluation-m8-ci-families-20261220/metrics.json), [protocollo metriche](archive/EVALUATION_M8_SELECTED_20261220.md), [baseline](archive/EVALUATION_M8_20261220.md) | completato |
 | M9 | Report della campagna, dopo M8 | Confronti appaiati, pooled recall dichiarata; risultati per categorie descrittivi; selezione manuale e unica query di misura numerica dichiarate come limiti; costi/deficit/IC ampi riportati | Report con manifest e limiti | da fare |
 | M9a | Ablation contesto, dopo valutazione principale | 20 query approvate prima dei rispettivi giudizi, almeno 10 risultati per i due motori di base; ranking nel medesimo pool da 400; titolo/descrizione esclusi solo dal ramo testuale; embedding e giudizi riusati | Metriche appaiate e IC con audit originale | da fare |
-| M10 | PPT finale, ultimo passo dopo M9 e M9a | Slide su matematica, valutazione ed evidenze effettive; numeri rintracciabili; nessun risultato inventato | `demo/valutazione/valutazione.pptx` e sorgente riproducibile | da fare |
+| M10 | Presentazione finale su Google Slides, ultimo passo dopo M9 e M9a | Slide su matematica, valutazione ed evidenze effettive; numeri rintracciabili; nessun risultato inventato | [Presentazione cloud](https://docs.google.com/presentation/d/1RQLIFHAOmZOsV5YT2WL00F_MW1aE7tlsnL4Nt6t7bh8/edit) e numeri rintracciabili negli artefatti analitici | da fare |
 | M11 | Integrazione Git dopo verifica | Roadmap aggiornata; commit pertinenti; push branch verificato; successivo merge senza perdere modifiche locali | Commit e riferimento remoto | da fare |
 
 ## Processo di valutazione
@@ -523,7 +480,7 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | Data | Fase | Cosa è disponibile | Verifica e limiti | Prossimo passo |
 |---|---|---|---|---|
 | 2026-12-18 | M0 | Branch, Mermaid prima del codice, migrazione protocollo in roadmap/disegno, allegato aggiornato | 3 documenti confermati; 430 disponibili e 400 annotati confermati; nessun pull, nessun batch o rebuild | Completare controllo documentale e strumenti di screening; M1/M2 prima della scelta definitiva delle query |
-| 2026-12-18 | M0 concluso | Controllo puro `src/evaluation/screening.py` su liste già filtrate; 6 fixture indipendenti; 11 slide modificabili con note in `demo/valutazione/` | 6 test screening passati; link documentali e integrità PPTX verificati; nessun rendering slide. Controllo non ancora collegato ai motori: identità, esclusioni e recupero restano responsabilità degli adattatori futuri | M1, poi studio M2; aggiornare le slide con risultati reali solo dopo M9 |
+| 2026-12-18 | M0 concluso | Controllo puro `src/evaluation/screening.py` su liste già filtrate; 6 fixture indipendenti; 11 slide modificabili con note nel prototipo di metodologia, successivamente ritirato | 6 test screening passati; link documentali e integrità PPTX verificati; nessun rendering slide. Controllo non ancora collegato ai motori: identità, esclusioni e recupero restano responsabilità degli adattatori futuri | M1, poi studio M2; aggiornare le slide con risultati reali solo dopo M9 |
 | 2026-12-18 | Verifica setup | Suite offline: `.venv/Scripts/python.exe -m pytest -m "not integration" --tb=short -q` | 277 passati, 7 deselezionati, 1 warning di deprecazione Starlette/httpx; nessuna integrazione Elasticsearch o esecuzione full. Commit e push sul branch di setup dopo queste verifiche; SHA/esito da registrare al checkpoint successivo | Integrazione e studio sui dati ancora da eseguire |
 | 2026-12-18 | Checkpoint Git precedente | Commit `4aebb0c` del setup | Push riuscito su `origin/setup/roadmap-valutazione`; nessun pull o merge | Conservare il lavoro preesistente |
 | 2026-12-18 | M1a completata | Configurazione Terra approvata, roadmap/diagramma/contratti aggiornati, screening con ranking corti, chiave solo locale; inventario riproducibile in sola lettura | [Report](archive/EVALUATION_M1A_20261218.md): 16 test sintetici mirati e 49 controlli metadati passati su mentor-full-02; nessuna chiamata a pagamento o modifica dei dati. M1 resta aperta | M1b: checksum/integrità/ID e archivio embedding; integrazione Elasticsearch separata prima di M2 |
@@ -565,7 +522,7 @@ il gruppo decide di riprendere la sincronizzazione. Nessun merge automatico ora.
 | 2026-12-19 | Estensione M3–M6 conclusa e coda M7 caricata | [Registro venti query](../analysis/TEST_QUERIES_20_20261219.csv), [report](archive/EVALUATION_M7_20261219.md), [attestazione](../results/validation/evaluation-m7-20261219.json) | 8.000 coppie, riuso esatto di 2.000; Terra sulle 6.000 nuove con 24 job e 600 richieste, zero retry/irrisolti; 4,548068 USD aggiuntivi, 6,1849925 USD cumulativi con M5. Audit nei quattro gruppi: 117/94/93/116, 140 coppie per Luca/Forest/Dragos; 27 correzioni di riserva, massimo 500 atti | Preparazione conclusa, M7 resta in corso fino alle 420 annotazioni umane reali; non avviare M8 |
 | 2026-12-19 | Verifica e push richiesto | 375 test offline passati, 7 deselezionati, 133,32 s; warning Starlette/httpx preesistente. Browser Edge su fixture per storico/correzione/ripresa; lettura live separata dei tre annotatori sulla coda reale | Riconciliate indipendentemente tutte le 8.000 risposte, evidenze, costi, pool e probabilità; originali umani e lavoro locale preservati. UI su localhost:8504, zero voti reali scritti dai controlli. Push dei soli file pertinenti come richiesto; SHA/esito al prossimo checkpoint | Nessuna etichetta umana inventata, nessun pull/merge, originali e risposte raw fuori da Git |
 | 2026-12-19 | Riavvio M7 a due dimensioni richiesto dal gruppo | [Attestazione](../results/validation/evaluation-m7-human-restart-20261219.json): 101 giudizi e 3 revisioni esclusi dalla raccolta attiva, backup SQLite verificato; stesse 420 assegnazioni e probabilità, inizialmente 0/140 per annotatore. UI con quattro pulsanti e salvataggio atomico di joinabilità e rilevanza semantica, storico e revisioni per entrambe | 13 test mirati; 376 offline passati, 7 deselezionati, 156,71 s, warning Starlette preesistente. Browser Edge su fixture: selezione obbligatoria di entrambi i voti, salvataggio, precedente, correzione solo semantica, originale e ripresa. Quattro hash sorgente Terra e manifest audit invariati, nessun voto reale scritto dai controlli. Vecchio budget 500 sostituito dal riavvio con 604 invii cumulativi | M7 in corso, Luna non avviato; nessun pull/merge. Commit e push esplicitamente richiesti per questo task; SHA/esito al checkpoint successivo |
-| 2026-12-19 | Preparazione offline Luna tematico autorizzata, invio rinviato al prossimo prompt | [Pacchetto](LUNA_SEMANTIC.md), [attestazione](../results/validation/evaluation-luna-semantic-preparation-20261219.json): 8.000 coppie/20 query, 2+/2− esempi umani semantici da 3 righe, contesti fino a 30 righe e tutte le colonne. 1.600 richieste, cinque candidate della stessa query per richiesta, 16 file JSONL; nessuna chiamata API o unione dei giudizi | 22 test mirati passati, 73,68 s, warning Starlette preesistente. Tutti gli ID e le prime 2.000 coppie riconciliati; 18.132 posizioni di cella in 30 tabelle verificate indipendentemente sui Parquet, quattro hash Terra invariati. 53 tabelle senza riassunto indicate esplicitamente, 18 con righe ridotte, fino a 1.000 colonne conservate. Preventivo con riserva 20% 1,019721 USD; consumo RAM osservato circa 357 MiB. Quattro casi few-shot marcati come già visti | Preparazione conclusa, M7 resta in corso; invio Luna soltanto al prossimo prompt. Nessun pull/merge o push del sottotask |
+| 2026-12-19 | Preparazione offline Luna tematico autorizzata, invio rinviato al prossimo prompt | [Pacchetto](../results/validation/evaluation-luna-semantic-preparation-20261219.json), [attestazione](../results/validation/evaluation-luna-semantic-preparation-20261219.json): 8.000 coppie/20 query, 2+/2− esempi umani semantici da 3 righe, contesti fino a 30 righe e tutte le colonne. 1.600 richieste, cinque candidate della stessa query per richiesta, 16 file JSONL; nessuna chiamata API o unione dei giudizi | 22 test mirati passati, 73,68 s, warning Starlette preesistente. Tutti gli ID e le prime 2.000 coppie riconciliati; 18.132 posizioni di cella in 30 tabelle verificate indipendentemente sui Parquet, quattro hash Terra invariati. 53 tabelle senza riassunto indicate esplicitamente, 18 con righe ridotte, fino a 1.000 colonne conservate. Preventivo con riserva 20% 1,019721 USD; consumo RAM osservato circa 357 MiB. Quattro casi few-shot marcati come già visti | Preparazione conclusa, M7 resta in corso; invio Luna soltanto al prossimo prompt. Nessun pull/merge o push del sottotask |
 | 2026-12-20 | M7 conclusa: importazione dei giudizi Forest a due dimensioni | [Report](archive/EVALUATION_M7_COMPLETE_20261220.md), [attestazione](../results/validation/evaluation-m7-completion-20261220.json); export originale e backup SQLite coerente locali fuori da Git | 140 originali e una revisione Forest integrati in transazione; ID rimappati, timestamp e due etichette conservati. Totale 420 coppie/840 etichette, 140 per annotatore e quattro revisioni. Tutte le 424 ricevute e 50 file congelati verificati; originali Luca/Dragos e report semantico locale invariati. Importazione ripetuta senza nuove righe. 407 test offline passati, 7 integrazioni deselezionate; registro coda 581/604, cumulativo con pilot ripetuto 631/654 | Fermarsi prima di M8; metriche e intervalli non calcolati. Nessun pull/merge, chiamata a modelli o modifica ai ranking. Commit con roadmap ed evidenze; push a milestone conclusa |
 | 2026-12-20 | M8 conclusa: joinabilità e rilevanza semantica | [Report](archive/EVALUATION_M8_20261220.md), [JSON](../results/validation/evaluation-m8-20261220/metrics.json), [CSV](../results/validation/evaluation-m8-20261220/metrics.csv), [attestazione](../results/validation/evaluation-m8-20261220/completion.json) | 8.000 coppie, 420 audit finali; tre motori, quattro metriche a k=5,10; LLM-only/PPI/HT raw e proiezioni separate. Quattro IC umani per rubrica, copertura simultanea almeno 95% separata; PPI semantica con assunzione esplicita sui quattro esempi. Luna consolidato dopo un solo recupero Responses di cinque coppie. 27 nuovi test, 434 offline passati, sette integrazioni deselezionate; 2.376 confronti indipendenti, 424 ricevute e 97 input invariati; riproduzione offline identica | Fermarsi prima di M9. IC ampi e instabilità NDCG conservati; niente ablation, nuove annotazioni, rigenerazioni, pull o merge. Commit e push della milestone verificata |
 | 2026-12-20 | Ricalcolo normalizzato M8 concluso su richiesta esplicita | [Report](archive/EVALUATION_M8_NORMALIZED_20261220.md), [JSON](../results/validation/evaluation-m8-normalized-20261220/metrics.json), [CSV](../results/validation/evaluation-m8-normalized-20261220/metrics.csv), [attestazione](../results/validation/evaluation-m8-normalized-20261220/completion.json) | Universo 8.000 coppie; Capped Recall macro a k=5,10 uguale a precision normalizzata e loro F1; NDCG e baseline ordinaria conservate. Raw/proiezioni separate, quattro IC originali per rubrica; nessuna query esclusa nelle due rubriche. 22 nuovi test, 456 offline passati, sette integrazioni deselezionate; 5.928 confronti indipendenti, 102 input invariati, riproduzione identica | Modifica di misura dichiarata successiva ai risultati, nessuna nuova annotazione/API/ablation. IC ampi e punto raw PPI joinabilità@10 non definito conservati. Fermarsi prima di M9; commit e push della milestone verificata |
@@ -576,8 +533,8 @@ La slide nascosta degli intervalli presenta ora l'indipendenza delle estrazioni
 G3/G4 al posto di Bonferroni: copertura congiunta almeno `0.975² = 0.950625`,
 poi somma degli estremi e aggiunta della testa censita. Conservati gli IC
 marginali al 97,5% e i risultati congelati, senza ricalcoli del metodo.
-Evidenze e rendering verificato in
-[demo/valutazione/ci-hidden-20261221](../demo/valutazione/ci-hidden-20261221/README.md).
+La spiegazione matematica è conservata nelle
+[note metodologiche](archive/evaluation-notes-20261221/README.md).
 Modificata soltanto la slide matematica; resta nascosta. Nessuna nuova campagna
 o milestone scientifica avviata.
 

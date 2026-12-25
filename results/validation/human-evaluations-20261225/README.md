@@ -26,10 +26,6 @@ conserva tutte le righe dei manifest audit e top-10, schema Arrow e hash.
 I percorsi locali nei metadati sono informazioni di provenienza; i database
 operativi e il corpus restano locali. Le proiezioni finali non sono nuovi voti.
 
-Il codice applicativo coincide con l'ultimo checkpoint `analisi-dataset`
-(`4e97c50`). Il consolidamento dei branch non aveva modificato quel codice;
-Streamlit era già presente in quel checkpoint.
-
 Per riprodurre da fonti locali originali in una directory nuova:
 
 ```powershell

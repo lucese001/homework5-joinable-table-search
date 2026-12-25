@@ -5,7 +5,7 @@
     "codespaces": {
       "openFiles": [
         "README.md",
-        "demo/explorer.py"
+        "demo/web.py"
       ]
     },
     "vscode": {
@@ -17,15 +17,15 @@
   },
   "updateContentCommand": "python -m pip install --user -r requirements.txt && python -m pip check",
   "postAttachCommand": {
-    "explorer": "python -m streamlit run demo/explorer.py --server.port 8502"
+    "explorer": "python -m uvicorn demo.web:app --factory --host 0.0.0.0 --port 8503"
   },
   "portsAttributes": {
-    "8502": {
-      "label": "Table Explorer V2",
+    "8503": {
+      "label": "Explorer web",
       "onAutoForward": "openPreview"
     }
   },
   "forwardPorts": [
-    8502
+    8503
   ]
 }

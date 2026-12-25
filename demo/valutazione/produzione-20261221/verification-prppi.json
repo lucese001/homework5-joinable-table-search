@@ -1,9 +1,0 @@
-{
-  "slides": 49,
-  "rendered_pages": 49,
-  "precision_recall": "Join and Semantica panels; paired @10/@20; all source values found",
-  "classical_formulas": true,
-  "ppi_native_bullets": true,
-  "ppi_example_native_tables": 2,
-  "unchanged_inputs": "same frozen metrics and existing human example; no new measurements"
-}

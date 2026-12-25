@@ -58,7 +58,7 @@ Unico file dipendenze: `requirements.txt`, versioni esatte verificate su Windows
 
 Per riusare l'Explorer web trasferire dal gruppo l'intera directory della generazione lessicale in `data/processed/lexical/` e gli indici fisici corrispondenti. Conservare il grafo insieme al manifest da cui è stato generato. Attivare la generazione con il comando di ripristino documentato più avanti. Se serve consultare una generazione già attiva durante un'interruzione di Elasticsearch, avviare l'Explorer e consultare **Stato**.
 
-Per riprodurre le prove della baseline storica Streamlit usare gli artefatti V2 già prodotti:
+Per riprodurre le verifiche scientifiche V2 usare gli artefatti già prodotti:
 
 | Operazione | File necessari |
 |---|---|
@@ -84,16 +84,7 @@ Dopo un aggiornamento del codice, riavviare lo stesso task. Il launcher confront
 - **Grafo.** Apri un esempio dal menu, cerca una tabella o usa l'icona grafo su una scheda. Con **Grafo a schermo intero**, fai clic su una tabella per aggiungere i collegamenti alla mappa o su un articolo per aggiungere le sue tabelle. `Esc` torna alla pagina del grafo.
 - **Espandi tabella.** L'icona di espansione apre una vista a schermo intero di sola lettura. Scorri in orizzontale e verticale. Trascina il bordo destro di un'intestazione per adattare la colonna al testo. Con la maniglia a fuoco puoi usare anche le frecce. Usa **Chiudi** o `Esc` per tornare alla pagina.
 
-Per avviare la baseline storica V2 separatamente:
-
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run demo/explorer.py --server.port 8502
-```
-
-Aprire <http://127.0.0.1:8502>. Compare **Table Explorer**, con **Cerca tabelle**. Aprire una tabella, selezionare colonne/celle o **Seleziona tutta la tabella**, poi **Avvia ricerca**.
-
-
-Codespaces/devcontainer usa Python 3.12 e avvia lo stesso Explorer sulla porta 8502. Il corpus e il servizio del PC non diventano disponibili nel cloud: occorre trasferirli/configurarli separatamente; senza artefatti compare un avviso. La configurazione non attesta un'installazione Linux riuscita.
+Codespaces/devcontainer usa Python 3.12 e avvia l'Explorer web con Uvicorn sulla porta 8503. Il corpus e l'API sulla porta 8511 devono essere configurati separatamente; il Dev Container non li trasferisce né ricostruisce. La configurazione non attesta un'installazione Linux verificata.
 
 ### Generare il campione Cluster
 

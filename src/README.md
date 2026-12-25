@@ -9,7 +9,7 @@
 | `query` | Selezioni grafiche, frequenze, motore V2 e servizio applicativo |
 | `join` | Left join, anteprima ed export |
 
-L'unica UI è `demo/explorer.py`. La demo V1 e il package `src/ui` sono ritirati; i controlli dell'indice condivisi dalla V2 sono in `src/index/identity.py`. Gli algoritmi V1 in `search` restano il riferimento scientifico, non un'alternativa di avvio.
+L'Explorer web è `demo/web.py`, con asset in `demo/web_assets/` e API in `src/lexical/api.py`. La UI delle annotazioni è `demo/human_review.py`, con asset in `demo/human_assets/`. Entrambe usano Starlette e Uvicorn. I controlli dell'indice sono in `src/index/identity.py`; gli algoritmi in `search` e `query` restano riferimenti scientifici e non avvii alternativi dell'interfaccia.
 
 `layout.py` risolve i nomi logici storici dei fingerprint nei nuovi percorsi. I manifest scientifici non sono riscritti. Non esistono copie o wrapper dei vecchi moduli piatti: import e comandi correnti sono aggiornati. Il commit `7f9e230` conserva la struttura precedente.
 

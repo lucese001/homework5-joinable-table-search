@@ -196,7 +196,7 @@ La risposta contiene schema ordinato, esempi senza match, con match singolo e mu
 
 | Area | Base esistente |
 |---|---|
-| Interfaccia e catalogo | L’[Explorer V2](../../demo/explorer.py) usa direttamente il [lettore Parquet](../../src/tables/table_catalog.py). |
+| Interfaccia e catalogo | L'[Explorer web](../../demo/web.py) chiama l'API locale. Il [lettore Parquet](../../src/tables/table_catalog.py) resta disponibile per le verifiche scientifiche V2. |
 | Build | Il [builder Parquet V2](../../src/tables/full_tables.py) e l’[indicizzazione M3](../../src/index/m3.py) hanno ingressi separati. |
 | Ricerca esatta | [Servizio di query](../../src/query/service.py), [MergeList](../../src/search/mergelist.py) e [Brute Force](../../src/search/brute_force.py). |
 | Integrazione | [Piano left join](../../src/join/left_join.py) a chiave singola con iterazione, anteprima ed export CSV nel codice attuale. L'obiettivo è la sola anteprima con chiave singola o composta. |
