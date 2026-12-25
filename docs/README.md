@@ -419,8 +419,12 @@ backup e report dell'importazione sono nella sottocartella `applied/`.
 Database operativi, manifest Parquet e risposte Terra restano fuori da Git.
 Su richiesta del gruppo del 25 dicembre, l'[archivio umano versionato](../results/validation/human-evaluations-20261225/README.md)
 conserva in JSON i voti originali, le revisioni, nove snapshot storici,
-l'export Forest e le assegnazioni. Le proiezioni finali JSON/CSV distinguono
-le 690 coppie test dallo sviluppo e dal pilot ripetuto. Gli originali locali
+l'export Forest e le assegnazioni, organizzati in sole due cartelle:
+`pilot/` contiene 50 coppie del pilot a due rubriche, `finale/` le 690 coppie
+test. Ogni `valutazioni.json` (anche CSV) affianca `joinability_label` e
+`semantic_label` nella stessa riga. I due `storico.json` conservano tutti
+gli originali e le revisioni, inclusi i 50 giudizi di sviluppo iniziali a
+sola joinabilità; non si inventano etichette semantiche mancanti. Gli originali locali
 rimangono intatti; per riprodurre l'export in una directory nuova usare
 `scripts/evaluation/export_human_archive.py --output NUOVA_CARTELLA` con
 il Python dell'ambiente del progetto. Nessun Parquet o segreto è pubblicato.

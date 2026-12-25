@@ -1,40 +1,42 @@
-# Archivio delle valutazioni umane · 25 dicembre 2026
+# Valutazioni umane · pilot e finale
 
-Export autorizzato per l'integrazione dei branch in main. I database locali
-non sono modificati. Nessun Parquet, indice, chiave API o risposta di modelli
-è incluso. Non si tratta di nuove annotazioni né di un ricalcolo delle metriche.
+L'archivio ha soltanto due cartelle, senza ulteriori sottocartelle:
 
-`final_judgments.json` e `final_judgments.csv` contengono le proiezioni finali:
-420 coppie audit e 270 top-10, disgiunte, per 690 coppie test e 1.380 etichette;
-50 giudizi di sviluppo e 50 del pilot ripetuto restano campagne separate.
-Il pilot ripete le coppie di sviluppo: non sommare queste righe come nuove
-coppie test. I nomi degli annotatori sono gli identificativi della campagna.
+- `pilot/valutazioni.json` (anche CSV): 50 coppie del pilot ripetuto a due rubriche.
+- `finale/valutazioni.json` (anche CSV): 690 coppie test, 420 audit e 270 top-10.
 
-`queues/` conserva nove snapshot JSON delle tabelle, degli schemi e delle
-viste SQLite: originali, revisioni, ricevute, assegnazioni, timestamp e metadati
-di provenienza. Include lo sviluppo prima delle rettifiche, l'audit prima del
-riavvio a due rubriche, prima dell'import Forest e le copie di consegna.
-Questi snapshot storici non sono ulteriori giudizi finali e non vanno sommati.
-I percorsi locali nei metadati documentano la provenienza e non rendono il
-corpus disponibile su un altro PC. Le proiezioni finali non sostituiscono gli
-originali e non vanno importate come nuovi voti.
+Ogni riga affianca `joinability_label` e `semantic_label`, entrambe binarie.
+Le 690 coppie finali hanno 1.380 etichette; tutte le 481 coppie dell'unione
+top-10 sono censite. `campaign` distingue audit e completamento top-10 senza
+separarli in cartelle. ID delle colonne e della query, annotatore, ricevuta,
+timestamp e ultima revisione conservano la provenienza del voto finale.
 
-`originals/` conserva byte per byte l'export Forest, il report d'importazione,
-gli input umani dei pilot e le attestazioni di preparazione. Queste ultime
-descrivono la preparazione, non lo stato finale della raccolta.
-`manifests/` conserva in JSON tutte le righe dei due manifest Parquet di
-assegnazione, con schema Arrow e hash dei file sorgenti; i Parquet restano locali.
-`manifest.json` registra hash SHA-256, conteggi e percorsi relativi delle fonti.
-Gli hash dei database sorgenti sono accompagnati da quello del WAL, se presente.
+In ciascuna cartella `storico.json` conserva le tabelle e gli schemi originali
+dei database pertinenti, incluse tutte le revisioni: tre snapshot nel pilot
+e sei nel finale. Il pilot comprende anche i 50 giudizi di sviluppo iniziali,
+che avevano soltanto la joinabilità e non vengono completati artificialmente
+con etichette semantiche di un'altra sessione. Gli snapshot, le copie di
+consegna e le versioni prima delle correzioni non sono ulteriori coppie test.
 
-Riproduzione dalla root della repository, con le fonti locali originali e una
-cartella di output nuova:
+L'export Forest, il report d'importazione, gli input umani M5 e le attestazioni
+di preparazione sono conservati byte per byte nelle due cartelle. Le ultime
+descrivono la preparazione, non lo stato finale. `finale/assegnazioni.json`
+conserva tutte le righe dei manifest audit e top-10, schema Arrow e hash.
+`manifest.json` registra hash, conteggi, fonti e destinazione di ogni snapshot.
+I percorsi locali nei metadati sono informazioni di provenienza; i database
+operativi e il corpus restano locali. Le proiezioni finali non sono nuovi voti.
+
+Il codice applicativo coincide con l'ultimo checkpoint `analisi-dataset`
+(`4e97c50`). Il consolidamento dei branch non aveva modificato quel codice;
+Streamlit era già presente in quel checkpoint.
+
+Per riprodurre da fonti locali originali in una directory nuova:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/evaluation/export_human_archive.py --output results/validation/human-evaluations-nuovo
 ```
 
-L'export usa transazioni di sola lettura, verifica integrità e riferimenti,
-rifiuta fonti modificate durante la lettura e output già esistenti. Browser,
-fixture e store di evidenze del corpus sono esclusi. La disponibilità degli
-indici Elasticsearch non è verificata da questo archivio.
+Transazioni di sola lettura e controlli d'integrità preservano le fonti.
+Output esistenti e fonti modificate durante la lettura sono rifiutati.
+Nessun nuovo Parquet, database SQLite, chiave API o risposta LLM è pubblicato.
+Nessuna nuova annotazione, variazione del metodo o verifica live Elasticsearch.

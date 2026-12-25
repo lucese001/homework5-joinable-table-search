@@ -28,50 +28,60 @@ ATTACHMENTS = (
     "m5-terra-20261219/human-labels.json",
     "m5-terra-20261219-fourshot/human-labels.json",
 )
+ATTACHMENT_NAMES = (
+    "finale/forest-originale.json",
+    "finale/importazione-forest.json",
+    "finale/audit-preparazione.json",
+    "finale/top10-preparazione.json",
+    "pilot/sviluppo-originale.json",
+    "pilot/sviluppo-quattro-esempi.json",
+)
 MANIFESTS = (
     "m7-audit-twenty-20261219/audit_manifest.parquet",
     "top10-completion-20261220/census_manifest.parquet",
 )
-README = """# Archivio delle valutazioni umane · 25 dicembre 2026
+README = """# Valutazioni umane · pilot e finale
 
-Export autorizzato per l'integrazione dei branch in main. I database locali
-non sono modificati. Nessun Parquet, indice, chiave API o risposta di modelli
-è incluso. Non si tratta di nuove annotazioni né di un ricalcolo delle metriche.
+L'archivio ha soltanto due cartelle, senza ulteriori sottocartelle:
 
-`final_judgments.json` e `final_judgments.csv` contengono le proiezioni finali:
-420 coppie audit e 270 top-10, disgiunte, per 690 coppie test e 1.380 etichette;
-50 giudizi di sviluppo e 50 del pilot ripetuto restano campagne separate.
-Il pilot ripete le coppie di sviluppo: non sommare queste righe come nuove
-coppie test. I nomi degli annotatori sono gli identificativi della campagna.
+- `pilot/valutazioni.json` (anche CSV): 50 coppie del pilot ripetuto a due rubriche.
+- `finale/valutazioni.json` (anche CSV): 690 coppie test, 420 audit e 270 top-10.
 
-`queues/` conserva nove snapshot JSON delle tabelle, degli schemi e delle
-viste SQLite: originali, revisioni, ricevute, assegnazioni, timestamp e metadati
-di provenienza. Include lo sviluppo prima delle rettifiche, l'audit prima del
-riavvio a due rubriche, prima dell'import Forest e le copie di consegna.
-Questi snapshot storici non sono ulteriori giudizi finali e non vanno sommati.
-I percorsi locali nei metadati documentano la provenienza e non rendono il
-corpus disponibile su un altro PC. Le proiezioni finali non sostituiscono gli
-originali e non vanno importate come nuovi voti.
+Ogni riga affianca `joinability_label` e `semantic_label`, entrambe binarie.
+Le 690 coppie finali hanno 1.380 etichette; tutte le 481 coppie dell'unione
+top-10 sono censite. `campaign` distingue audit e completamento top-10 senza
+separarli in cartelle. ID delle colonne e della query, annotatore, ricevuta,
+timestamp e ultima revisione conservano la provenienza del voto finale.
 
-`originals/` conserva byte per byte l'export Forest, il report d'importazione,
-gli input umani dei pilot e le attestazioni di preparazione. Queste ultime
-descrivono la preparazione, non lo stato finale della raccolta.
-`manifests/` conserva in JSON tutte le righe dei due manifest Parquet di
-assegnazione, con schema Arrow e hash dei file sorgenti; i Parquet restano locali.
-`manifest.json` registra hash SHA-256, conteggi e percorsi relativi delle fonti.
-Gli hash dei database sorgenti sono accompagnati da quello del WAL, se presente.
+In ciascuna cartella `storico.json` conserva le tabelle e gli schemi originali
+dei database pertinenti, incluse tutte le revisioni: tre snapshot nel pilot
+e sei nel finale. Il pilot comprende anche i 50 giudizi di sviluppo iniziali,
+che avevano soltanto la joinabilità e non vengono completati artificialmente
+con etichette semantiche di un'altra sessione. Gli snapshot, le copie di
+consegna e le versioni prima delle correzioni non sono ulteriori coppie test.
 
-Riproduzione dalla root della repository, con le fonti locali originali e una
-cartella di output nuova:
+L'export Forest, il report d'importazione, gli input umani M5 e le attestazioni
+di preparazione sono conservati byte per byte nelle due cartelle. Le ultime
+descrivono la preparazione, non lo stato finale. `finale/assegnazioni.json`
+conserva tutte le righe dei manifest audit e top-10, schema Arrow e hash.
+`manifest.json` registra hash, conteggi, fonti e destinazione di ogni snapshot.
+I percorsi locali nei metadati sono informazioni di provenienza; i database
+operativi e il corpus restano locali. Le proiezioni finali non sono nuovi voti.
+
+Il codice applicativo coincide con l'ultimo checkpoint `analisi-dataset`
+(`4e97c50`). Il consolidamento dei branch non aveva modificato quel codice;
+Streamlit era già presente in quel checkpoint.
+
+Per riprodurre da fonti locali originali in una directory nuova:
 
 ```powershell
 .\\.venv\\Scripts\\python.exe scripts/evaluation/export_human_archive.py --output results/validation/human-evaluations-nuovo
 ```
 
-L'export usa transazioni di sola lettura, verifica integrità e riferimenti,
-rifiuta fonti modificate durante la lettura e output già esistenti. Browser,
-fixture e store di evidenze del corpus sono esclusi. La disponibilità degli
-indici Elasticsearch non è verificata da questo archivio.
+Transazioni di sola lettura e controlli d'integrità preservano le fonti.
+Output esistenti e fonti modificate durante la lettura sono rifiutati.
+Nessun nuovo Parquet, database SQLite, chiave API o risposta LLM è pubblicato.
+Nessuna nuova annotazione, variazione del metodo o verifica live Elasticsearch.
 """
 
 
@@ -82,7 +92,8 @@ def digest(path):
 
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8", newline="\n")
 
 
 def snapshot(path):
@@ -118,6 +129,28 @@ def final_rows(state, campaign):
     }) for r in rows]
 
 
+def paired_rows(state, campaign):
+    """Keep the two labels from the same final annotation event on one row."""
+    data = state["tables_and_views"]
+    originals = {r["task_id"]: r for r in data["judgments"]}
+    latest = dict(originals)
+    for row in sorted(data.get("revisions", []), key=lambda r: r["id"]):
+        latest[row["task_id"]] = row
+    result = []
+    for row in final_rows(state, campaign):
+        event = latest[row["task_id"]]
+        if any(type(event.get(k)) is not int or event[k] not in (0, 1)
+               or row.get(k) != event[k] for k in ("label", "semantic_label")):
+            raise ValueError("Both labels must come from the same final annotation event")
+        result.append(dict(
+            campaign=campaign, task_id=row["task_id"], query_id=row["query_id"],
+            source_column_id=row["source_id"], candidate_column_id=row["candidate_id"],
+            annotator=row["annotator"], joinability_label=event["label"],
+            semantic_label=event["semantic_label"], revision=event.get("id", 0),
+            saved_at_utc=event["saved_at_utc"], evidence_sha256=event["evidence_sha256"]))
+    return sorted(result, key=lambda r: (r["query_id"], r["candidate_column_id"]))
+
+
 def export(root, output):
     root, output = root.resolve(), output.resolve()
     if output.exists():
@@ -129,6 +162,7 @@ def export(root, output):
         target = Path(temp) / "archive"
         target.mkdir()
         snapshots, states = {}, {}
+        histories = dict(pilot={}, finale={})
         for path in sorted(root.rglob("*.sqlite")):
             if any("browser" in part for part in path.relative_to(root).parts):
                 continue
@@ -144,8 +178,9 @@ def export(root, output):
             if state is None:
                 continue
             relative = path.relative_to(root).as_posix()
-            destination = Path("queues") / (relative + ".json")
-            write_json(target / destination, state)
+            group = "pilot" if relative.startswith(("m4u-", "pilot-dual-")) else "finale"
+            destination = Path(group) / "storico.json"
+            histories[group][relative] = state
             states[relative] = state
             snapshots[relative] = {
                 "export": destination.as_posix(), "source_sha256": before[0],
@@ -162,29 +197,39 @@ def export(root, output):
             raise ValueError("Duplicate test pairs")
         if any(r.get(k) not in (0, 1) for r in test for k in ("label", "semantic_label")):
             raise ValueError("Incomplete dual labels")
-        write_json(target / "final_judgments.json", final)
-        fields = sorted({k for r in final for k in r})
-        with (target / "final_judgments.csv").open("w", encoding="utf-8", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=fields)
-            writer.writeheader()
-            writer.writerows(final)
+        groups = dict(
+            pilot=paired_rows(states[PRIMARY["pilot_repeat"]], "pilot_repeat"),
+            finale=paired_rows(states[PRIMARY["audit"]], "audit")
+                   + paired_rows(states[PRIMARY["top10"]], "top10"))
+        for group, rows in groups.items():
+            rows.sort(key=lambda r: (r["query_id"], r["candidate_column_id"]))
+            write_json(target / group / "valutazioni.json", rows)
+            write_json(target / group / "storico.json", histories[group])
+            with (target / group / "valutazioni.csv").open(
+                    "w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
         sources = {}
-        for relative in ATTACHMENTS:
-            source, destination = root / relative, target / "originals" / relative
+        for relative, name in zip(ATTACHMENTS, ATTACHMENT_NAMES):
+            source, destination = root / relative, target / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, destination)
-            sources[relative] = digest(source)
+            sources[relative] = dict(sha256=digest(source), export=name)
+        assignments = {}
         for relative in MANIFESTS:
             source = root / relative
             table = pq.read_table(source)
-            write_json(target / "manifests" / (relative + ".json"), {
+            assignments[relative] = {
                 "source_sha256": digest(source), "arrow_schema": str(table.schema),
                 "rows": table.to_pylist(),
-            })
-            sources[relative] = digest(source)
-        (target / "README.md").write_text(README, encoding="utf-8")
-        manifest = dict(format_version=1, source_root="results/validation/local/evaluation",
-                        campaigns=counts, test_pairs=690, test_labels=1380,
+            }
+            sources[relative] = dict(sha256=digest(source), export="finale/assegnazioni.json")
+        write_json(target / "finale/assegnazioni.json", assignments)
+        (target / "README.md").write_text(README, encoding="utf-8", newline="\n")
+        manifest = dict(format_version=2, source_root="results/validation/local/evaluation",
+                        code_reference="4e97c50e6623e68fbad460d0cb4837652071e20f",
+                        campaigns=counts, pilot_pairs=50, test_pairs=690, test_labels=1380,
                         snapshots=snapshots, source_artifacts=sources,
                         artifacts={p.relative_to(target).as_posix(): digest(p)
                                    for p in sorted(target.rglob("*")) if p.is_file()})

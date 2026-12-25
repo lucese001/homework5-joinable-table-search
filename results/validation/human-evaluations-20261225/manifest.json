@@ -1,17 +1,19 @@
 {
-  "format_version": 1,
+  "format_version": 2,
   "source_root": "results/validation/local/evaluation",
+  "code_reference": "4e97c50e6623e68fbad460d0cb4837652071e20f",
   "campaigns": {
     "development": 50,
     "pilot_repeat": 50,
     "audit": 420,
     "top10": 270
   },
+  "pilot_pairs": 50,
   "test_pairs": 690,
   "test_labels": 1380,
   "snapshots": {
     "m4u-before-authorized-corrections-20261219.sqlite": {
-      "export": "queues/m4u-before-authorized-corrections-20261219.sqlite.json",
+      "export": "pilot/storico.json",
       "source_sha256": "6e7aa6b720988b8ab21ca2fc3a40cfd84a79a6f6ded79f9256d1550eb8306305",
       "source_wal_sha256": null,
       "rows": {
@@ -21,7 +23,7 @@
       }
     },
     "m4u-development-20261219.sqlite": {
-      "export": "queues/m4u-development-20261219.sqlite.json",
+      "export": "pilot/storico.json",
       "source_sha256": "a79b8b213e59b7c4a01e448abc73d342c05cb54ec7859e950c8b7ee0fd9198c9",
       "source_wal_sha256": null,
       "rows": {
@@ -33,7 +35,7 @@
       }
     },
     "m7-audit-twenty-20261219/imports/forest-20261220/applied/queue-before.sqlite": {
-      "export": "queues/m7-audit-twenty-20261219/imports/forest-20261220/applied/queue-before.sqlite.json",
+      "export": "finale/storico.json",
       "source_sha256": "f40340fc8d823c447a66adb871ddb314911dec4b53b9c81e88ebb75a1d6e883b",
       "source_wal_sha256": null,
       "rows": {
@@ -46,7 +48,7 @@
       }
     },
     "m7-audit-twenty-20261219/queue-before-dual-labels-20261219.sqlite": {
-      "export": "queues/m7-audit-twenty-20261219/queue-before-dual-labels-20261219.sqlite.json",
+      "export": "finale/storico.json",
       "source_sha256": "dd8952f6dfbfa2684c2027ba610d104a56896a168757fdb2652df03f3c5f2335",
       "source_wal_sha256": null,
       "rows": {
@@ -59,7 +61,7 @@
       }
     },
     "m7-audit-twenty-20261219/queue.sqlite": {
-      "export": "queues/m7-audit-twenty-20261219/queue.sqlite.json",
+      "export": "finale/storico.json",
       "source_sha256": "6896233aa54aa393c516e7e8d8d15dc0b613431dc0369a283736eb4ea637fb1a",
       "source_wal_sha256": null,
       "rows": {
@@ -72,7 +74,7 @@
       }
     },
     "m7-forest-portable-20261220-134123/queue.sqlite": {
-      "export": "queues/m7-forest-portable-20261220-134123/queue.sqlite.json",
+      "export": "finale/storico.json",
       "source_sha256": "8baa9fa06dc11fa213c24642638a69334533118ffb1a725844e08f1bb12ed43e",
       "source_wal_sha256": null,
       "rows": {
@@ -85,7 +87,7 @@
       }
     },
     "m7-handoff-forest-20261220-133530/queue.sqlite": {
-      "export": "queues/m7-handoff-forest-20261220-133530/queue.sqlite.json",
+      "export": "finale/storico.json",
       "source_sha256": "8baa9fa06dc11fa213c24642638a69334533118ffb1a725844e08f1bb12ed43e",
       "source_wal_sha256": null,
       "rows": {
@@ -98,7 +100,7 @@
       }
     },
     "pilot-dual-repeat-20261220/queue.sqlite": {
-      "export": "queues/pilot-dual-repeat-20261220/queue.sqlite.json",
+      "export": "pilot/storico.json",
       "source_sha256": "e56d06915a2f7658dd80274ce471cd141b117d7cdd45094181f2bbfdc33e293a",
       "source_wal_sha256": null,
       "rows": {
@@ -111,7 +113,7 @@
       }
     },
     "top10-completion-20261220/queue.sqlite": {
-      "export": "queues/top10-completion-20261220/queue.sqlite.json",
+      "export": "finale/storico.json",
       "source_sha256": "aa8c8a6de7c26a055149123825e7804f955d03fb76270c82cfa0bd842bb2ed53",
       "source_wal_sha256": null,
       "rows": {
@@ -125,35 +127,53 @@
     }
   },
   "source_artifacts": {
-    "m7-audit-twenty-20261219/imports/forest-20261220/source/M7-Forest-valutazioni.json": "b1676bc1c83573ce30696a460e1f6620abb5c4bbbbb35dc9c4d409d12221e645",
-    "m7-audit-twenty-20261219/imports/forest-20261220/applied/import-report.json": "cbbba907d4c7c53fc10bef401fa0fbf2b2858ead1256b448b6e0cc4aa72b5884",
-    "m7-audit-twenty-20261219/ready.json": "05bde36acd3e5345144b77f92b43699b6ab181ba8602b809cbdcb2a48b30ccd4",
-    "top10-completion-20261220/ready.json": "2857ff092c00c76f574a5ab12c37c3a0d47aed8b3297db4cc63ebeeb92c19784",
-    "m5-terra-20261219/human-labels.json": "a4ce4814844029058dbccf2e43ab9e19f2239a39c9d1f811bf175eceb0d7d73b",
-    "m5-terra-20261219-fourshot/human-labels.json": "a4ce4814844029058dbccf2e43ab9e19f2239a39c9d1f811bf175eceb0d7d73b",
-    "m7-audit-twenty-20261219/audit_manifest.parquet": "b4259e26b44b4d4750c12bacf7e296f1f15da0e6e392ab8847a5adfd5e35d448",
-    "top10-completion-20261220/census_manifest.parquet": "791d68b4512fd15f3c98440e5b94bf2fe51a1b2c1eeed7bee91fd9acc1f02231"
+    "m7-audit-twenty-20261219/imports/forest-20261220/source/M7-Forest-valutazioni.json": {
+      "sha256": "b1676bc1c83573ce30696a460e1f6620abb5c4bbbbb35dc9c4d409d12221e645",
+      "export": "finale/forest-originale.json"
+    },
+    "m7-audit-twenty-20261219/imports/forest-20261220/applied/import-report.json": {
+      "sha256": "cbbba907d4c7c53fc10bef401fa0fbf2b2858ead1256b448b6e0cc4aa72b5884",
+      "export": "finale/importazione-forest.json"
+    },
+    "m7-audit-twenty-20261219/ready.json": {
+      "sha256": "05bde36acd3e5345144b77f92b43699b6ab181ba8602b809cbdcb2a48b30ccd4",
+      "export": "finale/audit-preparazione.json"
+    },
+    "top10-completion-20261220/ready.json": {
+      "sha256": "2857ff092c00c76f574a5ab12c37c3a0d47aed8b3297db4cc63ebeeb92c19784",
+      "export": "finale/top10-preparazione.json"
+    },
+    "m5-terra-20261219/human-labels.json": {
+      "sha256": "a4ce4814844029058dbccf2e43ab9e19f2239a39c9d1f811bf175eceb0d7d73b",
+      "export": "pilot/sviluppo-originale.json"
+    },
+    "m5-terra-20261219-fourshot/human-labels.json": {
+      "sha256": "a4ce4814844029058dbccf2e43ab9e19f2239a39c9d1f811bf175eceb0d7d73b",
+      "export": "pilot/sviluppo-quattro-esempi.json"
+    },
+    "m7-audit-twenty-20261219/audit_manifest.parquet": {
+      "sha256": "b4259e26b44b4d4750c12bacf7e296f1f15da0e6e392ab8847a5adfd5e35d448",
+      "export": "finale/assegnazioni.json"
+    },
+    "top10-completion-20261220/census_manifest.parquet": {
+      "sha256": "791d68b4512fd15f3c98440e5b94bf2fe51a1b2c1eeed7bee91fd9acc1f02231",
+      "export": "finale/assegnazioni.json"
+    }
   },
   "artifacts": {
-    "final_judgments.csv": "767e219fe1cd63e5f9c9a1915980880c13ca26b591c51e5c461fe4f39cf3e51d",
-    "final_judgments.json": "5fbfe1400908c2895abad35eefe07b3954b0fea6e9e035902de8500c51b46113",
-    "manifests/m7-audit-twenty-20261219/audit_manifest.parquet.json": "72711cccace7308f44155191206f1d9b20ccc5e1037df4baedf208e7052d2a51",
-    "manifests/top10-completion-20261220/census_manifest.parquet.json": "b1ef879726faf0909925e370bf54df47842ca647cb6c28c1aa08cd199dafd303",
-    "originals/m5-terra-20261219/human-labels.json": "a4ce4814844029058dbccf2e43ab9e19f2239a39c9d1f811bf175eceb0d7d73b",
-    "originals/m5-terra-20261219-fourshot/human-labels.json": "a4ce4814844029058dbccf2e43ab9e19f2239a39c9d1f811bf175eceb0d7d73b",
-    "originals/m7-audit-twenty-20261219/imports/forest-20261220/applied/import-report.json": "cbbba907d4c7c53fc10bef401fa0fbf2b2858ead1256b448b6e0cc4aa72b5884",
-    "originals/m7-audit-twenty-20261219/imports/forest-20261220/source/M7-Forest-valutazioni.json": "b1676bc1c83573ce30696a460e1f6620abb5c4bbbbb35dc9c4d409d12221e645",
-    "originals/m7-audit-twenty-20261219/ready.json": "05bde36acd3e5345144b77f92b43699b6ab181ba8602b809cbdcb2a48b30ccd4",
-    "originals/top10-completion-20261220/ready.json": "2857ff092c00c76f574a5ab12c37c3a0d47aed8b3297db4cc63ebeeb92c19784",
-    "queues/m4u-before-authorized-corrections-20261219.sqlite.json": "f2cda59ff82a34573bc86c158d2fe7f63e535c576c8d780515045d0697f9a039",
-    "queues/m4u-development-20261219.sqlite.json": "1b371d7d5b935c33bd4c040315ada91380d79c2c2f406f539d3348da769a1308",
-    "queues/m7-audit-twenty-20261219/imports/forest-20261220/applied/queue-before.sqlite.json": "1e03cad5aa126e8bf71826f9e6214b97b0e07a06d79cea930942c1a5bba4de26",
-    "queues/m7-audit-twenty-20261219/queue-before-dual-labels-20261219.sqlite.json": "f58994d7f27fc7d4c8408431b8ece030f6547307c7bfe2b537766569453fe16c",
-    "queues/m7-audit-twenty-20261219/queue.sqlite.json": "f7cd81fe01f48c6d64c185e1184f95fd5389f12bad07b360579ec21b263ba902",
-    "queues/m7-forest-portable-20261220-134123/queue.sqlite.json": "c5d6e6343576eebc525f2b14e3765a092de21f12860a3f22b19cc7adcd70126a",
-    "queues/m7-handoff-forest-20261220-133530/queue.sqlite.json": "c5d6e6343576eebc525f2b14e3765a092de21f12860a3f22b19cc7adcd70126a",
-    "queues/pilot-dual-repeat-20261220/queue.sqlite.json": "51bcc2e6eadf75cd7ca42601117772c1a7311e487525d872a7f70fbfef4efab9",
-    "queues/top10-completion-20261220/queue.sqlite.json": "7557bdb34e492ce16ccb8c337c1b07a921c801b6d9287ea17b85ea52c455bfba",
-    "README.md": "0cf4cee0d47c65783ee3c06d6764bcf556dd46bd7437f7a8596ab5f0e4c9ecdf"
+    "finale/assegnazioni.json": "f8fa9fb2a0c9e06958292acb0ac8642a162eef98482c5ada7d054bc827f7ca2a",
+    "finale/audit-preparazione.json": "05bde36acd3e5345144b77f92b43699b6ab181ba8602b809cbdcb2a48b30ccd4",
+    "finale/forest-originale.json": "b1676bc1c83573ce30696a460e1f6620abb5c4bbbbb35dc9c4d409d12221e645",
+    "finale/importazione-forest.json": "cbbba907d4c7c53fc10bef401fa0fbf2b2858ead1256b448b6e0cc4aa72b5884",
+    "finale/storico.json": "1212ab17ad000dd9287d8077d76b5d656acaead1397a0a51c8c1bb2e2d7f3bd4",
+    "finale/top10-preparazione.json": "2857ff092c00c76f574a5ab12c37c3a0d47aed8b3297db4cc63ebeeb92c19784",
+    "finale/valutazioni.csv": "d04a4036e39d74a497028bfb30cca2292f687585dac132575c0ab3adee4c8c4c",
+    "finale/valutazioni.json": "2642aaf94e697c592353263a11fb4886e2de03607f316e4dd42e20fabe1bb011",
+    "pilot/storico.json": "f810c4edd5bbc0c3a4732925185e2d801e886800a20808a472d915ea0c2873c3",
+    "pilot/sviluppo-originale.json": "a4ce4814844029058dbccf2e43ab9e19f2239a39c9d1f811bf175eceb0d7d73b",
+    "pilot/sviluppo-quattro-esempi.json": "a4ce4814844029058dbccf2e43ab9e19f2239a39c9d1f811bf175eceb0d7d73b",
+    "pilot/valutazioni.csv": "0c35e8365953e92a2368c5ce8bc53d465e4fba7695e717c7100f87829159344f",
+    "pilot/valutazioni.json": "00864512156a4f6222a4d58928c2e6dfc36308143fbf708ea741195112b14f2d",
+    "README.md": "23b4e0f961d6bcafac5e1acd7e566e8624377ef756db3bc9dead26f149d4ea01"
   }
 }

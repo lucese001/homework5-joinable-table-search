@@ -13,22 +13,35 @@ del vecchio `analysis/tables-ai-20261211` (`e6cd422`). I risultati di quel
 branch erano già stati importati selettivamente dal commit `d80c8e4`:
 il merge ne conserva tutti i commit senza ripristinare il vecchio codice,
 ranking o protocollo. Gli altri branch locali e remoti sono già antenati
-della versione di riferimento. Nessun branch storico viene cancellato.
+della versione di riferimento. Su successiva richiesta sono stati eliminati
+i riferimenti dei vecchi branch, conservando tutti i commit in `main`.
+
+**Versione e organizzazione confermate dal gruppo:** il codice applicativo
+di `main` coincide con l'ultimo checkpoint `analisi-dataset`, `4e97c50`.
+Streamlit era già presente in quel checkpoint e non è stato reintrodotto
+dal merge. Il confronto riguarda i contenuti dei file: la cronologia resta
+conservata. Le sole aggiunte operative riguardano l'export umano e i suoi test.
 
 Su richiesta esplicita, l'[archivio umano](../results/validation/human-evaluations-20261225/README.md)
 versiona i dati prima conservati soltanto in locale: 420 coppie audit più
-270 top-10, disgiunte, con 1.380 etichette finali; sviluppo e pilot ripetuto
-restano separati. Nove snapshot JSON conservano originali e revisioni,
+270 top-10, disgiunte, con 1.380 etichette finali. Le sole due cartelle sono
+`pilot/` e `finale/`: ciascuna contiene `valutazioni.json` e CSV con joinabilità
+e semantica sulla stessa riga. Il pilot usa i 50 voti ripetuti a due rubriche;
+i 50 voti di sviluppo originari, a sola joinabilità, restano nello storico.
+I due `storico.json` conservano i nove snapshot completi, originali e revisioni,
 incluse le copie precedenti a rettifiche, riavvio e importazione Forest.
 Inclusi export Forest originale, ricevute, assegnazioni e manifest convertiti
 in JSON. Nessun nuovo Parquet, database operativo, chiave API o risposta LLM.
 I database locali sono letti senza modificarli. Verificati tutti i record
 esportati, le catene delle revisioni, 424+271 ricevute sulle celle originali,
 gli hash e la copertura umana di tutte le 481 coppie dell'unione top-10.
-Suite offline: 491 test passati, 7 integrazioni escluse e un avviso
-Starlette/httpx preesistente. Due nuove fixture verificano lettura coerente
-del WAL senza modifiche, conservazione di originali/revisioni e separazione
-dagli store del corpus. Non è stata eseguita una verifica live Elasticsearch.
+Suite offline dopo il riordino: 494 test passati, 7 integrazioni escluse e un
+avviso Starlette/httpx preesistente. Cinque casi verificano lettura coerente
+del WAL senza modifiche, conservazione di originali/revisioni, separazione
+dagli store del corpus e associazione delle due etichette allo stesso evento.
+Confrontati tutti i nove snapshot, gli allegati e le etichette finali con
+l'archivio precedente: nessun dato perso. Verificati i due file JSON/CSV e
+l'assenza di altre sottocartelle. Non è stata eseguita una verifica live Elasticsearch.
 Non sono nuove annotazioni né un ricalcolo del metodo o delle metriche.
 Prossimo passo: revisione dei risultati e della presentazione con il gruppo;
 questo consolidamento non conclude M9/M10.
